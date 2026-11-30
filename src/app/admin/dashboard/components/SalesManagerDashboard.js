@@ -82,16 +82,16 @@ export default function SalesManagerDashboard() {
 
   // Handle Approve
   const handleApprove = async (item) => {
-    await discountApprovalApi.takeApprovalAction(item.id, "approve");
-    showToast(`Approved discount request for ${item.customer_name || "Customer"}!`, "success");
+    const res = await discountApprovalApi.takeApprovalAction(item.id, "approve");
+    showToast(res?.message || `Approved discount request for ${item.customer_name || "Customer"}! Deal marked Deal Won.`, "success");
     setPendingApprovals((prev) => prev.filter((a) => a.id !== item.id));
     fetchDashboardStats();
   };
 
   // Handle Reject
   const handleReject = async (item) => {
-    await discountApprovalApi.takeApprovalAction(item.id, "reject");
-    showToast(`Rejected discount request for ${item.customer_name || "Customer"}.`, "warning");
+    const res = await discountApprovalApi.takeApprovalAction(item.id, "reject");
+    showToast(res?.message || `Rejected discount request for ${item.customer_name || "Customer"}.`, "warning");
     setPendingApprovals((prev) => prev.filter((a) => a.id !== item.id));
     fetchDashboardStats();
   };
@@ -359,7 +359,7 @@ export default function SalesManagerDashboard() {
                         className="badge fw-bold px-2 py-1 rounded-1"
                         style={{ backgroundColor: "#FEE2E2", color: "#DC2626", fontSize: "0.7rem", letterSpacing: "0.5px" }}
                       >
-                        DISCOUNT REQ
+                        {item.deal_number ? `DEAL ${item.deal_number}` : "DISCOUNT REQ"}
                       </span>
                     </div>
 
@@ -373,32 +373,48 @@ export default function SalesManagerDashboard() {
                       </span>
                     </div>
 
-                    {/* Pricing Box (Demanded Discount, Proposed Offer) */}
+                    {/* 3-Discount Breakdown Box (Cash, Accessories, Other) & Net Deal Price */}
                     <div
-                      className="rounded-3 p-2 px-3 mb-2 d-flex align-items-center justify-content-between text-center"
+                      className="rounded-3 p-2 px-3 mb-2"
                       style={{ backgroundColor: "#F9FAFB", border: "1px solid #F3F4F6" }}
                     >
-                      <div className={item.proposed_price ? "" : "w-100 text-center"}>
-                        <span className="text-muted d-block small" style={{ fontSize: "0.72rem" }}>
-                          Demanded Discount
-                        </span>
-                        <span className="fw-bold text-danger fs-6">
-                          ₹{Number(item.discount_amount || 0).toLocaleString("en-IN")}
-                        </span>
+                      <div className="row g-2 text-center mb-1">
+                        <div className="col-4">
+                          <span className="text-muted d-block" style={{ fontSize: "0.7rem" }}>Cash Disc.</span>
+                          <span className="fw-bold text-dark small">₹{Number(item.cash_discount || 0).toLocaleString("en-IN")}</span>
+                        </div>
+                        <div className="col-4 border-start border-end">
+                          <span className="text-muted d-block" style={{ fontSize: "0.7rem" }}>Accessories Disc.</span>
+                          <span className="fw-bold text-dark small">₹{Number(item.accessories_discount || 0).toLocaleString("en-IN")}</span>
+                        </div>
+                        <div className="col-4">
+                          <span className="text-muted d-block" style={{ fontSize: "0.7rem" }}>Other Disc.</span>
+                          <span className="fw-bold text-dark small">₹{Number(item.other_discount || 0).toLocaleString("en-IN")}</span>
+                        </div>
                       </div>
-                      {item.proposed_price && (
-                        <>
-                          <div style={{ borderLeft: "1px solid #E5E7EB", height: "24px" }}></div>
-                          <div>
-                            <span className="text-muted d-block small" style={{ fontSize: "0.72rem" }}>
-                              Proposed Offer Price
-                            </span>
-                            <span className="fw-bolder text-success fs-6">
-                              ₹{Number(item.proposed_price).toLocaleString("en-IN")}
-                            </span>
-                          </div>
-                        </>
-                      )}
+                      <div className="d-flex align-items-center justify-content-between pt-2 mt-1 border-top text-center">
+                        <div className={item.proposed_price ? "" : "w-100 text-center"}>
+                          <span className="text-muted d-block small" style={{ fontSize: "0.72rem" }}>
+                            Total Discount
+                          </span>
+                          <span className="fw-bold text-danger fs-6">
+                            ₹{Number(item.discount_amount || 0).toLocaleString("en-IN")}
+                          </span>
+                        </div>
+                        {item.proposed_price !== null && item.proposed_price !== undefined && (
+                          <>
+                            <div style={{ borderLeft: "1px solid #E5E7EB", height: "24px" }}></div>
+                            <div>
+                              <span className="text-muted d-block small" style={{ fontSize: "0.72rem" }}>
+                                Net Deal Price
+                              </span>
+                              <span className="fw-bolder text-success fs-6">
+                                ₹{Number(item.proposed_price).toLocaleString("en-IN")}
+                              </span>
+                            </div>
+                          </>
+                        )}
+                      </div>
                     </div>
 
                     {/* Reason / Notes */}

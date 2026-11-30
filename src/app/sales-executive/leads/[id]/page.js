@@ -127,32 +127,18 @@ export default function SalesExecutiveLeadDetailsPage({ params }) {
         next_follow_up_date: formData.next_follow_up_date || null,
         next_follow_up_time: formData.next_follow_up_date ? formData.next_follow_up_time : null,
         status: formData.status || "Completed",
-        lead_status_name: formData.request_discount ? "Discount Pending" : (formData.lead_status_name || null),
-        is_discount_requested: Boolean(formData.request_discount),
-        discount_amount: formData.request_discount && formData.discount_amount ? Number(formData.discount_amount) : null,
-        proposed_price: formData.proposed_price ? Number(formData.proposed_price) : null,
-        reason: formData.discount_reason || formData.notes || "Customer requested special discount",
+        lead_status_name: formData.lead_status_name || null,
       };
 
       const res = await salesExecutiveApi.createFollowUp(leadId, payload);
       if (res && res.status) {
-        showToast(
-          formData.request_discount
-            ? `Follow-up logged & discount request (₹${Number(formData.discount_amount).toLocaleString("en-IN")}) submitted to Sales Manager & Admin!`
-            : "Follow-up interaction recorded successfully!",
-          "success"
-        );
-        window.dispatchEvent(new Event("csd_approvals_updated"));
+        showToast("Follow-up interaction recorded successfully!", "success");
         setShowModal(false);
         // Reset dynamic fields
         setFormData((prev) => ({
           ...prev,
           notes: "",
           next_follow_up_date: "",
-          request_discount: false,
-          discount_amount: "",
-          proposed_price: "",
-          discount_reason: "",
         }));
         // Refresh data
         fetchLeadData();
@@ -941,69 +927,12 @@ export default function SalesExecutiveLeadDetailsPage({ params }) {
                       >
                         <option value="">-- Keep Current Status ({lead.status_name}) --</option>
                         <option value="In Follow-Up">In Follow-Up</option>
-                        <option value="Discount Pending">Discount Pending</option>
                         <option value="Quotation Sent">Quotation Sent</option>
                         <option value="Negotiation">Negotiation</option>
                         <option value="Deal Won">Deal Won</option>
                         <option value="Deal Lost">Deal Lost</option>
                       </select>
                     </div>
-
-                    {/* Special Discount Request to Sales Manager & Admin - Show ONLY if Negotiation is selected */}
-                    {((formData.lead_status_name || lead?.status_name || "").toLowerCase().includes("negotiation")) && (
-                      <div className="col-12 mt-3">
-                        <div className="card p-3 border-warning" style={{ backgroundColor: "rgba(255, 193, 7, 0.05)" }}>
-                          <div className="form-check form-switch mb-2">
-                            <input
-                              className="form-check-input"
-                              type="checkbox"
-                              role="switch"
-                              id="requestDiscountSwitch"
-                              checked={formData.request_discount}
-                              onChange={(e) =>
-                                setFormData({ ...formData, request_discount: e.target.checked })
-                              }
-                            />
-                            <label className="form-check-label fw-bold text-dark" htmlFor="requestDiscountSwitch">
-                              <i className="bi bi-tag-fill text-warning me-1"></i> Customer Demanding Special Discount? (Send to Manager/Admin)
-                            </label>
-                          </div>
-                          {formData.request_discount && (
-                            <div className="row g-2 mt-1">
-                              <div className="col-12">
-                                <label className="form-label text-dark fw-semibold small mb-1">
-                                  Requested Discount (₹) <span className="text-danger">*</span>
-                                </label>
-                                <input
-                                  type="number"
-                                  className="form-control form-control-sm"
-                                  placeholder="e.g. 25000"
-                                  required={formData.request_discount}
-                                  value={formData.discount_amount}
-                                  onChange={(e) =>
-                                    setFormData({ ...formData, discount_amount: e.target.value })
-                                  }
-                                />
-                              </div>
-                              <div className="col-12">
-                                <label className="form-label text-dark fw-semibold small mb-1">
-                                  Reason for Discount
-                                </label>
-                                <input
-                                  type="text"
-                                  className="form-control form-control-sm"
-                                  placeholder="e.g. Customer ready for immediate token advance booking"
-                                  value={formData.discount_reason}
-                                  onChange={(e) =>
-                                    setFormData({ ...formData, discount_reason: e.target.value })
-                                  }
-                                />
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    )}
                   </div>
                 </div>
 

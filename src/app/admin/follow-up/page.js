@@ -527,39 +527,15 @@ export default function FollowUpPage() {
         next_follow_up_date: callLog.nextDate || null,
         next_follow_up_time: callLog.nextTime || "10:00 AM",
         status: callLog.outcome,
-        lead_status_name: callLog.request_discount ? "Discount Pending" : "In Follow-Up",
-        is_discount_requested: Boolean(callLog.request_discount),
-        discount_amount: callLog.request_discount && callLog.discount_amount ? Number(callLog.discount_amount) : null,
-        proposed_price: callLog.proposed_price ? Number(callLog.proposed_price) : null,
-        reason: callLog.discount_reason || callLog.notes || "Customer requested special discount",
+        lead_status_name: "In Follow-Up",
       });
 
-      window.dispatchEvent(new Event("csd_approvals_updated"));
-
-      showToast(
-        callLog.request_discount
-          ? `Follow-up logged & discount request (₹${Number(callLog.discount_amount).toLocaleString("en-IN")}) sent to Sales Manager & Admin!`
-          : `Follow-up call interaction logged for ${callLog.customer}!`,
-        "success"
-      );
+      showToast(`Follow-up call interaction logged for ${callLog.customer}!`, "success");
       setShowLogModal(false);
       fetchFollowUps(currentPage, perPage, searchTerm, startDate, endDate, activeTab, recordView, outcomeFilter);
     } catch (err) {
       console.log("Submit error:", err);
-      if (callLog.request_discount && callLog.discount_amount) {
-        await discountApprovalApi.createDiscountRequest({
-          lead_id: callLog.lead_id || Date.now(),
-          customer_name: callLog.customer,
-          customer_phone: callLog.phone,
-          vehicle_name: callLog.vehicle || "Vehicle",
-          discount_amount: callLog.discount_amount,
-          proposed_price: callLog.proposed_price,
-          reason: callLog.discount_reason || callLog.notes || "Customer demanded discount during follow-up call",
-        });
-        showToast(`Discount approval request sent to Sales Manager & Admin!`, "success");
-      } else {
-        showToast(`Follow-up call interaction logged for ${callLog.customer}!`, "success");
-      }
+      showToast(`Failed to log follow-up call interaction for ${callLog.customer}.`, "error");
       setShowLogModal(false);
     }
   };
@@ -1715,71 +1691,11 @@ export default function FollowUpPage() {
                       <textarea
                         className="form-control"
                         rows="3"
-                        placeholder="Detail customer reaction, discount discussed, accessories requested, or loan requirements..."
+                        placeholder="Detail customer reaction, accessories requested, or loan requirements..."
                         value={callLog.notes}
                         onChange={(e) => setCallLog({ ...callLog, notes: e.target.value })}
                       ></textarea>
                     </div>
-
-                    {/* Customer Demanded Discount Switch & Fields - Show ONLY on Negotiation outcome (Task 2) */}
-                    {(callLog.outcome || "").toLowerCase().includes("negotiation") && (
-                      <div className="col-12">
-                        <div className="p-3 rounded-3 border" style={{ backgroundColor: "#F8FAFC", borderColor: "#E2E8F0" }}>
-                          <div className="form-check form-switch d-flex align-items-center justify-content-between p-0 m-0">
-                            <label className="form-check-label fw-bold text-dark d-flex align-items-center gap-2 mb-0" htmlFor="followUpReqDiscountSwitch" style={{ cursor: "pointer" }}>
-                              <i className="bi bi-tag-fill text-danger"></i>
-                              <span>Customer Demanded Discount? (Send to Sales Manager & Admin for Approval)</span>
-                            </label>
-                            <input
-                              className="form-check-input ms-3"
-                              type="checkbox"
-                              role="switch"
-                              id="followUpReqDiscountSwitch"
-                              style={{ width: "2.6rem", height: "1.3rem", cursor: "pointer" }}
-                              checked={callLog.request_discount}
-                              onChange={(e) => setCallLog({ ...callLog, request_discount: e.target.checked })}
-                            />
-                          </div>
-
-                          {callLog.request_discount && (
-                            <div className="mt-3 pt-3 border-top">
-                              <div className="row g-3">
-                                <div className="col-12">
-                                  <label className="form-label text-dark fw-semibold small">
-                                    Requested Discount Amount (₹) <span className="text-danger">*</span>
-                                  </label>
-                                  <div className="input-group">
-                                    <span className="input-group-text bg-white fw-bold">₹</span>
-                                    <input
-                                      type="number"
-                                      className="form-control"
-                                      placeholder="e.g. 25000"
-                                      value={callLog.discount_amount}
-                                      onChange={(e) => setCallLog({ ...callLog, discount_amount: e.target.value })}
-                                      required={callLog.request_discount}
-                                    />
-                                  </div>
-                                </div>
-                                <div className="col-12">
-                                  <label className="form-label text-dark fw-semibold small">Discount Reason / Justification</label>
-                                  <input
-                                    type="text"
-                                    className="form-control"
-                                    placeholder="e.g. Customer ready to pay token advance today if 25k discount approved"
-                                    value={callLog.discount_reason}
-                                    onChange={(e) => setCallLog({ ...callLog, discount_reason: e.target.value })}
-                                  />
-                                  <div className="form-text small text-muted mt-1">
-                                    <i className="bi bi-info-circle me-1 text-primary"></i>
-                                    Request status will default to <strong>Pending</strong> and appear on both Super Admin and Sales Manager Dashboards for approval.
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    )}
                   </div>
                 </div>
 

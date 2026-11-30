@@ -8,8 +8,14 @@ const CONVERTED_LEADS_KEY = "csd_converted_lead_ids";
 export function normalizeDeal(d) {
   if (!d) return null;
   const totalAmount = Number(d.total_amount) || 0;
-  const discountAmount = Number(d.discount_amount) || 0;
-  const netAmount = Number(d.net_amount) || Math.max(0, totalAmount - discountAmount);
+  const cashDiscount = Number(d.cash_discount) || 0;
+  const accessoriesDiscount = Number(d.accessories_discount) || 0;
+  const otherDiscount = Number(d.other_discount) || 0;
+  const discountAmount = Number(d.discount_amount) || (cashDiscount + accessoriesDiscount + otherDiscount);
+  const netAmount =
+    d.net_amount !== undefined && d.net_amount !== null
+      ? Number(d.net_amount)
+      : Math.max(0, totalAmount - discountAmount);
 
   // Normalize payments and extract Reference, Bank, and Received By with fallbacks
   const rawPayments = Array.isArray(d.payments) ? d.payments : [];
@@ -95,8 +101,20 @@ export function normalizeDeal(d) {
     paymentStatus = "Partially Paid";
   }
 
-  // Preserve true vehicle delivery stage
-  const dealStage = d.deal_status || "booking_confirmed";
+  // Preserve true vehicle delivery stage (never expose discount statuses as delivery stage)
+  const rawStage = String(d.deal_status || "booking_confirmed").toLowerCase();
+  const dealStage =
+    rawStage === "discount_pending" || rawStage === "discount_rejected"
+      ? "booking_confirmed"
+      : d.deal_status || "booking_confirmed";
+
+  let discountApprovalStatus = String(d.discount_approval_status || "").toLowerCase();
+  if (!discountApprovalStatus) {
+    if (rawStage === "discount_pending") discountApprovalStatus = "pending";
+    else if (rawStage === "discount_rejected") discountApprovalStatus = "rejected";
+    else if (discountAmount > 0) discountApprovalStatus = "approved";
+    else discountApprovalStatus = "none";
+  }
 
   return {
     ...d,
@@ -115,6 +133,11 @@ export function normalizeDeal(d) {
     quotation: d.quotation || null,
     total_amount: totalAmount,
     discount_amount: discountAmount,
+    cash_discount: cashDiscount,
+    accessories_discount: accessoriesDiscount,
+    other_discount: otherDiscount,
+    discount_approval_status: discountApprovalStatus,
+    latest_discount_approval: d.latest_discount_approval || null,
     net_amount: netAmount,
     paid_amount: paidAmount,
     total_paid: paidAmount,
@@ -194,10 +217,21 @@ export const dealApi = {
           ? Number(leadContext.assigned_to)
           : currentUserId || 1;
 
+    const cashDiscount = Number(payload.cash_discount || 0);
+    const accessoriesDiscount = Number(payload.accessories_discount || 0);
+    const otherDiscount = Number(payload.other_discount || 0);
+    const totalDiscount =
+      cashDiscount + accessoriesDiscount + otherDiscount > 0
+        ? cashDiscount + accessoriesDiscount + otherDiscount
+        : Number(payload.discount_amount || 0);
+
     const apiPayload = {
       lead_id: Number(payload.lead_id),
       total_amount: Number(payload.total_amount),
-      discount_amount: Number(payload.discount_amount || 0),
+      discount_amount: totalDiscount,
+      cash_discount: cashDiscount,
+      accessories_discount: accessoriesDiscount,
+      other_discount: otherDiscount,
       has_insurance: payload.has_insurance ? true : false,
       insurance: payload.insurance || (payload.has_insurance ? "Yes" : "No"),
       color: payload.color ? String(payload.color).trim() : "Standard",
@@ -298,6 +332,7 @@ export const dealApi = {
       }
       markLeadAsConverted(payload.lead_id);
       window.dispatchEvent(new Event("csd_deals_updated"));
+      window.dispatchEvent(new Event("csd_approvals_updated"));
       return response.data;
     } catch (err) {
       console.error("convertLead API error:", err.response?.data || err.message);
