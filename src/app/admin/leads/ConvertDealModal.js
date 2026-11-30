@@ -38,7 +38,9 @@ export default function ConvertDealModal({
   const [formData, setFormData] = useState({
     quotation_id: "",
     total_amount: "",
-    discount_amount: "0",
+    cash_discount: "0",
+    accessories_discount: "0",
+    other_discount: "0",
     has_insurance: "No", // default "No"
     insurance_amount: "",
     color: "",
@@ -126,7 +128,9 @@ export default function ConvertDealModal({
       setFormData({
         quotation_id: lead.quotation_id || "",
         total_amount: leadBudget ? String(leadBudget) : "",
-        discount_amount: "0",
+        cash_discount: "0",
+        accessories_discount: "0",
+        other_discount: "0",
         has_insurance: "No",
         color: lead.color || "Standard",
         vin_chassis_number: lead.vin_chassis_number || "",
@@ -182,17 +186,14 @@ export default function ConvertDealModal({
           if (lead.quotation_id) {
             const found = finalQuotes.find((q) => String(q.id) === String(lead.quotation_id));
             if (found) {
-              const quoteDiscount = Number(found.discount || found.discount_amount || (Array.isArray(found.items) ? found.items.reduce((acc, it) => acc + Number(it.discount || 0), 0) : 0)) || Number(lead?.approved_discount || 0);
               const quoteGrandTotal = Number(found.grand_total || found.total_amount || 0);
               const quoteSubtotal = Number(found.subtotal || 0);
-              const baseTotal = quoteSubtotal > 0 ? quoteSubtotal : (quoteGrandTotal + (quoteDiscount > 0 ? quoteDiscount : 0));
-              const finalTotal = baseTotal > 0 ? baseTotal : quoteGrandTotal;
+              const finalTotal = quoteGrandTotal > 0 ? quoteGrandTotal : quoteSubtotal;
 
               if (finalTotal > 0 && !leadBudget) {
                 setFormData((prev) => ({
                   ...prev,
                   total_amount: String(finalTotal),
-                  discount_amount: quoteDiscount > 0 ? String(quoteDiscount) : prev.discount_amount,
                 }));
               }
             }
@@ -214,32 +215,34 @@ export default function ConvertDealModal({
       setFormData((prev) => ({
         ...prev,
         quotation_id: "",
-        discount_amount: "0",
+        cash_discount: "0",
+        accessories_discount: "0",
+        other_discount: "0",
         has_insurance: "No",
       }));
       return;
     }
 
-    const quoteDiscount = Number(quote.discount || quote.discount_amount || (Array.isArray(quote.items) ? quote.items.reduce((acc, it) => acc + Number(it.discount || 0), 0) : 0)) || Number(lead?.approved_discount || 0);
     const quoteGrandTotal = Number(quote.grand_total || quote.total_amount || quote.final_price || 0);
     const quoteSubtotal = Number(quote.subtotal || 0);
-    const baseTotal = quoteSubtotal > 0 ? quoteSubtotal : (quoteGrandTotal + (quoteDiscount > 0 ? quoteDiscount : 0));
-    const finalTotal = baseTotal > 0 ? baseTotal : quoteGrandTotal;
+    const finalTotal = quoteGrandTotal > 0 ? quoteGrandTotal : quoteSubtotal;
 
     setFormData((prev) => ({
       ...prev,
       quotation_id: quote.id,
       total_amount: finalTotal > 0 ? String(finalTotal) : prev.total_amount,
-      discount_amount: quoteDiscount > 0 ? String(quoteDiscount) : "0",
       has_insurance: "No",
     }));
-    showToast(`Selected Quotation #${quote.quotation_number || quote.id}${quoteDiscount > 0 ? ` (Discount: ₹${quoteDiscount.toLocaleString('en-IN')})` : ''}`, "info");
+    showToast(`Selected Quotation #${quote.quotation_number || quote.id}`, "info");
   };
 
   if (!isOpen || !lead) return null;
 
   const totalNum = parseFloat(formData.total_amount) || 0;
-  const discountNum = parseFloat(formData.discount_amount) || 0;
+  const cashDiscountNum = parseFloat(formData.cash_discount) || 0;
+  const accessoriesDiscountNum = parseFloat(formData.accessories_discount) || 0;
+  const otherDiscountNum = parseFloat(formData.other_discount) || 0;
+  const discountNum = cashDiscountNum + accessoriesDiscountNum + otherDiscountNum;
   const netPayable = Math.max(0, totalNum - discountNum);
   const initialPayNum = parseFloat(formData.initial_payment.amount) || 0;
   const balancePending = Math.max(0, netPayable - initialPayNum);
@@ -252,8 +255,13 @@ export default function ConvertDealModal({
       return;
     }
 
+    if (cashDiscountNum < 0 || accessoriesDiscountNum < 0 || otherDiscountNum < 0) {
+      showToast("Discount amounts cannot be negative.", "error");
+      return;
+    }
+
     if (discountNum > totalNum) {
-      showToast("Discount amount cannot exceed total deal amount.", "error");
+      showToast("Total discount amount cannot exceed total deal amount.", "error");
       return;
     }
 
@@ -280,6 +288,9 @@ export default function ConvertDealModal({
       quotation_id: formData.quotation_id ? Number(formData.quotation_id) : null,
       total_amount: totalNum,
       discount_amount: discountNum,
+      cash_discount: cashDiscountNum,
+      accessories_discount: accessoriesDiscountNum,
+      other_discount: otherDiscountNum,
       has_insurance: withInsurance,
       insurance: withInsurance ? "Yes" : "No",
       color: formData.color.trim(),
@@ -552,10 +563,10 @@ export default function ConvertDealModal({
                 )}
               </div>
 
-              {/* Discount Amount */}
-              <div className="col-md-6">
+              {/* 3 Discount Fields: Cash Discount, Accessories Discount, Other Discount */}
+              <div className="col-md-4">
                 <label className="form-label text-dark fw-bold small mb-1">
-                  Discount Amount (₹)
+                  Cash Discount (₹)
                 </label>
                 <div className="input-group">
                   <span className="input-group-text bg-light fw-bold">₹</span>
@@ -564,23 +575,68 @@ export default function ConvertDealModal({
                     step="1"
                     min="0"
                     className="form-control"
-                    placeholder="e.g. 25000"
-                    value={formData.discount_amount}
-                    onChange={(e) => setFormData({ ...formData, discount_amount: e.target.value })}
+                    placeholder="0"
+                    value={formData.cash_discount}
+                    onChange={(e) => setFormData({ ...formData, cash_discount: e.target.value })}
                   />
                 </div>
-                {/* Formatted Discount & In-Words */}
-                {discountNum > 0 && (
-                  <div className="mt-1 p-2 bg-light-subtle border rounded small">
-                    <div className="text-dark fw-bold">
-                      Formatted: ₹{formatIndianCurrency(discountNum)}
-                    </div>
-                    <div className="text-muted fw-semibold fst-italic" style={{ fontSize: "11px" }}>
-                      ✍️ In Words: {numberToWords(discountNum)}
-                    </div>
-                  </div>
-                )}
               </div>
+
+              <div className="col-md-4">
+                <label className="form-label text-dark fw-bold small mb-1">
+                  Accessories Discount (₹)
+                </label>
+                <div className="input-group">
+                  <span className="input-group-text bg-light fw-bold">₹</span>
+                  <input
+                    type="number"
+                    step="1"
+                    min="0"
+                    className="form-control"
+                    placeholder="0"
+                    value={formData.accessories_discount}
+                    onChange={(e) => setFormData({ ...formData, accessories_discount: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              <div className="col-md-4">
+                <label className="form-label text-dark fw-bold small mb-1">
+                  Other Discount (₹)
+                </label>
+                <div className="input-group">
+                  <span className="input-group-text bg-light fw-bold">₹</span>
+                  <input
+                    type="number"
+                    step="1"
+                    min="0"
+                    className="form-control"
+                    placeholder="0"
+                    value={formData.other_discount}
+                    onChange={(e) => setFormData({ ...formData, other_discount: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              {discountNum > 0 && (
+                <div className="col-12">
+                  <div className="alert alert-warning py-2 px-3 mb-0 border rounded small d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <div>
+                      <i className="bi bi-shield-exclamation me-1 text-warning-emphasis"></i>
+                      <strong>Total Discount: ₹{formatIndianCurrency(discountNum)}</strong>{" "}
+                      <span className="text-muted">
+                        (Cash: ₹{formatIndianCurrency(cashDiscountNum)} • Accessories: ₹{formatIndianCurrency(accessoriesDiscountNum)} • Other: ₹{formatIndianCurrency(otherDiscountNum)})
+                      </span>
+                      <div className="text-muted mt-0.5" style={{ fontSize: "11px" }}>
+                        Discount request will be sent to Admin &amp; Sales Manager Dashboard. Deal will become <strong>Deal Won</strong> only after approval.
+                      </div>
+                    </div>
+                    <span className="fw-bold text-success">
+                      Net Payable: ₹{formatIndianCurrency(netPayable)}
+                    </span>
+                  </div>
+                </div>
+              )}
 
               {/* Insurance Included (Yes / No - Default: No) */}
               <div className="col-md-6">

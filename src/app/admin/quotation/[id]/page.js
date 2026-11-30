@@ -320,41 +320,33 @@ export default function QuotationDetailsPage() {
   }
 
   // 3. PARAMETER VALUES
-  const csdPrice = firstItem.unit_price && Number(firstItem.unit_price) > 0 ? Number(firstItem.unit_price).toLocaleString("en-IN") : "";
-  const msReward = firstItem.discount && Number(firstItem.discount) > 0 ? Number(firstItem.discount).toLocaleString("en-IN") : "N.A";
+  const csdPrice = firstItem.unit_price && Number(firstItem.unit_price) > 0 ? Number(firstItem.unit_price).toLocaleString("en-IN") : "0";
 
-  const getItemVal = (pattern) => {
-    const it = quotation.items?.find((item) =>
-      item.item_name && item.item_name.toLowerCase().includes(pattern.toLowerCase())
-    );
-    if (!it || it.unit_price === undefined || it.unit_price === null || Number(it.unit_price) <= 0) return "N.A";
-    return Number(it.unit_price).toLocaleString("en-IN");
+  const getItemVal = (...patterns) => {
+    for (const pattern of patterns) {
+      const it = quotation.items?.find((item) =>
+        item.item_name && item.item_name.toLowerCase().includes(pattern.toLowerCase())
+      );
+      if (it && it.unit_price !== undefined && it.unit_price !== null && Number(it.unit_price) > 0) {
+        return Number(it.unit_price).toLocaleString("en-IN");
+      }
+    }
+    return "0";
   };
 
-  const gjRto = getItemVal("Gujarat State RTO") !== "N.A" ? getItemVal("Gujarat State RTO") : getItemVal("GJ RTO");
-  const bhRto = getItemVal("BH Series") !== "N.A"
-    ? getItemVal("BH Series")
-    : (getItemVal("BH RTO") !== "N.A" ? getItemVal("BH RTO") : (getItemVal("BH") !== "N.A" ? getItemVal("BH") : "N.A"));
+  const gjRto = getItemVal("Gujarat RTO", "Gujarat State RTO", "GJ RTO");
+  const bhRto = getItemVal("BH RTO", "BH Series");
   const crtm = getItemVal("CRTM");
   const insurance = getItemVal("Insurance");
   const accessories = getItemVal("Accessories");
-  const getWarrantyVal = () => {
-    const it = quotation.items?.find((item) =>
-      item.item_name && item.item_name.toLowerCase().includes("warranty")
-    );
-    if (!it) return "N.A";
-    if (it.description && it.description.trim()) {
-      return it.description.replace(/^Warranty:\s*/i, "");
-    }
-    if (it.unit_price && Number(it.unit_price) > 0) {
-      return Number(it.unit_price).toLocaleString("en-IN");
-    }
-    return "N.A";
-  };
-  const warranty = getWarrantyVal();
-  const diffAmtCash = getItemVal("Difference") !== "N.A"
-    ? getItemVal("Difference")
-    : (getItemVal("Cash Adjustment") !== "N.A" ? getItemVal("Cash Adjustment") : (getItemVal("DIFFERENCE AMT CASH") !== "N.A" ? getItemVal("DIFFERENCE AMT CASH") : "N.A"));
+  const amc = getItemVal("AMC");
+  const msRewardsItem = getItemVal("MS Rewards", "M.S REWORD");
+  const msReward = msRewardsItem !== "0"
+    ? msRewardsItem
+    : (firstItem.discount && Number(firstItem.discount) > 0 ? Number(firstItem.discount).toLocaleString("en-IN") : "0");
+  const serviceCharge = getItemVal("Service Charge");
+  const modelDifference = getItemVal("Model Difference");
+  const transportation = getItemVal("Transportation");
 
   const displayDate = formatDisplayDate(quotation.quotation_date);
   const clientName = quotation.customer_name || "";
@@ -644,17 +636,17 @@ export default function QuotationDetailsPage() {
                     </td>
                   </tr>
 
-                  {/* GJ RTO */}
+                  {/* GUJARAT RTO */}
                   <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>GJ RTO</td>
+                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>GUJARAT RTO</td>
                     <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
                       {gjRto}
                     </td>
                   </tr>
 
-                  {/* BH RTO * APPOROX */}
+                  {/* BH RTO */}
                   <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>BH RTO * APPOROX</td>
+                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>BH RTO</td>
                     <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
                       {bhRto}
                     </td>
@@ -684,34 +676,50 @@ export default function QuotationDetailsPage() {
                     </td>
                   </tr>
 
-                  {/* WARRANTY */}
+                  {/* AMC */}
                   <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>WARRANTY</td>
+                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>AMC</td>
                     <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
-                      {warranty}
+                      {amc}
                     </td>
                   </tr>
 
-                  {/* M.S REWORD */}
+                  {/* MS REWARDS */}
                   <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>M.S REWORD</td>
+                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>MS REWARDS</td>
                     <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
                       {msReward}
                     </td>
                   </tr>
 
-                  {/* DIFFERENCE AMT CASH */}
+                  {/* SERVICE CHARGE */}
                   <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>DIFFERENCE AMT CASH</td>
+                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>SERVICE CHARGE</td>
                     <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
-                      {diffAmtCash}
+                      {serviceCharge}
                     </td>
                   </tr>
 
-                  {/* NET ON-ROAD ESTIMATE */}
+                  {/* MODEL DIFFERENCE */}
+                  <tr>
+                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>MODEL DIFFERENCE</td>
+                    <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
+                      {modelDifference}
+                    </td>
+                  </tr>
+
+                  {/* TRANSPORTATION */}
+                  <tr>
+                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>TRANSPORTATION</td>
+                    <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
+                      {transportation}
+                    </td>
+                  </tr>
+
+                  {/* ON ROAD TOTAL */}
                   <tr style={{ background: "#fef3c7" }}>
                     <td style={{ border: "1px solid #334155", padding: "10px 12px", fontWeight: "800", color: "#92400e" }}>
-                      ESTIMATED ON-ROAD PRICE
+                      ON ROAD
                     </td>
                     <td style={{ border: "1px solid #334155", padding: "10px 12px", textAlign: "center", fontWeight: "800", color: "#b91c1c", fontSize: "1.05rem" }}>
                       ₹ {grandTotal.toLocaleString("en-IN")}/-

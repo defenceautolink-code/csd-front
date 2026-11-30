@@ -127,8 +127,18 @@ export const priceMasterApi = {
         await Promise.all(
           payload.variants.map((v) =>
             api.put(`/variants/${v.id}`, {
-              price: v.revised_price,
-              ex_showroom_price: v.revised_price,
+              price: v.revised_price ?? v.csd_price ?? 0,
+              ex_showroom_price: v.revised_price ?? v.csd_price ?? 0,
+              gujarat_rto: v.gujarat_rto ?? 0,
+              bh_rto: v.bh_rto ?? 0,
+              crtm: v.crtm ?? 0,
+              insurance: v.insurance ?? 0,
+              accessories: v.accessories ?? 0,
+              amc: v.amc ?? 0,
+              ms_rewards: v.ms_rewards ?? 0,
+              service_charge: v.service_charge ?? 0,
+              model_difference: v.model_difference ?? 0,
+              transportation: v.transportation ?? 0,
             })
           )
         );
@@ -143,22 +153,57 @@ export const priceMasterApi = {
   },
 
   /**
-   * Update Single Variant Price
+   * Update Single Variant Price & Breakdown Charges
    * Uses POST /api/variants/bulk-update-prices for 1 variant so previous_price is automatically updated by backend.
    * Gracefully falls back to PUT /api/variants/:id (with status) if needed.
    */
-  updateSingleVariantPrice: async (variantId, revisedPrice, additionalData = {}) => {
+  updateSingleVariantPrice: async (variantId, priceOrBreakdown, additionalData = {}) => {
+    const isObj = typeof priceOrBreakdown === "object" && priceOrBreakdown !== null;
+    const itemPayload = isObj
+      ? {
+          id: Number(variantId),
+          revised_price: Number(priceOrBreakdown.revised_price ?? priceOrBreakdown.csd_price ?? 0),
+          gujarat_rto: Number(priceOrBreakdown.gujarat_rto ?? 0),
+          bh_rto: Number(priceOrBreakdown.bh_rto ?? 0),
+          crtm: Number(priceOrBreakdown.crtm ?? 0),
+          insurance: Number(priceOrBreakdown.insurance ?? 0),
+          accessories: Number(priceOrBreakdown.accessories ?? 0),
+          amc: Number(priceOrBreakdown.amc ?? 0),
+          ms_rewards: Number(priceOrBreakdown.ms_rewards ?? 0),
+          service_charge: Number(priceOrBreakdown.service_charge ?? 0),
+          model_difference: Number(priceOrBreakdown.model_difference ?? 0),
+          transportation: Number(priceOrBreakdown.transportation ?? 0),
+        }
+      : {
+          id: Number(variantId),
+          revised_price: Number(priceOrBreakdown),
+        };
+
     try {
       const response = await api.post("/variants/bulk-update-prices", {
-        variants: [{ id: Number(variantId), revised_price: Number(revisedPrice) }],
+        variants: [itemPayload],
       });
       return response.data;
     } catch (bulkErr) {
       const payload = {
         ...additionalData,
         status: additionalData.status || "Active",
-        price: Number(revisedPrice),
-        ex_showroom_price: Number(revisedPrice),
+        price: itemPayload.revised_price,
+        ex_showroom_price: itemPayload.revised_price,
+        ...(isObj
+          ? {
+              gujarat_rto: itemPayload.gujarat_rto,
+              bh_rto: itemPayload.bh_rto,
+              crtm: itemPayload.crtm,
+              insurance: itemPayload.insurance,
+              accessories: itemPayload.accessories,
+              amc: itemPayload.amc,
+              ms_rewards: itemPayload.ms_rewards,
+              service_charge: itemPayload.service_charge,
+              model_difference: itemPayload.model_difference,
+              transportation: itemPayload.transportation,
+            }
+          : {}),
       };
       const response = await api.put(`/variants/${variantId}`, payload);
       return response.data;

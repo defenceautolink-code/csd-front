@@ -1140,39 +1140,18 @@ export default function LeadsPage() {
         next_follow_up_time: followUpForm.next_follow_up_time || "10:00 AM",
         status: followUpForm.outcome || "Interested",
         lead_status_name: "Follow-up",
-        is_discount_requested: Boolean(followUpForm.request_discount),
-        discount_amount: followUpForm.request_discount && followUpForm.discount_amount ? Number(followUpForm.discount_amount) : null,
-        proposed_price: followUpForm.proposed_price ? Number(followUpForm.proposed_price) : null,
-        reason: followUpForm.discount_reason || followUpForm.notes || "Customer requested special discount",
       };
 
       const response = await axios.post(`${API_URL}/follow-ups`, payload).catch(() => null);
-      window.dispatchEvent(new Event("csd_approvals_updated"));
 
       showToast(
-        followUpForm.request_discount
-          ? `Follow-up logged & discount request (₹${Number(followUpForm.discount_amount).toLocaleString("en-IN")}) sent to Sales Manager & Admin!`
-          : (response?.data?.message || `Follow-up call interaction logged for ${followUpForm.customer}!`),
+        response?.data?.message || `Follow-up call interaction logged for ${followUpForm.customer}!`,
         "success"
       );
       setShowFollowUpModal(false);
       fetchLeads();
     } catch (error) {
       console.error("Follow-up error:", error);
-      if (followUpForm.request_discount && followUpForm.discount_amount) {
-        await discountApprovalApi.createDiscountRequest({
-          lead_id: followUpTarget.id,
-          customer_name: followUpForm.customer,
-          customer_phone: followUpForm.phone,
-          vehicle_name:
-            followUpTarget.model_variant ||
-            (followUpTarget.variant ? `${followUpTarget.model?.name ? followUpTarget.model.name + " " : ""}${followUpTarget.variant.name}` : followUpTarget.model?.name || "Vehicle"),
-          discount_amount: followUpForm.discount_amount,
-          proposed_price: followUpForm.proposed_price,
-          reason: followUpForm.discount_reason || followUpForm.notes || "Customer demanded discount during follow-up call",
-        });
-        showToast(`Discount approval request sent to Sales Manager & Admin!`, "success");
-      }
       setShowFollowUpModal(false);
     } finally {
       setIsSubmittingFollowUp(false);
@@ -3924,71 +3903,11 @@ export default function LeadsPage() {
                       <textarea
                         className="form-control"
                         rows="3"
-                        placeholder="Detail customer reaction, discount discussed, accessories requested, or loan requirements..."
+                        placeholder="Detail customer reaction, accessories requested, or loan requirements..."
                         value={followUpForm.notes}
                         onChange={(e) => setFollowUpForm({ ...followUpForm, notes: e.target.value })}
                       ></textarea>
                     </div>
-
-                    {/* Customer Demanded Discount Switch & Fields - Show ONLY on Negotiation outcome */}
-                    {(followUpForm.outcome || "").toLowerCase().includes("negotiation") && (
-                      <div className="col-12">
-                        <div className="p-3 rounded-3 border" style={{ backgroundColor: "#F8FAFC", borderColor: "#E2E8F0" }}>
-                          <div className="form-check form-switch d-flex align-items-center justify-content-between p-0 m-0">
-                            <label className="form-check-label fw-bold text-dark d-flex align-items-center gap-2 mb-0" htmlFor="requestDiscountSwitch" style={{ cursor: "pointer" }}>
-                              <i className="bi bi-tag-fill text-danger"></i>
-                              <span>Customer Demanded Discount? (Send to Sales Manager & Admin for Approval)</span>
-                            </label>
-                            <input
-                              className="form-check-input ms-3"
-                              type="checkbox"
-                              role="switch"
-                              id="requestDiscountSwitch"
-                              style={{ width: "2.6rem", height: "1.3rem", cursor: "pointer" }}
-                              checked={followUpForm.request_discount}
-                              onChange={(e) => setFollowUpForm({ ...followUpForm, request_discount: e.target.checked })}
-                            />
-                          </div>
-
-                          {followUpForm.request_discount && (
-                            <div className="mt-3 pt-3 border-top">
-                              <div className="row g-3">
-                                <div className="col-12">
-                                  <label className="form-label text-dark fw-semibold small">
-                                    Requested Discount Amount (₹) <span className="text-danger">*</span>
-                                  </label>
-                                  <div className="input-group">
-                                    <span className="input-group-text bg-white fw-bold">₹</span>
-                                    <input
-                                      type="number"
-                                      className="form-control"
-                                      placeholder="e.g. 25000"
-                                      value={followUpForm.discount_amount}
-                                      onChange={(e) => setFollowUpForm({ ...followUpForm, discount_amount: e.target.value })}
-                                      required={followUpForm.request_discount}
-                                    />
-                                  </div>
-                                </div>
-                                <div className="col-12">
-                                  <label className="form-label text-dark fw-semibold small">Discount Reason / Justification</label>
-                                  <input
-                                    type="text"
-                                    className="form-control"
-                                    placeholder="e.g. Customer ready to pay token advance today if 25k discount approved"
-                                    value={followUpForm.discount_reason}
-                                    onChange={(e) => setFollowUpForm({ ...followUpForm, discount_reason: e.target.value })}
-                                  />
-                                  <div className="form-text small text-muted mt-1">
-                                    <i className="bi bi-info-circle me-1 text-primary"></i>
-                                    Request status will default to <strong>Pending</strong> and appear on both Super Admin and Sales Manager Dashboards for approval.
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    )}
                   </div>
                 </div>
 

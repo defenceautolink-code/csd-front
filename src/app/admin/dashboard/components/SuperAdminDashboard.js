@@ -38,21 +38,42 @@ export default function SuperAdminDashboard({ onAddLead }) {
   const fetchApprovals = async () => {
     try {
       const data = await discountApprovalApi.getPendingApprovals();
-      const mapped = (data || []).map((item) => ({
-        id: item.id,
-        name: item.customer_name || item.name || "Customer",
-        badge: item.badge || "DISCOUNT",
-        badgeBg: item.badge === "SOURCING" ? "#FEF3C7" : "#FEE2E2",
-        badgeColor: item.badge === "SOURCING" ? "#D97706" : "#DC2626",
-        borderAccent: item.badge === "SOURCING" ? "#F59E0B" : "#DC2626",
-        vehicle: item.vehicle_name || item.vehicle || "Vehicle",
-        detail:
-          item.detail ||
-          `Demanded Disc: ₹${Number(item.discount_amount || 0).toLocaleString("en-IN")}${
-            item.proposed_price ? ` • Offer: ₹${Number(item.proposed_price).toLocaleString("en-IN")}` : ""
-          }${item.reason ? ` • "${item.reason}"` : ""}${item.requested_by_name ? ` (By: ${item.requested_by_name})` : ""}`,
-        status: item.status || "pending",
-      }));
+      const mapped = (data || []).map((item) => {
+        const cashDisc = Number(item.cash_discount || 0);
+        const accDisc = Number(item.accessories_discount || 0);
+        const otherDisc = Number(item.other_discount || 0);
+        const totalDisc = Number(item.discount_amount || 0);
+        const breakdownStr =
+          cashDisc > 0 || accDisc > 0 || otherDisc > 0
+            ? `Cash: ₹${cashDisc.toLocaleString("en-IN")} • Accessories: ₹${accDisc.toLocaleString("en-IN")} • Other: ₹${otherDisc.toLocaleString("en-IN")}`
+            : "";
+
+        return {
+          id: item.id,
+          deal_id: item.deal_id,
+          deal_number: item.deal_number,
+          name: item.customer_name || item.name || "Customer",
+          badge: item.deal_number ? `DEAL ${item.deal_number}` : (item.badge || "DISCOUNT"),
+          badgeBg: item.badge === "SOURCING" ? "#FEF3C7" : "#FEE2E2",
+          badgeColor: item.badge === "SOURCING" ? "#D97706" : "#DC2626",
+          borderAccent: item.badge === "SOURCING" ? "#F59E0B" : "#DC2626",
+          vehicle: item.vehicle_name || item.vehicle || "Vehicle",
+          cash_discount: cashDisc,
+          accessories_discount: accDisc,
+          other_discount: otherDisc,
+          discount_amount: totalDisc,
+          proposed_price: item.proposed_price,
+          total_amount: item.total_amount,
+          detail:
+            item.detail ||
+            `Total Discount: ₹${totalDisc.toLocaleString("en-IN")}${
+              breakdownStr ? ` (${breakdownStr})` : ""
+            }${
+              item.proposed_price ? ` • Net Price: ₹${Number(item.proposed_price).toLocaleString("en-IN")}` : ""
+            }${item.requested_by_name ? ` • By: ${item.requested_by_name}` : ""}`,
+          status: item.status || "pending",
+        };
+      });
       setApprovals(mapped);
     } catch (e) {
       console.error("Failed to fetch approvals:", e);
@@ -78,12 +99,12 @@ export default function SuperAdminDashboard({ onAddLead }) {
   const handleApprovalAction = async (id, action) => {
     const item = approvals.find((a) => a.id === id);
     const actionLower = action.toLowerCase();
-    await discountApprovalApi.takeApprovalAction(id, actionLower);
+    const res = await discountApprovalApi.takeApprovalAction(id, actionLower);
 
     if (action === "Approve") {
-      showToast(`Approved ${item ? item.badge : "discount"} request for ${item ? item.name : "Customer"}!`, "success");
+      showToast(res?.message || `Approved discount for ${item ? item.name : "Customer"}! Deal marked Deal Won.`, "success");
     } else {
-      showToast(`Rejected ${item ? item.badge : "discount"} request for ${item ? item.name : "Customer"}.`, "warning");
+      showToast(res?.message || `Rejected discount request for ${item ? item.name : "Customer"}.`, "warning");
     }
 
     setApprovals((prev) => prev.filter((a) => a.id !== id));
@@ -608,7 +629,32 @@ export default function SuperAdminDashboard({ onAddLead }) {
                     </div>
 
                     <div className="text-secondary small mb-3" style={{ fontSize: "0.82rem" }}>
-                      {app.detail}
+                      {(app.cash_discount > 0 || app.accessories_discount > 0 || app.other_discount > 0) ? (
+                        <div className="rounded-3 p-2 mt-1" style={{ backgroundColor: "#F9FAFB", border: "1px solid #F3F4F6" }}>
+                          <div className="row g-2 text-center mb-1">
+                            <div className="col-4">
+                              <span className="text-muted d-block" style={{ fontSize: "0.68rem" }}>Cash Disc.</span>
+                              <span className="fw-bold text-dark">₹{Number(app.cash_discount || 0).toLocaleString("en-IN")}</span>
+                            </div>
+                            <div className="col-4 border-start border-end">
+                              <span className="text-muted d-block" style={{ fontSize: "0.68rem" }}>Accessories Disc.</span>
+                              <span className="fw-bold text-dark">₹{Number(app.accessories_discount || 0).toLocaleString("en-IN")}</span>
+                            </div>
+                            <div className="col-4">
+                              <span className="text-muted d-block" style={{ fontSize: "0.68rem" }}>Other Disc.</span>
+                              <span className="fw-bold text-dark">₹{Number(app.other_discount || 0).toLocaleString("en-IN")}</span>
+                            </div>
+                          </div>
+                          <div className="d-flex justify-content-between align-items-center pt-1 mt-1 border-top">
+                            <span>Total Disc: <strong className="text-danger">₹{Number(app.discount_amount || 0).toLocaleString("en-IN")}</strong></span>
+                            {app.proposed_price !== null && app.proposed_price !== undefined && (
+                              <span>Net Deal: <strong className="text-success">₹{Number(app.proposed_price).toLocaleString("en-IN")}</strong></span>
+                            )}
+                          </div>
+                        </div>
+                      ) : (
+                        app.detail
+                      )}
                     </div>
 
                     {/* Action Buttons: Approve & Reject */}
