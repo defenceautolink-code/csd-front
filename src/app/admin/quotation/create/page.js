@@ -95,7 +95,7 @@ function SendQuotationPageContent() {
   const [executivePhone, setExecutivePhone] = useState("");
 
   // ----------------------------------------------------
-  // FORM STATES - PRICE BREAKDOWN PARAMETERS (Column 1)
+  // FORM STATES - PRICE BREAKDOWN PARAMETERS
   // ----------------------------------------------------
   const [csdPrice, setCsdPrice] = useState("");
   const [gjRto, setGjRto] = useState("");
@@ -103,31 +103,11 @@ function SendQuotationPageContent() {
   const [crtm, setCrtm] = useState("");
   const [insurance, setInsurance] = useState("");
   const [accessories, setAccessories] = useState("");
-  const [warranty, setWarranty] = useState("");
+  const [amc, setAmc] = useState("");
   const [msReward, setMsReward] = useState("");
-  const [diffAmtCash, setDiffAmtCash] = useState("");
-
-  // Column 2 Values
-  const [col2CsdPrice, setCol2CsdPrice] = useState("N.A");
-  const [col2GjRto, setCol2GjRto] = useState("N.A");
-  const [col2BhRto, setCol2BhRto] = useState("N.A");
-  const [col2Crtm, setCol2Crtm] = useState("N.A");
-  const [col2Insurance, setCol2Insurance] = useState("N.A");
-  const [col2Accessories, setCol2Accessories] = useState("N.A");
-  const [col2Warranty, setCol2Warranty] = useState("N.A");
-  const [col2MsReward, setCol2MsReward] = useState("N.A");
-  const [col2DiffAmtCash, setCol2DiffAmtCash] = useState("N.A");
-
-  // Column 3 Values
-  const [col3CsdPrice, setCol3CsdPrice] = useState("N.A");
-  const [col3GjRto, setCol3GjRto] = useState("N.A");
-  const [col3BhRto, setCol3BhRto] = useState("N.A");
-  const [col3Crtm, setCol3Crtm] = useState("N.A");
-  const [col3Insurance, setCol3Insurance] = useState("N.A");
-  const [col3Accessories, setCol3Accessories] = useState("N.A");
-  const [col3Warranty, setCol3Warranty] = useState("N.A");
-  const [col3MsReward, setCol3MsReward] = useState("N.A");
-  const [col3DiffAmtCash, setCol3DiffAmtCash] = useState("N.A");
+  const [serviceCharge, setServiceCharge] = useState("");
+  const [modelDifference, setModelDifference] = useState("");
+  const [transportation, setTransportation] = useState("");
 
   // ----------------------------------------------------
   // ACTION STATES
@@ -221,25 +201,6 @@ function SendQuotationPageContent() {
       setClientMobile(lead.phone || "");
       setCityJurisdiction(lead.posting || lead.city || lead.home_town || lead.address || "Ahmedabad");
       setClientEmail(lead.email || "");
-      // Auto-fill approved discount from follow-up interaction (Task 11)
-      let approvedDiscAmount = 0;
-      if (lead.approved_discount && Number(lead.approved_discount) > 0) {
-        approvedDiscAmount = Number(lead.approved_discount);
-      } else if (lead.discount_approval_status === "approved" && lead.requested_discount) {
-        approvedDiscAmount = Number(lead.requested_discount);
-      } else {
-        const localDisc = discountApprovalApi.getLeadApprovalStatus(leadId);
-        if (localDisc && localDisc.status === "approved" && localDisc.discount_amount) {
-          approvedDiscAmount = Number(localDisc.discount_amount);
-        }
-      }
-
-      if (approvedDiscAmount > 0) {
-        setMsReward(String(approvedDiscAmount));
-        showToast(`Approved follow-up discount ₹${approvedDiscAmount.toLocaleString("en-IN")} applied to M.S Reword!`, "success");
-      } else {
-        setMsReward("");
-      }
 
       setLeadSearchText(`${lead.customer_name || lead.name || "Customer"} (${lead.phone || "-"})`);
 
@@ -319,21 +280,7 @@ function SendQuotationPageContent() {
       if (targetVariant) {
         setSelectedVariantId(String(targetVariant.id));
         setModelSpec(targetVariant.name.toUpperCase());
-
-        if (targetVariant.price && Number(targetVariant.price) > 0) {
-          const numPrice = Number(targetVariant.price);
-          setCsdPrice(String(numPrice));
-          setGjRto("");
-          setBhRto("");
-          setCrtm("");
-          setInsurance("");
-          setAccessories("");
-          setWarranty("");
-          if (approvedDiscAmount > 0) {
-            setMsReward(String(approvedDiscAmount));
-          }
-          setDiffAmtCash("");
-        }
+        populatePricingFromVariant(targetVariant);
       } else if (lead.model_variant) {
         setCarName(lead.brand_name ? `${lead.brand_name} ${lead.model_variant}` : lead.model_variant);
         setModelSpec(lead.model_variant);
@@ -423,6 +370,25 @@ function SendQuotationPageContent() {
     fetchVariantsForModel(modelId);
   };
 
+  const populatePricingFromVariant = (variantObj) => {
+    if (!variantObj) return;
+    const csdVal =
+      variantObj.ex_showroom_price && Number(variantObj.ex_showroom_price) > 0
+        ? Number(variantObj.ex_showroom_price)
+        : Number(variantObj.price || 0);
+    setCsdPrice(String(csdVal));
+    setGjRto(String(Number(variantObj.gujarat_rto ?? 0)));
+    setBhRto(String(Number(variantObj.bh_rto ?? 0)));
+    setCrtm(String(Number(variantObj.crtm ?? 0)));
+    setInsurance(String(Number(variantObj.insurance ?? 0)));
+    setAccessories(String(Number(variantObj.accessories ?? 0)));
+    setAmc(String(Number(variantObj.amc ?? 0)));
+    setMsReward(String(Number(variantObj.ms_rewards ?? 0)));
+    setServiceCharge(String(Number(variantObj.service_charge ?? 0)));
+    setModelDifference(String(Number(variantObj.model_difference ?? 0)));
+    setTransportation(String(Number(variantObj.transportation ?? 0)));
+  };
+
   const handleVariantChange = (e) => {
     const variantId = e.target.value;
     setSelectedVariantId(variantId);
@@ -430,18 +396,7 @@ function SendQuotationPageContent() {
     const variantObj = variantsList.find((v) => String(v.id) === String(variantId));
     if (variantObj) {
       setModelSpec(variantObj.name.toUpperCase());
-
-      if (variantObj.price && Number(variantObj.price) > 0) {
-        const numPrice = Number(variantObj.price);
-        setCsdPrice(String(numPrice));
-        setGjRto("");
-        setBhRto("");
-        setCrtm("");
-        setInsurance("");
-        setAccessories("");
-        setWarranty("");
-        setDiffAmtCash("");
-      }
+      populatePricingFromVariant(variantObj);
 
       showToast(`Selected Variant ${variantObj.name} with price ₹${Number(variantObj.price || 0).toLocaleString("en-IN")}`, "info");
     }
@@ -456,31 +411,23 @@ function SendQuotationPageContent() {
     return parseFloat(clean) || 0;
   };
 
-  const calculateTotal = (csd, rto, bhRtoVal, crtmVal, ins, acc, warr, ms, diff) => {
-    const base = parseAmount(csd);
-    const rtoVal = parseAmount(rto);
-    const bhVal = parseAmount(bhRtoVal);
-    const crtmAmount = parseAmount(crtmVal);
-    const insVal = parseAmount(ins);
-    const accVal = parseAmount(acc);
-    // WARRANTY is tenure duration (e.g. 1 Year, 2 Years) - Not counted in financial total
-    const diffVal = parseAmount(diff);
-    const discountVal = parseAmount(ms);
-
-    return base + rtoVal + bhVal + crtmAmount + insVal + accVal + diffVal - discountVal;
+  const calculateOnRoadTotal = () => {
+    return (
+      parseAmount(csdPrice) +
+      parseAmount(gjRto) +
+      parseAmount(bhRto) +
+      parseAmount(crtm) +
+      parseAmount(insurance) +
+      parseAmount(accessories) +
+      parseAmount(amc) +
+      parseAmount(msReward) +
+      parseAmount(serviceCharge) +
+      parseAmount(modelDifference) +
+      parseAmount(transportation)
+    );
   };
 
-  const totalCol1 = calculateTotal(csdPrice, gjRto, bhRto, crtm, insurance, accessories, warranty, msReward, diffAmtCash);
-
-  const totalCol2 = calculateTotal(
-    col2CsdPrice,
-    col2GjRto,
-    col2Insurance,
-    col2Accessories,
-    col2Warranty,
-    col2MsReward,
-    col2DiffAmtCash
-  );
+  const totalCol1 = calculateOnRoadTotal();
 
   // ----------------------------------------------------
   // COMPARABLE VARIANTS (Task 6: +/- 1,00,000 Range)
@@ -539,16 +486,7 @@ function SendQuotationPageContent() {
     setCarName(`${brandName} ${modelName}`.trim().toUpperCase());
     setModelSpec(v.name ? v.name.toUpperCase() : "");
 
-    if (v.price && Number(v.price) > 0) {
-      setCsdPrice(String(v.price));
-      setGjRto("");
-      setBhRto("");
-      setCrtm("");
-      setInsurance("");
-      setAccessories("");
-      setWarranty("");
-      setDiffAmtCash("");
-    }
+    populatePricingFromVariant(v);
     showToast(`Selected Comparable Variant: ${v.name} (₹${Number(v.price || 0).toLocaleString("en-IN")})`, "success");
   };
 
@@ -573,9 +511,11 @@ function SendQuotationPageContent() {
     setCrtm("");
     setInsurance("");
     setAccessories("");
-    setWarranty("");
+    setAmc("");
     setMsReward("");
-    setDiffAmtCash("");
+    setServiceCharge("");
+    setModelDifference("");
+    setTransportation("");
     showToast("Quotation sheet parameters cleared.", "info");
   };
 
@@ -605,87 +545,36 @@ function SendQuotationPageContent() {
           description: `Fuel / Variant Type: ${variantFuel}`,
           quantity: 1,
           unit_price: parseAmount(csdPrice),
-          discount: parseAmount(msReward),
+          discount: 0,
           tax: 0,
         },
       ];
 
-      if (parseAmount(gjRto) > 0) {
-        itemsArray.push({
-          item_name: "Gujarat State RTO & Registration",
-          description: "Official vehicle registration and road tax",
-          quantity: 1,
-          unit_price: parseAmount(gjRto),
-          discount: 0,
-          tax: 0,
-        });
-      }
+      const chargeItems = [
+        { item_name: "Gujarat RTO", description: "Gujarat State RTO & Registration", amount: parseAmount(gjRto) },
+        { item_name: "BH RTO", description: "BH Series RTO & Road Tax", amount: parseAmount(bhRto) },
+        { item_name: "CRTM", description: "CRTM Charges", amount: parseAmount(crtm) },
+        { item_name: "Insurance", description: "Comprehensive Vehicle Insurance", amount: parseAmount(insurance) },
+        { item_name: "Accessories", description: "Dealership Accessories", amount: parseAmount(accessories) },
+        { item_name: "AMC", description: "Annual Maintenance Contract (AMC)", amount: parseAmount(amc) },
+        { item_name: "MS Rewards", description: "MS Rewards", amount: parseAmount(msReward) },
+        { item_name: "Service Charge", description: "Service Charge", amount: parseAmount(serviceCharge) },
+        { item_name: "Model Difference", description: "Model Difference", amount: parseAmount(modelDifference) },
+        { item_name: "Transportation", description: "Transportation Charges", amount: parseAmount(transportation) },
+      ];
 
-      if (parseAmount(bhRto) > 0) {
-        itemsArray.push({
-          item_name: "BH Series RTO & Road Tax",
-          description: "Bharat Series 2-Year Road Tax & Registration",
-          quantity: 1,
-          unit_price: parseAmount(bhRto),
-          discount: 0,
-          tax: 0,
-        });
-      }
-
-      if (parseAmount(crtm) > 0) {
-        itemsArray.push({
-          item_name: "CRTM Charges",
-          description: "Temporary permit & transit charges",
-          quantity: 1,
-          unit_price: parseAmount(crtm),
-          discount: 0,
-          tax: 0,
-        });
-      }
-
-      if (parseAmount(insurance) > 0) {
-        itemsArray.push({
-          item_name: "Comprehensive Zero-Dep Insurance (1+3 Yrs)",
-          description: "Full accidental, third-party and engine cover",
-          quantity: 1,
-          unit_price: parseAmount(insurance),
-          discount: 0,
-          tax: 0,
-        });
-      }
-
-      if (parseAmount(accessories) > 0 || accessories === "FREE KIT") {
-        itemsArray.push({
-          item_name: "Genuine Dealership Accessories Pack",
-          description: accessories === "FREE KIT" ? "Complimentary Dealership Kit" : "Essential accessories",
-          quantity: 1,
-          unit_price: parseAmount(accessories),
-          discount: 0,
-          tax: 0,
-        });
-      }
-
-      if (warranty && String(warranty).trim()) {
-        itemsArray.push({
-          item_name: "Extended Warranty Package",
-          description: String(warranty).trim(),
-          quantity: 1,
-          unit_price: 0,
-          discount: 0,
-          tax: 0,
-        });
-      }
-
-      if (parseAmount(diffAmtCash) > 0) {
-        itemsArray.push({
-          item_name: "Difference / Cash Adjustment",
-          description: "Price difference / cash adjustment",
-          quantity: 1,
-          unit_price: parseAmount(diffAmtCash),
-          discount: 0,
-          tax: 0,
-        });
-      }
+      chargeItems.forEach((ci) => {
+        if (ci.amount > 0) {
+          itemsArray.push({
+            item_name: ci.item_name,
+            description: ci.description,
+            quantity: 1,
+            unit_price: ci.amount,
+            discount: 0,
+            tax: 0,
+          });
+        }
+      });
 
       const itemsWithTotals = itemsArray.map((it) => ({
         ...it,
@@ -1209,94 +1098,128 @@ function SendQuotationPageContent() {
                   <div className="col-md-6">
                     <label className="form-label text-dark small fw-medium mb-1">CSD Price</label>
                     <input
-                      type="text"
+                      type="number"
+                      min="0"
                       className="form-control form-control-sm"
                       value={csdPrice}
                       onChange={(e) => setCsdPrice(e.target.value)}
+                      placeholder="0"
                     />
                   </div>
                   <div className="col-md-6">
-                    <label className="form-label text-dark small fw-medium mb-1">GJ RTO</label>
+                    <label className="form-label text-dark small fw-medium mb-1">Gujarat RTO</label>
                     <input
-                      type="text"
+                      type="number"
+                      min="0"
                       className="form-control form-control-sm"
                       value={gjRto}
                       onChange={(e) => setGjRto(e.target.value)}
+                      placeholder="0"
                     />
                   </div>
                   <div className="col-md-6">
-                    <label className="form-label text-dark small fw-medium mb-1">BH RTO * APPOROX</label>
+                    <label className="form-label text-dark small fw-medium mb-1">BH RTO</label>
                     <input
-                      type="text"
+                      type="number"
+                      min="0"
                       className="form-control form-control-sm"
                       value={bhRto}
                       onChange={(e) => setBhRto(e.target.value)}
+                      placeholder="0"
                     />
                   </div>
                   <div className="col-md-6">
                     <label className="form-label text-dark small fw-medium mb-1">CRTM</label>
                     <input
-                      type="text"
+                      type="number"
+                      min="0"
                       className="form-control form-control-sm"
                       value={crtm}
                       onChange={(e) => setCrtm(e.target.value)}
+                      placeholder="0"
                     />
                   </div>
                   <div className="col-md-6">
-                    <label className="form-label text-dark small fw-medium mb-1">INSURANCE</label>
+                    <label className="form-label text-dark small fw-medium mb-1">Insurance</label>
                     <input
-                      type="text"
+                      type="number"
+                      min="0"
                       className="form-control form-control-sm"
                       value={insurance}
                       onChange={(e) => setInsurance(e.target.value)}
+                      placeholder="0"
                     />
                   </div>
                   <div className="col-md-6">
-                    <label className="form-label text-dark small fw-medium mb-1">ACCESSORIES</label>
+                    <label className="form-label text-dark small fw-medium mb-1">Accessories</label>
                     <input
-                      type="text"
+                      type="number"
+                      min="0"
                       className="form-control form-control-sm"
                       value={accessories}
                       onChange={(e) => setAccessories(e.target.value)}
+                      placeholder="0"
                     />
                   </div>
                   <div className="col-md-6">
-                    <label className="form-label text-dark small fw-medium mb-1">
-                      WARRANTY <span className="text-muted fw-normal" style={{ fontSize: "10px" }}>(Tenure, e.g. 1 Year, 2 Years)</span>
-                    </label>
+                    <label className="form-label text-dark small fw-medium mb-1">AMC</label>
                     <input
-                      type="text"
+                      type="number"
+                      min="0"
                       className="form-control form-control-sm"
-                      placeholder="e.g. 1 Year, 2 Years"
-                      value={warranty}
-                      onChange={(e) => setWarranty(e.target.value)}
+                      value={amc}
+                      onChange={(e) => setAmc(e.target.value)}
+                      placeholder="0"
                     />
                   </div>
                   <div className="col-md-6">
-                    <label className="form-label text-dark small fw-medium mb-1">M.S REWORD (Disc)</label>
+                    <label className="form-label text-dark small fw-medium mb-1">MS Rewards</label>
                     <input
-                      type="text"
+                      type="number"
+                      min="0"
                       className="form-control form-control-sm"
                       value={msReward}
                       onChange={(e) => setMsReward(e.target.value)}
-                    />
-                  </div>
-                                    <div className="col-md-6">
-                    <label className="form-label text-dark small fw-medium mb-1">DIFFERENCE AMT CASH</label>
-                    <input
-                      type="text"
-                      className="form-control form-control-sm"
-                      value={diffAmtCash}
-                      onChange={(e) => setDiffAmtCash(e.target.value)}
+                      placeholder="0"
                     />
                   </div>
                   <div className="col-md-6">
-                    <label className="form-label text-dark small fw-medium mb-1">
-                      ESTIMATED TOTAL (₹) <span className="text-muted fw-normal" style={{ fontSize: "10px" }}>(Net After M.S Reword Disc)</span>
-                    </label>
+                    <label className="form-label text-dark small fw-medium mb-1">Service Charge</label>
+                    <input
+                      type="number"
+                      min="0"
+                      className="form-control form-control-sm"
+                      value={serviceCharge}
+                      onChange={(e) => setServiceCharge(e.target.value)}
+                      placeholder="0"
+                    />
+                  </div>
+                  <div className="col-md-6">
+                    <label className="form-label text-dark small fw-medium mb-1">Model Difference</label>
+                    <input
+                      type="number"
+                      min="0"
+                      className="form-control form-control-sm"
+                      value={modelDifference}
+                      onChange={(e) => setModelDifference(e.target.value)}
+                      placeholder="0"
+                    />
+                  </div>
+                  <div className="col-md-6">
+                    <label className="form-label text-dark small fw-medium mb-1">Transportation</label>
+                    <input
+                      type="number"
+                      min="0"
+                      className="form-control form-control-sm"
+                      value={transportation}
+                      onChange={(e) => setTransportation(e.target.value)}
+                      placeholder="0"
+                    />
+                  </div>
+                  <div className="col-md-6">
+                    <label className="form-label text-dark small fw-medium mb-1">On Road</label>
                     <div className="form-control form-control-sm bg-light fw-bold text-success d-flex align-items-center justify-content-between">
                       <span>₹{totalCol1.toLocaleString("en-IN")}</span>
-                      <span className="badge bg-success-subtle text-success border border-success-subtle" style={{ fontSize: "10px" }}>Live Total</span>
                     </div>
                   </div>
                 </div>
