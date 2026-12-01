@@ -1453,7 +1453,7 @@ export default function LeadsPage() {
             </button>}
 
             <Link
-              href="/admin/leads/dates"
+              href="/admin/lead-dates"
               className="btn btn-outline-custom d-flex align-items-center gap-1"
               title="Quickly edit Birth and Anniversary dates directly"
             >

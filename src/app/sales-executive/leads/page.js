@@ -372,7 +372,13 @@ export default function SalesExecutiveLeadsPage() {
                         {/* Lead & Contact */}
                         <td className="py-3 px-3">
                           <div className="d-flex align-items-center gap-2 flex-wrap">
-                            <span className="fw-bold fs-6" style={{ color: "var(--text-primary)" }}>{lead.name}</span>
+                            <Link
+                              href={`/sales-executive/leads/${lead.id}?from=/sales-executive/leads`}
+                              className="fw-bold fs-6 text-primary text-decoration-none"
+                              title="Click to view 360 Lead Detail"
+                            >
+                              {lead.name}
+                            </Link>
                             {lead.is_birthday_today && (
                               <span className="badge bg-danger-subtle text-danger px-2 py-0" style={{ fontSize: "10px" }}>
                                 🎂 Birthday Today
@@ -472,7 +478,7 @@ export default function SalesExecutiveLeadsPage() {
                               <span>Send Quote</span>
                             </Link>
                             <Link
-                              href={`/sales-executive/leads/${lead.id}`}
+                              href={`/sales-executive/leads/${lead.id}?from=/sales-executive/leads`}
                               className="btn btn-primary btn-sm px-3 rounded-pill"
                             >
                               <span>View Lead</span>
@@ -499,7 +505,13 @@ export default function SalesExecutiveLeadsPage() {
                     {/* Top Row: Name & Priority */}
                     <div className="d-flex align-items-start justify-content-between gap-2 mb-2">
                       <div>
-                        <h5 className="fw-bold mb-0" style={{ color: "var(--text-primary)" }}>{lead.name}</h5>
+                        <Link
+                          href={`/sales-executive/leads/${lead.id}?from=/sales-executive/leads`}
+                          className="text-decoration-none"
+                          title="Click to view 360 Lead Detail"
+                        >
+                          <h5 className="fw-bold mb-0 text-primary">{lead.name}</h5>
+                        </Link>
                         {(lead.city || lead.home_town) && (
                           <span className="text-secondary small d-block">
                             <i className="bi bi-house-door-fill me-1 text-primary"></i>
@@ -558,7 +570,7 @@ export default function SalesExecutiveLeadsPage() {
                         <i className="bi bi-file-earmark-spreadsheet-fill text-warning me-1"></i> Send Quote
                       </Link>
                       <Link
-                        href={`/sales-executive/leads/${lead.id}`}
+                        href={`/sales-executive/leads/${lead.id}?from=/sales-executive/leads`}
                         className="btn btn-primary btn-sm flex-fill py-2 rounded-pill fw-medium text-center"
                       >
                         <i className="bi bi-eye-fill me-1"></i> View Lead

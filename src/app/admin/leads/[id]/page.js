@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams, usePathname } from "next/navigation";
 import Link from "next/link";
 import axios from "axios";
 import AdminLayout from "@/app/components/AdminLayout";
@@ -79,6 +79,7 @@ export const renderLeadStatusBadge = (statusName, extraClasses = "") => {
 export default function LeadDetailPage() {
   const params = useParams();
   const router = useRouter();
+  const pathname = usePathname();
   const { showToast } = useToast();
   const leadId = params?.id;
   const searchParams = useSearchParams();
@@ -88,11 +89,15 @@ export default function LeadDetailPage() {
   const backDestination = useMemo(() => {
     if (fromParam) {
       const f = fromParam.toLowerCase();
+      if (f.includes("sales-executive/leads")) return { label: "My Assigned Leads", path: "/sales-executive/leads" };
       if (f.includes("follow")) return { label: "Follow-Ups", path: "/admin/follow-up" };
       if (f.includes("quote") || f.includes("quotation")) return { label: "Quotations", path: "/admin/quotation" };
       if (f.includes("deal")) return { label: "Deals & Bookings", path: "/admin/deals" };
       if (f.includes("invoice")) return { label: "Invoices", path: "/admin/invoice" };
       if (fromParam.startsWith("/")) return { label: "Previous Page", path: fromParam };
+    }
+    if (pathname && pathname.startsWith("/sales-executive/leads")) {
+      return { label: "My Assigned Leads", path: "/sales-executive/leads" };
     }
     if (typeof window !== "undefined" && document.referrer) {
       const ref = document.referrer.toLowerCase();
@@ -102,7 +107,7 @@ export default function LeadDetailPage() {
       if (ref.includes("/invoice")) return { label: "Invoices", path: "/admin/invoice" };
     }
     return { label: "Leads Pipeline", path: "/admin/leads" };
-  }, [fromParam]);
+  }, [fromParam, pathname]);
 
   const handleGoBack = () => {
     if (fromParam) {
@@ -371,7 +376,7 @@ export default function LeadDetailPage() {
     setIsLoading(true);
     try {
       const res = await api.get(`/leads/${leadId}`).catch((e) => {
-        if (e.response?.status === 403) {
+        if (e.response?.status === 403 || e.response?.status === 404) {
           return api.get(`/sales-executive/leads/${leadId}`).catch(() => null);
         }
         return null;
@@ -481,7 +486,7 @@ export default function LeadDetailPage() {
       const matched = list.filter((ins) => {
         // 1. Direct lead_id or customer_id matching
         if (String(ins.customer_id) === String(leadId) || String(ins.lead_id) === String(leadId)) return true;
-        
+
         // 2. Deal ID matching with this lead's deals
         if (currentLead?.deals && Array.isArray(currentLead.deals)) {
           const matchDeal = currentLead.deals.some(
@@ -548,16 +553,6 @@ export default function LeadDetailPage() {
   };
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const u = JSON.parse(localStorage.getItem("user") || "{}");
-        const r = (u.role || "").toLowerCase();
-        if (r.includes("executive") || r.includes("sales_executive") || r === "sales") {
-          router.replace(`/sales-executive/leads/${leadId}`);
-          return;
-        }
-      } catch (_) {}
-    }
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchLeadDetails();
     fetchFollowUps();
@@ -961,10 +956,10 @@ export default function LeadDetailPage() {
                 </h5>
                 <span
                   className={`badge ${lead.priority === "Hot"
-                      ? "bg-danger text-white"
-                      : lead.priority === "Warm"
-                        ? "bg-warning text-dark"
-                        : "bg-info text-white"
+                    ? "bg-danger text-white"
+                    : lead.priority === "Warm"
+                      ? "bg-warning text-dark"
+                      : "bg-info text-white"
                     } px-3 py-1 fw-bold`}
                 >
                   {lead.priority === "Hot" ? "🔥 Hot Priority" : lead.priority === "Warm" ? "☀️ Warm Priority" : "❄️ Cold Priority"}
@@ -1542,365 +1537,363 @@ export default function LeadDetailPage() {
         </div>
 
 
-          {/* 4. Insurance Policies & Coverage History Section */}
-          <div className="card shadow-sm border-0" style={{ borderRadius: "16px", overflow: "hidden", background: "#ffffff" }}>
-            <div
-              className="d-flex align-items-center justify-content-between px-4 py-3"
-              style={{
-                backgroundColor: "#F1F3ED",
-                borderBottom: openSections.insurance ? "1px solid #DFE2D6" : "none",
-                cursor: "pointer",
-                userSelect: "none",
-              }}
-              onClick={() => toggleSection("insurance")}
-            >
-              <div className="d-flex align-items-center gap-2">
-                <i className="bi bi-shield-check-fill text-success fs-5"></i>
-                <h6 className="mb-0 fw-bold text-dark fs-6">
-                  Insurance Policies & History ({insurances.length})
-                </h6>
-                {insurances.length > 0 && (
-                  <span className="badge bg-success-subtle text-success border border-success-subtle fw-semibold px-2 py-0.5 ms-2" style={{ fontSize: "11px" }}>
-                    Active Coverage
-                  </span>
-                )}
-              </div>
-
-              <div className="d-flex align-items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                <Link
-                  href="/admin/deals/pending-insurance"
-                  className="btn btn-sm btn-outline-custom d-inline-flex align-items-center gap-1 py-1 px-2.5"
-                  style={{ fontSize: "0.8rem" }}
-                >
-                  <i className="bi bi-shield-plus text-primary"></i>
-                  <span>Pending Insurance Queue</span>
-                </Link>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center"
-                  style={{ width: "32px", height: "32px", background: "rgba(0,0,0,0.05)" }}
-                  onClick={() => toggleSection("insurance")}
-                  title={openSections.insurance ? "Hide / Collapse" : "Show / Expand"}
-                >
-                  <i className={`bi ${openSections.insurance ? "bi-chevron-up" : "bi-chevron-down"} fw-bold text-dark`}></i>
-                </button>
-              </div>
+        {/* 4. Insurance Policies & Coverage History Section */}
+        <div className="card shadow-sm border-0" style={{ borderRadius: "16px", overflow: "hidden", background: "#ffffff" }}>
+          <div
+            className="d-flex align-items-center justify-content-between px-4 py-3"
+            style={{
+              backgroundColor: "#F1F3ED",
+              borderBottom: openSections.insurance ? "1px solid #DFE2D6" : "none",
+              cursor: "pointer",
+              userSelect: "none",
+            }}
+            onClick={() => toggleSection("insurance")}
+          >
+            <div className="d-flex align-items-center gap-2">
+              <i className="bi bi-shield-check-fill text-success fs-5"></i>
+              <h6 className="mb-0 fw-bold text-dark fs-6">
+                Insurance Policies & History ({insurances.length})
+              </h6>
+              {insurances.length > 0 && (
+                <span className="badge bg-success-subtle text-success border border-success-subtle fw-semibold px-2 py-0.5 ms-2" style={{ fontSize: "11px" }}>
+                  Active Coverage
+                </span>
+              )}
             </div>
 
-            {openSections.insurance && (
-              <div className="card-body p-4">
-                {isLoadingInsurance ? (
-                  <div className="text-center py-4 text-muted">
-                    <div className="spinner-border spinner-border-sm me-2"></div>
-                    Loading insurance records...
-                  </div>
-                ) : insurances.length === 0 ? (
-                  <div className="text-center py-5 border rounded-3 bg-light">
-                    <i className="bi bi-shield-x text-muted display-6"></i>
-                    <h6 className="fw-bold text-dark mt-2 mb-1">No Insurance Policy Linked Yet</h6>
-                    <p className="text-muted small mb-3">
-                      This customer does not have an active insurance policy on record.
-                    </p>
-                    <Link
-                      href="/admin/deals/pending-insurance"
-                      className="btn btn-sm btn-primary"
-                    >
-                      <i className="bi bi-shield-plus me-1"></i> Check Pending Insurance Deals
-                    </Link>
-                  </div>
-                ) : (
-                  <div className="d-flex flex-column gap-3">
-                    {insurances.map((ins, insIdx) => (
-                      <div
-                        key={ins.id || insIdx}
-                        className="p-3 border rounded-3 bg-white shadow-xs position-relative"
-                        style={{ borderLeft: "4px solid #10B981" }}
-                      >
-                        <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-2 border-bottom">
-                          <div className="d-flex align-items-center gap-2 flex-wrap">
-                            <span className="badge bg-primary font-monospace px-2 py-1">
-                              <i className="bi bi-shield-lock me-1"></i>
-                              {ins.policy_number || "POL-RECORD"}
-                            </span>
-                            <strong className="text-dark fs-6">{ins.insurance_company || "Standard Insurance"}</strong>
-                            <span className="badge bg-info-subtle text-info border border-info px-2 py-0.5 small">
-                              {ins.insurance_type || "Comprehensive"}
-                            </span>
-                          </div>
-
-                          <div className="d-flex align-items-center gap-2">
-                            <span
-                              className={`badge fw-semibold px-2.5 py-1 rounded-pill ${
-                                ins.status === "expired"
-                                  ? "bg-danger-subtle text-danger border border-danger-subtle"
-                                  : ins.status === "expiring_soon"
-                                  ? "bg-warning-subtle text-warning-emphasis border border-warning-subtle"
-                                  : "bg-success-subtle text-success border border-success-subtle"
-                              }`}
-                              style={{ fontSize: "11px" }}
-                            >
-                              <i className={`bi me-1 ${ins.status === "expired" ? "bi-x-circle" : ins.status === "expiring_soon" ? "bi-exclamation-triangle" : "bi-check-circle"}`}></i>
-                              {ins.status === "expired" ? "Expired" : ins.status === "expiring_soon" ? "Expiring Soon" : "Active Policy"}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Policy Metrics Grid */}
-                        <div className="row g-2 pt-2 small text-muted">
-                          <div className="col-12 col-sm-6 col-md-3">
-                            <span>Policy Period:</span>{" "}
-                            <strong className="text-dark d-block">
-                              {ins.policy_start_date || ins.start_date || "—"} to {ins.policy_expiry_date || ins.insurance_expire_date || "—"}
-                            </strong>
-                          </div>
-                          <div className="col-12 col-sm-6 col-md-3">
-                            <span>Premium Amount:</span>{" "}
-                            <strong className="text-success d-block fw-bold">
-                              ₹{Number(ins.premium_amount || 0).toLocaleString("en-IN")}
-                            </strong>
-                          </div>
-                          <div className="col-12 col-sm-6 col-md-3">
-                            <span>Vehicle Reg / Chassis:</span>{" "}
-                            <strong className="text-dark d-block font-monospace">
-                              {ins.vehicle_number || ins.registration_number || ins.vin_chassis_number || "—"}
-                            </strong>
-                          </div>
-                          <div className="col-12 col-sm-6 col-md-3">
-                            <span>Reminder Schedule:</span>{" "}
-                            <strong className="text-dark d-block">
-                              {ins.reminder_days_before ? `${ins.reminder_days_before} Days Before` : "15 Days Before"}
-                              {ins.reminder_date ? ` (${ins.reminder_date})` : ""}
-                            </strong>
-                          </div>
-                        </div>
-
-                        {ins.notes && (
-                          <div className="mt-2 p-2 bg-light rounded text-secondary small">
-                            <i className="bi bi-info-circle me-1 text-primary"></i>
-                            <strong>Policy Notes:</strong> {ins.notes}
-                          </div>
-                        )}
-
-                        {/* Renewal History Timeline if available */}
-                        {Array.isArray(ins.renewal_history || ins.renewalHistories) && (ins.renewal_history || ins.renewalHistories).length > 0 && (
-                          <div className="mt-3 pt-2 border-top">
-                            <span className="small fw-bold text-dark text-uppercase d-block mb-2">
-                              <i className="bi bi-clock-history me-1 text-primary"></i> Renewal History Archive:
-                            </span>
-                            <div className="d-flex flex-column gap-1">
-                              {(ins.renewal_history || ins.renewalHistories).map((ren, rIdx) => (
-                                <div key={ren.id || rIdx} className="d-flex justify-content-between align-items-center p-2 rounded bg-light small">
-                                  <div>
-                                    <span className="badge bg-secondary font-monospace me-2">{ren.policy_number}</span>
-                                    <span className="fw-semibold text-dark">{ren.insurance_company}</span>
-                                    <span className="text-muted ms-2">({ren.policy_start_date} to {ren.policy_expiry_date})</span>
-                                  </div>
-                                  <div className="d-flex align-items-center gap-2">
-                                    <strong className="text-success">₹{Number(ren.premium_amount || 0).toLocaleString("en-IN")}</strong>
-                                    <span className="badge bg-success-subtle text-success">Renewed</span>
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
+            <div className="d-flex align-items-center gap-2" onClick={(e) => e.stopPropagation()}>
+              <Link
+                href="/admin/deals/pending-insurance"
+                className="btn btn-sm btn-outline-custom d-inline-flex align-items-center gap-1 py-1 px-2.5"
+                style={{ fontSize: "0.8rem" }}
+              >
+                <i className="bi bi-shield-plus text-primary"></i>
+                <span>Pending Insurance Queue</span>
+              </Link>
+              <button
+                type="button"
+                className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center"
+                style={{ width: "32px", height: "32px", background: "rgba(0,0,0,0.05)" }}
+                onClick={() => toggleSection("insurance")}
+                title={openSections.insurance ? "Hide / Collapse" : "Show / Expand"}
+              >
+                <i className={`bi ${openSections.insurance ? "bi-chevron-up" : "bi-chevron-down"} fw-bold text-dark`}></i>
+              </button>
+            </div>
           </div>
 
-          {/* 5. Deal Ledger & Invoices Section (Task 2 - Matching Screenshot 2) */}
-          <div className="card shadow-sm border-0" style={{ borderRadius: "16px", overflow: "hidden", background: "#ffffff" }}>
-            <div
-              className="d-flex align-items-center justify-content-between px-4 py-3"
-              style={{
-                backgroundColor: "#F1F3ED",
-                borderBottom: openSections.invoices ? "1px solid #DFE2D6" : "none",
-                cursor: "pointer",
-                userSelect: "none",
-              }}
-              onClick={() => toggleSection("invoices")}
-            >
-              <div className="d-flex align-items-center gap-2">
-                <i className="bi bi-collection-fill text-primary fs-5"></i>
-                <div>
-                  <div className="d-flex align-items-center gap-2">
-                    <h6 className="mb-0 fw-bold text-dark fs-6">
-                      Deal Ledger & Invoices: {primaryDeal ? primaryDeal.deal_number : "Not Converted Yet"}
-                    </h6>
-                    {primaryDeal && (
-                      <span
-                        className={`badge ${
-                          primaryDeal.deal_status === "cancelled"
-                            ? "bg-danger text-white"
-                            : "bg-success-subtle text-success border border-success-subtle"
-                        } fw-semibold px-2 py-0.5`}
-                        style={{ fontSize: "11px" }}
-                      >
-                        {primaryDeal.deal_status === "cancelled" ? "Cancelled" : "Booking Confirmed"}
-                      </span>
-                    )}
-                  </div>
-                  <span className="small text-muted" style={{ fontSize: "12px" }}>
-                    Customer: {lead.name} • {primaryDeal?.model_variant || lead.model_variant || "Vehicle"}
-                  </span>
+          {openSections.insurance && (
+            <div className="card-body p-4">
+              {isLoadingInsurance ? (
+                <div className="text-center py-4 text-muted">
+                  <div className="spinner-border spinner-border-sm me-2"></div>
+                  Loading insurance records...
                 </div>
-              </div>
+              ) : insurances.length === 0 ? (
+                <div className="text-center py-5 border rounded-3 bg-light">
+                  <i className="bi bi-shield-x text-muted display-6"></i>
+                  <h6 className="fw-bold text-dark mt-2 mb-1">No Insurance Policy Linked Yet</h6>
+                  <p className="text-muted small mb-3">
+                    This customer does not have an active insurance policy on record.
+                  </p>
+                  <Link
+                    href="/admin/deals/pending-insurance"
+                    className="btn btn-sm btn-primary"
+                  >
+                    <i className="bi bi-shield-plus me-1"></i> Check Pending Insurance Deals
+                  </Link>
+                </div>
+              ) : (
+                <div className="d-flex flex-column gap-3">
+                  {insurances.map((ins, insIdx) => (
+                    <div
+                      key={ins.id || insIdx}
+                      className="p-3 border rounded-3 bg-white shadow-xs position-relative"
+                      style={{ borderLeft: "4px solid #10B981" }}
+                    >
+                      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-2 border-bottom">
+                        <div className="d-flex align-items-center gap-2 flex-wrap">
+                          <span className="badge bg-primary font-monospace px-2 py-1">
+                            <i className="bi bi-shield-lock me-1"></i>
+                            {ins.policy_number || "POL-RECORD"}
+                          </span>
+                          <strong className="text-dark fs-6">{ins.insurance_company || "Standard Insurance"}</strong>
+                          <span className="badge bg-info-subtle text-info border border-info px-2 py-0.5 small">
+                            {ins.insurance_type || "Comprehensive"}
+                          </span>
+                        </div>
 
-              <div className="d-flex align-items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                <Link
-                  href="/admin/deals"
-                  className="btn btn-sm btn-outline-custom d-inline-flex align-items-center gap-1 py-1 px-2.5"
-                  style={{ fontSize: "0.8rem" }}
-                >
-                  <i className="bi bi-trophy text-primary"></i>
-                  <span>Deals & Bookings</span>
-                </Link>
-                <Link
-                  href="/admin/invoice"
-                  className="btn btn-sm btn-outline-custom d-inline-flex align-items-center gap-1 py-1 px-2.5"
-                  style={{ fontSize: "0.8rem" }}
-                >
-                  <i className="bi bi-receipt text-success"></i>
-                  <span>All Invoices</span>
-                </Link>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center"
-                  style={{ width: "32px", height: "32px", background: "rgba(0,0,0,0.05)" }}
-                  onClick={() => toggleSection("invoices")}
-                  title={openSections.invoices ? "Hide / Collapse" : "Show / Expand"}
-                >
-                  <i className={`bi ${openSections.invoices ? "bi-chevron-up" : "bi-chevron-down"} fw-bold text-dark`}></i>
-                </button>
+                        <div className="d-flex align-items-center gap-2">
+                          <span
+                            className={`badge fw-semibold px-2.5 py-1 rounded-pill ${ins.status === "expired"
+                              ? "bg-danger-subtle text-danger border border-danger-subtle"
+                              : ins.status === "expiring_soon"
+                                ? "bg-warning-subtle text-warning-emphasis border border-warning-subtle"
+                                : "bg-success-subtle text-success border border-success-subtle"
+                              }`}
+                            style={{ fontSize: "11px" }}
+                          >
+                            <i className={`bi me-1 ${ins.status === "expired" ? "bi-x-circle" : ins.status === "expiring_soon" ? "bi-exclamation-triangle" : "bi-check-circle"}`}></i>
+                            {ins.status === "expired" ? "Expired" : ins.status === "expiring_soon" ? "Expiring Soon" : "Active Policy"}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Policy Metrics Grid */}
+                      <div className="row g-2 pt-2 small text-muted">
+                        <div className="col-12 col-sm-6 col-md-3">
+                          <span>Policy Period:</span>{" "}
+                          <strong className="text-dark d-block">
+                            {ins.policy_start_date || ins.start_date || "—"} to {ins.policy_expiry_date || ins.insurance_expire_date || "—"}
+                          </strong>
+                        </div>
+                        <div className="col-12 col-sm-6 col-md-3">
+                          <span>Premium Amount:</span>{" "}
+                          <strong className="text-success d-block fw-bold">
+                            ₹{Number(ins.premium_amount || 0).toLocaleString("en-IN")}
+                          </strong>
+                        </div>
+                        <div className="col-12 col-sm-6 col-md-3">
+                          <span>Vehicle Reg / Chassis:</span>{" "}
+                          <strong className="text-dark d-block font-monospace">
+                            {ins.vehicle_number || ins.registration_number || ins.vin_chassis_number || "—"}
+                          </strong>
+                        </div>
+                        <div className="col-12 col-sm-6 col-md-3">
+                          <span>Reminder Schedule:</span>{" "}
+                          <strong className="text-dark d-block">
+                            {ins.reminder_days_before ? `${ins.reminder_days_before} Days Before` : "15 Days Before"}
+                            {ins.reminder_date ? ` (${ins.reminder_date})` : ""}
+                          </strong>
+                        </div>
+                      </div>
+
+                      {ins.notes && (
+                        <div className="mt-2 p-2 bg-light rounded text-secondary small">
+                          <i className="bi bi-info-circle me-1 text-primary"></i>
+                          <strong>Policy Notes:</strong> {ins.notes}
+                        </div>
+                      )}
+
+                      {/* Renewal History Timeline if available */}
+                      {Array.isArray(ins.renewal_history || ins.renewalHistories) && (ins.renewal_history || ins.renewalHistories).length > 0 && (
+                        <div className="mt-3 pt-2 border-top">
+                          <span className="small fw-bold text-dark text-uppercase d-block mb-2">
+                            <i className="bi bi-clock-history me-1 text-primary"></i> Renewal History Archive:
+                          </span>
+                          <div className="d-flex flex-column gap-1">
+                            {(ins.renewal_history || ins.renewalHistories).map((ren, rIdx) => (
+                              <div key={ren.id || rIdx} className="d-flex justify-content-between align-items-center p-2 rounded bg-light small">
+                                <div>
+                                  <span className="badge bg-secondary font-monospace me-2">{ren.policy_number}</span>
+                                  <span className="fw-semibold text-dark">{ren.insurance_company}</span>
+                                  <span className="text-muted ms-2">({ren.policy_start_date} to {ren.policy_expiry_date})</span>
+                                </div>
+                                <div className="d-flex align-items-center gap-2">
+                                  <strong className="text-success">₹{Number(ren.premium_amount || 0).toLocaleString("en-IN")}</strong>
+                                  <span className="badge bg-success-subtle text-success">Renewed</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* 5. Deal Ledger & Invoices Section (Task 2 - Matching Screenshot 2) */}
+        <div className="card shadow-sm border-0" style={{ borderRadius: "16px", overflow: "hidden", background: "#ffffff" }}>
+          <div
+            className="d-flex align-items-center justify-content-between px-4 py-3"
+            style={{
+              backgroundColor: "#F1F3ED",
+              borderBottom: openSections.invoices ? "1px solid #DFE2D6" : "none",
+              cursor: "pointer",
+              userSelect: "none",
+            }}
+            onClick={() => toggleSection("invoices")}
+          >
+            <div className="d-flex align-items-center gap-2">
+              <i className="bi bi-collection-fill text-primary fs-5"></i>
+              <div>
+                <div className="d-flex align-items-center gap-2">
+                  <h6 className="mb-0 fw-bold text-dark fs-6">
+                    Deal Ledger & Invoices: {primaryDeal ? primaryDeal.deal_number : "Not Converted Yet"}
+                  </h6>
+                  {primaryDeal && (
+                    <span
+                      className={`badge ${primaryDeal.deal_status === "cancelled"
+                        ? "bg-danger text-white"
+                        : "bg-success-subtle text-success border border-success-subtle"
+                        } fw-semibold px-2 py-0.5`}
+                      style={{ fontSize: "11px" }}
+                    >
+                      {primaryDeal.deal_status === "cancelled" ? "Cancelled" : "Booking Confirmed"}
+                    </span>
+                  )}
+                </div>
+                <span className="small text-muted" style={{ fontSize: "12px" }}>
+                  Customer: {lead.name} • {primaryDeal?.model_variant || lead.model_variant || "Vehicle"}
+                </span>
               </div>
             </div>
 
-            {openSections.invoices && (
-              <div className="card-body p-4">
-                {primaryDeal ? (
-                  <>
-                    {/* Financial Summary (Matching Screenshot 2) */}
-                    <div className="row g-3 mb-4">
-                      <div className="col-12 col-md-4">
-                        <div className="card bg-light border-0 p-3 rounded-3">
-                          <span className="small text-muted text-uppercase fw-semibold">Net Deal Amount</span>
-                          <h4 className="fw-bold text-dark my-1">
-                            ₹{formatIndianCurrency(primaryDeal.net_amount || primaryDeal.total_amount || 0)}
-                          </h4>
-                          <span className="small text-muted">{primaryDeal.model_variant}</span>
-                        </div>
-                      </div>
-                      <div className="col-12 col-md-4">
-                        <div className="card bg-success-subtle border-0 p-3 rounded-3">
-                          <span className="small text-success text-uppercase fw-semibold">Total Paid</span>
-                          <h4 className="fw-bold text-success my-1">
-                            ₹{formatIndianCurrency(primaryDeal.total_paid || 0)}
-                          </h4>
-                          <span className="small text-success">
-                            {leadInvoices.length} Invoices Cleared
-                          </span>
-                        </div>
-                      </div>
-                      <div className="col-12 col-md-4">
-                        <div className="card bg-danger-subtle border-0 p-3 rounded-3">
-                          <span className="small text-danger text-uppercase fw-semibold">Balance Due</span>
-                          <h4 className="fw-bold text-danger my-1">
-                            ₹{formatIndianCurrency(primaryDeal.deal_status === "cancelled" ? 0 : (primaryDeal.balance_due || 0))}
-                          </h4>
-                          <span className="small text-danger">
-                            {primaryDeal.deal_status === "cancelled" ? "Deal Cancelled (Settled)" : "Pending Receivables"}
-                          </span>
-                        </div>
+            <div className="d-flex align-items-center gap-2" onClick={(e) => e.stopPropagation()}>
+              <Link
+                href="/admin/deals"
+                className="btn btn-sm btn-outline-custom d-inline-flex align-items-center gap-1 py-1 px-2.5"
+                style={{ fontSize: "0.8rem" }}
+              >
+                <i className="bi bi-trophy text-primary"></i>
+                <span>Deals & Bookings</span>
+              </Link>
+              <Link
+                href="/admin/invoice"
+                className="btn btn-sm btn-outline-custom d-inline-flex align-items-center gap-1 py-1 px-2.5"
+                style={{ fontSize: "0.8rem" }}
+              >
+                <i className="bi bi-receipt text-success"></i>
+                <span>All Invoices</span>
+              </Link>
+              <button
+                type="button"
+                className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center"
+                style={{ width: "32px", height: "32px", background: "rgba(0,0,0,0.05)" }}
+                onClick={() => toggleSection("invoices")}
+                title={openSections.invoices ? "Hide / Collapse" : "Show / Expand"}
+              >
+                <i className={`bi ${openSections.invoices ? "bi-chevron-up" : "bi-chevron-down"} fw-bold text-dark`}></i>
+              </button>
+            </div>
+          </div>
+
+          {openSections.invoices && (
+            <div className="card-body p-4">
+              {primaryDeal ? (
+                <>
+                  {/* Financial Summary (Matching Screenshot 2) */}
+                  <div className="row g-3 mb-4">
+                    <div className="col-12 col-md-4">
+                      <div className="card bg-light border-0 p-3 rounded-3">
+                        <span className="small text-muted text-uppercase fw-semibold">Net Deal Amount</span>
+                        <h4 className="fw-bold text-dark my-1">
+                          ₹{formatIndianCurrency(primaryDeal.net_amount || primaryDeal.total_amount || 0)}
+                        </h4>
+                        <span className="small text-muted">{primaryDeal.model_variant}</span>
                       </div>
                     </div>
-
-                    {/* Table of Invoices (Matching Screenshot 2) */}
-                    <h6 className="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
-                      <i className="bi bi-receipt text-primary"></i>
-                      All Invoices Issued for this Deal ({leadInvoices.length} Invoices)
-                    </h6>
-
-                    {leadInvoices.length === 0 ? (
-                      <div className="text-center py-4 border rounded-3 bg-light text-muted">
-                        <i className="bi bi-receipt-cutoff display-6 text-muted mb-2"></i>
-                        <p className="mb-1 fw-semibold text-dark">No Installment Invoices Recorded Yet</p>
-                        <p className="small text-muted mb-0">Payments recorded in Deals or Billing will appear here automatically.</p>
+                    <div className="col-12 col-md-4">
+                      <div className="card bg-success-subtle border-0 p-3 rounded-3">
+                        <span className="small text-success text-uppercase fw-semibold">Total Paid</span>
+                        <h4 className="fw-bold text-success my-1">
+                          ₹{formatIndianCurrency(primaryDeal.total_paid || 0)}
+                        </h4>
+                        <span className="small text-success">
+                          {leadInvoices.length} Invoices Cleared
+                        </span>
                       </div>
-                    ) : (
-                      <div className="table-responsive border rounded-3 overflow-hidden">
-                        <table className="table align-middle mb-0 table-hover">
-                          <thead className="table-light small text-uppercase">
-                            <tr>
-                              <th className="py-2.5 px-3">#</th>
-                              <th>Invoice No</th>
-                              <th>Date</th>
-                              <th>Payment Type</th>
-                              <th>Payment Mode</th>
-                              <th>Reference / UTR</th>
-                              <th className="text-end">Amount Paid</th>
-                              <th className="text-center">Status</th>
-                              <th className="text-end px-3">Action</th>
-                            </tr>
-                          </thead>
-                          <tbody style={{ fontSize: "0.88rem" }}>
-                            {leadInvoices.map((inv, idx) => (
-                              <tr key={inv.id || idx}>
-                                <td className="px-3 text-muted fw-bold">{idx + 1}</td>
-                                <td>
-                                  <span className="badge font-monospace bg-light text-dark border fw-bold">
-                                    {inv.invoiceNo}
-                                  </span>
-                                </td>
-                                <td>{inv.date}</td>
-                                <td className="fw-semibold text-dark">{inv.installmentTitle}</td>
-                                <td>{inv.paymentMode}</td>
-                                <td className="font-monospace text-muted small">
-                                  {inv.paymentMode?.toLowerCase() === "cash" ? "Cash Receipt" : inv.transactionRef}
-                                </td>
-                                <td className="text-end fw-bold text-success">
-                                  ₹{formatIndianCurrency(inv.amountPaid)}
-                                </td>
-                                <td className="text-center">
-                                  <span className={`badge ${inv.status === "Refunded" ? "bg-danger-subtle text-danger" : "bg-success-subtle text-success"}`}>
-                                    {inv.status}
-                                  </span>
-                                </td>
-                                <td className="text-end px-3">
-                                  <button
-                                    type="button"
-                                    className="btn btn-sm btn-outline-dark d-inline-flex align-items-center gap-1"
-                                    onClick={() => setSelectedInvoiceForSingleView(inv)}
-                                  >
-                                    <i className="bi bi-file-earmark-text"></i>
-                                    <span>View Bill</span>
-                                  </button>
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
+                    </div>
+                    <div className="col-12 col-md-4">
+                      <div className="card bg-danger-subtle border-0 p-3 rounded-3">
+                        <span className="small text-danger text-uppercase fw-semibold">Balance Due</span>
+                        <h4 className="fw-bold text-danger my-1">
+                          ₹{formatIndianCurrency(primaryDeal.deal_status === "cancelled" ? 0 : (primaryDeal.balance_due || 0))}
+                        </h4>
+                        <span className="small text-danger">
+                          {primaryDeal.deal_status === "cancelled" ? "Deal Cancelled (Settled)" : "Pending Receivables"}
+                        </span>
                       </div>
-                    )}
-                  </>
-                ) : (
-                  <div className="text-center py-5 border rounded-3 bg-light">
-                    <i className="bi bi-receipt text-muted display-6"></i>
-                    <h6 className="fw-bold text-dark mt-2 mb-1">No Deal or Invoices Converted Yet</h6>
-                    <p className="text-muted small mb-3">
-                      This lead has not been converted to a Deal yet. Convert to Deal to issue booking invoices, record installments, and track payment balances.
-                    </p>
-                    <Link href={`/admin/leads`} className="btn btn-sm btn-primary">
-                      <i className="bi bi-trophy-fill me-1"></i> Check Deals & Bookings
-                    </Link>
+                    </div>
                   </div>
-                )}
-              </div>
-            )}
-          </div>
+
+                  {/* Table of Invoices (Matching Screenshot 2) */}
+                  <h6 className="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
+                    <i className="bi bi-receipt text-primary"></i>
+                    All Invoices Issued for this Deal ({leadInvoices.length} Invoices)
+                  </h6>
+
+                  {leadInvoices.length === 0 ? (
+                    <div className="text-center py-4 border rounded-3 bg-light text-muted">
+                      <i className="bi bi-receipt-cutoff display-6 text-muted mb-2"></i>
+                      <p className="mb-1 fw-semibold text-dark">No Installment Invoices Recorded Yet</p>
+                      <p className="small text-muted mb-0">Payments recorded in Deals or Billing will appear here automatically.</p>
+                    </div>
+                  ) : (
+                    <div className="table-responsive border rounded-3 overflow-hidden">
+                      <table className="table align-middle mb-0 table-hover">
+                        <thead className="table-light small text-uppercase">
+                          <tr>
+                            <th className="py-2.5 px-3">#</th>
+                            <th>Invoice No</th>
+                            <th>Date</th>
+                            <th>Payment Type</th>
+                            <th>Payment Mode</th>
+                            <th>Reference / UTR</th>
+                            <th className="text-end">Amount Paid</th>
+                            <th className="text-center">Status</th>
+                            <th className="text-end px-3">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody style={{ fontSize: "0.88rem" }}>
+                          {leadInvoices.map((inv, idx) => (
+                            <tr key={inv.id || idx}>
+                              <td className="px-3 text-muted fw-bold">{idx + 1}</td>
+                              <td>
+                                <span className="badge font-monospace bg-light text-dark border fw-bold">
+                                  {inv.invoiceNo}
+                                </span>
+                              </td>
+                              <td>{inv.date}</td>
+                              <td className="fw-semibold text-dark">{inv.installmentTitle}</td>
+                              <td>{inv.paymentMode}</td>
+                              <td className="font-monospace text-muted small">
+                                {inv.paymentMode?.toLowerCase() === "cash" ? "Cash Receipt" : inv.transactionRef}
+                              </td>
+                              <td className="text-end fw-bold text-success">
+                                ₹{formatIndianCurrency(inv.amountPaid)}
+                              </td>
+                              <td className="text-center">
+                                <span className={`badge ${inv.status === "Refunded" ? "bg-danger-subtle text-danger" : "bg-success-subtle text-success"}`}>
+                                  {inv.status}
+                                </span>
+                              </td>
+                              <td className="text-end px-3">
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-outline-dark d-inline-flex align-items-center gap-1"
+                                  onClick={() => setSelectedInvoiceForSingleView(inv)}
+                                >
+                                  <i className="bi bi-file-earmark-text"></i>
+                                  <span>View Bill</span>
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div className="text-center py-5 border rounded-3 bg-light">
+                  <i className="bi bi-receipt text-muted display-6"></i>
+                  <h6 className="fw-bold text-dark mt-2 mb-1">No Deal or Invoices Converted Yet</h6>
+                  <p className="text-muted small mb-3">
+                    This lead has not been converted to a Deal yet. Convert to Deal to issue booking invoices, record installments, and track payment balances.
+                  </p>
+                  <Link href={`/admin/leads`} className="btn btn-sm btn-primary">
+                    <i className="bi bi-trophy-fill me-1"></i> Check Deals & Bookings
+                  </Link>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
 
         {/* Modal: Log Follow-Up Call */}
         {showFollowUpModal && (
@@ -2006,7 +1999,7 @@ export default function LeadDetailPage() {
                         onClick={(e) => {
                           try {
                             e.target.showPicker?.();
-                          } catch (err) {}
+                          } catch (err) { }
                         }}
                         value={followUpForm.next_follow_up_date || ""}
                         onChange={(e) => {
@@ -2117,292 +2110,292 @@ export default function LeadDetailPage() {
         )}
       </div>
 
-        {/* =========================================================================
+      {/* =========================================================================
             MODAL: SINGLE INVOICE BILL PREVIEW & PRINT (Task 2)
             ========================================================================= */}
-        {selectedInvoiceForSingleView && (
+      {selectedInvoiceForSingleView && (
+        <div
+          className="modal fade show d-block"
+          tabIndex="-1"
+          style={{ backgroundColor: "rgba(0,0,0,0.65)", zIndex: 1060 }}
+          onClick={() => setSelectedInvoiceForSingleView(null)}
+        >
           <div
-            className="modal fade show d-block"
-            tabIndex="-1"
-            style={{ backgroundColor: "rgba(0,0,0,0.65)", zIndex: 1060 }}
-            onClick={() => setSelectedInvoiceForSingleView(null)}
+            className="modal-dialog modal-dialog-centered modal-lg print-modal-dialog"
+            onClick={(e) => e.stopPropagation()}
           >
             <div
-              className="modal-dialog modal-dialog-centered modal-lg print-modal-dialog"
-              onClick={(e) => e.stopPropagation()}
+              className="modal-content border-0 shadow-lg print-card-content"
+              style={{ borderRadius: "16px", overflow: "hidden", backgroundColor: "#FFFFFF" }}
             >
+              {/* Header */}
               <div
-                className="modal-content border-0 shadow-lg print-card-content"
-                style={{ borderRadius: "16px", overflow: "hidden", backgroundColor: "#FFFFFF" }}
+                className="modal-header px-4 py-3 text-white d-flex align-items-center justify-content-between no-print"
+                style={{ backgroundColor: "#2A3816" }}
               >
-                {/* Header */}
-                <div
-                  className="modal-header px-4 py-3 text-white d-flex align-items-center justify-content-between no-print"
-                  style={{ backgroundColor: "#2A3816" }}
-                >
-                  <div className="d-flex align-items-center gap-2">
-                    <i className="bi bi-file-earmark-text fs-5 text-warning"></i>
-                    <div>
-                      <h5 className="modal-title fw-bold text-white mb-0">
-                        Invoice Preview: {selectedInvoiceForSingleView.invoiceNo}
-                      </h5>
-                      <span className="small" style={{ color: "#DCE9A2" }}>
-                        Deal #{selectedInvoiceForSingleView.dealNumber} • {selectedInvoiceForSingleView.customerName}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="d-flex align-items-center gap-2">
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-outline-light d-flex align-items-center gap-1"
-                      onClick={() => printElement("printable-lead-invoice", "Tax Invoice / Payment Receipt")}
-                    >
-                      <i className="bi bi-printer-fill"></i>
-                      <span>Print</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-close btn-close-white"
-                      onClick={() => setSelectedInvoiceForSingleView(null)}
-                    ></button>
+                <div className="d-flex align-items-center gap-2">
+                  <i className="bi bi-file-earmark-text fs-5 text-warning"></i>
+                  <div>
+                    <h5 className="modal-title fw-bold text-white mb-0">
+                      Invoice Preview: {selectedInvoiceForSingleView.invoiceNo}
+                    </h5>
+                    <span className="small" style={{ color: "#DCE9A2" }}>
+                      Deal #{selectedInvoiceForSingleView.dealNumber} • {selectedInvoiceForSingleView.customerName}
+                    </span>
                   </div>
                 </div>
-
-                {/* Printable Invoice Body */}
-                <div className="modal-body px-4 py-4 printable-deal-sheet" id="printable-lead-invoice">
-                  {/* Top Branding */}
-                  <div className="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
-                    <div>
-                      <h4 className="fw-bold mb-0" style={{ color: "var(--primary, #58632A)" }}>
-                        DEFENCE AUTOLINK
-                      </h4>
-                      <div className="small text-muted">
-                        CSD Canteen Authorized Military Automobile Consultancy
-                      </div>
-                      <div className="small text-muted">
-                        Reg. Address: CSD Depot Road, Ahmedabad, Gujarat, India
-                      </div>
-                      <div className="small text-muted">
-                        GSTIN: 24AAACD1234F1Z5 | Support: +91 98765 43210
-                      </div>
-                    </div>
-                    <div className="text-end">
-                      <span className="badge bg-success text-white fs-6 px-3 py-1 text-uppercase fw-bold">
-                        Tax Invoice / Payment Receipt
-                      </span>
-                      <div className="small text-muted mt-2">
-                        Invoice No: <strong className="text-dark font-monospace">{selectedInvoiceForSingleView.invoiceNo}</strong>
-                      </div>
-                      <div className="small text-muted">
-                        Date: <strong>{selectedInvoiceForSingleView.date}</strong> {selectedInvoiceForSingleView.time}
-                      </div>
-                      <div className="small text-muted">
-                        Deal No: <strong className="font-monospace text-primary">{selectedInvoiceForSingleView.dealNumber}</strong>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Customer & Vehicle Info */}
-                  <div className="row g-3 mb-3">
-                    <div className="col-6">
-                      <div className="border rounded p-3 h-100 bg-light">
-                        <span className="small text-uppercase fw-bold text-muted d-block mb-1">
-                          Billed To (Customer):
-                        </span>
-                        <div className="fw-bold text-dark fs-6 mb-1">{selectedInvoiceForSingleView.customerName}</div>
-                        <div className="small text-muted">
-                          Phone: <strong>{selectedInvoiceForSingleView.mobile || "—"}</strong>
-                        </div>
-                        {selectedInvoiceForSingleView.email && (
-                          <div className="small text-muted">
-                            Email: {selectedInvoiceForSingleView.email}
-                          </div>
-                        )}
-                        <div className="small text-muted">
-                          City: {selectedInvoiceForSingleView.city || "Ahmedabad, Gujarat"}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="col-6">
-                      <div className="border rounded p-3 h-100 bg-light">
-                        <span className="small text-uppercase fw-bold text-muted d-block mb-1">
-                          Vehicle Booking Details:
-                        </span>
-                        <div className="fw-bold text-primary fs-6 mb-1">
-                          {selectedInvoiceForSingleView.vehicle}
-                        </div>
-                        <div className="small text-muted">
-                          Color: <strong>{selectedInvoiceForSingleView.color || "Standard"}</strong>
-                        </div>
-                        {selectedInvoiceForSingleView.vin && (
-                          <div className="small text-muted font-monospace">
-                            VIN / Chassis: {selectedInvoiceForSingleView.vin}
-                          </div>
-                        )}
-                        <div className="small text-muted">
-                          Payment Type: <strong>{selectedInvoiceForSingleView.installmentTitle}</strong>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Line Items Table */}
-                  <div className="table-responsive mb-3">
-                    <table className="table table-bordered align-middle mb-0">
-                      <thead className="table-light small text-uppercase">
-                        <tr>
-                          <th style={{ width: "40px" }} className="text-center">#</th>
-                          <th>Item Description</th>
-                          <th style={{ width: "90px" }} className="text-center">HSN/SAC</th>
-                          <th style={{ width: "70px" }} className="text-center">Qty</th>
-                          <th style={{ width: "130px" }} className="text-end">Rate (₹)</th>
-                          <th style={{ width: "140px" }} className="text-end">Amount (₹)</th>
-                        </tr>
-                      </thead>
-                      <tbody style={{ fontSize: "0.88rem" }}>
-                        {(selectedInvoiceForSingleView.items || []).map((it, idx) => (
-                          <tr key={idx}>
-                            <td className="text-center text-muted">{idx + 1}</td>
-                            <td className="fw-semibold text-dark">{it.desc}</td>
-                            <td className="text-center font-monospace">{it.hsn || "998313"}</td>
-                            <td className="text-center">{it.qty || 1}</td>
-                            <td className="text-end">₹{formatIndianCurrency(it.rate || it.amount)}</td>
-                            <td className="text-end fw-bold text-dark">₹{formatIndianCurrency(it.amount)}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                      <tfoot>
-                        <tr>
-                          <td colSpan="5" className="text-end fw-bold text-dark pt-3">
-                            Invoice Total:
-                          </td>
-                          <td className="text-end fw-bold fs-6 text-success pt-3">
-                            ₹{formatIndianCurrency(selectedInvoiceForSingleView.amountPaid)}
-                          </td>
-                        </tr>
-                      </tfoot>
-                    </table>
-                  </div>
-
-                  {/* Payment Details */}
-                  <div className="row g-3 mb-4">
-                    <div className="col-7">
-                      <div className="border rounded p-3 bg-light">
-                        <span className="small text-uppercase fw-bold text-muted d-block mb-1">
-                          Payment Mode & Verification:
-                        </span>
-                        <div className="small">
-                          <div>
-                            Payment Method: <strong>{selectedInvoiceForSingleView.paymentMode}</strong>
-                          </div>
-                          {selectedInvoiceForSingleView.paymentMode?.toLowerCase() !== "cash" && (
-                            <div>
-                              UTR / Transaction Ref:{" "}
-                              <strong className="font-monospace text-dark">
-                                {selectedInvoiceForSingleView.transactionRef || "Verified"}
-                              </strong>
-                            </div>
-                          )}
-                          {selectedInvoiceForSingleView.receivedBy && (
-                            <div>
-                              Received By: <strong>{selectedInvoiceForSingleView.receivedBy}</strong>
-                            </div>
-                          )}
-                          {selectedInvoiceForSingleView.remarks && (
-                            <div className="mt-1 text-muted">
-                              Remarks: {selectedInvoiceForSingleView.remarks}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="col-5">
-                      <div className="border rounded p-3 bg-light text-end">
-                        <div className="d-flex justify-content-between small text-muted mb-1">
-                          <span>Total Agreed Deal Value:</span>
-                          <strong>
-                            ₹{formatIndianCurrency(selectedInvoiceForSingleView.totalDealAmount)}
-                          </strong>
-                        </div>
-                        <div className="d-flex justify-content-between small text-muted mb-1">
-                          <span>Paid in this Invoice:</span>
-                          <strong className="text-success">
-                            ₹{formatIndianCurrency(selectedInvoiceForSingleView.amountPaid)}
-                          </strong>
-                        </div>
-                        <hr className="my-2" />
-                        <div className="d-flex justify-content-between fw-bold">
-                          <span>Invoice Status:</span>
-                          <span className="text-success">RECEIVED / PAID</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Signatures & Terms */}
-                  <div className="row pt-4 mt-2 border-top align-items-end">
-                    <div className="col-7">
-                      <span className="small fw-bold text-dark d-block mb-1">
-                        Terms & Conditions:
-                      </span>
-                      <ol className="small text-muted ps-3 mb-0" style={{ fontSize: "0.72rem", lineHeight: "1.4" }}>
-                        <li>This is an official computer-generated receipt for CSD AFD portal documentation.</li>
-                        <li>Token booking amounts are adjusted against final vehicle invoice upon delivery.</li>
-                        <li>Vehicle allocation is subject to availability and Army CSD AFD portal approval.</li>
-                      </ol>
-                    </div>
-
-                    <div className="col-5 text-center">
-                      <div
-                        className="mb-1 d-inline-block px-3 py-1 rounded"
-                        style={{
-                          border: "2px dashed #58632A",
-                          color: "#58632A",
-                          fontWeight: 700,
-                          fontSize: "0.75rem",
-                        }}
-                      >
-                        DEFENCE AUTOLINK AUTHORIZED
-                      </div>
-                      <div
-                        className="small fw-bold text-dark pt-3 border-top mx-auto"
-                        style={{ maxWidth: "180px" }}
-                      >
-                        Authorized Signatory
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Footer Controls */}
-                <div className="modal-footer px-4 py-3 bg-light no-print d-flex justify-content-between">
+                <div className="d-flex align-items-center gap-2">
                   <button
                     type="button"
-                    className="btn btn-outline-secondary"
-                    onClick={() => setSelectedInvoiceForSingleView(null)}
-                  >
-                    Close Preview
-                  </button>
-
-                  <button
-                    type="button"
-                    className="btn btn-primary d-flex align-items-center gap-1 fw-bold"
-                    style={{
-                      backgroundColor: "var(--primary, #58632A)",
-                      borderColor: "var(--primary, #58632A)",
-                    }}
+                    className="btn btn-sm btn-outline-light d-flex align-items-center gap-1"
                     onClick={() => printElement("printable-lead-invoice", "Tax Invoice / Payment Receipt")}
                   >
-                    <i className="bi bi-printer-fill me-1"></i>
-                    <span>Print Invoice</span>
+                    <i className="bi bi-printer-fill"></i>
+                    <span>Print</span>
                   </button>
+                  <button
+                    type="button"
+                    className="btn-close btn-close-white"
+                    onClick={() => setSelectedInvoiceForSingleView(null)}
+                  ></button>
                 </div>
+              </div>
+
+              {/* Printable Invoice Body */}
+              <div className="modal-body px-4 py-4 printable-deal-sheet" id="printable-lead-invoice">
+                {/* Top Branding */}
+                <div className="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
+                  <div>
+                    <h4 className="fw-bold mb-0" style={{ color: "var(--primary, #58632A)" }}>
+                      DEFENCE AUTOLINK
+                    </h4>
+                    <div className="small text-muted">
+                      CSD Canteen Authorized Military Automobile Consultancy
+                    </div>
+                    <div className="small text-muted">
+                      Reg. Address: CSD Depot Road, Ahmedabad, Gujarat, India
+                    </div>
+                    <div className="small text-muted">
+                      GSTIN: 24AAACD1234F1Z5 | Support: +91 98765 43210
+                    </div>
+                  </div>
+                  <div className="text-end">
+                    <span className="badge bg-success text-white fs-6 px-3 py-1 text-uppercase fw-bold">
+                      Tax Invoice / Payment Receipt
+                    </span>
+                    <div className="small text-muted mt-2">
+                      Invoice No: <strong className="text-dark font-monospace">{selectedInvoiceForSingleView.invoiceNo}</strong>
+                    </div>
+                    <div className="small text-muted">
+                      Date: <strong>{selectedInvoiceForSingleView.date}</strong> {selectedInvoiceForSingleView.time}
+                    </div>
+                    <div className="small text-muted">
+                      Deal No: <strong className="font-monospace text-primary">{selectedInvoiceForSingleView.dealNumber}</strong>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Customer & Vehicle Info */}
+                <div className="row g-3 mb-3">
+                  <div className="col-6">
+                    <div className="border rounded p-3 h-100 bg-light">
+                      <span className="small text-uppercase fw-bold text-muted d-block mb-1">
+                        Billed To (Customer):
+                      </span>
+                      <div className="fw-bold text-dark fs-6 mb-1">{selectedInvoiceForSingleView.customerName}</div>
+                      <div className="small text-muted">
+                        Phone: <strong>{selectedInvoiceForSingleView.mobile || "—"}</strong>
+                      </div>
+                      {selectedInvoiceForSingleView.email && (
+                        <div className="small text-muted">
+                          Email: {selectedInvoiceForSingleView.email}
+                        </div>
+                      )}
+                      <div className="small text-muted">
+                        City: {selectedInvoiceForSingleView.city || "Ahmedabad, Gujarat"}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="col-6">
+                    <div className="border rounded p-3 h-100 bg-light">
+                      <span className="small text-uppercase fw-bold text-muted d-block mb-1">
+                        Vehicle Booking Details:
+                      </span>
+                      <div className="fw-bold text-primary fs-6 mb-1">
+                        {selectedInvoiceForSingleView.vehicle}
+                      </div>
+                      <div className="small text-muted">
+                        Color: <strong>{selectedInvoiceForSingleView.color || "Standard"}</strong>
+                      </div>
+                      {selectedInvoiceForSingleView.vin && (
+                        <div className="small text-muted font-monospace">
+                          VIN / Chassis: {selectedInvoiceForSingleView.vin}
+                        </div>
+                      )}
+                      <div className="small text-muted">
+                        Payment Type: <strong>{selectedInvoiceForSingleView.installmentTitle}</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Line Items Table */}
+                <div className="table-responsive mb-3">
+                  <table className="table table-bordered align-middle mb-0">
+                    <thead className="table-light small text-uppercase">
+                      <tr>
+                        <th style={{ width: "40px" }} className="text-center">#</th>
+                        <th>Item Description</th>
+                        <th style={{ width: "90px" }} className="text-center">HSN/SAC</th>
+                        <th style={{ width: "70px" }} className="text-center">Qty</th>
+                        <th style={{ width: "130px" }} className="text-end">Rate (₹)</th>
+                        <th style={{ width: "140px" }} className="text-end">Amount (₹)</th>
+                      </tr>
+                    </thead>
+                    <tbody style={{ fontSize: "0.88rem" }}>
+                      {(selectedInvoiceForSingleView.items || []).map((it, idx) => (
+                        <tr key={idx}>
+                          <td className="text-center text-muted">{idx + 1}</td>
+                          <td className="fw-semibold text-dark">{it.desc}</td>
+                          <td className="text-center font-monospace">{it.hsn || "998313"}</td>
+                          <td className="text-center">{it.qty || 1}</td>
+                          <td className="text-end">₹{formatIndianCurrency(it.rate || it.amount)}</td>
+                          <td className="text-end fw-bold text-dark">₹{formatIndianCurrency(it.amount)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <td colSpan="5" className="text-end fw-bold text-dark pt-3">
+                          Invoice Total:
+                        </td>
+                        <td className="text-end fw-bold fs-6 text-success pt-3">
+                          ₹{formatIndianCurrency(selectedInvoiceForSingleView.amountPaid)}
+                        </td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+
+                {/* Payment Details */}
+                <div className="row g-3 mb-4">
+                  <div className="col-7">
+                    <div className="border rounded p-3 bg-light">
+                      <span className="small text-uppercase fw-bold text-muted d-block mb-1">
+                        Payment Mode & Verification:
+                      </span>
+                      <div className="small">
+                        <div>
+                          Payment Method: <strong>{selectedInvoiceForSingleView.paymentMode}</strong>
+                        </div>
+                        {selectedInvoiceForSingleView.paymentMode?.toLowerCase() !== "cash" && (
+                          <div>
+                            UTR / Transaction Ref:{" "}
+                            <strong className="font-monospace text-dark">
+                              {selectedInvoiceForSingleView.transactionRef || "Verified"}
+                            </strong>
+                          </div>
+                        )}
+                        {selectedInvoiceForSingleView.receivedBy && (
+                          <div>
+                            Received By: <strong>{selectedInvoiceForSingleView.receivedBy}</strong>
+                          </div>
+                        )}
+                        {selectedInvoiceForSingleView.remarks && (
+                          <div className="mt-1 text-muted">
+                            Remarks: {selectedInvoiceForSingleView.remarks}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="col-5">
+                    <div className="border rounded p-3 bg-light text-end">
+                      <div className="d-flex justify-content-between small text-muted mb-1">
+                        <span>Total Agreed Deal Value:</span>
+                        <strong>
+                          ₹{formatIndianCurrency(selectedInvoiceForSingleView.totalDealAmount)}
+                        </strong>
+                      </div>
+                      <div className="d-flex justify-content-between small text-muted mb-1">
+                        <span>Paid in this Invoice:</span>
+                        <strong className="text-success">
+                          ₹{formatIndianCurrency(selectedInvoiceForSingleView.amountPaid)}
+                        </strong>
+                      </div>
+                      <hr className="my-2" />
+                      <div className="d-flex justify-content-between fw-bold">
+                        <span>Invoice Status:</span>
+                        <span className="text-success">RECEIVED / PAID</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Signatures & Terms */}
+                <div className="row pt-4 mt-2 border-top align-items-end">
+                  <div className="col-7">
+                    <span className="small fw-bold text-dark d-block mb-1">
+                      Terms & Conditions:
+                    </span>
+                    <ol className="small text-muted ps-3 mb-0" style={{ fontSize: "0.72rem", lineHeight: "1.4" }}>
+                      <li>This is an official computer-generated receipt for CSD AFD portal documentation.</li>
+                      <li>Token booking amounts are adjusted against final vehicle invoice upon delivery.</li>
+                      <li>Vehicle allocation is subject to availability and Army CSD AFD portal approval.</li>
+                    </ol>
+                  </div>
+
+                  <div className="col-5 text-center">
+                    <div
+                      className="mb-1 d-inline-block px-3 py-1 rounded"
+                      style={{
+                        border: "2px dashed #58632A",
+                        color: "#58632A",
+                        fontWeight: 700,
+                        fontSize: "0.75rem",
+                      }}
+                    >
+                      DEFENCE AUTOLINK AUTHORIZED
+                    </div>
+                    <div
+                      className="small fw-bold text-dark pt-3 border-top mx-auto"
+                      style={{ maxWidth: "180px" }}
+                    >
+                      Authorized Signatory
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Footer Controls */}
+              <div className="modal-footer px-4 py-3 bg-light no-print d-flex justify-content-between">
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary"
+                  onClick={() => setSelectedInvoiceForSingleView(null)}
+                >
+                  Close Preview
+                </button>
+
+                <button
+                  type="button"
+                  className="btn btn-primary d-flex align-items-center gap-1 fw-bold"
+                  style={{
+                    backgroundColor: "var(--primary, #58632A)",
+                    borderColor: "var(--primary, #58632A)",
+                  }}
+                  onClick={() => printElement("printable-lead-invoice", "Tax Invoice / Payment Receipt")}
+                >
+                  <i className="bi bi-printer-fill me-1"></i>
+                  <span>Print Invoice</span>
+                </button>
               </div>
             </div>
           </div>
-        )}
+        </div>
+      )}
     </AdminLayout>
   );
 }

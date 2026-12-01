@@ -714,7 +714,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
               </li>
               <li className="nav-item">
                 <Link
-                  href="/admin/leads/dates"
+                  href="/admin/lead-dates"
                   className={`nav-link ${isLinkActive("/admin/leads/dates") || isLinkActive("/admin/lead-dates") ? "active" : ""}`}
                   onClick={onCloseMobile}
                 >
