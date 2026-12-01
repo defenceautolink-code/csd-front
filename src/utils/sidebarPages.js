@@ -96,7 +96,7 @@ export function getSidebarPages(currentUser) {
       // Main Menu
       { title: "Dashboard", path: "/admin/dashboard", icon: "bi bi-grid-1x2-fill", section: "Main Menu", keywords: ["home", "stats", "overview", "analytics"] },
       { title: "Leads Pipeline", path: "/admin/leads", icon: "bi bi-funnel-fill", section: "Main Menu", keywords: ["leads", "pipeline", "inquiries", "customers", "prospects"] },
-      { title: "Lead Dates Manager", path: "/admin/leads/dates", icon: "bi bi-calendar2-heart-fill", section: "Main Menu", keywords: ["birthday", "anniversary", "dates", "leads", "dob", "lead dates"] },
+      { title: "Lead Dates Manager", path: "/admin/lead-dates", icon: "bi bi-calendar2-heart-fill", section: "Main Menu", keywords: ["birthday", "anniversary", "dates", "leads", "dob", "lead dates"] },
       { title: "Follow-Ups", path: "/admin/follow-up", icon: "bi bi-telephone-outbound-fill", section: "Main Menu", keywords: ["follow up", "calls", "call tracker", "notes", "interactions", "schedule"] },
       { title: "Call Recordings", path: "/admin/call-recordings", icon: "bi bi-mic-fill", section: "Main Menu", keywords: ["recording", "audio", "audit", "verify", "call proof"] },
       { title: "Send Quotation", path: "/admin/quotation", icon: "bi bi-file-earmark-spreadsheet-fill", section: "Main Menu", keywords: ["quotation", "quote", "price estimate", "proposal"] },
