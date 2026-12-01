@@ -72,10 +72,10 @@ function SendQuotationPageContent() {
   const [cityJurisdiction, setCityJurisdiction] = useState("");
   const [quotationDate, setQuotationDate] = useState(() => {
     const today = new Date();
-    const dd = String(today.getDate()).padStart(2, "0");
+    const yyyy = today.getFullYear();
     const mm = String(today.getMonth() + 1).padStart(2, "0");
-    const yy = String(today.getFullYear()).slice(-2);
-    return `${dd}.${mm}.${yy}`;
+    const dd = String(today.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
   });
 
   // ----------------------------------------------------
@@ -592,7 +592,7 @@ function SendQuotationPageContent() {
 
       const payload = {
         lead_id: selectedLeadId ? Number(selectedLeadId) : null,
-        quotation_date: new Date().toISOString().split("T")[0],
+        quotation_date: quotationDate || new Date().toISOString().split("T")[0],
         customer_name: clientName.trim(),
         customer_phone: clientMobile.trim() || null,
         customer_address: cityJurisdiction.trim() || "Ahmedabad",
@@ -943,11 +943,15 @@ function SendQuotationPageContent() {
                   <div className="col-md-6">
                     <label className="form-label text-dark small fw-medium mb-1">Quotation Date</label>
                     <input
-                      type="text"
+                      type="date"
                       className="form-control"
                       value={quotationDate}
                       onChange={(e) => setQuotationDate(e.target.value)}
-                      placeholder="12.08.26"
+                      onClick={(e) => {
+                        try {
+                          e.target.showPicker?.();
+                        } catch {}
+                      }}
                     />
                   </div>
                 </div>

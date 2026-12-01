@@ -60,7 +60,7 @@ export default function DealsPage() {
   const [formInvoiceDate, setFormInvoiceDate] = useState(() => new Date().toISOString().split("T")[0]);
   const [formPaymentType, setFormPaymentType] = useState("Down Payment");
   const [formPaymentMode, setFormPaymentMode] = useState("UPI / GPay");
-  const [formAmountPaid, setFormAmountPaid] = useState("0");
+  const [formAmountPaid, setFormAmountPaid] = useState("");
   const [formReceivedBy, setFormReceivedBy] = useState("");
   const [formTransactionRef, setFormTransactionRef] = useState("");
   const [formBankName, setFormBankName] = useState("HDFC Bank");
@@ -308,7 +308,7 @@ export default function DealsPage() {
     setFormInvoiceDate(new Date().toISOString().split("T")[0]);
     setFormPaymentType(defaultType);
     setFormPaymentMode("UPI / GPay");
-    setFormAmountPaid(String(remaining));
+    setFormAmountPaid("");
     setFormReceivedBy(currentUserName || "Accounts");
     setFormTransactionRef("");
     setFormBankName("HDFC Bank");
@@ -318,8 +318,8 @@ export default function DealsPage() {
         desc: `${defaultType} for ${deal.model_variant || "Vehicle"} (${deal.deal_number})`,
         hsn: "998313",
         qty: 1,
-        rate: String(remaining),
-        amount: String(remaining),
+        rate: "",
+        amount: "",
       },
     ]);
     setShowPaymentModal(true);
@@ -1894,6 +1894,9 @@ export default function DealsPage() {
                       </label>
                       <input
                         type="number"
+                        min="1"
+                        step="any"
+                        placeholder="Enter amount"
                         className="form-control form-control-sm fw-bold text-success"
                         value={formAmountPaid}
                         onChange={(e) => {

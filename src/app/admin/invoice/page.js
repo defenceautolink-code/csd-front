@@ -74,7 +74,7 @@ export default function GenerateInvoicePage() {
   const [formTransactionRef, setFormTransactionRef] = useState("");
   const [formBankName, setFormBankName] = useState("HDFC Bank");
   const [formReceivedBy, setFormReceivedBy] = useState("");
-  const [formAmountPaid, setFormAmountPaid] = useState("0");
+  const [formAmountPaid, setFormAmountPaid] = useState("");
   const [formRemarks, setFormRemarks] = useState("");
   const [isDealLocked, setIsDealLocked] = useState(false);
 
@@ -356,15 +356,15 @@ export default function GenerateInvoicePage() {
     }
 
     setFormInstallmentTitle(defaultType);
-    setFormAmountPaid(String(remaining));
+    setFormAmountPaid("");
 
     setFormLineItems([
       {
         desc: `${defaultType} for ${deal.model_variant || "Vehicle"} (${deal.deal_number})`,
         hsn: "998313",
         qty: 1,
-        rate: String(remaining),
-        amount: String(remaining),
+        rate: "",
+        amount: "",
       },
     ]);
     setFormRemarks(`${defaultType} payment for Deal ${deal.deal_number} - Customer: ${deal.customer_name}`);
@@ -395,7 +395,7 @@ export default function GenerateInvoicePage() {
 
     setFormInstallmentTitle("Token Advance");
     setFormPaymentMode("UPI / GPay");
-    setFormAmountPaid("0");
+    setFormAmountPaid("");
     setFormTransactionRef("");
     setFormBankName("HDFC Bank");
     setFormReceivedBy("");
@@ -405,8 +405,8 @@ export default function GenerateInvoicePage() {
         desc: "Token Advance Payment",
         hsn: "998313",
         qty: 1,
-        rate: "0",
-        amount: "0",
+        rate: "",
+        amount: "",
       },
     ]);
     setIsGenerateModalOpen(true);
@@ -1659,6 +1659,9 @@ export default function GenerateInvoicePage() {
                       </label>
                       <input
                         type="number"
+                        min="1"
+                        step="any"
+                        placeholder="Enter amount"
                         className="form-control form-control-sm fw-bold text-success"
                         value={formAmountPaid}
                         onChange={(e) => {
