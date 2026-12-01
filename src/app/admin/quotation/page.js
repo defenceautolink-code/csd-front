@@ -123,10 +123,10 @@ export default function QuotationMainPage() {
 
   useEffect(() => {
     const today = new Date();
-    const dd = String(today.getDate()).padStart(2, "0");
+    const yyyy = today.getFullYear();
     const mm = String(today.getMonth() + 1).padStart(2, "0");
-    const yy = String(today.getFullYear()).slice(-2);
-    setQuotationDate(`${dd}.${mm}.${yy}`);
+    const dd = String(today.getDate()).padStart(2, "0");
+    setQuotationDate(`${yyyy}-${mm}-${dd}`);
   }, []);
 
   // ----------------------------------------------------
@@ -712,13 +712,17 @@ export default function QuotationMainPage() {
       });
 
       let formattedDate = new Date().toISOString().split("T")[0];
-      if (quotationDate && quotationDate.includes(".")) {
-        const parts = quotationDate.split(".");
-        if (parts.length === 3) {
-          const day = parts[0].padStart(2, "0");
-          const month = parts[1].padStart(2, "0");
-          const year = parts[2].length === 2 ? `20${parts[2]}` : parts[2];
-          formattedDate = `${year}-${month}-${day}`;
+      if (quotationDate) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(quotationDate)) {
+          formattedDate = quotationDate;
+        } else if (quotationDate.includes(".")) {
+          const parts = quotationDate.split(".");
+          if (parts.length === 3) {
+            const day = parts[0].padStart(2, "0");
+            const month = parts[1].padStart(2, "0");
+            const year = parts[2].length === 2 ? `20${parts[2]}` : parts[2];
+            formattedDate = `${year}-${month}-${day}`;
+          }
         }
       }
 
@@ -1257,11 +1261,15 @@ export default function QuotationMainPage() {
                     <div className="col-md-6">
                       <label className="form-label text-dark small fw-medium mb-1">Quotation Date</label>
                       <input
-                        type="text"
+                        type="date"
                         className="form-control"
                         value={quotationDate}
                         onChange={(e) => setQuotationDate(e.target.value)}
-                        placeholder="12.08.26"
+                        onClick={(e) => {
+                          try {
+                            e.target.showPicker?.();
+                          } catch {}
+                        }}
                         suppressHydrationWarning
                       />
                     </div>
