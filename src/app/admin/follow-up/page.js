@@ -913,11 +913,11 @@ export default function FollowUpPage() {
             },
             {
               id: "deal_won",
-              title: "Deal Won",
-              subtitle: "Won conversions",
+              title: "Booking Done",
+              subtitle: "Won bookings",
               count: kpis.deal_won ?? 0,
               icon: "bi bi-trophy-fill",
-              filterVal: "Deal Won",
+              filterVal: "Booking Done",
               borderColor: "#16a34a",
               textColor: "text-success",
               bgSubtle: "rgba(22, 163, 74, 0.1)",
@@ -1038,7 +1038,7 @@ export default function FollowUpPage() {
                     <option value="Negotiation / Price Discussion">Negotiation / Price Discussion</option>
                     <option value="Not Reachable / Busy">Not Reachable / Busy</option>
                     <option value="Lost to Competitor / Lost of Lead">Lost to Competitor / Lost of Lead</option>
-                    <option value="Deal Won">Deal Won</option>
+                    <option value="Booking Done">Booking Done</option>
                   </select>
                 </div>
 
@@ -1453,7 +1453,7 @@ export default function FollowUpPage() {
                                   title="Convert to Deal"
                                 >
                                   <i className="bi bi-trophy"></i>
-                                  <span>Deal Won</span>
+                                  <span>Booking Done</span>
                                 </button>
                               </div>
                             );
@@ -1619,7 +1619,7 @@ export default function FollowUpPage() {
                         <option value="Negotiation / Price Discussion">Negotiation / Price Discussion</option>
                         <option value="Not Reachable / Busy">Not Reachable / Busy</option>
                         <option value="Lost to Competitor / Lost of Lead">Lost to Competitor / Lost of Lead</option>
-                        <option value="Deal Won">Deal Won</option>
+                        <option value="Booking Done">Booking Done</option>
                       </select>
                     </div>
 

@@ -246,7 +246,7 @@ export default function CrmLoginPage() {
                 onClick={() => handleRoleSelect("receptionist")}
               >
                 <i className="bi bi-door-open"></i>
-                <span>Reception</span>
+                <span>Backoffice</span>
               </button>
               <button
                 type="button"

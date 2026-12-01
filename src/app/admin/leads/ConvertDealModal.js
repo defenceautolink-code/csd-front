@@ -628,7 +628,7 @@ export default function ConvertDealModal({
                         (Cash: ₹{formatIndianCurrency(cashDiscountNum)} • Accessories: ₹{formatIndianCurrency(accessoriesDiscountNum)} • Other: ₹{formatIndianCurrency(otherDiscountNum)})
                       </span>
                       <div className="text-muted mt-0.5" style={{ fontSize: "11px" }}>
-                        Discount request will be sent to Admin &amp; Sales Manager Dashboard. Deal will become <strong>Deal Won</strong> only after approval.
+                        Discount request will be sent to Admin &amp; Sales Manager Dashboard. Deal will become <strong>Booking Done</strong> only after approval.
                       </div>
                     </div>
                     <span className="fw-bold text-success">

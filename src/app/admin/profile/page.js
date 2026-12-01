@@ -65,9 +65,10 @@ export default function ProfilePage() {
   }, []);
 
   // Role title helper
-  const roleName = typeof user?.role === "object"
+  const rawRoleName = typeof user?.role === "object"
     ? user.role.title || user.role.name || "Administrator"
     : user?.role || "Administrator";
+  const roleName = String(rawRoleName).trim().toLowerCase() === "receptionist" ? "Backoffice" : rawRoleName;
 
   // Role Gradient for Avatar
   const getRoleGradient = () => {
@@ -76,6 +77,7 @@ export default function ProfilePage() {
         return "linear-gradient(135deg, #EE6800, #C25400)";
       case "Sales Executive":
         return "linear-gradient(135deg, #58632A, #3F4912)";
+      case "Backoffice":
       case "Receptionist":
         return "linear-gradient(135deg, #6B7735, #58632A)";
       case "Accountant":

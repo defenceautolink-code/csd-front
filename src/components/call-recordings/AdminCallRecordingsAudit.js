@@ -341,7 +341,7 @@ export default function AdminCallRecordingsAudit() {
             </ul>
             <h1 className="page-title mt-1">Follow-Up Call Recordings Audit</h1>
             <p className="text-muted small mb-0">
-              Monitor Sales Executive &amp; Receptionist daily follow-up calls vs uploaded call recordings.
+              Monitor Sales Executive &amp; Backoffice daily follow-up calls vs uploaded call recordings.
             </p>
           </div>
           <div className="d-flex align-items-center gap-2">
@@ -451,7 +451,7 @@ export default function AdminCallRecordingsAudit() {
                 >
                   <option value="">Select Role</option>
                   <option value="sales_executive">Sales Executive</option>
-                  <option value="receptionist">Receptionist</option>
+                  <option value="receptionist">Backoffice</option>
                   <option value="all">All Staff</option>
                 </select>
               </div>
@@ -473,7 +473,7 @@ export default function AdminCallRecordingsAudit() {
                       : roleFilter === "sales_executive"
                         ? "All Sales Executives"
                         : roleFilter === "receptionist"
-                          ? "All Receptionists"
+                          ? "All Backoffice"
                           : "All Staff Members"}
                   </option>
                   {roleFilter &&
@@ -606,7 +606,7 @@ export default function AdminCallRecordingsAudit() {
                 </div>
               ) : summaryRows.length === 0 ? (
                 <div className="text-center py-5 text-muted">
-                  No Sales Executive or Receptionist records found for the selected filters.
+                  No Sales Executive or Backoffice records found for the selected filters.
                 </div>
               ) : (
                 <div className="table-responsive">

@@ -448,7 +448,7 @@ export default function QuotationDetailsPage() {
               type="button"
               className="btn btn-success d-flex align-items-center gap-1 shadow-sm"
               onClick={handleOpenConvertDeal}
-              title="Convert this Quotation to Deal & Booking"
+              title="Convert this Quotation to Booking Done"
             >
               <i className="bi bi-trophy-fill me-1"></i>
               <span>Convert to Deal</span>
@@ -762,7 +762,7 @@ export default function QuotationDetailsPage() {
             setDealConvertLead(null);
           }}
           onSuccess={() => {
-            showToast("Quotation successfully converted to Deal & Booking!", "success");
+            showToast("Quotation successfully converted to Booking Done!", "success");
             fetchQuotation();
           }}
           showToast={showToast}
