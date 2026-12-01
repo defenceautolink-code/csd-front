@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import axios from "axios";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import { hasPermission, hasRole, normalizeRole } from "@/utils/auth";
@@ -40,7 +40,8 @@ export const STATIC_LEAD_STATUSES = [
   "New",
   "Follow-up",
   "Quotation Sent",
-  "Deal & Booking",
+  "Booking Done",
+  "Drop",
   "Lost",
 ];
 
@@ -87,7 +88,18 @@ export const renderLeadStatusBadge = (statusName) => {
         style={{ fontSize: "11px", padding: "3px 8px" }}
       >
         <i className="bi bi-trophy-fill me-1" style={{ fontSize: "9px" }}></i>
-        Deal & Booking
+        Booking Done
+      </span>
+    );
+  }
+  if (sLower.includes("drop")) {
+    return (
+      <span
+        className="badge border fw-semibold"
+        style={{ fontSize: "11px", padding: "3px 8px", backgroundColor: "#FFF7ED", color: "#C2410C", borderColor: "#FED7AA" }}
+      >
+        <i className="bi bi-slash-circle-fill me-1" style={{ fontSize: "9px" }}></i>
+        Drop
       </span>
     );
   }
@@ -114,6 +126,7 @@ export const renderLeadStatusBadge = (statusName) => {
 
 export default function LeadsPage() {
   const pathname = usePathname();
+  const router = useRouter();
   const { showToast } = useToast();
   const [currentUser, setCurrentUser] = useState(null);
   const [approvalsTick, setApprovalsTick] = useState(0);
@@ -143,7 +156,9 @@ export default function LeadsPage() {
           } else if (sLower.includes("quote") || sLower.includes("quotation")) {
             setStatusFilter("Quotation Sent");
           } else if (sLower.includes("deal") || sLower.includes("booking") || sLower.includes("won")) {
-            setStatusFilter("Deal & Booking");
+            setStatusFilter("Booking Done");
+          } else if (sLower.includes("drop")) {
+            setStatusFilter("Drop");
           } else if (sLower.includes("lost")) {
             setStatusFilter("Lost");
           } else if (sLower.includes("new")) {
@@ -159,6 +174,24 @@ export default function LeadsPage() {
   const isSalesManager =
     hasRole(["sales_manager", "manager"], currentUser) ||
     (typeof pathname === "string" && pathname.startsWith("/sales-manager"));
+  const roleNorm = normalizeRole(currentUser?.role);
+  const isSuperAdmin = roleNorm === "super_admin" || roleNorm === "admin";
+
+  const getLeadsBaseHref = () => {
+    if (roleNorm === "sales_executive" || roleNorm === "sales" || roleNorm === "executive") {
+      return "/sales-executive/leads";
+    }
+    if (roleNorm === "sales_manager" || roleNorm === "manager") {
+      return "/sales-manager/leads";
+    }
+    if (roleNorm === "receptionist" || roleNorm === "backoffice") {
+      return "/receptionist/leads";
+    }
+    if (roleNorm === "accountant") {
+      return "/accountant/leads";
+    }
+    return "/admin/leads";
+  };
 
   const getLeadProfileHref = (leadId) => {
     if (!leadId) return "#";
@@ -235,6 +268,11 @@ export default function LeadsPage() {
   const [permanentDeleteTarget, setPermanentDeleteTarget] = useState(null);
   const [isDeletingPermanent, setIsDeletingPermanent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Duplicate Phone Check States (Task 6)
+  const [duplicateLeadInfo, setDuplicateLeadInfo] = useState(null);
+  const [confirmedDuplicatePhone, setConfirmedDuplicatePhone] = useState("");
+  const [pendingDuplicateSubmit, setPendingDuplicateSubmit] = useState(false);
 
   // Follow-Up Interaction Modal States
   const [showFollowUpModal, setShowFollowUpModal] = useState(false);
@@ -568,31 +606,28 @@ export default function LeadsPage() {
     }
   };
 
-  // 3. Create (Store) Lead
-  const handleAddSubmit = async (e) => {
-    e.preventDefault();
-    if (!formData.name.trim()) {
-      showToast("Please enter customer name.", "error");
-      return;
+  // Check Duplicate Phone via Backend API 
+  const checkDuplicatePhone = async (cleanPhone) => {
+    if (!cleanPhone || cleanPhone.length !== 10) return null;
+    try {
+      const token = typeof window !== "undefined" ? localStorage.getItem("token") || localStorage.getItem("auth_token") : null;
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+      const res = await axios.get(`${API_URL}/leads/check-phone`, {
+        params: { phone: cleanPhone },
+        headers,
+      });
+      if (res.data?.exists && res.data?.data) {
+        return res.data.data;
+      }
+      return null;
+    } catch (err) {
+      console.error("Duplicate phone check error:", err);
+      return null;
     }
-    const cleanPhone = formData.phone ? formData.phone.trim().replace(/\D/g, "") : "";
-    if (!cleanPhone) {
-      showToast("Please enter phone number.", "error");
-      return;
-    }
-    if (cleanPhone.length !== 10) {
-      showToast("Phone number must be exactly 10 digits.", "error");
-      return;
-    }
-    if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
-      showToast("Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.", "error");
-      return;
-    }
-    if (!formData.model_variant && !formData.model_id) {
-      showToast("Please select or enter desired variant/model.", "error");
-      return;
-    }
+  };
 
+  // Submit helper so both normal submit and Duplicate "Yes" confirm share the same creation flow
+  const createLeadRecord = async (cleanPhone) => {
     const computedModelVariant = formData.model_variant || (
       addModels.find((m) => String(m.id) === String(formData.model_id))?.name || "General Inquiry"
     );
@@ -663,6 +698,9 @@ export default function LeadsPage() {
         });
         setAddModels([]);
         setAddVariants([]);
+        setDuplicateLeadInfo(null);
+        setConfirmedDuplicatePhone("");
+        setPendingDuplicateSubmit(false);
         setShowAddModal(false);
         fetchLeads(); // Refresh list
       }
@@ -673,6 +711,43 @@ export default function LeadsPage() {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  // 3. Create (Store) Lead
+  const handleAddSubmit = async (e) => {
+    e.preventDefault();
+    if (!formData.name.trim()) {
+      showToast("Please enter customer name.", "error");
+      return;
+    }
+    const cleanPhone = formData.phone ? formData.phone.trim().replace(/\D/g, "") : "";
+    if (!cleanPhone) {
+      showToast("Please enter phone number.", "error");
+      return;
+    }
+    if (cleanPhone.length !== 10) {
+      showToast("Phone number must be exactly 10 digits.", "error");
+      return;
+    }
+    if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+      showToast("Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.", "error");
+      return;
+    }
+    if (!formData.model_variant && !formData.model_id) {
+      showToast("Please select or enter desired variant/model.", "error");
+      return;
+    }
+
+    if (confirmedDuplicatePhone !== cleanPhone) {
+      const existing = await checkDuplicatePhone(cleanPhone);
+      if (existing) {
+        setPendingDuplicateSubmit(true);
+        setDuplicateLeadInfo(existing);
+        return;
+      }
+    }
+
+    await createLeadRecord(cleanPhone);
   };
 
   // 4. Update (Edit) Lead
@@ -846,11 +921,13 @@ export default function LeadsPage() {
         if (filt.includes("follow")) {
           if (cur.includes("quotation") || cur.includes("quote")) return false;
           if (cur.includes("deal") || cur.includes("booking") || cur.includes("won")) return false;
+          if (cur.includes("drop")) return false;
           if (cur.includes("lost")) return false;
           return cur.includes("follow") || cur.includes("discount");
         }
         if (filt.includes("quotation") || filt.includes("quote")) return cur.includes("quotation") || cur.includes("quote");
-        if (filt.includes("deal") || filt.includes("booking")) return cur.includes("deal") || cur.includes("booking");
+        if (filt.includes("deal") || filt.includes("booking") || filt.includes("won")) return cur.includes("deal") || cur.includes("booking") || cur.includes("won");
+        if (filt.includes("drop")) return cur.includes("drop");
         if (filt.includes("lost")) return cur.includes("lost");
         return cur === filt;
       })();
@@ -1373,8 +1450,8 @@ export default function LeadsPage() {
       axios.post(`${API_URL}/leads/log-export`, {
         count: list.length,
         type: exportSelectedOnly ? "selected" : "all",
-      }, { headers }).catch(() => {});
-    } catch {}
+      }, { headers }).catch(() => { });
+    } catch { }
   };
 
   // Extract executive names list for assignment
@@ -1410,18 +1487,20 @@ export default function LeadsPage() {
           </div>
 
           <div className="page-header-actions d-flex align-items-center gap-2 flex-wrap">
-            <button
-              className={`btn ${recordView === "trash" ? "btn-danger text-white shadow-sm" : "btn-outline-custom"}`}
-              onClick={() => {
-                const next = recordView === "trash" ? "active" : "trash";
-                setRecordView(next);
-                setSelectedLeadIds([]);
-              }}
-              title={recordView === "trash" ? "Back to Active Leads" : "View Deleted Records Archive"}
-            >
-              <i className={`bi ${recordView === "trash" ? "bi-arrow-left" : "bi-trash text-danger"}`}></i>
-              <span>{recordView === "trash" ? "Active Leads" : "Trash"}</span>
-            </button>
+            {isSuperAdmin && (
+              <button
+                className={`btn ${recordView === "trash" ? "btn-danger text-white shadow-sm" : "btn-outline-custom"}`}
+                onClick={() => {
+                  const next = recordView === "trash" ? "active" : "trash";
+                  setRecordView(next);
+                  setSelectedLeadIds([]);
+                }}
+                title={recordView === "trash" ? "Back to Active Leads" : "View Deleted Records Archive"}
+              >
+                <i className={`bi ${recordView === "trash" ? "bi-arrow-left" : "bi-trash text-danger"}`}></i>
+                <span>{recordView === "trash" ? "Active Leads" : "Trash"}</span>
+              </button>
+            )}
             {/* {can("lead.send_wishes") && <button
               className="btn btn-outline-custom d-flex align-items-center gap-1"
               style={{ color: "#f43f5e", borderColor: "rgba(244, 63, 94, 0.4)" }}
@@ -1443,7 +1522,7 @@ export default function LeadsPage() {
               <span>Send Quotation</span>
             </Link>}
 
-            {!isSalesManager && can("lead.export") && <button
+            {isSuperAdmin && <button
               className="btn btn-outline-custom"
               onClick={() => handleExportCSV(false)}
               title="Download entire leads database as CSV"
@@ -1461,7 +1540,7 @@ export default function LeadsPage() {
               <span>Manage Dates</span>
             </Link>
 
-            {(can("lead.import") || (!isSalesManager && can("lead.export")) || can("lead.create")) && (
+            {isSuperAdmin && (
               <button
                 className="btn btn-outline-custom d-flex align-items-center gap-1"
                 onClick={() => setShowImportModal(true)}
@@ -1475,6 +1554,9 @@ export default function LeadsPage() {
             {can("lead.create") && <button
               className="btn btn-primary"
               onClick={() => {
+                setDuplicateLeadInfo(null);
+                setConfirmedDuplicatePhone("");
+                setPendingDuplicateSubmit(false);
                 setFormData({
                   name: "",
                   email: "",
@@ -1646,19 +1728,22 @@ export default function LeadsPage() {
                             (s) =>
                               s.name?.toLowerCase().trim() === stName.toLowerCase().trim() ||
                               (stName === "Follow-up" && (s.name?.toLowerCase().includes("follow") || s.name === "In Follow-Up")) ||
-                              (stName === "Deal & Booking" && (s.name?.toLowerCase().includes("deal") || s.name?.toLowerCase().includes("won"))) ||
+                              (stName === "Booking Done" && (s.name?.toLowerCase().includes("deal") || s.name?.toLowerCase().includes("booking") || s.name?.toLowerCase().includes("won"))) ||
+                              (stName === "Drop" && s.name?.toLowerCase().includes("drop")) ||
                               (stName === "Lost" && s.name?.toLowerCase().includes("lost"))
                           );
                           const iconClass =
                             stName === "New"
                               ? "bi-stars text-primary"
                               : stName === "Follow-up"
-                              ? "bi-telephone-forward text-warning"
-                              : stName === "Quotation Sent"
-                              ? "bi-file-earmark-spreadsheet text-info"
-                              : stName === "Deal & Booking"
-                              ? "bi-trophy-fill text-success"
-                              : "bi-x-circle-fill text-danger";
+                                ? "bi-telephone-forward text-warning"
+                                : stName === "Quotation Sent"
+                                  ? "bi-file-earmark-spreadsheet text-info"
+                                  : stName === "Booking Done"
+                                    ? "bi-trophy-fill text-success"
+                                    : stName === "Drop"
+                                      ? "bi-slash-circle-fill text-warning"
+                                      : "bi-x-circle-fill text-danger";
 
                           return (
                             <button
@@ -1723,7 +1808,7 @@ export default function LeadsPage() {
                   </div>}
 
                   {/* Export Selected to CSV */}
-                  {!isSalesManager && can("lead.export_selected") && <button
+                  {isSuperAdmin && <button
                     className="btn btn-sm btn-outline-custom text-white"
                     onClick={() => handleExportCSV(true)}
                     title="Download CSV for selected leads only"
@@ -1733,7 +1818,7 @@ export default function LeadsPage() {
                   </button>}
 
                   {/* Bulk Delete */}
-                  {can("lead.bulk_delete") && <button
+                  {isSuperAdmin && <button
                     className="btn btn-sm btn-outline-danger"
                     onClick={() => setShowBulkDeleteModal(true)}
                   >
@@ -2034,21 +2119,21 @@ export default function LeadsPage() {
 
                                   {/* 3. Convert to Deal (Third) - Hide if already Deal & Booking (Task 4) */}
                                   {!((lead.status_name || lead.status?.name || lead.status || "").toLowerCase().includes("deal") ||
-                                     (lead.status_name || lead.status?.name || lead.status || "").toLowerCase().includes("booking") ||
-                                     convertedLeadIds.includes(lead.id)) && (
-                                    <button
-                                      type="button"
-                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 fw-semibold text-success"
-                                      style={{ fontSize: "0.85rem" }}
-                                      onClick={() => {
-                                        setActiveActionMenuId(null);
-                                        setConvertDealTarget(lead);
-                                      }}
-                                    >
-                                      <i className="bi bi-trophy-fill text-success text-center" style={{ width: "18px", fontSize: "0.95rem" }}></i>
-                                      <span>Convert to Deal</span>
-                                    </button>
-                                  )}
+                                    (lead.status_name || lead.status?.name || lead.status || "").toLowerCase().includes("booking") ||
+                                    convertedLeadIds.includes(lead.id)) && (
+                                      <button
+                                        type="button"
+                                        className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 fw-semibold text-success"
+                                        style={{ fontSize: "0.85rem" }}
+                                        onClick={() => {
+                                          setActiveActionMenuId(null);
+                                          setConvertDealTarget(lead);
+                                        }}
+                                      >
+                                        <i className="bi bi-trophy-fill text-success text-center" style={{ width: "18px", fontSize: "0.95rem" }}></i>
+                                        <span>Convert to Deal</span>
+                                      </button>
+                                    )}
 
                                   <div className="dropdown-divider my-1"></div>
 
@@ -2187,18 +2272,18 @@ export default function LeadsPage() {
                               lead.has_discount_pending ||
                               lead.status_name === "Discount Pending" ||
                               lead.status?.name === "Discount Pending") && (
-                              <div className="mt-1">
-                                <span
-                                  className="badge bg-warning-subtle text-dark border border-warning-subtle fw-semibold d-inline-flex align-items-center gap-1"
-                                  style={{ fontSize: "10px", padding: "2px 6px" }}
-                                  title="Discount Approval Requested"
-                                >
-                                  <i className="bi bi-tag-fill text-warning"></i>
-                                  <span>Discount Pending</span>
-                                  {lead.requested_discount ? ` (₹${Number(lead.requested_discount).toLocaleString("en-IN")})` : ""}
-                                </span>
-                              </div>
-                            )}
+                                <div className="mt-1">
+                                  <span
+                                    className="badge bg-warning-subtle text-dark border border-warning-subtle fw-semibold d-inline-flex align-items-center gap-1"
+                                    style={{ fontSize: "10px", padding: "2px 6px" }}
+                                    title="Discount Approval Requested"
+                                  >
+                                    <i className="bi bi-tag-fill text-warning"></i>
+                                    <span>Discount Pending</span>
+                                    {lead.requested_discount ? ` (₹${Number(lead.requested_discount).toLocaleString("en-IN")})` : ""}
+                                  </span>
+                                </div>
+                              )}
                           </div>
                         </td>
 
@@ -3815,7 +3900,7 @@ export default function LeadsPage() {
                         <option value="Negotiation / Price Discussion">Negotiation / Price Discussion</option>
                         <option value="Not Reachable / Busy">Not Reachable / Busy</option>
                         <option value="Lost to Competitor / Lost of Lead">Lost to Competitor / Lost of Lead</option>
-                        <option value="Deal Won">Deal Won</option>
+                        <option value="Booking Done">Booking Done</option>
                       </select>
                     </div>
 
@@ -3991,6 +4076,136 @@ export default function LeadsPage() {
                     )}
                   </button>
                 </div>
+              </div>
+            </div>
+          </div>
+        )}
+        {/* ------------------------------------------------------------------
+            DUPLICATE PHONE NUMBER CONFIRMATION POPUP MODAL
+            ------------------------------------------------------------------ */}
+        {duplicateLeadInfo && (
+          <div className="modal-backdrop-custom" style={{ zIndex: 1090 }}>
+            <div
+              className="modal-dialog-custom bg-white rounded-4 shadow-lg border overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+              style={{ maxWidth: "460px", width: "92%" }}
+            >
+              <div
+                className="modal-header-custom d-flex justify-content-between align-items-center"
+                style={{ backgroundColor: "#131C27", borderBottom: "2px solid #58632A" }}
+              >
+                <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-6 fw-bold">
+                  <i className="bi bi-exclamation-triangle-fill fs-5" style={{ color: "#DCE9A2" }}></i>
+                  <span>Lead Already Exists</span>
+                </h5>
+                <button
+                  type="button"
+                  className="btn-close btn-close-white"
+                  onClick={() => {
+                    setDuplicateLeadInfo(null);
+                    setPendingDuplicateSubmit(false);
+                  }}
+                ></button>
+              </div>
+
+              <div className="modal-body-custom p-4">
+                <p className="text-muted small mb-3">
+                  This mobile number (<strong className="text-dark">{duplicateLeadInfo.phone || formData.phone}</strong>) is already registered in Leads Pipeline:
+                </p>
+
+                <div
+                  className="rounded-3 p-3 mb-3 border"
+                  style={{ backgroundColor: "#F8FAFC", borderColor: "#E2E8F0" }}
+                >
+                  <div className="row g-2 small">
+                    <div className="col-4 text-muted fw-semibold">Name :</div>
+                    <div className="col-8 text-dark fw-bold">{duplicateLeadInfo.name || "-"}</div>
+
+                    <div className="col-4 text-muted fw-semibold">Model :</div>
+                    <div className="col-8 text-dark fw-semibold">
+                      {duplicateLeadInfo.model_name || duplicateLeadInfo.brand_name || "-"}
+                    </div>
+
+                    <div className="col-4 text-muted fw-semibold">Variant :</div>
+                    <div className="col-8 text-dark fw-semibold">
+                      {duplicateLeadInfo.variant_name || duplicateLeadInfo.model_variant || "-"}
+                    </div>
+
+                    <div className="col-4 text-muted fw-semibold">Assign To :</div>
+                    <div className="col-8 fw-bold" style={{ color: "#3F4912" }}>
+                      {duplicateLeadInfo.assigned_to_name || "Unassigned"}
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  className="text-center fw-bold py-2 px-3 rounded-3 border small"
+                  style={{
+                    backgroundColor: "#F4F8E8",
+                    borderColor: "#C5D882",
+                    color: "#3F4912",
+                  }}
+                >
+                  Do you still want to create this lead?
+                </div>
+              </div>
+
+              <div className="modal-footer-custom d-flex justify-content-end gap-2 px-4 py-3 bg-light border-top">
+                <button
+                  type="button"
+                  className="btn btn-outline-custom fw-semibold px-4"
+                  onClick={() => {
+                    setDuplicateLeadInfo(null);
+                    setConfirmedDuplicatePhone("");
+                    setPendingDuplicateSubmit(false);
+                    setShowAddModal(false);
+                    setAddModels([]);
+                    setAddVariants([]);
+                    setFormData({
+                      name: "",
+                      email: "",
+                      phone: "",
+                      city: "",
+                      posting: "",
+                      state: "",
+                      birth_date: "",
+                      anniversary_date: "",
+                      vehicle_segment: "4 Wheeler",
+                      brand_id: "",
+                      model_id: "",
+                      variant_id: "",
+                      model_variant: "",
+                      priority: "Hot",
+                      purchase_timeline: "Immediate (Within 7 Days)",
+                      variant_price: "",
+                      budget: "",
+                      source_id: "",
+                      status_id: "",
+                      status_name: "New",
+                      assigned_user_name: "",
+                    });
+                    router.push(getLeadsBaseHref());
+                  }}
+                >
+                  No
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-primary fw-semibold px-4"
+                  disabled={isSubmitting}
+                  onClick={async () => {
+                    const cleanPhone = (formData.phone || "").trim().replace(/\D/g, "");
+                    setConfirmedDuplicatePhone(cleanPhone);
+                    setDuplicateLeadInfo(null);
+                    const shouldSubmitNow = pendingDuplicateSubmit;
+                    setPendingDuplicateSubmit(false);
+                    if (shouldSubmitNow && cleanPhone.length === 10) {
+                      await createLeadRecord(cleanPhone);
+                    }
+                  }}
+                >
+                  Yes
+                </button>
               </div>
             </div>
           </div>

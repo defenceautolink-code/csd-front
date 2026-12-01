@@ -5,6 +5,7 @@ import Link from "next/link";
 import axios from "axios";
 import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
+import { getRoleDashboardPath, normalizeRole } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
@@ -459,6 +460,16 @@ export default function LeadDatesPage() {
     showToast("Export completed successfully", "success");
   };
 
+  const homePath = useMemo(() => getRoleDashboardPath(currentUser?.role), [currentUser]);
+  const leadsPath = useMemo(() => {
+    const r = normalizeRole(currentUser?.role);
+    if (r === "sales_executive" || r === "executive" || r === "sales") return "/sales-executive/leads";
+    if (r === "sales_manager" || r === "manager") return "/sales-manager/leads";
+    if (r === "receptionist" || r === "backoffice") return "/receptionist/leads";
+    if (r === "accountant") return "/accountant/leads";
+    return "/admin/leads";
+  }, [currentUser]);
+
   return (
     <AdminLayout>
       <div className="page-body">
@@ -467,10 +478,10 @@ export default function LeadDatesPage() {
           <div>
             <ul className="breadcrumb-custom">
               <li className="breadcrumb-item">
-                <Link href="/admin/dashboard">Home</Link>
+                <Link href={homePath}>Home</Link>
               </li>
               <li className="breadcrumb-item">
-                <Link href="/admin/leads">Leads Pipeline</Link>
+                <Link href={leadsPath}>Leads Pipeline</Link>
               </li>
               <li className="breadcrumb-item active">Lead Dates Manager</li>
             </ul>
@@ -515,7 +526,7 @@ export default function LeadDatesPage() {
             </button>
 
             <Link
-              href="/admin/leads"
+              href={leadsPath}
               className="btn btn-primary btn-sm d-flex align-items-center gap-1"
               title="Back to Leads Pipeline"
             >

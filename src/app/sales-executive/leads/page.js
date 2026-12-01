@@ -111,12 +111,18 @@ export default function SalesExecutiveLeadsPage() {
   const getStatusBadgeClass = (status) => {
     switch (status?.toLowerCase()) {
       case "deal won":
+      case "booking done":
+      case "deal & booking":
       case "converted":
         return "badge bg-success";
+      case "drop":
+        return "badge bg-secondary";
       case "deal lost":
+      case "lost":
         return "badge bg-danger";
       case "in follow-up":
       case "in follow up":
+      case "follow-up":
         return "badge bg-primary";
       case "test drive scheduled":
         return "badge bg-info text-dark";
@@ -263,7 +269,8 @@ export default function SalesExecutiveLeadsPage() {
                 <option value="In Follow-Up">In Follow-Up</option>
                 <option value="Quotation Sent">Quotation Sent</option>
                 <option value="Negotiation">Negotiation</option>
-                <option value="Deal Won">Deal Won</option>
+                <option value="Booking Done">Booking Done</option>
+                <option value="Drop">Drop</option>
                 <option value="Deal Lost">Deal Lost</option>
               </select>
             </div>

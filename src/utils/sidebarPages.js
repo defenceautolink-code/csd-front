@@ -19,6 +19,7 @@ export function getSidebarPages(currentUser) {
       { title: "Sales Dashboard", path: "/sales-executive/dashboard", icon: "bi bi-grid-1x2-fill", section: "Conversion Desk", keywords: ["dashboard", "home", "stats", "kpi"] },
       { title: "My Assigned Leads", path: "/sales-executive/leads", icon: "bi bi-funnel-fill", section: "Conversion Desk", keywords: ["leads", "my leads", "customers", "inquiries"] },
       { title: "Leads Pipeline", path: "/sales-executive/pipeline", icon: "bi bi-funnel", section: "Conversion Desk", keywords: ["pipeline", "stages", "kanban", "funnel"] },
+      { title: "Lead Dates Manager", path: "/sales-executive/lead-dates", icon: "bi bi-calendar2-heart-fill", section: "Conversion Desk", keywords: ["birthday", "anniversary", "dates", "leads", "dob", "lead dates"] },
       { title: "Follow-Ups", path: "/sales-executive/follow-up", icon: "bi bi-telephone-outbound-fill", section: "Conversion Desk", keywords: ["calls", "follow up", "tracker", "call log", "notes", "schedule"] },
       { title: "Call Recordings", path: "/sales-executive/call-recordings", icon: "bi bi-mic-fill", section: "Conversion Desk", keywords: ["recording", "audio", "upload", "call proof", "voice"] },
       { title: "Send Quotation", path: "/sales-executive/quotation", icon: "bi bi-file-earmark-spreadsheet-fill", section: "Conversion Desk", keywords: ["quote", "quotation", "price quote", "estimate"] },
@@ -38,6 +39,7 @@ export function getSidebarPages(currentUser) {
       // Main Menu
       { title: "Dashboard", path: "/sales-manager/dashboard", icon: "bi bi-grid-1x2-fill", section: "Main Menu", keywords: ["dashboard", "home", "stats", "overview"] },
       { title: "Leads Pipeline", path: "/sales-manager/leads", icon: "bi bi-funnel-fill", section: "Main Menu", keywords: ["leads", "team leads", "pipeline", "customers"] },
+      { title: "Lead Dates Manager", path: "/sales-manager/lead-dates", icon: "bi bi-calendar2-heart-fill", section: "Main Menu", keywords: ["birthday", "anniversary", "dates", "leads", "dob", "lead dates"] },
       { title: "Follow-Ups", path: "/sales-manager/follow-up", icon: "bi bi-telephone-outbound-fill", section: "Main Menu", keywords: ["calls", "follow up", "call logs", "tracker", "interactions"] },
       { title: "Call Recordings", path: "/sales-manager/call-recordings", icon: "bi bi-mic-fill", section: "Main Menu", keywords: ["recording", "audio", "audit", "verify", "call proof"] },
       { title: "Send Quotation", path: "/sales-manager/quotation", icon: "bi bi-file-earmark-spreadsheet-fill", section: "Main Menu", keywords: ["quotations", "approvals", "quote", "discount"] },
@@ -58,17 +60,18 @@ export function getSidebarPages(currentUser) {
       // Account
       { title: "My Profile", path: "/admin/profile", icon: "bi bi-person-badge-fill", section: "Account", keywords: ["profile", "account", "settings", "password", "user"] },
     ];
-  } else if (normalized === "receptionist") {
+  } else if (normalized === "receptionist" || normalized === "backoffice") {
     pages = [
-      // Front Desk
-      { title: "Reception Concierge", path: "/receptionist/dashboard", icon: "bi bi-door-open-fill", section: "Front Desk", keywords: ["dashboard", "reception", "desk", "home"] },
-      { title: "Leads Pipeline", path: "/receptionist/leads", icon: "bi bi-funnel-fill", section: "Front Desk", keywords: ["leads", "walk ins", "visitors", "inquiries", "pipeline"] },
-      { title: "Follow-Ups", path: "/receptionist/follow-up", icon: "bi bi-telephone-outbound-fill", section: "Front Desk", keywords: ["visits", "appointments", "follow up", "schedule"] },
-      { title: "Call Recordings", path: "/receptionist/call-recordings", icon: "bi bi-mic-fill", section: "Front Desk", keywords: ["recording", "audio", "upload", "call proof", "voice"] },
-      { title: "Send Quotation", path: "/receptionist/quotation", icon: "bi bi-file-earmark-spreadsheet-fill", section: "Front Desk", keywords: ["calculator", "quote", "quotation", "price"] },
-      { title: "Pending Insurance", path: "/receptionist/deals/pending-insurance", icon: "bi bi-shield-plus", section: "Front Desk", keywords: ["insurance", "pending insurance", "policy", "coverage"] },
-      { title: "Insurance Reminders", path: "/receptionist/insurance", icon: "bi bi-shield-check", section: "Front Desk", keywords: ["insurance", "reminders", "renewals", "policy"] },
-      { title: "Insurance Records", path: "/receptionist/insurance-records", icon: "bi bi-file-earmark-medical-fill", section: "Front Desk", keywords: ["insurance records", "policies", "policy list"] },
+      // Backoffice
+      { title: "Backoffice Dashboard", path: "/receptionist/dashboard", icon: "bi bi-door-open-fill", section: "Backoffice", keywords: ["dashboard", "backoffice", "desk", "home"] },
+      { title: "Leads Pipeline", path: "/receptionist/leads", icon: "bi bi-funnel-fill", section: "Backoffice", keywords: ["leads", "walk ins", "visitors", "inquiries", "pipeline"] },
+      { title: "Lead Dates Manager", path: "/receptionist/lead-dates", icon: "bi bi-calendar2-heart-fill", section: "Backoffice", keywords: ["birthday", "anniversary", "dates", "leads", "dob", "lead dates"] },
+      { title: "Follow-Ups", path: "/receptionist/follow-up", icon: "bi bi-telephone-outbound-fill", section: "Backoffice", keywords: ["visits", "appointments", "follow up", "schedule"] },
+      { title: "Call Recordings", path: "/receptionist/call-recordings", icon: "bi bi-mic-fill", section: "Backoffice", keywords: ["recording", "audio", "upload", "call proof", "voice"] },
+      { title: "Send Quotation", path: "/receptionist/quotation", icon: "bi bi-file-earmark-spreadsheet-fill", section: "Backoffice", keywords: ["calculator", "quote", "quotation", "price"] },
+      { title: "Pending Insurance", path: "/receptionist/deals/pending-insurance", icon: "bi bi-shield-plus", section: "Backoffice", keywords: ["insurance", "pending insurance", "policy", "coverage"] },
+      { title: "Insurance Reminders", path: "/receptionist/insurance", icon: "bi bi-shield-check", section: "Backoffice", keywords: ["insurance", "reminders", "renewals", "policy"] },
+      { title: "Insurance Records", path: "/receptionist/insurance-records", icon: "bi bi-file-earmark-medical-fill", section: "Backoffice", keywords: ["insurance records", "policies", "policy list"] },
       // Vehicle Inventory
       { title: "Brands", path: "/receptionist/brand", icon: "bi bi-shield-shaded", section: "Vehicle Inventory", keywords: ["brand", "manufacturer"] },
       { title: "Models", path: "/receptionist/model", icon: "bi bi-car-front-fill", section: "Vehicle Inventory", keywords: ["model", "cars"] },
@@ -83,6 +86,8 @@ export function getSidebarPages(currentUser) {
     pages = [
       // Finance & Billing
       { title: "Accounts Dashboard", path: "/accountant/dashboard", icon: "bi bi-calculator-fill", section: "Finance & Billing", keywords: ["dashboard", "accounts", "finance", "home"] },
+      { title: "Leads Pipeline", path: "/accountant/leads", icon: "bi bi-funnel-fill", section: "Finance & Billing", keywords: ["leads", "pipeline", "inquiries", "customers", "prospects"] },
+      { title: "Lead Dates Manager", path: "/accountant/lead-dates", icon: "bi bi-calendar2-heart-fill", section: "Finance & Billing", keywords: ["birthday", "anniversary", "dates", "leads", "dob", "lead dates"] },
       { title: "Financial Reports", path: "/accountant/reports", icon: "bi bi-bar-chart-line-fill", section: "Finance & Billing", keywords: ["reports", "finance", "revenue", "ledger"] },
       { title: "Generate Invoice", path: "/accountant/invoice", icon: "bi bi-receipt-cutoff", section: "Finance & Billing", keywords: ["invoice", "billing", "bill", "tax invoice"] },
       { title: "Expense Master", path: "/accountant/expense-master", icon: "bi bi-wallet2", section: "Finance & Billing", keywords: ["expense master", "expenses", "categories"] },

@@ -119,8 +119,9 @@ export default function DashboardPage() {
         return "Sales Manager & Team Leadership Dashboard";
       case "Sales Executive":
         return "Sales Executive Conversion & Call Desk";
+      case "Backoffice":
       case "Receptionist":
-        return "Showroom Front-Desk & Visitor Concierge";
+        return "Backoffice Desk & Visitor Operations";
       case "Accountant":
         return "Finance, Invoicing & Loan Sanctions Dashboard";
       case "Super Admin":
@@ -135,6 +136,7 @@ export default function DashboardPage() {
         return "Team quota achievement, lead re-allocation queue & quotation discount approvals";
       case "Sales Executive":
         return "Personal assigned inquiries, today's priority call queue & test drive bookings";
+      case "Backoffice":
       case "Receptionist":
         return "Live showroom walk-ins, customer token management & executive availability matrix";
       case "Accountant":
@@ -149,7 +151,7 @@ export default function DashboardPage() {
     <AdminLayout>
       <div className="page-body">
         {/* Page Breadcrumbs & Header Actions */}
-        {selectedRole !== "Accountant" && selectedRole !== "Sales Executive" && selectedRole !== "Super Admin" && selectedRole !== "Receptionist" && selectedRole !== "Sales Manager" && (
+        {selectedRole !== "Accountant" && selectedRole !== "Sales Executive" && selectedRole !== "Super Admin" && selectedRole !== "Receptionist" && selectedRole !== "Backoffice" && selectedRole !== "Sales Manager" && (
           <div className="page-header-wrapper">
             <div>
               <ul className="breadcrumb-custom">
@@ -184,7 +186,7 @@ export default function DashboardPage() {
         {selectedRole === "Super Admin" && <SuperAdminDashboard onAddLead={() => setShowAddLeadModal(true)} />}
         {selectedRole === "Sales Manager" && <SalesManagerDashboard />}
         {selectedRole === "Sales Executive" && <SalesExecutiveDashboard />}
-        {selectedRole === "Receptionist" && <ReceptionistDashboard />}
+        {(selectedRole === "Receptionist" || selectedRole === "Backoffice") && <ReceptionistDashboard />}
         {selectedRole === "Accountant" && <AccountantDashboard />}
 
         {/* Quick Add Lead Modal */}

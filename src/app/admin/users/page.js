@@ -5,7 +5,7 @@ import Link from "next/link";
 import api from "@/lib/axios";
 import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
-import { hasPermission } from "@/utils/auth";
+import { hasPermission, formatRoleDisplayName, normalizeRole } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
 
 // Role Enum options matching Laravel UserRole Enum
@@ -13,7 +13,7 @@ const ROLE_OPTIONS = [
   "Super Admin",
   "Sales Manager",
   "Sales Executive",
-  "Receptionist",
+  "Backoffice",
   "Accountant",
 ];
 
@@ -385,7 +385,7 @@ export default function UsersPage() {
         if (recordView === "trash") {
           return matchesSearch;
         }
-        const matchesRole = !roleFilter || item.role === roleFilter;
+        const matchesRole = !roleFilter || item.role === roleFilter || (roleFilter === "Backoffice" && normalizeRole(item.role) === "receptionist");
         const matchesStatus = !statusFilter || item.status === statusFilter;
         return matchesSearch && matchesRole && matchesStatus;
       });
@@ -634,7 +634,7 @@ export default function UsersPage() {
                                   name: user.name,
                                   email: user.email,
                                   phone: user.phone || "",
-                                  role: user.role || "Sales Executive",
+                                  role: normalizeRole(user.role) === "receptionist" ? "Backoffice" : (user.role || "Sales Executive"),
                                   status: user.status || "Active",
                                   password: "",
                                   profile_photo: user.profile_photo,
@@ -717,7 +717,7 @@ export default function UsersPage() {
                               : "bg-secondary-subtle text-dark"
                           }`}
                         >
-                          {user.role}
+                          {formatRoleDisplayName(user.role)}
                         </span>
                       </td>
                       <td>

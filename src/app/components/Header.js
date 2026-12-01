@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useToast } from "./Toast";
-import { hasPermission, hasRole, clearAuthSession } from "@/utils/auth";
+import { hasPermission, hasRole, clearAuthSession, formatRoleDisplayName } from "@/utils/auth";
 import { getSidebarPages } from "@/utils/sidebarPages";
 
 export default function Header({ onToggleSidebar, onQuickAddLead }) {
@@ -442,7 +442,7 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
                 {mounted ? (currentUser?.name || "Admin User") : "Admin User"}
               </span>
               <span className="header-profile-role" style={{ fontSize: "0.75rem", color: "var(--header-title-color)" }}>
-                {mounted ? (typeof currentUser?.role === "object" ? (currentUser.role.title || currentUser.role.name || "Super Admin") : (currentUser?.role || "Super Admin")) : "Super Admin"}
+                {mounted ? formatRoleDisplayName(currentUser?.role || "Super Admin") : "Super Admin"}
               </span>
             </div>
             <i className="bi bi-chevron-down fs-7" style={{ color: "var(--header-title-color)" }}></i>

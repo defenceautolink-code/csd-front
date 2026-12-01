@@ -12,6 +12,7 @@ import ConvertDealModal from "../ConvertDealModal";
 import discountApprovalApi from "@/services/discountApprovalApi";
 import { formatIndianCurrency } from "@/utils/numberToWords";
 import { printElement } from "@/utils/printElement";
+import { normalizeRole } from "@/utils/auth";
 
 export const renderLeadStatusBadge = (statusName, extraClasses = "") => {
   const s = (statusName || "New").trim();
@@ -52,7 +53,17 @@ export const renderLeadStatusBadge = (statusName, extraClasses = "") => {
         className={`badge bg-success-subtle text-success border border-success-subtle fw-semibold ${extraClasses}`}
         style={{ fontSize: "12px", padding: "4px 10px" }}
       >
-        <i className="bi bi-trophy-fill me-1"></i>Deal & Booking
+        <i className="bi bi-trophy-fill me-1"></i>Booking Done
+      </span>
+    );
+  }
+  if (sLower.includes("drop")) {
+    return (
+      <span
+        className={`badge border fw-semibold ${extraClasses}`}
+        style={{ fontSize: "12px", padding: "4px 10px", backgroundColor: "#FFF7ED", color: "#C2410C", borderColor: "#FED7AA" }}
+      >
+        <i className="bi bi-slash-circle-fill me-1"></i>Drop
       </span>
     );
   }
@@ -125,6 +136,22 @@ export default function LeadDetailPage() {
 
   const [lead, setLead] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [currentUser, setCurrentUser] = useState(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const u = localStorage.getItem("user");
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        if (u) setCurrentUser(JSON.parse(u));
+      } catch (_) {}
+    }
+  }, []);
+
+  const isSuperAdmin = useMemo(() => {
+    const r = normalizeRole(currentUser?.role);
+    return r === "super_admin" || r === "admin";
+  }, [currentUser]);
   // Collapsible sections state (All open by default)
   const [openSections, setOpenSections] = useState({
     followups: true,
@@ -910,15 +937,17 @@ export default function LeadDetailPage() {
               <i className="bi bi-printer-fill me-1"></i>
               <span>Print</span>
             </button>
-            <button
-              type="button"
-              className="btn btn-outline-danger d-inline-flex align-items-center gap-1 shadow-sm"
-              onClick={() => setDeleteTarget({ type: "lead", id: lead.id, title: `${lead.name} (${lead.phone})` })}
-              title="Delete this Lead"
-            >
-              <i className="bi bi-trash3-fill me-1"></i>
-              <span>Delete Lead</span>
-            </button>
+            {isSuperAdmin && (
+              <button
+                type="button"
+                className="btn btn-outline-danger d-inline-flex align-items-center gap-1 shadow-sm"
+                onClick={() => setDeleteTarget({ type: "lead", id: lead.id, title: `${lead.name} (${lead.phone})` })}
+                title="Delete this Lead"
+              >
+                <i className="bi bi-trash3-fill me-1"></i>
+                <span>Delete Lead</span>
+              </button>
+            )}
             <button
               type="button"
               className="btn btn-outline-success d-inline-flex align-items-center gap-1 shadow-sm"
@@ -1944,7 +1973,7 @@ export default function LeadDetailPage() {
                         <option value="Negotiation / Price Discussion">Negotiation / Price Discussion</option>
                         <option value="Not Reachable / Busy">Not Reachable / Busy</option>
                         <option value="Lost to Competitor / Lost of Lead">Lost to Competitor / Lost of Lead</option>
-                        <option value="Deal Won">Deal Won</option>
+                        <option value="Booking Done">Booking Done</option>
                       </select>
                     </div>
 

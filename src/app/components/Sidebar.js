@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useToast } from "./Toast";
-import { canAccessAdminPath, getRoleDashboardPath, clearAuthSession } from "@/utils/auth";
+import { canAccessAdminPath, getRoleDashboardPath, clearAuthSession, formatRoleDisplayName, normalizeRole } from "@/utils/auth";
 
 export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
   const pathname = usePathname();
@@ -63,6 +63,8 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
   const userRole = typeof currentUser?.role === "object"
     ? (currentUser.role.title || currentUser.role.name || "Super Admin")
     : (currentUser?.role || "Super Admin");
+  const roleNorm = normalizeRole(userRole);
+  const displayRoleName = formatRoleDisplayName(userRole);
   const canNavigate = (path) => canAccessAdminPath(path, currentUser);
 
   const handleLogout = async () => {
@@ -85,16 +87,17 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
   };
 
   const getRoleBadgeGradient = () => {
-    switch (userRole) {
-      case "Sales Manager":
+    switch (roleNorm) {
+      case "sales_manager":
         return "linear-gradient(135deg, #EE6800, #C25400)";
-      case "Sales Executive":
+      case "sales_executive":
         return "linear-gradient(135deg, #58632A, #3F4912)";
-      case "Receptionist":
+      case "receptionist":
+      case "backoffice":
         return "linear-gradient(135deg, #6B7735, #58632A)";
-      case "Accountant":
+      case "accountant":
         return "linear-gradient(135deg, #000080, #131C27)";
-      case "Super Admin":
+      case "super_admin":
       default:
         return "linear-gradient(135deg, #58632A, #000080)";
     }
@@ -115,7 +118,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
           <div className="brand-text d-flex flex-column" style={{ minWidth: 0 }}>
             <span className="brand-title text-truncate">Defence Autolink</span>
             <span className="brand-subtitle text-truncate">
-              {userRole} Workspace
+              {displayRoleName} Workspace
             </span>
           </div>
         </Link>
@@ -160,6 +163,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   <span>Leads Pipeline</span>
                 </Link>
               </li>}
+              <li className="nav-item">
+                <Link
+                  href="/sales-executive/lead-dates"
+                  className={`nav-link ${isLinkActive("/sales-executive/lead-dates") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-calendar2-heart-fill"></i>
+                  <span>Lead Dates Manager</span>
+                </Link>
+              </li>
               {canNavigate("/sales-executive/follow-up") && <li className="nav-item">
                 <Link
                   href="/sales-executive/follow-up"
@@ -297,6 +310,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   </Link>
                 </li>
               )}
+              <li className="nav-item">
+                <Link
+                  href="/sales-manager/lead-dates"
+                  className={`nav-link ${isLinkActive("/sales-manager/lead-dates") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-calendar2-heart-fill"></i>
+                  <span>Lead Dates Manager</span>
+                </Link>
+              </li>
               <li className="nav-item">
                 <Link
                   href="/sales-manager/follow-up"
@@ -466,11 +489,11 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
         )}
 
         {/* ===================================================================
-            3. RECEPTIONIST MENU
+            3. BACKOFFICE MENU
             =================================================================== */}
-        {userRole === "Receptionist" && (
+        {(roleNorm === "receptionist" || roleNorm === "backoffice") && (
           <>
-            <div className="nav-section-title">Front Desk</div>
+            <div className="nav-section-title">Backoffice</div>
             <ul className="sidebar-nav">
               <li className="nav-item">
                 <Link
@@ -479,7 +502,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-door-open-fill"></i>
-                  <span>Reception Concierge</span>
+                  <span>Backoffice Dashboard</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -490,6 +513,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                 >
                   <i className="bi bi-funnel-fill"></i>
                   <span>Leads Pipeline</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  href="/receptionist/lead-dates"
+                  className={`nav-link ${isLinkActive("/receptionist/lead-dates") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-calendar2-heart-fill"></i>
+                  <span>Lead Dates Manager</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -639,6 +672,26 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                 >
                   <i className="bi bi-calculator-fill"></i>
                   <span>Accounts Dashboard</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  href="/accountant/leads"
+                  className={`nav-link ${isLinkActive("/accountant/leads") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-funnel-fill"></i>
+                  <span>Leads Pipeline</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  href="/accountant/lead-dates"
+                  className={`nav-link ${isLinkActive("/accountant/lead-dates") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-calendar2-heart-fill"></i>
+                  <span>Lead Dates Manager</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -1026,7 +1079,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
             </div>
             <div className="sidebar-user-info" style={{ minWidth: 0 }}>
               <h6 className="sidebar-user-name text-truncate mb-0">{currentUser?.name || "Alexander Vance"}</h6>
-              <p className="sidebar-user-role text-truncate mb-0">{userRole}</p>
+              <p className="sidebar-user-role text-truncate mb-0">{displayRoleName}</p>
             </div>
           </Link>
           <button

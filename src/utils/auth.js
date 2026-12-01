@@ -102,6 +102,18 @@ export function normalizeRole(role) {
 }
 
 /**
+ * Format role name for user-facing display (maps legacy "Receptionist" -> "Backoffice")
+ * @param {string|Object} role
+ * @returns {string}
+ */
+export function formatRoleDisplayName(role) {
+  const roleStr = typeof role === "object" ? (role?.title || role?.name || role?.slug || role?.role || "") : (role || "");
+  const norm = normalizeRole(roleStr);
+  if (norm === "receptionist" || norm === "backoffice") return "Backoffice";
+  return roleStr || "Super Admin";
+}
+
+/**
  * Check if the authenticated user has one of the specified roles
  * Example: hasRole('admin') or hasRole(['admin', 'manager'])
  *
@@ -344,6 +356,8 @@ const ROLE_PERMISSIONS = {
   ],
   accountant: [
     "dashboard.view",
+    "lead.view_all",
+    "lead.view_assigned",
     "reports.view",
     "reports.export_pdf",
     "reports.export_csv",
@@ -353,6 +367,7 @@ const ROLE_PERMISSIONS = {
     "invoice.export",
   ],
 };
+ROLE_PERMISSIONS.backoffice = ROLE_PERMISSIONS.receptionist;
 
 /**
  * Check if the authenticated user has a specific permission
@@ -373,6 +388,7 @@ export function hasPermission(permission, customUser = undefined) {
   if (roleKey === "admin") roleKey = "super_admin";
   if (roleKey === "manager") roleKey = "sales_manager";
   if (roleKey === "executive" || roleKey === "sales") roleKey = "sales_executive";
+  if (roleKey === "backoffice") roleKey = "receptionist";
 
   if (roleKey === "super_admin") return true;
 
@@ -402,7 +418,7 @@ export function getRoleDashboardPath(role) {
   const r = normalizeRole(roleName);
   if (r === "sales_manager" || r === "manager") return "/sales-manager/dashboard";
   if (r === "sales_executive" || r === "executive" || r === "sales") return "/sales-executive/dashboard";
-  if (r === "receptionist") return "/receptionist/dashboard";
+  if (r === "receptionist" || r === "backoffice") return "/receptionist/dashboard";
   if (r === "accountant") return "/accountant/dashboard";
   return "/admin/dashboard";
 }
@@ -411,7 +427,7 @@ export function canAccessAdminPath(pathname, customUser = undefined) {
   const user = customUser !== undefined ? customUser : getAuthenticatedUser();
   if (!user || !user.role) return false;
 
-  // Universal access: All authenticated roles (Admin, Sales Manager, Sales Executive, Accountant, Receptionist) can access their profile page
+  // Universal access: All authenticated roles (Admin, Sales Manager, Sales Executive, Accountant, Backoffice) can access their profile page
   if (pathname === "/admin/profile" || pathname.startsWith("/admin/profile/")) {
     return true;
   }
@@ -445,7 +461,7 @@ export function canAccessAdminPath(pathname, customUser = undefined) {
   if (requiredPrefixRole) {
     if (requiredPrefixRole === "sales_manager" && currentRole !== "sales_manager" && currentRole !== "manager") return false;
     if (requiredPrefixRole === "sales_executive" && currentRole !== "sales_executive" && currentRole !== "executive" && currentRole !== "sales") return false;
-    if (requiredPrefixRole === "receptionist" && currentRole !== "receptionist") return false;
+    if (requiredPrefixRole === "receptionist" && currentRole !== "receptionist" && currentRole !== "backoffice") return false;
     if (requiredPrefixRole === "accountant" && currentRole !== "accountant") return false;
     if (requiredPrefixRole === "super_admin" && currentRole !== "super_admin" && currentRole !== "admin") {
       // Allow authorized staff roles to access shared admin module routes if they have the module permission
@@ -531,6 +547,7 @@ export function getRoleBadgeClass(role) {
     case "sales":
       return "bg-primary-subtle text-primary";
     case "receptionist":
+    case "backoffice":
       return "bg-info-subtle text-info";
     case "accountant":
       return "bg-secondary-subtle text-white";

@@ -83,7 +83,7 @@ export default function SalesManagerDashboard() {
   // Handle Approve
   const handleApprove = async (item) => {
     const res = await discountApprovalApi.takeApprovalAction(item.id, "approve");
-    showToast(res?.message || `Approved discount request for ${item.customer_name || "Customer"}! Deal marked Deal Won.`, "success");
+    showToast(res?.message || `Approved discount request for ${item.customer_name || "Customer"}! Deal marked Booking Done.`, "success");
     setPendingApprovals((prev) => prev.filter((a) => a.id !== item.id));
     fetchDashboardStats();
   };
@@ -117,7 +117,7 @@ export default function SalesManagerDashboard() {
       {/* ----------------------------------------------------
           2. TOP STAT CARDS (Same 5 Cards as Admin Dashboard)
           ---------------------------------------------------- */}
-      <div className="row g-3 mb-4 row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-6">
+      <div className="row g-3 mb-4 row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl">
         {/* Card 1: TOTAL LEADS */}
         <div className="col">
           <Link
@@ -242,26 +242,26 @@ export default function SalesManagerDashboard() {
           </Link>
         </div>
 
-        {/* Card 4: TOTAL DEAL & BOOKING */}
+        {/* Card 4: BOOKING DONE */}
         <div className="col">
           <Link
-            href="/admin/leads?status=Deal & Booking"
+            href="/admin/leads?status=Booking Done"
             className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
             style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
-            title="Click to view deal won & booked leads"
+            title="Click to view booking done leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
                 className="text-muted fw-bold text-uppercase small"
                 style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
               >
-                TOTAL DEAL & BOOKING
+                BOOKING DONE
               </span>
               <span
                 className="badge fw-bold px-2 py-1 rounded-pill"
                 style={{ backgroundColor: "#DCFCE7", color: "#16A34A", fontSize: "0.7rem" }}
               >
-                Won
+                Done
               </span>
             </div>
             <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#16A34A" }}>
@@ -273,7 +273,38 @@ export default function SalesManagerDashboard() {
           </Link>
         </div>
 
-        {/* Card 5: TOTAL LOST */}
+        {/* Card 5: TOTAL DROP */}
+        <div className="col">
+          <Link
+            href="/admin/leads?status=Drop"
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
+            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            title="Click to view dropped leads"
+          >
+            <div className="d-flex align-items-center justify-content-between mb-2">
+              <span
+                className="text-muted fw-bold text-uppercase small"
+                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+              >
+                TOTAL DROP
+              </span>
+              <span
+                className="badge fw-bold px-2 py-1 rounded-pill"
+                style={{ backgroundColor: "#FFF7ED", color: "#C2410C", fontSize: "0.7rem" }}
+              >
+                Drop
+              </span>
+            </div>
+            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#C2410C" }}>
+              {isLoadingStats ? "..." : (kpis.total_drop ?? 0)}
+            </div>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+              <i className="bi bi-slash-circle text-warning"></i> Dropped
+            </div>
+          </Link>
+        </div>
+
+        {/* Card 6: TOTAL LOST */}
         <div className="col">
           <Link
             href="/admin/leads?status=Lost"
@@ -574,9 +605,9 @@ export default function SalesManagerDashboard() {
                   </Link>
                 </div>
 
-                {/* 6: Deal Won */}
+                {/* 6: Booking Done */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href="/admin/follow-up?outcome=Deal Won" className="text-decoration-none text-dark d-block">
+                  <Link href="/admin/follow-up?outcome=Booking Done" className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
                       style={{
@@ -592,7 +623,7 @@ export default function SalesManagerDashboard() {
                       {isLoadingStats ? "..." : (pipeline.deal_won ?? 0)}
                     </div>
                     <span className="fw-bold small d-block text-truncate" style={{ fontSize: "0.8rem", color: "#16A34A" }}>
-                      Deal Won
+                      Booking Done
                     </span>
                   </Link>
                 </div>
