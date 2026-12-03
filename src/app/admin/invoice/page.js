@@ -8,6 +8,7 @@ import Pagination from "@/components/common/Pagination";
 import dealApi from "@/services/dealApi";
 import { formatIndianCurrency, numberToWords } from "@/utils/numberToWords";
 import { logActivity } from "@/utils/activityLogger";
+import { getLoggedInUserReceivedBy } from "@/utils/followUpOptions";
 
 // Helper to generate Invoice Number in exact required format: DAL-/YYYY/MM/XXXX
 export const generateInvoiceNumber = () => {
@@ -348,7 +349,7 @@ export default function GenerateInvoicePage() {
     const invoicesCount = (deal.invoices || []).length;
     let defaultType = "Down Payment";
     if (invoicesCount === 0) {
-      defaultType = "Token Advance";
+      defaultType = "Booking Amount";
     } else if (remaining > 0) {
       defaultType = "Part Payment";
     } else {
@@ -379,7 +380,7 @@ export default function GenerateInvoicePage() {
     setFormPaymentMode("UPI / GPay");
     setFormTransactionRef("");
     setFormBankName("HDFC Bank");
-    setFormReceivedBy("");
+    setFormReceivedBy(getLoggedInUserReceivedBy() || "");
     setIsGenerateModalOpen(true);
   };
 
@@ -393,16 +394,16 @@ export default function GenerateInvoicePage() {
     setDealSearchQuery("");
     setIsDealDropdownOpen(false);
 
-    setFormInstallmentTitle("Token Advance");
+    setFormInstallmentTitle("Booking Amount");
     setFormPaymentMode("UPI / GPay");
     setFormAmountPaid("");
     setFormTransactionRef("");
     setFormBankName("HDFC Bank");
-    setFormReceivedBy("");
-    setFormRemarks("Token Advance payment recorded.");
+    setFormReceivedBy(getLoggedInUserReceivedBy() || "");
+    setFormRemarks("Booking Amount payment recorded.");
     setFormLineItems([
       {
-        desc: "Token Advance Payment",
+        desc: "Booking Amount Payment",
         hsn: "998313",
         qty: 1,
         rate: "",
@@ -463,7 +464,7 @@ export default function GenerateInvoicePage() {
 
     const isCashMode = formPaymentMode === "Cash" || formPaymentMode.toLowerCase().includes("cash");
 
-    if (!formReceivedBy || !formReceivedBy.trim()) {
+    if (isCashMode && (!formReceivedBy || !formReceivedBy.trim())) {
       showToast("Please enter the Received By person name.", "warning");
       return;
     }
@@ -487,7 +488,7 @@ export default function GenerateInvoicePage() {
     // Map payment type into standard slug
     let typeSlug = "part_payment";
     const lowerTitle = formInstallmentTitle.toLowerCase();
-    if (lowerTitle.includes("token") || lowerTitle.includes("advance")) typeSlug = "token_advance";
+    if (lowerTitle.includes("token") || lowerTitle.includes("booking") || lowerTitle.includes("advance")) typeSlug = "token_advance";
     else if (lowerTitle.includes("down") || lowerTitle.includes("margin")) typeSlug = "down_payment";
     else typeSlug = "part_payment";
 
@@ -499,7 +500,7 @@ export default function GenerateInvoicePage() {
       payment_date: formInvoiceDate,
       transaction_reference: isCashMode ? "CASH-RECEIPT" : (formTransactionRef || "UTR-VERIFIED"),
       bank_name: isCashMode ? "Cash Counter" : formBankName,
-      received_by: formReceivedBy.trim(),
+      received_by: isCashMode ? formReceivedBy.trim() : "",
       notes: `${formInstallmentTitle} • ${formRemarks || 'Recorded via Invoice Module'}`,
       invoice_no: finalInvoiceNo,
     };
@@ -1643,7 +1644,7 @@ export default function GenerateInvoicePage() {
                         }}
                       >
                         <option value="Down Payment">Down Payment</option>
-                        <option value="Token Advance">Token Advance</option>
+                        <option value="Booking Amount">Booking Amount</option>
                         <option value="Part Payment">Part Payment</option>
                       </select>
                     </div>
@@ -1679,14 +1680,20 @@ export default function GenerateInvoicePage() {
                       />
                     </div>
 
-                    <div className={formPaymentMode === "Cash" ? "col-12 col-md-6" : "col-12 col-md-4"}>
+                    <div className="col-12 col-md-6">
                       <label className="form-label small mb-1 fw-bold text-dark">
                         Payment Mode <span className="text-danger">*</span>
                       </label>
                       <select
                         className="form-select form-select-sm"
                         value={formPaymentMode}
-                        onChange={(e) => setFormPaymentMode(e.target.value)}
+                        onChange={(e) => {
+                          const nextMode = e.target.value;
+                          setFormPaymentMode(nextMode);
+                          if (nextMode === "Cash" && !formReceivedBy.trim()) {
+                            setFormReceivedBy(getLoggedInUserReceivedBy() || "");
+                          }
+                        }}
                       >
                         <option value="UPI / GPay">UPI / GPay / QR</option>
                         <option value="NEFT / RTGS">NEFT / RTGS Bank Transfer</option>
@@ -1695,23 +1702,25 @@ export default function GenerateInvoicePage() {
                       </select>
                     </div>
 
-                    <div className={formPaymentMode === "Cash" ? "col-12 col-md-6" : "col-12 col-md-4"}>
-                      <label className="form-label small mb-1 fw-bold text-dark">
-                        Received By <span className="text-danger">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        className="form-control form-control-sm"
-                        placeholder="e.g. Cashier / Staff Name"
-                        value={formReceivedBy}
-                        onChange={(e) => setFormReceivedBy(e.target.value)}
-                        required
-                      />
-                    </div>
+                    {formPaymentMode === "Cash" && (
+                      <div className="col-12 col-md-6">
+                        <label className="form-label small mb-1 fw-bold text-dark">
+                          Received By (Person Name) <span className="text-danger">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          className="form-control form-control-sm"
+                          placeholder="e.g. Cashier / Staff Name"
+                          value={formReceivedBy}
+                          onChange={(e) => setFormReceivedBy(e.target.value)}
+                          required
+                        />
+                      </div>
+                    )}
 
                     {formPaymentMode !== "Cash" && (
                       <>
-                        <div className="col-12 col-md-4">
+                        <div className="col-12 col-md-6">
                           <label className="form-label small mb-1 fw-bold text-dark">
                             UTR / Transaction Reference <span className="text-danger">*</span>
                           </label>

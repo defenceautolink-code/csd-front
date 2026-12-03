@@ -5,6 +5,7 @@ import Link from "next/link";
 import axios from "axios";
 import { useToast } from "@/app/components/Toast";
 import discountApprovalApi from "@/services/discountApprovalApi";
+import { formatAccessoriesDisplay } from "@/utils/followUpOptions";
 
 export default function SalesManagerDashboard() {
   const { showToast } = useToast();
@@ -416,7 +417,7 @@ export default function SalesManagerDashboard() {
                         </div>
                         <div className="col-4 border-start border-end">
                           <span className="text-muted d-block" style={{ fontSize: "0.7rem" }}>Accessories Disc.</span>
-                          <span className="fw-bold text-dark small">₹{Number(item.accessories_discount || 0).toLocaleString("en-IN")}</span>
+                          <span className="fw-bold text-dark small">{formatAccessoriesDisplay(item.accessories_discount)}</span>
                         </div>
                         <div className="col-4">
                           <span className="text-muted d-block" style={{ fontSize: "0.7rem" }}>Other Disc.</span>
@@ -513,9 +514,9 @@ export default function SalesManagerDashboard() {
                   </Link>
                 </div>
 
-                {/* 2: Quotation Requested */}
+                {/* 2: Delivered */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href="/admin/follow-up?outcome=Quotation" className="text-decoration-none text-dark d-block">
+                  <Link href="/admin/follow-up?outcome=Delivered" className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
                       style={{
@@ -531,7 +532,7 @@ export default function SalesManagerDashboard() {
                       {isLoadingStats ? "..." : (pipeline.quotation_requested ?? 0)}
                     </div>
                     <span className="fw-bold small text-secondary d-block text-truncate" style={{ fontSize: "0.8rem" }}>
-                      Quote Req.
+                      Delivered
                     </span>
                   </Link>
                 </div>

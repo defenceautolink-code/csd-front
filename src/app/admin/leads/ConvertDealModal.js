@@ -6,6 +6,13 @@ import dealApi from "@/services/dealApi";
 import quotationApi from "@/lib/quotationApi";
 import insuranceCompanyApi from "@/services/insuranceCompanyApi";
 import { numberToWords, formatIndianCurrency } from "@/utils/numberToWords";
+import {
+  getLoggedInUserReceivedBy,
+  normalizeAccessoriesDiscount,
+  parseAccessoriesNumeric,
+  hasAccessoriesValue,
+  formatAccessoriesDisplay,
+} from "@/utils/followUpOptions";
 
 export default function ConvertDealModal({
   isOpen,
@@ -117,13 +124,7 @@ export default function ConvertDealModal({
 
       const leadBudget = lead.budget || lead.total_deal_amount || "";
 
-      let currentUserName = "";
-      if (typeof window !== "undefined") {
-        try {
-          const userObj = JSON.parse(localStorage.getItem("user") || "{}");
-          currentUserName = userObj?.name || "";
-        } catch (e) { }
-      }
+      const defaultReceivedBy = getLoggedInUserReceivedBy();
 
       setFormData({
         quotation_id: lead.quotation_id || "",
@@ -141,7 +142,7 @@ export default function ConvertDealModal({
           payment_mode: "upi",
           transaction_reference: "",
           bank_name: "",
-          received_by: currentUserName,
+          received_by: defaultReceivedBy,
           notes: "",
         },
       });
@@ -240,7 +241,9 @@ export default function ConvertDealModal({
 
   const totalNum = parseFloat(formData.total_amount) || 0;
   const cashDiscountNum = parseFloat(formData.cash_discount) || 0;
-  const accessoriesDiscountNum = parseFloat(formData.accessories_discount) || 0;
+  const accessoriesDiscountRaw = normalizeAccessoriesDiscount(formData.accessories_discount);
+  const accessoriesDiscountNum = parseAccessoriesNumeric(accessoriesDiscountRaw);
+  const hasAccDiscount = hasAccessoriesValue(accessoriesDiscountRaw);
   const otherDiscountNum = parseFloat(formData.other_discount) || 0;
   const discountNum = cashDiscountNum + accessoriesDiscountNum + otherDiscountNum;
   const netPayable = Math.max(0, totalNum - discountNum);
@@ -255,7 +258,7 @@ export default function ConvertDealModal({
       return;
     }
 
-    if (cashDiscountNum < 0 || accessoriesDiscountNum < 0 || otherDiscountNum < 0) {
+    if (cashDiscountNum < 0 || otherDiscountNum < 0) {
       showToast("Discount amounts cannot be negative.", "error");
       return;
     }
@@ -289,7 +292,7 @@ export default function ConvertDealModal({
       total_amount: totalNum,
       discount_amount: discountNum,
       cash_discount: cashDiscountNum,
-      accessories_discount: accessoriesDiscountNum,
+      accessories_discount: accessoriesDiscountRaw,
       other_discount: otherDiscountNum,
       has_insurance: withInsurance,
       insurance: withInsurance ? "Yes" : "No",
@@ -303,7 +306,10 @@ export default function ConvertDealModal({
         payment_mode: formData.initial_payment.payment_mode,
         transaction_reference: formData.initial_payment.transaction_reference.trim(),
         bank_name: formData.initial_payment.bank_name.trim(),
-        received_by: (formData.initial_payment.received_by || "").trim(),
+        received_by:
+          formData.initial_payment.payment_mode === "cash"
+            ? (formData.initial_payment.received_by || "").trim()
+            : "",
         notes: formData.initial_payment.notes.trim(),
       },
     };
@@ -327,7 +333,7 @@ export default function ConvertDealModal({
 
     try {
       const res = await dealApi.convertLead(payload, lead);
-      showToast(res.message || `Lead "${lead.name}" converted to Deal successfully!`, "success");
+      showToast(res.message || `Lead "${lead.name}" converted to Booking successfully!`, "success");
       setIsSubmitting(false);
       setShowInsurancePopup(false);
       onSuccess(lead.id);
@@ -338,12 +344,12 @@ export default function ConvertDealModal({
         router.push("/admin/deals");
       }, 500);
     } catch (err) {
-      console.error("Convert Deal Error:", err);
+      console.error("Convert Booking Error:", err);
       const errorMsg =
         err.response?.data?.message ||
         err.response?.data?.error ||
         err.message ||
-        "Failed to convert lead to deal.";
+        "Failed to convert lead to booking.";
       showToast(errorMsg, "error");
       setIsSubmitting(false);
     }
@@ -375,10 +381,10 @@ export default function ConvertDealModal({
             </div>
             <div>
               <h5 className="modal-title-custom text-white mb-0 fw-bold">
-                Convert Lead to Deal
+                Convert Lead to Booking
               </h5>
               <span className="small text-light opacity-75">
-                Lock vehicle booking, generate deal contract & record advance token
+                Lock vehicle booking, generate booking contract & record booking amount
               </span>
             </div>
           </div>
@@ -586,18 +592,13 @@ export default function ConvertDealModal({
                 <label className="form-label text-dark fw-bold small mb-1">
                   Accessories Discount (₹)
                 </label>
-                <div className="input-group">
-                  <span className="input-group-text bg-light fw-bold">₹</span>
-                  <input
-                    type="number"
-                    step="1"
-                    min="0"
-                    className="form-control"
-                    placeholder="0"
-                    value={formData.accessories_discount}
-                    onChange={(e) => setFormData({ ...formData, accessories_discount: e.target.value })}
-                  />
-                </div>
+                <input
+                  type="text"
+                  className="form-control"
+                  placeholder="0 or e.g. Seat Cover"
+                  value={formData.accessories_discount}
+                  onChange={(e) => setFormData({ ...formData, accessories_discount: e.target.value })}
+                />
               </div>
 
               <div className="col-md-4">
@@ -618,14 +619,14 @@ export default function ConvertDealModal({
                 </div>
               </div>
 
-              {discountNum > 0 && (
+              {(discountNum > 0 || hasAccDiscount) && (
                 <div className="col-12">
                   <div className="alert alert-warning py-2 px-3 mb-0 border rounded small d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <div>
                       <i className="bi bi-shield-exclamation me-1 text-warning-emphasis"></i>
                       <strong>Total Discount: ₹{formatIndianCurrency(discountNum)}</strong>{" "}
                       <span className="text-muted">
-                        (Cash: ₹{formatIndianCurrency(cashDiscountNum)} • Accessories: ₹{formatIndianCurrency(accessoriesDiscountNum)} • Other: ₹{formatIndianCurrency(otherDiscountNum)})
+                        (Cash: ₹{formatIndianCurrency(cashDiscountNum)} • Accessories: {formatAccessoriesDisplay(accessoriesDiscountRaw)} • Other: ₹{formatIndianCurrency(otherDiscountNum)})
                       </span>
                       <div className="text-muted mt-0.5" style={{ fontSize: "11px" }}>
                         Discount request will be sent to Admin &amp; Sales Manager Dashboard. Deal will become <strong>Booking Done</strong> only after approval.
@@ -737,7 +738,7 @@ export default function ConvertDealModal({
 
             {/* SECTION 3: Initial Payment Details  */}
             <h6 className="fw-bold text-dark mb-2 d-flex align-items-center gap-2 border-bottom pb-1">
-              <i className="bi bi-wallet2 text-warning"></i> 3. Initial Payment (Token Advance)
+              <i className="bi bi-wallet2 text-warning"></i> 3. Initial Payment (Booking Amount)
             </h6>
 
             <div className="p-3 bg-light rounded border mb-2">
@@ -799,7 +800,7 @@ export default function ConvertDealModal({
                       })
                     }
                   >
-                    <option value="token_advance">Token Advance</option>
+                    <option value="token_advance">Booking Amount</option>
                     <option value="down_payment">Down Payment</option>
                     <option value="part_payment">Part Payment</option>
                   </select>
@@ -813,15 +814,20 @@ export default function ConvertDealModal({
                   <select
                     className="form-select"
                     value={formData.initial_payment.payment_mode}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
+                    onChange={(e) => {
+                      const nextMode = e.target.value;
+                      setFormData((prev) => ({
+                        ...prev,
                         initial_payment: {
-                          ...formData.initial_payment,
-                          payment_mode: e.target.value,
+                          ...prev.initial_payment,
+                          payment_mode: nextMode,
+                          received_by:
+                            nextMode === "cash" && !prev.initial_payment.received_by
+                              ? getLoggedInUserReceivedBy()
+                              : prev.initial_payment.received_by,
                         },
-                      })
-                    }
+                      }));
+                    }}
                   >
                     <option value="upi">UPI / QR Code</option>
                     <option value="neft_rtgs">NEFT / RTGS</option>
@@ -830,15 +836,28 @@ export default function ConvertDealModal({
                   </select>
                 </div>
 
-                {/* Conditional Fields: If Cash, hide Transaction Reference, Bank Name and Notes */}
+                {/* Conditional Fields: Received By shown ONLY when Payment Mode is Cash */}
                 {formData.initial_payment.payment_mode === "cash" ? (
-                  <div className="col-12">
-                    {/* <div className="p-2 px-3 bg-white border border-success-subtle rounded d-flex align-items-center gap-2 text-success small">
-                      <i className="bi bi-cash-stack fs-5 text-success"></i>
-                      <div>
-                        <strong>Cash Payment Mode:</strong> Transaction Reference, Bank Name aur Remarks cash ke liye required nahi hain. Cash counter par direct collect kiya jayega.
-                      </div>
-                    </div> */}
+                  <div className="col-md-6">
+                    <label className="form-label text-dark fw-bold small mb-1">
+                      Received By (Person Name) <span className="text-danger">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="e.g. Executive / Staff Name"
+                      required
+                      value={formData.initial_payment.received_by}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          initial_payment: {
+                            ...formData.initial_payment,
+                            received_by: e.target.value,
+                          },
+                        })
+                      }
+                    />
                   </div>
                 ) : (
                   <>
@@ -886,28 +905,6 @@ export default function ConvertDealModal({
                       />
                     </div>
 
-                    {/* Received By (Person Name) */}
-                    <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small mb-1">
-                        Received By (Person Name)
-                      </label>
-                      <input
-                        type="text"
-                        className="form-control"
-                        placeholder="e.g. Cashier / Executive Name"
-                        value={formData.initial_payment.received_by}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            initial_payment: {
-                              ...formData.initial_payment,
-                              received_by: e.target.value,
-                            },
-                          })
-                        }
-                      />
-                    </div>
-
                     {/* Notes */}
                     <div className="col-12">
                       <label className="form-label text-dark fw-bold small mb-1">
@@ -916,7 +913,7 @@ export default function ConvertDealModal({
                       <input
                         type="text"
                         className="form-control"
-                        placeholder="e.g. Booking token advance received"
+                        placeholder="e.g. Booking amount received"
                         value={formData.initial_payment.notes}
                         onChange={(e) =>
                           setFormData({
@@ -965,7 +962,7 @@ export default function ConvertDealModal({
                 disabled={isSubmitting}
               >
                 <i className="bi bi-check-circle-fill"></i>
-                <span>{isSubmitting ? "Converting..." : "Confirm & Convert Deal"}</span>
+                <span>{isSubmitting ? "Converting..." : "Confirm & Convert Booking"}</span>
               </button>
             </div>
           </div>

@@ -1,0 +1,93 @@
+export const FOLLOW_UP_STATUS_OPTIONS = [
+  "Interested / Call Back",
+  "Quotation Sent",
+  "Negotiation / Price Discussion",
+  "Not Reachable / Busy",
+  "Lost to Competitor / Lost of Lead",
+  "Booking Done",
+  "Delivered",
+];
+
+export const FOLLOW_UP_INQUIRY_SOURCES = [
+  { value: "Telephonic", label: "Telephonic" },
+  { value: "Walk-in", label: "Walk-in" },
+  { value: "Reference", label: "Reference" },
+  { value: "Digital Marketing", label: "Digital Marketing" },
+  { value: "Event Inquiry", label: "Event Inquiry" },
+  { value: "Website / Application", label: "Website / Application" },
+];
+
+export const getCurrentTimeHHMM = () => {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2, "0");
+  const m = String(now.getMinutes()).padStart(2, "0");
+  return `${h}:${m}`;
+};
+
+export const toTimeInputValue = (val, fallback = "") => {
+  if (!val) return fallback;
+  const s = String(val).trim();
+  if (/^\d{2}:\d{2}$/.test(s)) return s;
+  const ampm = s.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (ampm) {
+    let hh = parseInt(ampm[1], 10);
+    const mm = ampm[2];
+    const period = ampm[3].toUpperCase();
+    if (period === "PM" && hh < 12) hh += 12;
+    if (period === "AM" && hh === 12) hh = 0;
+    return `${String(hh).padStart(2, "0")}:${mm}`;
+  }
+  return fallback;
+};
+
+export const getLoggedInUserReceivedBy = () => {
+  if (typeof window === "undefined") return "";
+  try {
+    const raw = localStorage.getItem("user");
+    if (!raw) return "";
+    const u = JSON.parse(raw);
+    const name = u?.name || "";
+    const roleRaw = typeof u?.role === "object" ? (u.role?.title || u.role?.name || "") : (u?.role || "");
+    const roleNorm = String(roleRaw).trim().toLowerCase();
+    let roleDisplay = "";
+    if (roleNorm === "receptionist" || roleNorm === "backoffice") {
+      roleDisplay = "Backoffice";
+    } else if (roleRaw) {
+      roleDisplay = String(roleRaw)
+        .replace(/[_-]+/g, " ")
+        .replace(/\b\w/g, (ch) => ch.toUpperCase());
+    }
+    if (name && roleDisplay) return `${name} (${roleDisplay})`;
+    return name || roleDisplay || "";
+  } catch {
+    return "";
+  }
+};
+
+export const normalizeAccessoriesDiscount = (val) => {
+  const raw = String(val ?? "").trim();
+  if (!raw || /^0+(\.0+)?$/.test(raw)) return "0";
+  const trailingZero = raw.match(/^(\d+)\.00$/);
+  if (trailingZero) return trailingZero[1];
+  return raw.slice(0, 255);
+};
+
+export const parseAccessoriesNumeric = (val) => {
+  const norm = normalizeAccessoriesDiscount(val);
+  return /^\d+(\.\d+)?$/.test(norm) ? Math.max(0, Number(norm)) : 0;
+};
+
+export const hasAccessoriesValue = (val) => {
+  const norm = normalizeAccessoriesDiscount(val);
+  if (!norm || norm === "0") return false;
+  return !/^\d+(\.\d+)?$/.test(norm) || Number(norm) > 0;
+};
+
+export const formatAccessoriesDisplay = (val) => {
+  const norm = normalizeAccessoriesDiscount(val);
+  if (!hasAccessoriesValue(norm)) return "₹0";
+  if (/^\d+(\.\d+)?$/.test(norm)) {
+    return `₹${Number(norm).toLocaleString("en-IN")}`;
+  }
+  return norm;
+};

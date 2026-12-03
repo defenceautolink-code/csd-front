@@ -13,6 +13,12 @@ import discountApprovalApi from "@/services/discountApprovalApi";
 import { formatIndianCurrency } from "@/utils/numberToWords";
 import { printElement } from "@/utils/printElement";
 import { normalizeRole } from "@/utils/auth";
+import {
+  FOLLOW_UP_INQUIRY_SOURCES,
+  FOLLOW_UP_STATUS_OPTIONS,
+  getCurrentTimeHHMM,
+  toTimeInputValue,
+} from "@/utils/followUpOptions";
 
 export const renderLeadStatusBadge = (statusName, extraClasses = "") => {
   const s = (statusName || "New").trim();
@@ -144,7 +150,7 @@ export default function LeadDetailPage() {
         const u = localStorage.getItem("user");
         // eslint-disable-next-line react-hooks/set-state-in-effect
         if (u) setCurrentUser(JSON.parse(u));
-      } catch (_) {}
+      } catch (_) { }
     }
   }, []);
 
@@ -293,11 +299,11 @@ export default function LeadDetailPage() {
   const [isSubmittingFollowUp, setIsSubmittingFollowUp] = useState(false);
   const [followUpForm, setFollowUpForm] = useState({
     outcome: "Interested / Call Back",
-    type: "Phone Call",
+    type: "Telephonic",
     follow_up_date: "",
     follow_up_time: "",
     next_follow_up_date: "",
-    next_follow_up_time: "10:00 AM",
+    next_follow_up_time: "10:00",
     notes: "",
     request_discount: false,
     discount_amount: "",
@@ -307,18 +313,18 @@ export default function LeadDetailPage() {
 
   const handleOpenFollowUpModal = () => {
     const today = getTodayDate();
-    const nowTime = getCurrentTimeFormatted();
+    const nowTime = getCurrentTimeHHMM();
     const nextDate = new Date();
     nextDate.setDate(nextDate.getDate() + 3);
     const nextDateStr = nextDate.toISOString().split("T")[0];
 
     setFollowUpForm({
       outcome: "Interested / Call Back",
-      type: "Phone Call",
+      type: "Telephonic",
       follow_up_date: today,
       follow_up_time: nowTime,
       next_follow_up_date: nextDateStr,
-      next_follow_up_time: "10:00 AM",
+      next_follow_up_time: "10:00",
       notes: "",
       request_discount: false,
       discount_amount: "",
@@ -969,7 +975,7 @@ export default function LeadDetailPage() {
               onClick={() => setShowConvertModal(true)}
             >
               <i className="bi bi-trophy-fill me-1"></i>
-              <span>Convert Deal</span>
+              <span>Convert Booking</span>
             </button>
           </div>
         </div>
@@ -1939,21 +1945,20 @@ export default function LeadDetailPage() {
                 <div className="modal-body-custom py-3">
                   <div className="row g-3">
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small">Interaction Type</label>
+                      <label className="form-label text-dark fw-bold small">Inquiry Source</label>
                       <select
                         className="form-select"
                         value={followUpForm.type}
                         onChange={(e) => setFollowUpForm({ ...followUpForm, type: e.target.value })}
                       >
-                        <option value="Phone Call">📞 Phone Call</option>
-                        <option value="WhatsApp">💬 WhatsApp</option>
-                        <option value="Showroom Visit">🏢 Showroom Walk-in</option>
-                        <option value="Email">✉️ Email</option>
+                        {FOLLOW_UP_INQUIRY_SOURCES.map((src) => (
+                          <option key={src.value} value={src.value}>{src.label}</option>
+                        ))}
                       </select>
                     </div>
 
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small">Call Outcome</label>
+                      <label className="form-label text-dark fw-bold small">Status</label>
                       <select
                         className="form-select"
                         value={followUpForm.outcome}
@@ -1967,19 +1972,15 @@ export default function LeadDetailPage() {
                           });
                         }}
                       >
-                        <option value="Interested / Call Back">Interested / Call Back</option>
-                        <option value="Quotation Requested">Quotation Requested</option>
-                        <option value="Quotation Sent">Quotation Sent</option>
-                        <option value="Negotiation / Price Discussion">Negotiation / Price Discussion</option>
-                        <option value="Not Reachable / Busy">Not Reachable / Busy</option>
-                        <option value="Lost to Competitor / Lost of Lead">Lost to Competitor / Lost of Lead</option>
-                        <option value="Booking Done">Booking Done</option>
+                        {FOLLOW_UP_STATUS_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>{opt}</option>
+                        ))}
                       </select>
                     </div>
 
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-bold small">
-                        <i className="bi bi-calendar-event me-1 text-primary"></i> Interaction Date
+                        <i className="bi bi-calendar-event me-1 text-primary"></i> Follow Up Date <span className="text-danger">*</span>
                       </label>
                       <input
                         type="date"
@@ -1992,14 +1993,19 @@ export default function LeadDetailPage() {
 
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-bold small">
-                        <i className="bi bi-clock me-1 text-primary"></i> Interaction Time
+                        <i className="bi bi-clock me-1 text-primary"></i> Follow Up Time <span className="text-danger">*</span>
                       </label>
                       <input
-                        type="text"
+                        type="time"
                         className="form-control"
-                        placeholder="e.g. 04:30 PM"
-                        value={followUpForm.follow_up_time || ""}
+                        onClick={(e) => {
+                          try {
+                            e.target.showPicker?.();
+                          } catch (err) { }
+                        }}
+                        value={toTimeInputValue(followUpForm.follow_up_time, getCurrentTimeHHMM())}
                         onChange={(e) => setFollowUpForm({ ...followUpForm, follow_up_time: e.target.value })}
+                        required
                       />
                     </div>
 
@@ -2019,7 +2025,7 @@ export default function LeadDetailPage() {
 
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-bold small">
-                        <i className="bi bi-calendar-plus me-1 text-success"></i> Next Follow-Up Date
+                        <i className="bi bi-calendar-plus me-1 text-success"></i> Next Follow Up Date
                       </label>
                       <input
                         type="date"
@@ -2045,13 +2051,17 @@ export default function LeadDetailPage() {
 
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-bold small">
-                        <i className="bi bi-alarm me-1 text-success"></i> Next Follow-Up Time
+                        <i className="bi bi-alarm me-1 text-success"></i> Next Follow Up Time
                       </label>
                       <input
-                        type="text"
+                        type="time"
                         className="form-control"
-                        placeholder="e.g. 10:00 AM"
-                        value={followUpForm.next_follow_up_time || ""}
+                        onClick={(e) => {
+                          try {
+                            e.target.showPicker?.();
+                          } catch (err) { }
+                        }}
+                        value={toTimeInputValue(followUpForm.next_follow_up_time, "10:00")}
                         onChange={(e) => setFollowUpForm({ ...followUpForm, next_follow_up_time: e.target.value })}
                       />
                     </div>
@@ -2079,7 +2089,7 @@ export default function LeadDetailPage() {
             onClose={() => setShowConvertModal(false)}
             onSuccess={() => {
               setShowConvertModal(false);
-              showToast("Lead successfully converted to Deal!", "success");
+              showToast("Lead successfully converted to Booking!", "success");
               fetchLeadDetails();
             }}
             showToast={showToast}

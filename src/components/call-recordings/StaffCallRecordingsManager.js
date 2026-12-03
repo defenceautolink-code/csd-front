@@ -7,7 +7,7 @@ import { useToast } from "@/app/components/Toast";
 import Pagination from "@/components/common/Pagination";
 import callRecordingApi from "@/services/callRecordingApi";
 import CallRecordingAudioPlayer from "@/components/call-recordings/CallRecordingAudioPlayer";
-import { getRoleDashboardPath } from "@/utils/auth";
+import { getRoleDashboardPath, formatRoleDisplayName } from "@/utils/auth";
 
 const ALLOWED_EXTENSIONS = [
   "mp3", "wav", "m4a", "aac", "ogg", "oga", "opus",
@@ -170,6 +170,7 @@ export default function StaffCallRecordingsManager() {
         ...buildDateParams(),
         page,
         per_page: perPage,
+        self: 1,
       });
 
       if (res?.status) {
@@ -903,7 +904,7 @@ export default function StaffCallRecordingsManager() {
                     Follow-Ups &amp; Call Recordings — {activeDayDate}
                   </h5>
                   <small className="text-muted">
-                    {currentUser?.name || "Staff"} ({currentUser?.role || "Sales Executive"})
+                    {currentUser?.name || "Staff"} ({formatRoleDisplayName(currentUser?.role || "Sales Executive")})
                   </small>
                 </div>
                 <button

@@ -1,4 +1,9 @@
 import api from "@/lib/axios";
+import {
+  normalizeAccessoriesDiscount,
+  parseAccessoriesNumeric,
+  hasAccessoriesValue,
+} from "@/utils/followUpOptions";
 
 const CONVERTED_LEADS_KEY = "csd_converted_lead_ids";
 
@@ -9,9 +14,10 @@ export function normalizeDeal(d) {
   if (!d) return null;
   const totalAmount = Number(d.total_amount) || 0;
   const cashDiscount = Number(d.cash_discount) || 0;
-  const accessoriesDiscount = Number(d.accessories_discount) || 0;
+  const accessoriesDiscount = normalizeAccessoriesDiscount(d.accessories_discount);
+  const accessoriesNumeric = parseAccessoriesNumeric(accessoriesDiscount);
   const otherDiscount = Number(d.other_discount) || 0;
-  const discountAmount = Number(d.discount_amount) || (cashDiscount + accessoriesDiscount + otherDiscount);
+  const discountAmount = Number(d.discount_amount) || (cashDiscount + accessoriesNumeric + otherDiscount);
   const netAmount =
     d.net_amount !== undefined && d.net_amount !== null
       ? Number(d.net_amount)
@@ -112,7 +118,7 @@ export function normalizeDeal(d) {
   if (!discountApprovalStatus) {
     if (rawStage === "discount_pending") discountApprovalStatus = "pending";
     else if (rawStage === "discount_rejected") discountApprovalStatus = "rejected";
-    else if (discountAmount > 0) discountApprovalStatus = "approved";
+    else if (discountAmount > 0 || hasAccessoriesValue(accessoriesDiscount)) discountApprovalStatus = "approved";
     else discountApprovalStatus = "none";
   }
 
@@ -218,11 +224,12 @@ export const dealApi = {
           : currentUserId || 1;
 
     const cashDiscount = Number(payload.cash_discount || 0);
-    const accessoriesDiscount = Number(payload.accessories_discount || 0);
+    const accessoriesDiscount = normalizeAccessoriesDiscount(payload.accessories_discount);
+    const accessoriesNumeric = parseAccessoriesNumeric(accessoriesDiscount);
     const otherDiscount = Number(payload.other_discount || 0);
     const totalDiscount =
-      cashDiscount + accessoriesDiscount + otherDiscount > 0
-        ? cashDiscount + accessoriesDiscount + otherDiscount
+      cashDiscount + accessoriesNumeric + otherDiscount > 0
+        ? cashDiscount + accessoriesNumeric + otherDiscount
         : Number(payload.discount_amount || 0);
 
     const apiPayload = {

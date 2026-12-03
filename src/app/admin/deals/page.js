@@ -11,6 +11,13 @@ import { numberToWords, formatIndianCurrency } from "@/utils/numberToWords";
 import Pagination from "@/components/common/Pagination";
 import { logActivity } from "@/utils/activityLogger";
 import { printElement } from "@/utils/printElement";
+import {
+  getLoggedInUserReceivedBy,
+  normalizeAccessoriesDiscount,
+  parseAccessoriesNumeric,
+  hasAccessoriesValue,
+  formatAccessoriesDisplay,
+} from "@/utils/followUpOptions";
 
 // Helper to generate Invoice Number in exact required format: DAL-/YYYY/MM/XXXX
 export const generateInvoiceNumber = () => {
@@ -280,13 +287,7 @@ export default function DealsPage() {
       return;
     }
 
-    let currentUserName = "";
-    if (typeof window !== "undefined") {
-      try {
-        const userObj = JSON.parse(localStorage.getItem("user") || "{}");
-        currentUserName = userObj?.name || "";
-      } catch (e) { }
-    }
+    const defaultReceivedBy = getLoggedInUserReceivedBy();
 
     const netVal = Number(deal.net_amount || deal.total_amount || 0);
     const totalPaid = Number(deal.paid_amount ?? deal.total_paid ?? 0);
@@ -296,7 +297,7 @@ export default function DealsPage() {
     const invoicesCount = Array.isArray(deal.payments) ? deal.payments.length : 0;
     let defaultType = "Down Payment";
     if (invoicesCount === 0) {
-      defaultType = "Token Advance";
+      defaultType = "Booking Amount";
     } else if (remaining > 0) {
       defaultType = "Part Payment";
     } else {
@@ -309,7 +310,7 @@ export default function DealsPage() {
     setFormPaymentType(defaultType);
     setFormPaymentMode("UPI / GPay");
     setFormAmountPaid("");
-    setFormReceivedBy(currentUserName || "Accounts");
+    setFormReceivedBy(defaultReceivedBy || "Accounts");
     setFormTransactionRef("");
     setFormBankName("HDFC Bank");
     setFormRemarks(`${defaultType} payment for Deal ${deal.deal_number} - Customer: ${deal.customer_name}`);
@@ -370,7 +371,7 @@ export default function DealsPage() {
 
     const isCashMode = formPaymentMode === "Cash" || formPaymentMode.toLowerCase().includes("cash");
 
-    if (!formReceivedBy || !formReceivedBy.trim()) {
+    if (isCashMode && (!formReceivedBy || !formReceivedBy.trim())) {
       showToast("Please enter the Received By person name.", "warning");
       return;
     }
@@ -394,7 +395,7 @@ export default function DealsPage() {
     // Map payment type into standard slug
     let typeSlug = "part_payment";
     const lowerTitle = formPaymentType.toLowerCase();
-    if (lowerTitle.includes("token") || lowerTitle.includes("advance")) typeSlug = "token_advance";
+    if (lowerTitle.includes("token") || lowerTitle.includes("booking") || lowerTitle.includes("advance")) typeSlug = "token_advance";
     else if (lowerTitle.includes("down") || lowerTitle.includes("margin")) typeSlug = "down_payment";
     else typeSlug = "part_payment";
 
@@ -406,7 +407,7 @@ export default function DealsPage() {
       payment_date: formInvoiceDate,
       transaction_reference: isCashMode ? "CASH-RECEIPT" : (formTransactionRef || "UTR-VERIFIED"),
       bank_name: isCashMode ? "Cash Counter" : formBankName,
-      received_by: formReceivedBy.trim(),
+      received_by: isCashMode ? formReceivedBy.trim() : "",
       notes: `${formPaymentType} • ${formRemarks || 'Recorded via Deals Module'}`,
       invoice_no: finalInvoiceNo,
     };
@@ -472,7 +473,7 @@ export default function DealsPage() {
     setUpdateForm({
       deal_status: safeStage,
       cash_discount: String(deal.cash_discount ?? 0),
-      accessories_discount: String(deal.accessories_discount ?? 0),
+      accessories_discount: normalizeAccessoriesDiscount(deal.accessories_discount),
       other_discount: String(deal.other_discount ?? 0),
       color: deal.color || "",
       vin_chassis_number: deal.vin_chassis_number || "",
@@ -494,9 +495,10 @@ export default function DealsPage() {
       String(selectedDealForUpdate.discount_approval_status || "").toLowerCase() === "pending";
 
     const cashDisc = Math.max(0, Number(updateForm.cash_discount) || 0);
-    const accDisc = Math.max(0, Number(updateForm.accessories_discount) || 0);
+    const accDiscStr = normalizeAccessoriesDiscount(updateForm.accessories_discount);
+    const accDiscNum = parseAccessoriesNumeric(accDiscStr);
     const otherDisc = Math.max(0, Number(updateForm.other_discount) || 0);
-    const totalDisc = Math.round((cashDisc + accDisc + otherDisc) * 100) / 100;
+    const totalDisc = Math.round((cashDisc + accDiscNum + otherDisc) * 100) / 100;
     const totalAmt = Number(selectedDealForUpdate.total_amount) || 0;
 
     if (canEditDiscount && totalDisc > totalAmt) {
@@ -512,7 +514,7 @@ export default function DealsPage() {
         : {
             ...updateForm,
             cash_discount: cashDisc,
-            accessories_discount: accDisc,
+            accessories_discount: accDiscStr,
             other_discount: otherDisc,
             discount_amount: totalDisc,
           };
@@ -538,16 +540,18 @@ export default function DealsPage() {
     setEditingDiscountDealId(deal.id);
     setInlineDiscountForm({
       cash_discount: String(deal.cash_discount ?? 0),
-      accessories_discount: String(deal.accessories_discount ?? 0),
+      accessories_discount: normalizeAccessoriesDiscount(deal.accessories_discount),
       other_discount: String(deal.other_discount ?? 0),
     });
   };
 
   const handleSaveInlineDiscountEdit = async (deal) => {
     const cash = Math.max(0, Number(inlineDiscountForm.cash_discount) || 0);
-    const acc = Math.max(0, Number(inlineDiscountForm.accessories_discount) || 0);
+    const accStr = normalizeAccessoriesDiscount(inlineDiscountForm.accessories_discount);
+    const accNum = parseAccessoriesNumeric(accStr);
+    const hasAcc = hasAccessoriesValue(accStr);
     const other = Math.max(0, Number(inlineDiscountForm.other_discount) || 0);
-    const totalDisc = Math.round((cash + acc + other) * 100) / 100;
+    const totalDisc = Math.round((cash + accNum + other) * 100) / 100;
     const totalAmt = Number(deal.total_amount) || 0;
 
     if (totalDisc > totalAmt) {
@@ -559,12 +563,12 @@ export default function DealsPage() {
     try {
       await dealApi.updateDeal(deal.id, {
         cash_discount: cash,
-        accessories_discount: acc,
+        accessories_discount: accStr,
         other_discount: other,
         discount_amount: totalDisc,
       });
       showToast(
-        totalDisc > 0
+        totalDisc > 0 || hasAcc
           ? "Discount updated and sent for approval!"
           : "Discount cleared to ₹0.",
         "success"
@@ -1448,9 +1452,10 @@ export default function DealsPage() {
                                       {f.label}
                                     </label>
                                     <input
-                                      type="number"
-                                      min="0"
-                                      step="any"
+                                      type={f.key === "accessories_discount" ? "text" : "number"}
+                                      min={f.key === "accessories_discount" ? undefined : "0"}
+                                      step={f.key === "accessories_discount" ? undefined : "any"}
+                                      placeholder={f.key === "accessories_discount" ? "0 or text" : undefined}
                                       className="form-control form-control-sm px-1 py-0"
                                       style={{ fontSize: "11px", height: "24px" }}
                                       value={inlineDiscountForm[f.key]}
@@ -1472,7 +1477,7 @@ export default function DealsPage() {
                               {(() => {
                                 const dSum =
                                   (Number(inlineDiscountForm.cash_discount) || 0) +
-                                  (Number(inlineDiscountForm.accessories_discount) || 0) +
+                                  parseAccessoriesNumeric(inlineDiscountForm.accessories_discount) +
                                   (Number(inlineDiscountForm.other_discount) || 0);
                                 const netPrev = Math.max(0, (Number(deal.total_amount) || 0) - dSum);
                                 return (
@@ -1527,7 +1532,7 @@ export default function DealsPage() {
                                     </button>
                                   )}
                               </div>
-                              {deal.discount_amount > 0 &&
+                              {(deal.discount_amount > 0 || hasAccessoriesValue(deal.accessories_discount)) &&
                                 String(deal.discount_approval_status || "").toLowerCase() !== "rejected" && (
                                   <div
                                     className="small text-success"
@@ -1557,9 +1562,9 @@ export default function DealsPage() {
                                     }}
                                   >
                                     Incl. ₹{formatIndianCurrency(deal.discount_amount)} disc.
-                                    {(deal.cash_discount > 0 || deal.accessories_discount > 0 || deal.other_discount > 0) && (
+                                    {(deal.cash_discount > 0 || hasAccessoriesValue(deal.accessories_discount) || deal.other_discount > 0) && (
                                       <div className="text-muted" style={{ fontSize: "10px" }}>
-                                        Cash: ₹{formatIndianCurrency(deal.cash_discount || 0)} • Acc: ₹{formatIndianCurrency(deal.accessories_discount || 0)} • Other: ₹{formatIndianCurrency(deal.other_discount || 0)}
+                                        Cash: ₹{formatIndianCurrency(deal.cash_discount || 0)} • Acc: {formatAccessoriesDisplay(deal.accessories_discount)} • Other: ₹{formatIndianCurrency(deal.other_discount || 0)}
                                       </div>
                                     )}
                                   </div>
@@ -1880,7 +1885,7 @@ export default function DealsPage() {
                         }}
                       >
                         <option value="Down Payment">Down Payment</option>
-                        <option value="Token Advance">Token Advance</option>
+                        <option value="Booking Amount">Booking Amount</option>
                         <option value="Part Payment">Part Payment</option>
                       </select>
                     </div>
@@ -1914,14 +1919,20 @@ export default function DealsPage() {
                       />
                     </div>
 
-                    <div className={formPaymentMode === "Cash" ? "col-12 col-md-6" : "col-12 col-md-4"}>
+                    <div className="col-12 col-md-6">
                       <label className="form-label small mb-1 fw-bold text-dark">
                         Payment Mode <span className="text-danger">*</span>
                       </label>
                       <select
                         className="form-select form-select-sm"
                         value={formPaymentMode}
-                        onChange={(e) => setFormPaymentMode(e.target.value)}
+                        onChange={(e) => {
+                          const nextMode = e.target.value;
+                          setFormPaymentMode(nextMode);
+                          if (nextMode === "Cash" && !formReceivedBy.trim()) {
+                            setFormReceivedBy(getLoggedInUserReceivedBy() || "Accounts");
+                          }
+                        }}
                       >
                         <option value="UPI / GPay">UPI / GPay / QR</option>
                         <option value="NEFT / RTGS">NEFT / RTGS Bank Transfer</option>
@@ -1930,23 +1941,25 @@ export default function DealsPage() {
                       </select>
                     </div>
 
-                    <div className={formPaymentMode === "Cash" ? "col-12 col-md-6" : "col-12 col-md-4"}>
-                      <label className="form-label small mb-1 fw-bold text-dark">
-                        Received By <span className="text-danger">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        className="form-control form-control-sm"
-                        placeholder="e.g. Cashier / Staff Name"
-                        value={formReceivedBy}
-                        onChange={(e) => setFormReceivedBy(e.target.value)}
-                        required
-                      />
-                    </div>
+                    {formPaymentMode === "Cash" && (
+                      <div className="col-12 col-md-6">
+                        <label className="form-label small mb-1 fw-bold text-dark">
+                          Received By (Person Name) <span className="text-danger">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          className="form-control form-control-sm"
+                          placeholder="e.g. Cashier / Staff Name"
+                          value={formReceivedBy}
+                          onChange={(e) => setFormReceivedBy(e.target.value)}
+                          required
+                        />
+                      </div>
+                    )}
 
                     {formPaymentMode !== "Cash" && (
                       <>
-                        <div className="col-12 col-md-4">
+                        <div className="col-12 col-md-6">
                           <label className="form-label small mb-1 fw-bold text-dark">
                             UTR / Transaction Reference <span className="text-danger">*</span>
                           </label>
@@ -2302,9 +2315,8 @@ export default function DealsPage() {
                           <div className="col-md-4">
                             <label className="form-label text-dark fw-semibold small mb-1">Accessories Discount (₹)</label>
                             <input
-                              type="number"
-                              min="0"
-                              step="any"
+                              type="text"
+                              placeholder="0 or e.g. Seat Cover"
                               className="form-control form-control-sm"
                               value={updateForm.accessories_discount}
                               onChange={(e) => setUpdateForm({ ...updateForm, accessories_discount: e.target.value })}
@@ -2325,7 +2337,7 @@ export default function DealsPage() {
                         {(() => {
                           const totalD =
                             (Number(updateForm.cash_discount) || 0) +
-                            (Number(updateForm.accessories_discount) || 0) +
+                            parseAccessoriesNumeric(updateForm.accessories_discount) +
                             (Number(updateForm.other_discount) || 0);
                           const netPreview = Math.max(0, (Number(selectedDealForUpdate.total_amount) || 0) - totalD);
                           return (

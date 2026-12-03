@@ -7,7 +7,7 @@ import { useToast } from "@/app/components/Toast";
 import Pagination from "@/components/common/Pagination";
 import callRecordingApi from "@/services/callRecordingApi";
 import CallRecordingAudioPlayer from "@/components/call-recordings/CallRecordingAudioPlayer";
-import { getRoleDashboardPath, getRoleBadgeClass } from "@/utils/auth";
+import { getRoleDashboardPath, getRoleBadgeClass, normalizeRole } from "@/utils/auth";
 
 const formatDateLocal = (d) => {
   const y = d.getFullYear();
@@ -326,6 +326,8 @@ export default function AdminCallRecordingsAudit() {
   };
 
   const dashboardHref = getRoleDashboardPath(currentUser?.role);
+  const roleNorm = normalizeRole(currentUser?.role);
+  const isSalesManager = roleNorm === "sales_manager" || roleNorm === "manager";
 
   return (
     <AdminLayout>
@@ -341,10 +343,19 @@ export default function AdminCallRecordingsAudit() {
             </ul>
             <h1 className="page-title mt-1">Follow-Up Call Recordings Audit</h1>
             <p className="text-muted small mb-0">
-              Monitor Sales Executive &amp; Backoffice daily follow-up calls vs uploaded call recordings.
+              Monitor Sales Manager, Sales Executive &amp; Backoffice daily follow-up calls vs uploaded call recordings.
             </p>
           </div>
-          <div className="d-flex align-items-center gap-2">
+          <div className="d-flex align-items-center gap-2 flex-wrap">
+            {isSalesManager && (
+              <Link
+                href="/sales-manager/my-call-recordings"
+                className="btn btn-primary btn-sm fw-semibold d-inline-flex align-items-center gap-1"
+              >
+                <i className="bi bi-cloud-arrow-up-fill"></i>
+                <span>Upload My Call Recordings</span>
+              </Link>
+            )}
             <button
               type="button"
               className="btn btn-outline-danger btn-sm fw-semibold"
@@ -451,6 +462,7 @@ export default function AdminCallRecordingsAudit() {
                 >
                   <option value="">Select Role</option>
                   <option value="sales_executive">Sales Executive</option>
+                  <option value="sales_manager">Sales Manager</option>
                   <option value="receptionist">Backoffice</option>
                   <option value="all">All Staff</option>
                 </select>
@@ -472,9 +484,11 @@ export default function AdminCallRecordingsAudit() {
                       ? "Select Role First"
                       : roleFilter === "sales_executive"
                         ? "All Sales Executives"
-                        : roleFilter === "receptionist"
-                          ? "All Backoffice"
-                          : "All Staff Members"}
+                        : roleFilter === "sales_manager"
+                          ? "All Sales Managers"
+                          : roleFilter === "receptionist"
+                            ? "All Backoffice"
+                            : "All Staff Members"}
                   </option>
                   {roleFilter &&
                     staffOptions.map((u) => (
@@ -606,7 +620,7 @@ export default function AdminCallRecordingsAudit() {
                 </div>
               ) : summaryRows.length === 0 ? (
                 <div className="text-center py-5 text-muted">
-                  No Sales Executive or Backoffice records found for the selected filters.
+                  No Sales Manager, Sales Executive or Backoffice records found for the selected filters.
                 </div>
               ) : (
                 <div className="table-responsive">

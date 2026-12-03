@@ -342,6 +342,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
               </li>
               <li className="nav-item">
                 <Link
+                  href="/sales-manager/my-call-recordings"
+                  className={`nav-link ${isLinkActive("/sales-manager/my-call-recordings") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-cloud-arrow-up-fill"></i>
+                  <span>Upload Call Recordings</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
                   href="/sales-manager/quotation"
                   className={`nav-link ${isLinkActive("/sales-manager/quotation") ? "active" : ""}`}
                   onClick={onCloseMobile}

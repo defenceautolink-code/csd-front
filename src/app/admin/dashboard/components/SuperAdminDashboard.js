@@ -5,6 +5,7 @@ import Link from "next/link";
 import axios from "axios";
 import { useToast } from "@/app/components/Toast";
 import discountApprovalApi from "@/services/discountApprovalApi";
+import { hasAccessoriesValue, formatAccessoriesDisplay } from "@/utils/followUpOptions";
 
 export default function SuperAdminDashboard({ onAddLead }) {
   const { showToast } = useToast();
@@ -40,12 +41,14 @@ export default function SuperAdminDashboard({ onAddLead }) {
       const data = await discountApprovalApi.getPendingApprovals();
       const mapped = (data || []).map((item) => {
         const cashDisc = Number(item.cash_discount || 0);
-        const accDisc = Number(item.accessories_discount || 0);
+        const accDiscRaw = item.accessories_discount ?? "0";
+        const hasAcc = hasAccessoriesValue(accDiscRaw);
+        const accDisplay = formatAccessoriesDisplay(accDiscRaw);
         const otherDisc = Number(item.other_discount || 0);
         const totalDisc = Number(item.discount_amount || 0);
         const breakdownStr =
-          cashDisc > 0 || accDisc > 0 || otherDisc > 0
-            ? `Cash: ₹${cashDisc.toLocaleString("en-IN")} • Accessories: ₹${accDisc.toLocaleString("en-IN")} • Other: ₹${otherDisc.toLocaleString("en-IN")}`
+          cashDisc > 0 || hasAcc || otherDisc > 0
+            ? `Cash: ₹${cashDisc.toLocaleString("en-IN")} • Accessories: ${accDisplay} • Other: ₹${otherDisc.toLocaleString("en-IN")}`
             : "";
 
         return {
@@ -59,7 +62,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
           borderAccent: item.badge === "SOURCING" ? "#F59E0B" : "#DC2626",
           vehicle: item.vehicle_name || item.vehicle || "Vehicle",
           cash_discount: cashDisc,
-          accessories_discount: accDisc,
+          accessories_discount: accDiscRaw,
           other_discount: otherDisc,
           discount_amount: totalDisc,
           proposed_price: item.proposed_price,
@@ -489,9 +492,9 @@ export default function SuperAdminDashboard({ onAddLead }) {
                 </Link>
               </div>
 
-              {/* 2: Quotation Requested -> Quote Req. */}
+              {/* 2: Delivered */}
               <div className="col-4 col-sm-4 col-md-2">
-                <Link href="/admin/follow-up?outcome=Quotation" className="text-decoration-none text-dark d-block">
+                <Link href="/admin/follow-up?outcome=Delivered" className="text-decoration-none text-dark d-block">
                   <div
                     className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
                     style={{
@@ -506,8 +509,8 @@ export default function SuperAdminDashboard({ onAddLead }) {
                   >
                     {isLoadingStats ? "..." : (pipeline.quotation_requested ?? 0)}
                   </div>
-                  <span className="fw-bold small text-secondary d-block text-truncate" style={{ fontSize: "0.8rem" }} title="Quotation Requested">
-                    Quote Req.
+                  <span className="fw-bold small text-secondary d-block text-truncate" style={{ fontSize: "0.8rem" }} title="Delivered">
+                    Delivered
                   </span>
                 </Link>
               </div>
@@ -660,7 +663,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
                     </div>
 
                     <div className="text-secondary small mb-3" style={{ fontSize: "0.82rem" }}>
-                      {(app.cash_discount > 0 || app.accessories_discount > 0 || app.other_discount > 0) ? (
+                      {(app.cash_discount > 0 || hasAccessoriesValue(app.accessories_discount) || app.other_discount > 0) ? (
                         <div className="rounded-3 p-2 mt-1" style={{ backgroundColor: "#F9FAFB", border: "1px solid #F3F4F6" }}>
                           <div className="row g-2 text-center mb-1">
                             <div className="col-4">
@@ -669,7 +672,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
                             </div>
                             <div className="col-4 border-start border-end">
                               <span className="text-muted d-block" style={{ fontSize: "0.68rem" }}>Accessories Disc.</span>
-                              <span className="fw-bold text-dark">₹{Number(app.accessories_discount || 0).toLocaleString("en-IN")}</span>
+                              <span className="fw-bold text-dark">{formatAccessoriesDisplay(app.accessories_discount)}</span>
                             </div>
                             <div className="col-4">
                               <span className="text-muted d-block" style={{ fontSize: "0.68rem" }}>Other Disc.</span>

@@ -592,9 +592,9 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                 </Link>
               </div>
 
-              {/* 2: Quote Req. */}
+              {/* 2: Delivered */}
               <div className="col-4 col-sm-4 col-md-2">
-                <Link href={`${basePath}/follow-up?outcome=Quotation`} className="text-decoration-none text-dark d-block">
+                <Link href={`${basePath}/follow-up?outcome=Delivered`} className="text-decoration-none text-dark d-block">
                   <div
                     className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
                     style={{
@@ -609,8 +609,8 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                   >
                     {isLoadingStats ? "..." : (pipeline.quotation_requested ?? 0)}
                   </div>
-                  <span className="fw-bold small text-secondary d-block text-truncate" style={{ fontSize: "0.8rem" }} title="Quotation Requested">
-                    Quote Req.
+                  <span className="fw-bold small text-secondary d-block text-truncate" style={{ fontSize: "0.8rem" }} title="Delivered">
+                    Delivered
                   </span>
                 </Link>
               </div>
@@ -991,20 +991,20 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                 </div>
 
                 <div className="mb-3">
-                  <label className="form-label fw-semibold small">Call Outcome</label>
+                  <label className="form-label fw-semibold small">Status</label>
                   <select
                     className="form-select"
                     value={callOutcome}
                     onChange={(e) => setCallOutcome(e.target.value)}
                   >
                     <option value="Connected - Interested">Connected - Highly Interested</option>
-                    <option value="Connected - Quotation Requested">Connected - Quotation Requested</option>
                     <option value="Quotation Sent">Quotation Sent</option>
                     <option value="Call Back Later">Call Back Later / Busy</option>
                     <option value="Ringing No Answer">Ringing No Answer</option>
                     <option value="Negotiation / Price Discussion">Negotiation / Price Discussion</option>
                     <option value="Lost to Competitor">Lost to Competitor / Closed</option>
                     <option value="Booking Done">Booking Done</option>
+                    <option value="Delivered">Delivered</option>
                   </select>
                 </div>
 

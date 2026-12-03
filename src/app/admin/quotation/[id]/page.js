@@ -238,17 +238,17 @@ export default function QuotationDetailsPage() {
     }
   };
 
-  // Format date helper: returns "DD.MM.YY"
+  // Format date helper: returns "DD/MM/YYYY"
   const formatDisplayDate = (d) => {
     if (!d) return "";
     try {
       const dateStr = String(d).split("T")[0];
       const parts = dateStr.split("-");
       if (parts.length === 3) {
-        const year = parts[0].slice(-2);
+        const year = parts[0];
         const month = parts[1];
         const day = parts[2];
-        return `${day}.${month}.${year}`;
+        return `${day}/${month}/${year}`;
       }
     } catch (e) {}
     return String(d);
@@ -350,6 +350,7 @@ export default function QuotationDetailsPage() {
 
   const displayDate = formatDisplayDate(quotation.quotation_date);
   const clientName = quotation.customer_name || "";
+  const clientPhone = quotation.customer_phone || quotation.lead?.phone || "";
   const grandTotal = Number(quotation.grand_total || 0);
 
   // Executive info
@@ -404,7 +405,7 @@ export default function QuotationDetailsPage() {
             visibility: visible !important;
           }
           #printableQuoteCard {
-            position: static !important;
+            position: relative !important;
             width: 100% !important;
             max-width: 100% !important;
             margin: 0 !important;
@@ -412,10 +413,18 @@ export default function QuotationDetailsPage() {
             background: #ffffff !important;
             box-shadow: none !important;
             border: none !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
             page-break-after: avoid !important;
             page-break-inside: avoid !important;
             break-inside: avoid !important;
           }
+        }
+        :global(.quotation-grid-table),
+        :global(.quotation-grid-table > :not(caption) > * > *) {
+          --bs-table-bg: transparent !important;
+          --bs-table-accent-bg: transparent !important;
+          background-color: transparent !important;
         }
       `}</style>
 
@@ -451,7 +460,7 @@ export default function QuotationDetailsPage() {
               title="Convert this Quotation to Booking Done"
             >
               <i className="bi bi-trophy-fill me-1"></i>
-              <span>Convert to Deal</span>
+              <span>Convert Booking</span>
             </button>
 
             <button type="button" className="btn btn-outline-custom" onClick={handlePrint}>
@@ -495,113 +504,122 @@ export default function QuotationDetailsPage() {
             =================================================================== */}
         <div className="card shadow-sm border-0 mx-auto" style={{ maxWidth: "850px" }}>
           <div
-            className="card-body p-4 bg-white text-dark rounded-3"
+            className="card-body p-4 bg-white text-dark rounded-3 position-relative overflow-hidden"
             id="printableQuoteCard"
             style={{ minHeight: "680px" }}
           >
-            {/* Header: DA Logo + Red DEFENCE AUTOLINK + Grey Address Box */}
-            <div className="d-flex align-items-center justify-content-between mb-3 pb-2">
-              {/* Brand Logo & Name */}
-              <div className="d-flex align-items-center gap-2" style={{ maxWidth: "35%" }}>
-                <div
-                  style={{
-                    width: 50,
-                    height: 50,
-                    borderRadius: "8px",
-                    background: "#1e3a8a",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "#fff",
-                    fontWeight: "bold",
-                    fontSize: "1.2rem",
-                    flexShrink: 0,
-                  }}
-                >
-                  DA
+            {/* Background Logo Watermark (visible over transparent cells without blocking clicks) */}
+            <img
+              src="/image/logo.png"
+              alt=""
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: "52%",
+                left: "50%",
+                transform: "translate(-50%, -50%)",
+                width: "520px",
+                maxWidth: "85%",
+                opacity: 0.16,
+                mixBlendMode: "multiply",
+                pointerEvents: "none",
+                userSelect: "none",
+                zIndex: 2,
+              }}
+            />
+
+            <div style={{ position: "relative", zIndex: 1 }}>
+              {/* Header: Website Logo + Red DEFENCE AUTOLINK + Grey Address Box */}
+              <div className="d-flex align-items-center justify-content-between mb-3 pb-2">
+                {/* Brand Logo */}
+                <div className="d-flex align-items-center" style={{ width: "34%" }}>
+                  <img
+                    src="/image/logo.png"
+                    alt="Defence Autolink Logo"
+                    style={{ height: "120px", width: "auto", maxWidth: "100%", objectFit: "contain" }}
+                  />
                 </div>
-                <div>
-                  <div style={{ fontWeight: 800, fontSize: "1.1rem", color: "#1e3a8a", lineHeight: "1.1" }}>
-                    DEFENCE
+
+                {/* Main Red Heading & Grey Address Box */}
+                <div className="text-center" style={{ width: "66%" }}>
+                  <h3
+                    className="mb-1 text-uppercase fw-bold"
+                    style={{
+                      color: "#b91c1c",
+                      fontSize: "1.6rem",
+                      letterSpacing: "1.5px",
+                      fontFamily: "inherit",
+                    }}
+                  >
+                    DEFENCE AUTOLINK
+                  </h3>
+                  <div
+                    className="p-2 rounded-2"
+                    style={{
+                      background: "rgba(226, 232, 240, 0.88)",
+                      fontSize: "0.74rem",
+                      fontWeight: "600",
+                      color: "#1e293b",
+                      lineHeight: "1.3",
+                    }}
+                  >
+                    D-601, S G BUSINESS HUB, S G HIGHWAY,
+                    <br />
+                    Ahmedabad, Gujarat - 382470
                   </div>
-                  <div style={{ fontWeight: 800, fontSize: "1.1rem", color: "#2563eb", lineHeight: "1.1" }}>
-                    AUTOLINK
-                  </div>
                 </div>
               </div>
 
-              {/* Main Red Heading & Grey Address Box */}
-              <div className="text-center" style={{ width: "65%" }}>
-                <h3
-                  className="mb-1 text-uppercase fw-bold"
-                  style={{
-                    color: "#b91c1c",
-                    fontSize: "1.6rem",
-                    letterSpacing: "1.5px",
-                    fontFamily: "inherit",
-                  }}
-                >
-                  DEFENCE AUTOLINK
-                </h3>
-                <div
-                  className="p-2 rounded-2"
-                  style={{
-                    background: "#e2e8f0",
-                    fontSize: "0.74rem",
-                    fontWeight: "600",
-                    color: "#1e293b",
-                    lineHeight: "1.3",
-                  }}
-                >
-                  D-601, S G BUSINESS HUB, S G HIGHWAY,
-                  <br />
-                  Ahmedabad, Gujarat - 382470
+              {/* Client + Mobile (Left), QUOTATION Badge (Center) & Date (Right) */}
+              <div className="d-flex align-items-start justify-content-between mb-3 mt-3 gap-2">
+                <div className="fw-bold text-start" style={{ width: "38%", fontSize: "0.86rem", color: "#0f172a", lineHeight: "1.45" }}>
+                  {clientName && (
+                    <div>
+                      CLIENT: <span className="text-primary text-uppercase">{clientName.toUpperCase()}</span>
+                    </div>
+                  )}
+                  {clientPhone && (
+                    <div className="text-dark fw-semibold">
+                      MOBILE: <span className="font-monospace">{clientPhone}</span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="text-center" style={{ width: "24%" }}>
+                  <span
+                    className="px-4 py-1 d-inline-block"
+                    style={{
+                      border: "2px solid #0f172a",
+                      color: "#b91c1c",
+                      fontWeight: 700,
+                      fontSize: "0.95rem",
+                      letterSpacing: "1px",
+                    }}
+                  >
+                    QUOTATION
+                  </span>
+                </div>
+
+                <div className="fw-bold text-end" style={{ width: "38%", fontSize: "0.92rem", color: "#0f172a" }}>
+                  DATE : {displayDate}
                 </div>
               </div>
-            </div>
-
-            {/* Date, QUOTATION Center Badge & Client Name */}
-            <div className="d-flex align-items-center justify-content-between mb-3 mt-4">
-              <div className="fw-bold" style={{ fontSize: "0.92rem", color: "#0f172a" }}>
-                DATE : {displayDate}
-              </div>
-
-              <div
-                className="px-4 py-1 text-center"
-                style={{
-                  border: "2px solid #0f172a",
-                  color: "#b91c1c",
-                  fontWeight: 700,
-                  fontSize: "0.95rem",
-                  letterSpacing: "1px",
-                }}
-              >
-                QUOTATION
-              </div>
-
-              <div className="fw-bold" style={{ fontSize: "0.85rem", color: "#0f172a" }}>
-                {clientName ? (
-                  <>
-                    CLIENT: <span className="text-primary text-uppercase">{clientName.toUpperCase()}</span>
-                  </>
-                ) : (
-                  <span style={{ display: "inline-block", minWidth: "10px" }}></span>
-                )}
-              </div>
-            </div>
 
             {/* Dealership Spreadsheet Grid Table */}
             <div className="table-responsive">
               <table
-                className="table mb-0"
+                className="table mb-0 quotation-grid-table"
                 style={{
+                  "--bs-table-bg": "transparent",
+                  "--bs-table-accent-bg": "transparent",
+                  backgroundColor: "transparent",
                   border: "2px solid #334155",
                   fontSize: "0.86rem",
                   fontWeight: 600,
                 }}
               >
                 <thead>
-                  <tr style={{ background: "#94a3b8", color: "#0f172a" }}>
+                  <tr style={{ background: "rgba(148, 163, 184, 0.9)", color: "#0f172a" }}>
                     <th
                       style={{
                         width: "55%",
@@ -609,6 +627,7 @@ export default function QuotationDetailsPage() {
                         padding: "10px 12px",
                         fontWeight: "800",
                         textTransform: "uppercase",
+                        backgroundColor: "rgba(148, 163, 184, 0.9)",
                       }}
                     >
                       CAR: {carName}
@@ -621,6 +640,7 @@ export default function QuotationDetailsPage() {
                         textAlign: "center",
                         fontWeight: "800",
                         textTransform: "uppercase",
+                        backgroundColor: "rgba(148, 163, 184, 0.9)",
                       }}
                     >
                       MODEL: {modelSpec}
@@ -717,16 +737,49 @@ export default function QuotationDetailsPage() {
                   </tr>
 
                   {/* ON ROAD TOTAL */}
-                  <tr style={{ background: "#fef3c7" }}>
-                    <td style={{ border: "1px solid #334155", padding: "10px 12px", fontWeight: "800", color: "#92400e" }}>
+                  <tr style={{ background: "rgba(254, 243, 199, 0.78)" }}>
+                    <td style={{ border: "1px solid #334155", padding: "10px 12px", fontWeight: "800", color: "#92400e", backgroundColor: "rgba(254, 243, 199, 0.78)" }}>
                       ON ROAD
                     </td>
-                    <td style={{ border: "1px solid #334155", padding: "10px 12px", textAlign: "center", fontWeight: "800", color: "#b91c1c", fontSize: "1.05rem" }}>
+                    <td style={{ border: "1px solid #334155", padding: "10px 12px", textAlign: "center", fontWeight: "800", color: "#b91c1c", fontSize: "1.05rem", backgroundColor: "rgba(254, 243, 199, 0.78)" }}>
                       ₹ {grandTotal.toLocaleString("en-IN")}/-
+                    </td>
+                  </tr>
+
+                  {/* Price applicable at delivery highlight row */}
+                  <tr style={{ background: "rgba(255, 247, 237, 0.78)" }}>
+                    <td
+                      colSpan={2}
+                      style={{
+                        border: "1px solid #334155",
+                        padding: "7px 12px",
+                        textAlign: "center",
+                        fontWeight: "800",
+                        color: "#b91c1c",
+                        fontSize: "0.84rem",
+                        letterSpacing: "0.3px",
+                        backgroundColor: "rgba(255, 247, 237, 0.78)",
+                      }}
+                    >
+                      Price applicable at the time of delivery
                     </td>
                   </tr>
                 </tbody>
               </table>
+            </div>
+
+            {/* Terms & Conditions */}
+            <div className="mt-3 p-3 border rounded-2" style={{ backgroundColor: "rgba(248, 250, 252, 0.85)", fontSize: "0.76rem", lineHeight: "1.5" }}>
+              <div className="fw-bold text-dark mb-1" style={{ fontSize: "0.82rem" }}>Terms &amp; Conditions:</div>
+              <ol className="mb-0 ps-3 text-dark">
+                <li>Insurance &amp; Registration charge may change at the time of delivery in case price change of car.</li>
+                <li>Bank loan Quotation and Availability Certificate only issue after booking of car.</li>
+                <li>Manufacturer reserves right to change model, colour, cosmetic parts w/o any prior notice.</li>
+                <li>No interest will be paid on the deposit amount.</li>
+                <li>Price will be applicable at the time of delivery.</li>
+                <li>Subject to Ahmedabad Jurisdiction only.</li>
+                <li className="fw-semibold" style={{ color: "#dc2626" }}>Municipal tax will be extra if applicable in your city.</li>
+              </ol>
             </div>
 
             {/* Dealership Executive & Signature Footer */}
@@ -736,9 +789,6 @@ export default function QuotationDetailsPage() {
                   Executive: <span className="text-primary">{executiveName}</span>
                 </div>
                 <div className="text-muted">Contact: +91 {executivePhone}</div>
-                <div className="text-secondary small mt-1" style={{ fontSize: "0.72rem" }}>
-                  * Prices prevailing at the time of delivery will be applicable. Road tax as per RTO norms.
-                </div>
               </div>
 
               <div className="text-end">
@@ -747,6 +797,7 @@ export default function QuotationDetailsPage() {
                   (Authorized Multi-Brand Dealership Signatory)
                 </div>
               </div>
+            </div>
             </div>
           </div>
         </div>

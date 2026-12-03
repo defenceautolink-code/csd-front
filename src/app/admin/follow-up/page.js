@@ -10,6 +10,12 @@ import Pagination from "@/components/common/Pagination";
 import discountApprovalApi from "@/services/discountApprovalApi";
 import { logActivity } from "@/utils/activityLogger";
 import ConvertDealModal from "@/app/admin/leads/ConvertDealModal";
+import {
+  FOLLOW_UP_INQUIRY_SOURCES,
+  FOLLOW_UP_STATUS_OPTIONS,
+  getCurrentTimeHHMM,
+  toTimeInputValue,
+} from "@/utils/followUpOptions";
 
 const countLeadHistoryEntries = (followUps) => {
   const seenQuotes = new Set();
@@ -44,6 +50,8 @@ export default function FollowUpPage() {
   }, []);
 
   const can = (permission) => hasPermission(permission, currentUser);
+  const roleNorm = normalizeRole(currentUser?.role);
+  const isSuperAdmin = roleNorm === "super_admin" || roleNorm === "admin";
 
   const getLeadProfileHref = (leadId) => {
     if (!leadId) return "#";
@@ -202,7 +210,7 @@ export default function FollowUpPage() {
   });
   const [leadsList, setLeadsList] = useState([]);
 
-  // New Log form state with current Interaction Date and Time
+  // New Log form state with current Follow Up Date and Time
   const [callLog, setCallLog] = useState({
     lead_id: null,
     customer: "",
@@ -210,10 +218,10 @@ export default function FollowUpPage() {
     vehicle: "",
     outcome: "Interested / Call Back",
     interaction_date: getTodayDate(),
-    interaction_time: getCurrentTimeFormatted(),
+    interaction_time: getCurrentTimeHHMM(),
     nextDate: "",
-    type: "Phone Call",
-    nextTime: "10:00 AM",
+    type: "Telephonic",
+    nextTime: "10:00",
     notes: "",
     request_discount: false,
     discount_amount: "",
@@ -521,11 +529,11 @@ export default function FollowUpPage() {
         customer_name: callLog.customer,
         phone: callLog.phone,
         follow_up_date: callLog.interaction_date || now.toISOString().split("T")[0],
-        follow_up_time: callLog.interaction_time || now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true }),
-        type: callLog.type || "Phone Call",
+        follow_up_time: callLog.interaction_time || getCurrentTimeHHMM(),
+        type: callLog.type || "Telephonic",
         notes: callLog.notes || "",
         next_follow_up_date: callLog.nextDate || null,
-        next_follow_up_time: callLog.nextTime || "10:00 AM",
+        next_follow_up_time: callLog.nextTime || "10:00",
         status: callLog.outcome,
         lead_status_name: "In Follow-Up",
       });
@@ -799,7 +807,7 @@ export default function FollowUpPage() {
               <span>{recordView === "trash" ? "Active Follow-Ups" : "Trash"}</span>
             </button>
 
-            {can("followup.export") && (
+            {isSuperAdmin && (
               <button
                 className="btn btn-outline-custom"
                 onClick={handleExportCSV}
@@ -821,10 +829,10 @@ export default function FollowUpPage() {
                     vehicle: "",
                     outcome: "Interested / Call Back",
                     interaction_date: getTodayDate(),
-                    interaction_time: getCurrentTimeFormatted(),
+                    interaction_time: getCurrentTimeHHMM(),
                     nextDate: "",
-                    type: "Phone Call",
-                    nextTime: "10:00 AM",
+                    type: "Telephonic",
+                    nextTime: "10:00",
                     notes: "",
                     request_discount: false,
                     discount_amount: "",
@@ -868,20 +876,9 @@ export default function FollowUpPage() {
               bgSubtle: "rgba(2, 132, 199, 0.1)",
             },
             {
-              id: "quote_req",
-              title: "Quotation Requested",
-              subtitle: "Awaiting quotation",
-              count: kpis.quotation_requested ?? 0,
-              icon: "bi bi-file-earmark-spreadsheet-fill",
-              filterVal: "Quotation Requested",
-              borderColor: "#0d9488",
-              textColor: "text-teal",
-              bgSubtle: "rgba(13, 148, 136, 0.1)",
-            },
-            {
               id: "quote_sent",
               title: "Quotation Sent",
-              subtitle: "Delivered to client",
+              subtitle: "Sent to client",
               count: kpis.quotation_sent ?? 0,
               icon: "bi bi-file-earmark-check-fill",
               filterVal: "Quotation Sent",
@@ -932,6 +929,17 @@ export default function FollowUpPage() {
               borderColor: "#ef4444",
               textColor: "text-danger",
               bgSubtle: "rgba(239, 68, 68, 0.1)",
+            },
+            {
+              id: "delivered",
+              title: "Delivered",
+              subtitle: "Vehicle delivered",
+              count: kpis.quotation_requested ?? 0,
+              icon: "bi bi-car-front-fill",
+              filterVal: "Delivered",
+              borderColor: "#0d9488",
+              textColor: "text-teal",
+              bgSubtle: "rgba(13, 148, 136, 0.1)",
             },
           ].map((c) => {
             const isSelected = outcomeFilter === c.filterVal || (c.filterVal === "" && !outcomeFilter);
@@ -1031,14 +1039,10 @@ export default function FollowUpPage() {
                     value={outcomeFilter}
                     onChange={(e) => setOutcomeFilter(e.target.value)}
                   >
-                    <option value="">All Outcomes</option>
-                    <option value="Interested / Call Back">Interested / Call Back</option>
-                    <option value="Quotation Requested">Quotation Requested</option>
-                    <option value="Quotation Sent">Quotation Sent</option>
-                    <option value="Negotiation / Price Discussion">Negotiation / Price Discussion</option>
-                    <option value="Not Reachable / Busy">Not Reachable / Busy</option>
-                    <option value="Lost to Competitor / Lost of Lead">Lost to Competitor / Lost of Lead</option>
-                    <option value="Booking Done">Booking Done</option>
+                    <option value="">All Statuses</option>
+                    {FOLLOW_UP_STATUS_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>{opt}</option>
+                    ))}
                   </select>
                 </div>
 
@@ -1242,10 +1246,10 @@ export default function FollowUpPage() {
                                         vehicle: item.vehicle,
                                         outcome: item.outcome || "Interested / Call Back",
                                         interaction_date: getTodayDate(),
-                                        interaction_time: getCurrentTimeFormatted(),
+                                        interaction_time: getCurrentTimeHHMM(),
                                         nextDate: item.dueTime && /^\d{4}-\d{2}-\d{2}$/.test(item.dueTime) ? item.dueTime : "",
-                                        type: "Phone Call",
-                                        nextTime: "10:00 AM",
+                                        type: "Telephonic",
+                                        nextTime: toTimeInputValue(item.next_follow_up_time, "10:00"),
                                         notes: "",
                                         request_discount: (item.outcome || "").toLowerCase().includes("negotiation") && existingDisc && existingDisc.status === "pending" ? true : false,
                                         discount_amount: existingDisc ? String(existingDisc.discount_amount || "") : "",
@@ -1285,14 +1289,14 @@ export default function FollowUpPage() {
                                   </Link>
                                 )}
 
-                                {/* Convert to Deal (Task 4) */}
+                                {/* Convert Booking */}
                                 <button
                                   type="button"
                                   className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-success fw-semibold"
                                   onClick={() => handleOpenConvertDeal(item)}
                                 >
                                   <i className="bi bi-trophy-fill text-success"></i>
-                                  <span>Convert to Deal</span>
+                                  <span>Convert Booking</span>
                                 </button>
                               </div>
                             )}
@@ -1585,21 +1589,20 @@ export default function FollowUpPage() {
                     </div>
 
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-semibold small">Interaction Type</label>
+                      <label className="form-label text-dark fw-semibold small">Inquiry Source</label>
                       <select
                         className="form-select"
                         value={callLog.type}
                         onChange={(e) => setCallLog({ ...callLog, type: e.target.value })}
                       >
-                        <option value="Phone Call">Phone Call</option>
-                        <option value="Showroom Visit">Showroom Visit</option>
-                        <option value="WhatsApp">WhatsApp</option>
-                        <option value="Email">Email</option>
+                        {FOLLOW_UP_INQUIRY_SOURCES.map((src) => (
+                          <option key={src.value} value={src.value}>{src.label}</option>
+                        ))}
                       </select>
                     </div>
 
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-semibold small">Call Outcome</label>
+                      <label className="form-label text-dark fw-semibold small">Status</label>
                       <select
                         className="form-select"
                         value={callLog.outcome}
@@ -1613,20 +1616,15 @@ export default function FollowUpPage() {
                           });
                         }}
                       >
-                        <option value="Interested / Call Back">Interested / Call Back</option>
-                        <option value="Quotation Requested">Quotation Requested</option>
-                        <option value="Quotation Sent">Quotation Sent</option>
-                        <option value="Negotiation / Price Discussion">Negotiation / Price Discussion</option>
-                        <option value="Not Reachable / Busy">Not Reachable / Busy</option>
-                        <option value="Lost to Competitor / Lost of Lead">Lost to Competitor / Lost of Lead</option>
-                        <option value="Booking Done">Booking Done</option>
+                        {FOLLOW_UP_STATUS_OPTIONS.map((opt) => (
+                          <option key={opt} value={opt}>{opt}</option>
+                        ))}
                       </select>
                     </div>
 
-                    {/* Task 3: Interaction Date and Interaction Time defaulting to current */}
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-semibold small">
-                        Interaction Date <span className="text-danger">*</span>
+                        Follow Up Date <span className="text-danger">*</span>
                       </label>
                       <input
                         type="date"
@@ -1639,20 +1637,24 @@ export default function FollowUpPage() {
 
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-semibold small">
-                        Interaction Time <span className="text-danger">*</span>
+                        Follow Up Time <span className="text-danger">*</span>
                       </label>
                       <input
-                        type="text"
+                        type="time"
                         className="form-control"
-                        placeholder="e.g. 02:30 PM"
-                        value={callLog.interaction_time}
+                        onClick={(e) => {
+                          try {
+                            e.target.showPicker?.();
+                          } catch (err) { }
+                        }}
+                        value={toTimeInputValue(callLog.interaction_time, getCurrentTimeHHMM())}
                         onChange={(e) => setCallLog({ ...callLog, interaction_time: e.target.value })}
                         required
                       />
                     </div>
 
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-semibold small">Next Action Date</label>
+                      <label className="form-label text-dark fw-semibold small">Next Follow Up Date</label>
                       <input
                         type="date"
                         className="form-control"
@@ -1676,12 +1678,16 @@ export default function FollowUpPage() {
                     </div>
 
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-semibold small">Next Action Time</label>
+                      <label className="form-label text-dark fw-semibold small">Next Follow Up Time</label>
                       <input
-                        type="text"
+                        type="time"
                         className="form-control"
-                        placeholder="e.g. 10:00 AM"
-                        value={callLog.nextTime}
+                        onClick={(e) => {
+                          try {
+                            e.target.showPicker?.();
+                          } catch (err) { }
+                        }}
+                        value={toTimeInputValue(callLog.nextTime, "10:00")}
                         onChange={(e) => setCallLog({ ...callLog, nextTime: e.target.value })}
                       />
                     </div>

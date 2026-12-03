@@ -553,7 +553,7 @@ export default function LoginPage() {
             <div className="login-options-row">
               <div className="form-check">
                 <input
-                  className="form-check-input"
+                  className="form-check-input" 
                   type="checkbox"
                   id="rememberMeCheckbox"
                   checked={rememberMe}

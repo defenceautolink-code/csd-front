@@ -42,6 +42,7 @@ export function getSidebarPages(currentUser) {
       { title: "Lead Dates Manager", path: "/sales-manager/lead-dates", icon: "bi bi-calendar2-heart-fill", section: "Main Menu", keywords: ["birthday", "anniversary", "dates", "leads", "dob", "lead dates"] },
       { title: "Follow-Ups", path: "/sales-manager/follow-up", icon: "bi bi-telephone-outbound-fill", section: "Main Menu", keywords: ["calls", "follow up", "call logs", "tracker", "interactions"] },
       { title: "Call Recordings", path: "/sales-manager/call-recordings", icon: "bi bi-mic-fill", section: "Main Menu", keywords: ["recording", "audio", "audit", "verify", "call proof"] },
+      { title: "Upload Call Recordings", path: "/sales-manager/my-call-recordings", icon: "bi bi-cloud-arrow-up-fill", section: "Main Menu", keywords: ["recording", "upload", "my call recordings", "audio"] },
       { title: "Send Quotation", path: "/sales-manager/quotation", icon: "bi bi-file-earmark-spreadsheet-fill", section: "Main Menu", keywords: ["quotations", "approvals", "quote", "discount"] },
       { title: "Generate Invoice", path: "/sales-manager/invoice", icon: "bi bi-receipt-cutoff", section: "Main Menu", keywords: ["invoice", "generate invoice", "deals register", "billing", "tax invoice"] },
       { title: "Pending Insurance", path: "/sales-manager/deals/pending-insurance", icon: "bi bi-shield-plus", section: "Main Menu", keywords: ["insurance", "pending insurance", "policy", "coverage"] },

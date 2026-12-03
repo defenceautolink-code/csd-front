@@ -1964,7 +1964,7 @@ export default function QuotationMainPage() {
                                     </Link>
                                   )}
 
-                                  {/* Task 3: Convert to Deal Action */}
+                                  {/* Convert Booking Action */}
                                   <button
                                     type="button"
                                     className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-success fw-semibold"
@@ -1975,7 +1975,7 @@ export default function QuotationMainPage() {
                                     }}
                                   >
                                     <i className="bi bi-trophy-fill text-success"></i>
-                                    <span>Convert to Deal</span>
+                                    <span>Convert Booking</span>
                                   </button>
 
 
@@ -2227,7 +2227,7 @@ export default function QuotationMainPage() {
               setSelectedQuoteForDeal(null);
             }}
             onSuccess={() => {
-              showToast("Quotation successfully converted to Deal!", "success");
+              showToast("Quotation successfully converted to Booking!", "success");
               loadQuotationsList(currentPage, searchTerm, statusFilter, startDate, endDate);
             }}
             showToast={showToast}
