@@ -13,6 +13,7 @@ import { dealApi } from "@/services/dealApi";
 import insuranceCompanyApi from "@/services/insuranceCompanyApi";
 import Pagination from "@/components/common/Pagination";
 import { formatIndianCurrency } from "@/utils/numberToWords";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 export default function InsuranceManager({ userRole = "Super Admin" }) {
   const { showToast } = useToast();
@@ -324,15 +325,16 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
     setIsSubmitting(true);
     try {
       const res = await insuranceApi.createInsurance(addForm);
-      showToast(res.message || "Insurance record created successfully", "success");
+      if (res && res.status === false) {
+        showToast(res.message || "Failed to create insurance record", "error");
+        return;
+      }
+      showToast(res?.message || "Insurance record created successfully!", "success");
       setShowAddModal(false);
       loadInsurances();
     } catch (err) {
       console.error("Store insurance failed:", err);
-      showToast(
-        err.response?.data?.message || err.message || "Failed to create insurance record",
-        "error"
-      );
+      showToast(extractApiErrorMessage(err, "Failed to create insurance record"), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -384,12 +386,16 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
       };
 
       const res = await insuranceApi.renewInsurance(renewForm.id, payload);
-      showToast(res.message || "Insurance policy renewed successfully!", "success");
+      if (res && res.status === false) {
+        showToast(res.message || "Renewal failed", "error");
+        return;
+      }
+      showToast(res?.message || "Insurance policy renewed successfully!", "success");
       setShowRenewModal(false);
       loadInsurances();
     } catch (err) {
       console.error("Renewal failed:", err);
-      showToast(err.response?.data?.message || err.message || "Renewal failed", "error");
+      showToast(extractApiErrorMessage(err, "Renewal failed"), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -448,7 +454,7 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
 
       const res = await insuranceApi.updateInsurance(editForm.id, payload);
       if (res && res.status) {
-        showToast("Insurance record updated successfully!", "success");
+        showToast(res.message || "Insurance record updated successfully!", "success");
         setShowEditModal(false);
         loadInsurances();
       } else {
@@ -456,7 +462,7 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
       }
     } catch (err) {
       console.error("Update error:", err);
-      showToast(err.response?.data?.message || err.message || "Failed to update record", "error");
+      showToast(extractApiErrorMessage(err, "Failed to update record"), "error");
     } finally {
       setIsSubmitting(false);
     }

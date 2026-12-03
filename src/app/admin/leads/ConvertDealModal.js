@@ -12,15 +12,19 @@ import {
   parseAccessoriesNumeric,
   hasAccessoriesValue,
   formatAccessoriesDisplay,
+  extractApiErrorMessage,
 } from "@/utils/followUpOptions";
+import { useToast } from "@/app/components/Toast";
 
 export default function ConvertDealModal({
   isOpen,
   lead,
   onClose,
   onSuccess,
-  showToast,
+  showToast: showToastProp,
 }) {
+  const { showToast: contextShowToast } = useToast();
+  const showToast = showToastProp || contextShowToast;
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [leadQuotations, setLeadQuotations] = useState([]);
@@ -333,7 +337,12 @@ export default function ConvertDealModal({
 
     try {
       const res = await dealApi.convertLead(payload, lead);
-      showToast(res.message || `Lead "${lead.name}" converted to Booking successfully!`, "success");
+      if (res && res.status === false) {
+        showToast(res.message || "Failed to convert lead to booking.", "error");
+        setIsSubmitting(false);
+        return;
+      }
+      showToast(res?.message || "Lead converted to booking successfully!", "success");
       setIsSubmitting(false);
       setShowInsurancePopup(false);
       onSuccess(lead.id);
@@ -345,12 +354,7 @@ export default function ConvertDealModal({
       }, 500);
     } catch (err) {
       console.error("Convert Booking Error:", err);
-      const errorMsg =
-        err.response?.data?.message ||
-        err.response?.data?.error ||
-        err.message ||
-        "Failed to convert lead to booking.";
-      showToast(errorMsg, "error");
+      showToast(extractApiErrorMessage(err, "Failed to convert lead to booking."), "error");
       setIsSubmitting(false);
     }
   };

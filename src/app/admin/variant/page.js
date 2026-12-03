@@ -7,6 +7,7 @@ import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import { hasPermission } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 export default function VariantPage() {
   const { showToast } = useToast();
@@ -177,7 +178,7 @@ export default function VariantPage() {
       });
 
       if (response.data && response.data.status) {
-        showToast(`Variant "${formData.name}" added successfully!`, "success");
+        showToast(response.data.message || "Vehicle variant created successfully!", "success");
         setFormData({
           brand_id: "",
           model_id: "",
@@ -187,11 +188,12 @@ export default function VariantPage() {
         });
         setShowAddModal(false);
         fetchVariants(); // Refresh list
+      } else {
+        showToast(response.data?.message || "Failed to create variant.", "error");
       }
     } catch (error) {
       console.log("Create Error:", error);
-      const msg = error.response?.data?.message || "Failed to create variant.";
-      showToast(msg, "error");
+      showToast(extractApiErrorMessage(error, "Failed to create variant."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -228,14 +230,15 @@ export default function VariantPage() {
       });
 
       if (response.data && response.data.status) {
-        showToast(`Variant "${editVariant.name}" updated successfully!`, "success");
+        showToast(response.data.message || "Vehicle variant updated successfully!", "success");
         setEditVariant(null);
         fetchVariants(); // Refresh list
+      } else {
+        showToast(response.data?.message || "Failed to update variant.", "error");
       }
     } catch (error) {
       console.log("Update Error:", error);
-      const msg = error.response?.data?.message || "Failed to update variant.";
-      showToast(msg, "error");
+      showToast(extractApiErrorMessage(error, "Failed to update variant."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -250,14 +253,18 @@ export default function VariantPage() {
     try {
       const response = await axios.delete(`${API_URL}/variants/${deleteTarget.id}`);
       if (response.data && response.data.status) {
-        showToast(`Variant "${deleteTarget.name}" deleted!`, "success");
+        showToast(response.data.message || "Vehicle variant deleted successfully!", "success");
         setDeleteTarget(null);
         setDeleteError(null);
         fetchVariants(); // Refresh list
+      } else {
+        const msg = response.data?.message || "Failed to delete variant.";
+        setDeleteError(msg);
+        showToast(msg, "error");
       }
     } catch (error) {
       console.log("Delete Error:", error);
-      const msg = error.response?.data?.message || "Failed to delete variant.";
+      const msg = extractApiErrorMessage(error, "Failed to delete variant.");
       setDeleteError(msg);
       showToast(msg, "error");
       if (typeof window !== "undefined") {

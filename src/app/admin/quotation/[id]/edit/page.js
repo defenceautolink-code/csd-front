@@ -6,6 +6,7 @@ import { useParams, useRouter } from "next/navigation";
 import AdminLayout from "@/app/components/AdminLayout";
 import { quotationApi } from "@/lib/quotationApi";
 import { useToast } from "@/app/components/Toast";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 export default function QuotationEditPage() {
   const params = useParams();
@@ -218,13 +219,14 @@ export default function QuotationEditPage() {
 
       const res = await quotationApi.updateQuotation(quotationId, payload);
       if (res && res.status) {
-        showToast("Quotation updated successfully!", "success");
+        showToast(res.message || "Quotation updated successfully!", "success");
         router.push(`/admin/quotation/${quotationId}`);
+      } else {
+        showToast(res?.message || "Failed to update quotation.", "error");
       }
     } catch (error) {
       console.error("Update quotation error:", error);
-      const msg = error.response?.data?.message || "Failed to update quotation.";
-      showToast(msg, "error");
+      showToast(extractApiErrorMessage(error, "Failed to update quotation."), "error");
     } finally {
       setIsSubmitting(false);
     }

@@ -10,6 +10,7 @@ import api from "@/lib/axios";
 import { useToast } from "@/app/components/Toast";
 import { hasPermission } from "@/utils/auth";
 import discountApprovalApi from "@/services/discountApprovalApi";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 function SendQuotationPageContent() {
   // Searchable lead selector state (Task 10)
@@ -614,17 +615,19 @@ function SendQuotationPageContent() {
       if (res && res.status && res.data) {
         setSavedQuoteId(res.data.id);
 
-        showToast(`Quotation #${res.data.quotation_number} saved and added to Quotations!`, "success");
+        showToast(res.message || "Quotation saved successfully!", "success");
         if (status !== "sent") {
           setTimeout(() => {
             router.push("/admin/quotation");
           }, 400);
         }
         return res.data;
+      } else {
+        showToast(res?.message || "Failed to save quotation.", "error");
       }
     } catch (err) {
       console.error("Save quotation error:", err);
-      showToast(err.response?.data?.message || "Failed to save quotation.", "error");
+      showToast(extractApiErrorMessage(err, "Failed to save quotation."), "error");
     } finally {
       setIsSaving(false);
     }

@@ -17,6 +17,7 @@ import {
   parseAccessoriesNumeric,
   hasAccessoriesValue,
   formatAccessoriesDisplay,
+  extractApiErrorMessage,
 } from "@/utils/followUpOptions";
 
 // Helper to generate Invoice Number in exact required format: DAL-/YYYY/MM/XXXX
@@ -414,7 +415,11 @@ export default function DealsPage() {
 
     try {
       const res = await dealApi.addPayment(payload);
-      showToast(res.message || `Invoice ${finalInvoiceNo} created and linked to Deal #${selectedDealForPayment.deal_number}!`, "success");
+      if (res && res.status === false) {
+        showToast(res.message || "Failed to record payment.", "error");
+        return;
+      }
+      showToast(res?.message || "Payment & invoice recorded successfully!", "success");
       setShowPaymentModal(false);
 
       // Render instant preview voucher
@@ -455,7 +460,7 @@ export default function DealsPage() {
       fetchDeals(pagination.current_page, searchTerm, stageFilter, startDate, endDate, pagination.per_page);
     } catch (err) {
       console.error("Payment error:", err);
-      showToast(err.response?.data?.message || "Failed to record payment.", "error");
+      showToast(extractApiErrorMessage(err, "Failed to record payment."), "error");
     } finally {
       setIsSubmittingPayment(false);
     }

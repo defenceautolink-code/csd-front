@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
-import { ToastProvider, useToast } from "./Toast";
+import { useToast } from "./Toast";
 import {
   canAccessAdminPath,
   getRoleDashboardPath,
@@ -326,9 +326,5 @@ function AdminLayoutInner({ children }) {
 }
 
 export default function AdminLayout({ children }) {
-  return (
-    <ToastProvider>
-      <AdminLayoutInner>{children}</AdminLayoutInner>
-    </ToastProvider>
-  );
+  return <AdminLayoutInner>{children}</AdminLayoutInner>;
 }

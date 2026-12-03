@@ -7,6 +7,7 @@ import { useToast } from "@/app/components/Toast";
 import Pagination from "@/components/common/Pagination";
 import expenseApi from "@/services/expenseApi";
 import { logActivity } from "@/utils/activityLogger";
+import { extractApiErrorMessage, getLoggedInUserReceivedBy } from "@/utils/followUpOptions";
 
 export default function ExpenseDetailPage() {
   const { showToast } = useToast();
@@ -171,18 +172,13 @@ export default function ExpenseDetailPage() {
     setCurrentPage(1);
   }, [startDate, endDate, paymentTypeFilter, categoryFilter, searchTerm]);
 
-  // Open Add Modal with pre-filled default Pay By & default Title
+  // Open Add Modal with pre-filled Pay By (including panel name) & deselected Title
   const handleOpenAdd = () => {
-    const loggedInName =
-      currentUser?.name || currentUser?.full_name || "Admin User";
-    const defaultTitle = categoryMasters.length > 0 ? (categoryMasters[0].name || categoryMasters[0].title) : "";
-    const defaultCatId = categoryMasters.length > 0 ? categoryMasters[0].id : "";
-
     setFormData({
       ...initialFormState,
-      title: defaultTitle,
-      category_id: defaultCatId,
-      pay_by: loggedInName,
+      title: "",
+      category_id: "",
+      pay_by: getLoggedInUserReceivedBy(),
       date: new Date().toISOString().split("T")[0],
     });
     setShowAddModal(true);
@@ -236,16 +232,16 @@ export default function ExpenseDetailPage() {
       };
 
       const res = await expenseApi.createExpense(apiPayload);
-      showToast(res.message || `Expense for "${formData.party_name}" recorded successfully!`, "success");
+      if (res?.status === false) {
+        showToast(res.message || "Failed to record expense.", "error");
+        return;
+      }
+      showToast(res?.message || "Expense recorded successfully!", "success");
       setShowAddModal(false);
       await loadData();
     } catch (err) {
       console.error(err);
-      const errMsg =
-        err.response?.data?.message ||
-        (err.response?.data?.errors ? Object.values(err.response.data.errors).flat().join(", ") : null) ||
-        "Failed to record expense.";
-      showToast(errMsg, "error");
+      showToast(extractApiErrorMessage(err, "Failed to record expense."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -309,16 +305,16 @@ export default function ExpenseDetailPage() {
       };
 
       const res = await expenseApi.updateExpense(editItem.id, apiPayload);
-      showToast(res.message || "Expense record updated successfully!", "success");
+      if (res?.status === false) {
+        showToast(res.message || "Failed to update expense.", "error");
+        return;
+      }
+      showToast(res?.message || "Expense updated successfully!", "success");
       setEditItem(null);
       await loadData();
     } catch (err) {
       console.error(err);
-      const errMsg =
-        err.response?.data?.message ||
-        (err.response?.data?.errors ? Object.values(err.response.data.errors).flat().join(", ") : null) ||
-        "Failed to update expense.";
-      showToast(errMsg, "error");
+      showToast(extractApiErrorMessage(err, "Failed to update expense."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -330,12 +326,16 @@ export default function ExpenseDetailPage() {
 
     try {
       const res = await expenseApi.deleteExpense(deleteTarget.id);
-      showToast(res.message || `Expense record deleted successfully!`, "success");
+      if (res?.status === false) {
+        showToast(res.message || "Failed to delete expense.", "error");
+        return;
+      }
+      showToast(res?.message || "Expense deleted successfully!", "success");
       setDeleteTarget(null);
       await loadData();
     } catch (err) {
       console.error(err);
-      showToast(err.response?.data?.message || "Failed to delete expense.", "error");
+      showToast(extractApiErrorMessage(err, "Failed to delete expense."), "error");
     }
   };
 
@@ -968,10 +968,20 @@ export default function ExpenseDetailPage() {
                         className="form-select"
                         required
                         value={formData.title}
-                        onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                        onChange={(e) => {
+                          const selectedTitle = e.target.value;
+                          const matched = categoryMasters.find(
+                            (c) => (c.title || c.name) === selectedTitle
+                          );
+                          setFormData({
+                            ...formData,
+                            title: selectedTitle,
+                            category_id: matched ? matched.id : "",
+                          });
+                        }}
                       >
                         <option value="" disabled>
-                          -- Select From Expense Master --
+                          -- Select Expense Title --
                         </option>
                         {categoryMasters.map((cat) => (
                           <option key={cat.id} value={cat.title}>
@@ -1069,9 +1079,6 @@ export default function ExpenseDetailPage() {
                         value={formData.pay_by}
                         onChange={(e) => setFormData({ ...formData, pay_by: e.target.value })}
                       />
-                      <div className="form-text small text-muted">
-                        Logged-in user name (API integration ready)
-                      </div>
                     </div>
 
                     {/* Payment Type: Online or Offline */}
@@ -1220,10 +1227,20 @@ export default function ExpenseDetailPage() {
                         className="form-select"
                         required
                         value={editItem.title}
-                        onChange={(e) => setEditItem({ ...editItem, title: e.target.value })}
+                        onChange={(e) => {
+                          const selectedTitle = e.target.value;
+                          const matched = categoryMasters.find(
+                            (c) => (c.title || c.name) === selectedTitle
+                          );
+                          setEditItem({
+                            ...editItem,
+                            title: selectedTitle,
+                            category_id: matched ? matched.id : editItem.category_id,
+                          });
+                        }}
                       >
                         <option value="" disabled>
-                          -- Select From Expense Master --
+                          -- Select Expense Title --
                         </option>
                         {categoryMasters.map((cat) => (
                           <option key={cat.id} value={cat.title}>

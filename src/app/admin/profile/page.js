@@ -6,6 +6,7 @@ import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import userApi from "@/services/userApi";
 import { getAuthenticatedUser, setAuthSession, getAuthToken, getRoleDashboardPath } from "@/utils/auth";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 export default function ProfilePage() {
   const { showToast } = useToast();
@@ -113,7 +114,11 @@ export default function ProfilePage() {
       };
 
       const res = await userApi.updateProfile(user.id, payload);
-      showToast(res?.message || "Profile contact details updated successfully!", "success");
+      if (res?.status === false) {
+        showToast(res.message || "Failed to update profile.", "error");
+        return;
+      }
+      showToast(res?.message || "Profile updated successfully!", "success");
 
       const updatedUser = {
         ...user,
@@ -131,7 +136,7 @@ export default function ProfilePage() {
     } catch (err) {
       console.error("Profile update error:", err);
       showToast(
-        err.response?.data?.message || "Failed to update profile. Please try again.",
+        extractApiErrorMessage(err, "Failed to update profile. Please try again."),
         "error"
       );
     } finally {
@@ -179,6 +184,10 @@ export default function ProfilePage() {
       };
 
       const res = await userApi.changePassword(payload);
+      if (res?.status === false) {
+        showToast(res.message || "Failed to change password.", "error");
+        return;
+      }
       showToast(res?.message || "Password changed successfully!", "success");
 
       setCurrentPassword("");
@@ -187,7 +196,7 @@ export default function ProfilePage() {
     } catch (err) {
       console.error("Change password error:", err);
       showToast(
-        err.response?.data?.message || "Failed to change password. Please check your current password.",
+        extractApiErrorMessage(err, "Failed to change password. Please check your current password."),
         "error"
       );
     } finally {

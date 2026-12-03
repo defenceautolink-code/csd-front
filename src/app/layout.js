@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./visitor.css";
+import { ToastProvider } from "./components/Toast";
 
 export const metadata = {
   title: "Defence Autolink - CarCRM Admin Panel",
@@ -40,7 +41,9 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        {children}
+        <ToastProvider>
+          {children}
+        </ToastProvider>
       </body>
     </html>
   );

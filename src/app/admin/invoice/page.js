@@ -8,7 +8,7 @@ import Pagination from "@/components/common/Pagination";
 import dealApi from "@/services/dealApi";
 import { formatIndianCurrency, numberToWords } from "@/utils/numberToWords";
 import { logActivity } from "@/utils/activityLogger";
-import { getLoggedInUserReceivedBy } from "@/utils/followUpOptions";
+import { getLoggedInUserReceivedBy, extractApiErrorMessage } from "@/utils/followUpOptions";
 
 // Helper to generate Invoice Number in exact required format: DAL-/YYYY/MM/XXXX
 export const generateInvoiceNumber = () => {
@@ -506,8 +506,12 @@ export default function GenerateInvoicePage() {
     };
 
     try {
-      await dealApi.addPayment(payload);
-      showToast(`Invoice ${finalInvoiceNo} created and linked to Deal #${selectedDealId}!`, "success");
+      const res = await dealApi.addPayment(payload);
+      if (res && res.status === false) {
+        showToast(res.message || "Failed to save invoice. Please try again.", "error");
+        return;
+      }
+      showToast(res?.message || "Payment & invoice recorded successfully!", "success");
 
       setIsGenerateModalOpen(false);
 
@@ -551,7 +555,7 @@ export default function GenerateInvoicePage() {
       loadDealsData();
     } catch (err) {
       console.error("Error saving invoice payment:", err);
-      showToast(err.response?.data?.message || "Failed to save invoice. Please try again.", "error");
+      showToast(extractApiErrorMessage(err, "Failed to save invoice. Please try again."), "error");
     } finally {
       setIsSubmittingInvoice(false);
     }

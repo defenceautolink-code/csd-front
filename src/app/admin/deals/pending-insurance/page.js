@@ -8,6 +8,7 @@ import dealApi from "@/services/dealApi";
 import insuranceCompanyApi from "@/services/insuranceCompanyApi";
 import { formatIndianCurrency } from "@/utils/numberToWords";
 import Pagination from "@/components/common/Pagination";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 const INSURANCE_COMPANIES = [
   "ICICI Lombard",
@@ -202,9 +203,13 @@ export default function PendingInsuranceDealsPage() {
         notes: formData.notes?.trim() || `Insurance policy added for Deal #${selectedDeal.deal_number || selectedDeal.id}`,
       };
 
-      await dealApi.addInsurance(selectedDeal.id, payload);
+      const res = await dealApi.addInsurance(selectedDeal.id, payload);
+      if (res && res.status === false) {
+        showToast(res.message || "Failed to record insurance policy.", "error");
+        return;
+      }
       showToast(
-        `Insurance policy #${payload.policy_number} linked to Deal #${selectedDeal.deal_number || selectedDeal.id} successfully!`,
+        res?.message || "Insurance policy added successfully!",
         "success"
       );
       setShowModal(false);
@@ -212,7 +217,7 @@ export default function PendingInsuranceDealsPage() {
       fetchPendingDeals();
     } catch (err) {
       console.error("Failed to add insurance:", err);
-      showToast(err.response?.data?.message || "Failed to record insurance policy.", "danger");
+      showToast(extractApiErrorMessage(err, "Failed to record insurance policy."), "error");
     } finally {
       setIsSubmitting(false);
     }

@@ -7,6 +7,7 @@ import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import CKEditorComponent from "@/components/common/CKEditorComponent";
 import { getAuthenticatedUser, getRoleDashboardPath } from "@/utils/auth";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 const BACKEND_BASE_URL = API_BASE_URL.replace(/\/api\/?$/, "");
@@ -184,9 +185,11 @@ export default function AdminBlogsPage() {
           },
         });
         if (res.data && res.data.status) {
-          showToast("Blog created successfully!", "success");
+          showToast(res.data.message || "Blog created successfully!", "success");
           setModalMode(null);
           fetchBlogs();
+        } else {
+          showToast(res.data?.message || "Failed to create blog.", "error");
         }
       } else if (modalMode === "edit" && editingBlog) {
         data.append("_method", "PUT");
@@ -198,22 +201,16 @@ export default function AdminBlogsPage() {
           },
         });
         if (res.data && res.data.status) {
-          showToast("Blog updated successfully!", "success");
+          showToast(res.data.message || "Blog updated successfully!", "success");
           setModalMode(null);
           fetchBlogs();
+        } else {
+          showToast(res.data?.message || "Failed to update blog.", "error");
         }
       }
     } catch (err) {
       console.error("Save blog error:", err);
-      const errData = err.response?.data;
-      let msg = errData?.message || "Failed to save blog post.";
-      if (errData?.errors) {
-        const firstKey = Object.keys(errData.errors)[0];
-        if (firstKey && errData.errors[firstKey]?.[0]) {
-          msg = errData.errors[firstKey][0];
-        }
-      }
-      showToast(msg, "error");
+      showToast(extractApiErrorMessage(err, "Failed to save blog."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -228,7 +225,7 @@ export default function AdminBlogsPage() {
         { headers: getAuthHeaders() }
       );
       if (res.data && res.data.status) {
-        showToast(`Blog is now ${res.data.status_val}`, "success");
+        showToast(res.data.message || "Blog status updated successfully!", "success");
         setBlogs((prev) =>
           prev.map((b) => (b.id === blog.id ? { ...b, status: res.data.status_val } : b))
         );
@@ -237,9 +234,11 @@ export default function AdminBlogsPage() {
           active: res.data.status_val === "active" ? prev.active + 1 : prev.active - 1,
           inactive: res.data.status_val === "inactive" ? prev.inactive + 1 : prev.inactive - 1,
         }));
+      } else {
+        showToast(res.data?.message || "Failed to update blog status.", "error");
       }
     } catch (err) {
-      showToast("Failed to update status", "error");
+      showToast(extractApiErrorMessage(err, "Failed to update status."), "error");
     }
   };
 
@@ -252,12 +251,14 @@ export default function AdminBlogsPage() {
         headers: getAuthHeaders(),
       });
       if (res.data && res.data.status) {
-        showToast("Blog deleted successfully.", "success");
+        showToast(res.data.message || "Blog deleted successfully!", "success");
         setDeletingBlog(null);
         fetchBlogs();
+      } else {
+        showToast(res.data?.message || "Failed to delete blog.", "error");
       }
     } catch (err) {
-      showToast("Failed to delete blog.", "error");
+      showToast(extractApiErrorMessage(err, "Failed to delete blog."), "error");
     } finally {
       setIsSubmitting(false);
     }

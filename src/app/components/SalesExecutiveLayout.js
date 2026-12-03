@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
-import { ToastProvider, useToast } from "./Toast";
+import { useToast } from "./Toast";
 import { clearAuthSession, getClientAuthCache, setClientAuthCache } from "@/utils/auth";
 
 function SalesExecutiveLayoutInner({ children }) {
@@ -160,9 +160,5 @@ function SalesExecutiveLayoutInner({ children }) {
 }
 
 export default function SalesExecutiveLayout({ children }) {
-  return (
-    <ToastProvider>
-      <SalesExecutiveLayoutInner>{children}</SalesExecutiveLayoutInner>
-    </ToastProvider>
-  );
+  return <SalesExecutiveLayoutInner>{children}</SalesExecutiveLayoutInner>;
 }

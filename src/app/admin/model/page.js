@@ -7,6 +7,7 @@ import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import { hasPermission } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 // Helper to filter brands based on vehicle segment
 const isBrandMatchingSegment = (brand, segment) => {
@@ -166,7 +167,7 @@ export default function ModelPage() {
       });
 
       if (response.data && response.data.status) {
-        showToast(`Model "${formData.name}" added successfully!`, "success");
+        showToast(response.data.message || "Vehicle model created successfully!", "success");
         setFormData({
           vehicle_segment: "4 Wheeler",
           brand_id: "",
@@ -175,11 +176,12 @@ export default function ModelPage() {
         });
         setShowAddModal(false);
         fetchModels(); // Refresh list
+      } else {
+        showToast(response.data?.message || "Failed to create vehicle model.", "error");
       }
     } catch (error) {
       console.log("Create Error:", error);
-      const msg = error.response?.data?.message || "Failed to create model.";
-      showToast(msg, "error");
+      showToast(extractApiErrorMessage(error, "Failed to create model."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -207,14 +209,15 @@ export default function ModelPage() {
       });
 
       if (response.data && response.data.status) {
-        showToast(`Model "${editModel.name}" updated successfully!`, "success");
+        showToast(response.data.message || "Vehicle model updated successfully!", "success");
         setEditModel(null);
         fetchModels(); // Refresh list
+      } else {
+        showToast(response.data?.message || "Failed to update vehicle model.", "error");
       }
     } catch (error) {
       console.log("Update Error:", error);
-      const msg = error.response?.data?.message || "Failed to update model.";
-      showToast(msg, "error");
+      showToast(extractApiErrorMessage(error, "Failed to update model."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -229,14 +232,18 @@ export default function ModelPage() {
     try {
       const response = await axios.delete(`${API_URL}/models/${deleteTarget.id}`);
       if (response.data && response.data.status) {
-        showToast(`Model "${deleteTarget.name}" deleted!`, "success");
+        showToast(response.data.message || "Vehicle model deleted successfully!", "success");
         setDeleteTarget(null);
         setDeleteError(null);
         fetchModels(); // Refresh list
+      } else {
+        const msg = response.data?.message || "Failed to delete vehicle model.";
+        setDeleteError(msg);
+        showToast(msg, "error");
       }
     } catch (error) {
       console.log("Delete Error:", error);
-      const msg = error.response?.data?.message || "Failed to delete model.";
+      const msg = extractApiErrorMessage(error, "Failed to delete model.");
       setDeleteError(msg);
       showToast(msg, "error");
       if (typeof window !== "undefined") {

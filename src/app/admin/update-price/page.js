@@ -8,6 +8,7 @@ import priceMasterApi from "@/services/priceMasterApi";
 import api from "@/lib/axios";
 import Pagination from "@/components/common/Pagination";
 import { logActivity } from "@/utils/activityLogger";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 // Ordered list of all 11 Vehicle Price Master breakdown fields
 const PRICE_FIELDS = [
@@ -417,12 +418,12 @@ export default function UpdatePricePage() {
               })
             );
             showToast(
-              res?.message || `Saved changes for ${itemsToUpdate.length} variants!`,
+              res?.message || "Vehicle price updated successfully!",
               "success"
             );
           } catch (err) {
             console.error(err);
-            showToast(err.response?.data?.message || err.message || "Failed to save changes", "error");
+            showToast(extractApiErrorMessage(err, "Failed to save changes."), "error");
           } finally {
             setSavingAllChanged(false);
           }
@@ -507,10 +508,10 @@ export default function UpdatePricePage() {
               },
             }));
 
-            showToast(`Pricing breakdown for "${variant.name}" saved successfully!`, "success");
+            showToast(res?.message || "Vehicle price updated successfully!", "success");
           } catch (err) {
             console.error(err);
-            showToast(err.response?.data?.message || err.message || "Failed to update price", "error");
+            showToast(extractApiErrorMessage(err, "Failed to update price."), "error");
           } finally {
             setSavingRowId(null);
           }
@@ -600,12 +601,12 @@ export default function UpdatePricePage() {
             setSelectedIds([]);
             setQuickAdjustValue("");
             showToast(
-              res?.message || `${itemsToUpdate.length} Variant prices updated successfully!`,
+              res?.message || "Vehicle price updated successfully!",
               "success"
             );
           } catch (err) {
             console.error(err);
-            showToast(err.response?.data?.message || err.message || "Bulk price update failed", "error");
+            showToast(extractApiErrorMessage(err, "Bulk price update failed."), "error");
           } finally {
             setSavingBulk(false);
           }

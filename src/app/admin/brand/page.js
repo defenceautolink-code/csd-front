@@ -7,6 +7,7 @@ import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import { hasPermission } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 export default function BrandPage() {
   const { showToast } = useToast();
@@ -168,7 +169,7 @@ export default function BrandPage() {
       });
 
       if (response.data && response.data.status) {
-        showToast(`Brand "${formData.name}" added successfully!`, "success");
+        showToast(response.data.message || "Brand created successfully!", "success");
         setFormData({
           name: "",
           vehicle_type: ["4 Wheeler"],
@@ -177,11 +178,12 @@ export default function BrandPage() {
         });
         setShowAddModal(false);
         fetchBrands(); // Refresh list
+      } else {
+        showToast(response.data?.message || "Failed to create brand.", "error");
       }
     } catch (error) {
       console.log("Create Error:", error);
-      const msg = error.response?.data?.message || "Failed to create brand.";
-      showToast(msg, "error");
+      showToast(extractApiErrorMessage(error, "Failed to create brand."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -212,14 +214,15 @@ export default function BrandPage() {
       });
 
       if (response.data && response.data.status) {
-        showToast(`Brand "${editBrand.name}" updated successfully!`, "success");
+        showToast(response.data.message || "Brand updated successfully!", "success");
         setEditBrand(null);
         fetchBrands(); // Refresh list
+      } else {
+        showToast(response.data?.message || "Failed to update brand.", "error");
       }
     } catch (error) {
       console.log("Update Error:", error);
-      const msg = error.response?.data?.message || "Failed to update brand.";
-      showToast(msg, "error");
+      showToast(extractApiErrorMessage(error, "Failed to update brand."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -234,14 +237,18 @@ export default function BrandPage() {
     try {
       const response = await axios.delete(`${API_URL}/brands/${deleteTarget.id}`);
       if (response.data && response.data.status) {
-        showToast(`Brand "${deleteTarget.name}" deleted!`, "success");
+        showToast(response.data.message || "Brand deleted successfully!", "success");
         setDeleteTarget(null);
         setDeleteError(null);
         fetchBrands(); // Refresh list
+      } else {
+        const msg = response.data?.message || "Failed to delete brand.";
+        setDeleteError(msg);
+        showToast(msg, "error");
       }
     } catch (error) {
       console.log("Delete Error:", error);
-      const msg = error.response?.data?.message || "Failed to delete brand.";
+      const msg = extractApiErrorMessage(error, "Failed to delete brand.");
       setDeleteError(msg);
       showToast(msg, "error");
       if (typeof window !== "undefined") {

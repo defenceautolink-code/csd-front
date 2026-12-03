@@ -91,3 +91,16 @@ export const formatAccessoriesDisplay = (val) => {
   }
   return norm;
 };
+
+export const extractApiErrorMessage = (err, fallback = "Something went wrong. Please try again.") => {
+  const data = err?.response?.data;
+  if (data?.errors && typeof data.errors === "object") {
+    const firstList = Object.values(data.errors).flat().filter(Boolean);
+    if (firstList.length > 0) return String(firstList[0]);
+  }
+  if (data?.message && data.message !== "Validation failed") return String(data.message);
+  if (data?.error) return String(data.error);
+  if (data?.message) return String(data.message);
+  if (err?.message) return String(err.message);
+  return fallback;
+};

@@ -15,6 +15,7 @@ import {
   FOLLOW_UP_STATUS_OPTIONS,
   getCurrentTimeHHMM,
   toTimeInputValue,
+  extractApiErrorMessage,
 } from "@/utils/followUpOptions";
 
 const countLeadHistoryEntries = (followUps) => {
@@ -519,13 +520,18 @@ export default function FollowUpPage() {
     fetchFollowUps(1, newPerPage, searchTerm, startDate, endDate, activeTab, recordView, outcomeFilter);
   };
 
-  //  Submit with explicit Interaction Date & Interaction Time
+  //  Submit with explicit Follow Up Date & Follow Up Time
   const handleLogSubmit = async (e) => {
     e.preventDefault();
+    if (!callLog.lead_id) {
+      showToast("Please select an existing customer lead before saving follow-up.", "warning");
+      return;
+    }
+
     try {
       const now = new Date();
-      await axios.post(`${API_URL}/follow-ups`, {
-        lead_id: callLog.lead_id || undefined,
+      const res = await axios.post(`${API_URL}/follow-ups`, {
+        lead_id: callLog.lead_id,
         customer_name: callLog.customer,
         phone: callLog.phone,
         follow_up_date: callLog.interaction_date || now.toISOString().split("T")[0],
@@ -538,13 +544,20 @@ export default function FollowUpPage() {
         lead_status_name: "In Follow-Up",
       });
 
-      showToast(`Follow-up call interaction logged for ${callLog.customer}!`, "success");
+      if (res?.data && res.data.status === false) {
+        showToast(res.data.message || "Failed to record follow-up interaction.", "error");
+        return;
+      }
+
+      showToast(
+        res?.data?.message || "Follow-up recorded successfully!",
+        "success"
+      );
       setShowLogModal(false);
       fetchFollowUps(currentPage, perPage, searchTerm, startDate, endDate, activeTab, recordView, outcomeFilter);
     } catch (err) {
       console.log("Submit error:", err);
-      showToast(`Failed to log follow-up call interaction for ${callLog.customer}.`, "error");
-      setShowLogModal(false);
+      showToast(extractApiErrorMessage(err, `Failed to record follow-up interaction for ${callLog.customer || "lead"}.`), "error");
     }
   };
 
@@ -1565,7 +1578,9 @@ export default function FollowUpPage() {
                     </div>
 
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-semibold small">Customer Name</label>
+                      <label className="form-label text-dark fw-semibold small">
+                        Customer Name <span className="text-danger">*</span>
+                      </label>
                       <input
                         type="text"
                         className="form-control"
@@ -1577,7 +1592,9 @@ export default function FollowUpPage() {
                     </div>
 
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-semibold small">Phone Number</label>
+                      <label className="form-label text-dark fw-semibold small">
+                        Phone Number <span className="text-danger">*</span>
+                      </label>
                       <input
                         type="tel"
                         className="form-control"
@@ -1589,11 +1606,14 @@ export default function FollowUpPage() {
                     </div>
 
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-semibold small">Inquiry Source</label>
+                      <label className="form-label text-dark fw-semibold small">
+                        Inquiry Source <span className="text-danger">*</span>
+                      </label>
                       <select
                         className="form-select"
                         value={callLog.type}
                         onChange={(e) => setCallLog({ ...callLog, type: e.target.value })}
+                        required
                       >
                         {FOLLOW_UP_INQUIRY_SOURCES.map((src) => (
                           <option key={src.value} value={src.value}>{src.label}</option>
@@ -1602,7 +1622,9 @@ export default function FollowUpPage() {
                     </div>
 
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-semibold small">Status</label>
+                      <label className="form-label text-dark fw-semibold small">
+                        Status <span className="text-danger">*</span>
+                      </label>
                       <select
                         className="form-select"
                         value={callLog.outcome}
@@ -1615,6 +1637,7 @@ export default function FollowUpPage() {
                             request_discount: isNeg ? callLog.request_discount : false,
                           });
                         }}
+                        required
                       >
                         {FOLLOW_UP_STATUS_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>{opt}</option>
@@ -1909,7 +1932,6 @@ export default function FollowUpPage() {
               setDealConvertLead(null);
             }}
             onSuccess={() => {
-              showToast("Lead successfully converted to Deal!", "success");
               fetchFollowUps(currentPage, perPage, searchTerm, startDate, endDate, activeTab, recordView, outcomeFilter);
             }}
             showToast={showToast}

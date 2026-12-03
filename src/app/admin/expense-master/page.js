@@ -6,6 +6,7 @@ import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import Pagination from "@/components/common/Pagination";
 import expenseApi from "@/services/expenseApi";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 export default function ExpenseMasterPage() {
   const { showToast } = useToast();
@@ -87,18 +88,18 @@ export default function ExpenseMasterPage() {
         description: descInput.trim() || "desc",
         status: 1,
       });
-      showToast(res.message || `Expense Category "${cleanTitle}" added successfully!`, "success");
+      if (res?.status === false) {
+        showToast(res.message || "Failed to add expense category.", "error");
+        return;
+      }
+      showToast(res?.message || "Expense category created successfully!", "success");
       setShowAddModal(false);
       setTitleInput("");
       setDescInput("");
       await loadData();
     } catch (err) {
       console.error(err);
-      const errMsg =
-        err.response?.data?.message ||
-        (err.response?.data?.errors ? Object.values(err.response.data.errors).flat().join(", ") : null) ||
-        "Failed to add expense category.";
-      showToast(errMsg, "error");
+      showToast(extractApiErrorMessage(err, "Failed to add expense category."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -120,16 +121,16 @@ export default function ExpenseMasterPage() {
         description: (editItem.description ? editItem.description.trim() : "") || "desc",
         status: editItem.status === "Active" ? 1 : 0,
       });
-      showToast(res.message || "Expense category updated successfully!", "success");
+      if (res?.status === false) {
+        showToast(res.message || "Failed to update expense category.", "error");
+        return;
+      }
+      showToast(res?.message || "Expense category updated successfully!", "success");
       setEditItem(null);
       await loadData();
     } catch (err) {
       console.error(err);
-      const errMsg =
-        err.response?.data?.message ||
-        (err.response?.data?.errors ? Object.values(err.response.data.errors).flat().join(", ") : null) ||
-        "Failed to update expense category.";
-      showToast(errMsg, "error");
+      showToast(extractApiErrorMessage(err, "Failed to update expense category."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -141,12 +142,16 @@ export default function ExpenseMasterPage() {
 
     try {
       const res = await expenseApi.deleteCategory(deleteTarget.id);
-      showToast(res.message || `Category "${deleteTarget.title}" deleted successfully!`, "success");
+      if (res?.status === false) {
+        showToast(res.message || "Failed to delete expense category.", "error");
+        return;
+      }
+      showToast(res?.message || "Expense category deleted successfully!", "success");
       setDeleteTarget(null);
       await loadData();
     } catch (err) {
       console.error(err);
-      showToast(err.response?.data?.message || "Failed to delete category.", "error");
+      showToast(extractApiErrorMessage(err, "Failed to delete category."), "error");
     }
   };
 

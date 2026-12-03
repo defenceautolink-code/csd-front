@@ -18,6 +18,7 @@ import {
   FOLLOW_UP_STATUS_OPTIONS,
   getCurrentTimeHHMM,
   toTimeInputValue,
+  extractApiErrorMessage,
 } from "@/utils/followUpOptions";
 
 export const renderLeadStatusBadge = (statusName, extraClasses = "") => {
@@ -630,30 +631,34 @@ export default function LeadDetailPage() {
         lead_status_name: "Follow-up",
       };
 
-      await api.post("/follow-ups", payload);
+      const res = await api.post("/follow-ups", payload);
+      if (res?.data && res.data.status === false) {
+        showToast(res.data.message || "Failed to record follow-up interaction.", "error");
+        return;
+      }
 
-      showToast("Follow-up call interaction recorded!", "success");
+      showToast(res?.data?.message || "Follow-up recorded successfully!", "success");
       setShowFollowUpModal(false);
       const today = getTodayDate();
-      const nowTime = getCurrentTimeFormatted();
+      const nowTime = getCurrentTimeHHMM();
       const nextDate = new Date();
       nextDate.setDate(nextDate.getDate() + 3);
       const nextDateStr = nextDate.toISOString().split("T")[0];
 
       setFollowUpForm({
         outcome: "Interested / Call Back",
-        type: "Phone Call",
+        type: "Telephonic",
         follow_up_date: today,
         follow_up_time: nowTime,
         next_follow_up_date: nextDateStr,
-        next_follow_up_time: "10:00 AM",
+        next_follow_up_time: "10:00",
         notes: "",
       });
       fetchFollowUps();
       fetchLeadDetails();
     } catch (err) {
       console.error("Error creating follow-up:", err);
-      showToast("Failed to record follow-up interaction.", "error");
+      showToast(extractApiErrorMessage(err, "Failed to record follow-up interaction."), "error");
     } finally {
       setIsSubmittingFollowUp(false);
     }
@@ -1945,11 +1950,14 @@ export default function LeadDetailPage() {
                 <div className="modal-body-custom py-3">
                   <div className="row g-3">
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small">Inquiry Source</label>
+                      <label className="form-label text-dark fw-bold small">
+                        Inquiry Source <span className="text-danger">*</span>
+                      </label>
                       <select
                         className="form-select"
                         value={followUpForm.type}
                         onChange={(e) => setFollowUpForm({ ...followUpForm, type: e.target.value })}
+                        required
                       >
                         {FOLLOW_UP_INQUIRY_SOURCES.map((src) => (
                           <option key={src.value} value={src.value}>{src.label}</option>
@@ -1958,7 +1966,9 @@ export default function LeadDetailPage() {
                     </div>
 
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small">Status</label>
+                      <label className="form-label text-dark fw-bold small">
+                        Status <span className="text-danger">*</span>
+                      </label>
                       <select
                         className="form-select"
                         value={followUpForm.outcome}
@@ -1971,6 +1981,7 @@ export default function LeadDetailPage() {
                             request_discount: isNeg ? followUpForm.request_discount : false,
                           });
                         }}
+                        required
                       >
                         {FOLLOW_UP_STATUS_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>{opt}</option>
@@ -2089,7 +2100,6 @@ export default function LeadDetailPage() {
             onClose={() => setShowConvertModal(false)}
             onSuccess={() => {
               setShowConvertModal(false);
-              showToast("Lead successfully converted to Booking!", "success");
               fetchLeadDetails();
             }}
             showToast={showToast}

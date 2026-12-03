@@ -6,6 +6,7 @@ import axios from "axios";
 import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import CKEditorComponent from "@/components/common/CKEditorComponent";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 const BACKEND_BASE_URL = API_BASE_URL.replace(/\/api\/?$/, "");
@@ -170,9 +171,11 @@ export default function AdminCrmPages() {
           },
         });
         if (res.data && res.data.status) {
-          showToast("CRM Page created successfully!", "success");
+          showToast(res.data.message || "CRM page created successfully!", "success");
           setModalMode(null);
           fetchPages();
+        } else {
+          showToast(res.data?.message || "Failed to create CRM page.", "error");
         }
       } else if (modalMode === "edit" && editingPage) {
         data.append("_method", "PUT");
@@ -184,22 +187,16 @@ export default function AdminCrmPages() {
           },
         });
         if (res.data && res.data.status) {
-          showToast("CRM Page updated successfully!", "success");
+          showToast(res.data.message || "CRM page updated successfully!", "success");
           setModalMode(null);
           fetchPages();
+        } else {
+          showToast(res.data?.message || "Failed to update CRM page.", "error");
         }
       }
     } catch (err) {
       console.error("Save CRM page error:", err);
-      const errData = err.response?.data;
-      let msg = errData?.message || "Failed to save page.";
-      if (errData?.errors) {
-        const firstKey = Object.keys(errData.errors)[0];
-        if (firstKey && errData.errors[firstKey]?.[0]) {
-          msg = errData.errors[firstKey][0];
-        }
-      }
-      showToast(msg, "error");
+      showToast(extractApiErrorMessage(err, "Failed to save CRM page."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -213,7 +210,7 @@ export default function AdminCrmPages() {
         { headers: getAuthHeaders() }
       );
       if (res.data && res.data.status) {
-        showToast(`Page is now ${res.data.status_val}`, "success");
+        showToast(res.data.message || "CRM page status updated successfully!", "success");
         setPages((prev) =>
           prev.map((p) => (p.id === page.id ? { ...p, status: res.data.status_val } : p))
         );
@@ -222,9 +219,11 @@ export default function AdminCrmPages() {
           active: res.data.status_val === "active" ? prev.active + 1 : prev.active - 1,
           inactive: res.data.status_val === "inactive" ? prev.inactive + 1 : prev.inactive - 1,
         }));
+      } else {
+        showToast(res.data?.message || "Failed to update status.", "error");
       }
     } catch (err) {
-      showToast("Failed to toggle status", "error");
+      showToast(extractApiErrorMessage(err, "Failed to toggle status."), "error");
     }
   };
 
@@ -236,12 +235,14 @@ export default function AdminCrmPages() {
         headers: getAuthHeaders(),
       });
       if (res.data && res.data.status) {
-        showToast("Page deleted successfully.", "success");
+        showToast(res.data.message || "CRM page deleted successfully!", "success");
         setDeletingPage(null);
         fetchPages();
+      } else {
+        showToast(res.data?.message || "Failed to delete CRM page.", "error");
       }
     } catch (err) {
-      showToast("Failed to delete page.", "error");
+      showToast(extractApiErrorMessage(err, "Failed to delete CRM page."), "error");
     } finally {
       setIsSubmitting(false);
     }

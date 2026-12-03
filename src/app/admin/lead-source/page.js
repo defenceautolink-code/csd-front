@@ -8,6 +8,7 @@ import { useToast } from "@/app/components/Toast";
 import Pagination from "@/components/common/Pagination";
 import * as XLSX from "xlsx";
 import { logActivity } from "@/utils/activityLogger";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 export default function LeadSourcePage() {
   const { showToast } = useToast();
@@ -164,15 +165,16 @@ export default function LeadSourcePage() {
       });
 
       if (response.data && response.data.status) {
-        showToast(`Lead source "${formData.title}" added successfully!`, "success");
+        showToast(response.data.message || "Lead source created successfully!", "success");
         setFormData({ title: "", status: "Active" });
         setShowAddModal(false);
         fetchLeadSources(); // Refresh list
+      } else {
+        showToast(response.data?.message || "Failed to create lead source.", "error");
       }
     } catch (error) {
       console.log("Create Error:", error);
-      const msg = error.response?.data?.message || "Failed to create lead source.";
-      showToast(msg, "error");
+      showToast(extractApiErrorMessage(error, "Failed to create lead source."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -194,14 +196,15 @@ export default function LeadSourcePage() {
       });
 
       if (response.data && response.data.status) {
-        showToast(`Lead source updated successfully!`, "success");
+        showToast(response.data.message || "Lead source updated successfully!", "success");
         setEditSource(null);
         fetchLeadSources(); // Refresh list
+      } else {
+        showToast(response.data?.message || "Failed to update lead source.", "error");
       }
     } catch (error) {
       console.log("Update Error:", error);
-      const msg = error.response?.data?.message || "Failed to update lead source.";
-      showToast(msg, "error");
+      showToast(extractApiErrorMessage(error, "Failed to update lead source."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -214,14 +217,15 @@ export default function LeadSourcePage() {
     try {
       const response = await axios.delete(`${API_URL}/lead-sources/${deleteTarget.id}`);
       if (response.data && response.data.status) {
-        showToast(`Lead source "${deleteTarget.title}" deleted!`, "success");
+        showToast(response.data.message || "Lead source deleted successfully!", "success");
         setDeleteTarget(null);
         fetchLeadSources(); // Refresh list
+      } else {
+        showToast(response.data?.message || "Failed to delete lead source.", "error");
       }
     } catch (error) {
       console.log("Delete Error:", error);
-      const msg = error.response?.data?.message || "Failed to delete lead source.";
-      showToast(msg, "error");
+      showToast(extractApiErrorMessage(error, "Failed to delete lead source."), "error");
     }
   };
 

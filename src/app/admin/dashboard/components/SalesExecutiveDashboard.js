@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import axios from "axios";
 import { useToast } from "@/app/components/Toast";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 export default function SalesExecutiveDashboard({ onAddLead }) {
   const { showToast } = useToast();
@@ -122,24 +123,30 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
       const token = typeof window !== "undefined" ? localStorage.getItem("token") || localStorage.getItem("auth_token") : null;
       const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
-      if (selectedCallLead.lead_id) {
-        await axios.post(
-          `${API_URL}/leads/${selectedCallLead.lead_id}/follow-ups`,
-          {
-            type: "Call",
-            status: callOutcome,
-            notes: callNotes,
-          },
-          { headers }
-        );
+      if (!selectedCallLead.lead_id) {
+        showToast("Lead reference not found for this follow-up.", "error");
+        return;
       }
-      showToast(`Call logged for ${selectedCallLead.name}: "${callOutcome}"`, "success");
+
+      const res = await axios.post(
+        `${API_URL}/leads/${selectedCallLead.lead_id}/follow-ups`,
+        {
+          type: "Telephonic",
+          status: callOutcome,
+          notes: callNotes,
+        },
+        { headers }
+      );
+      if (res?.data && res.data.status === false) {
+        showToast(res.data.message || "Failed to record follow-up interaction.", "error");
+        return;
+      }
+      showToast(res?.data?.message || "Follow-up recorded successfully!", "success");
+      setShowCallModal(false);
       fetchDashboardStats();
     } catch (err) {
       console.error("Save call log error:", err);
-      showToast(`Call logged for ${selectedCallLead.name}: "${callOutcome}"`, "success");
-    } finally {
-      setShowCallModal(false);
+      showToast(extractApiErrorMessage(err, "Failed to record follow-up interaction."), "error");
     }
   };
 

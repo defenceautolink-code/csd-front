@@ -5,6 +5,7 @@ import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import Pagination from "@/components/common/Pagination";
 import api from "@/lib/axios";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 const DEFAULT_COMPANIES = [];
 
@@ -144,28 +145,21 @@ export default function InsuranceCompanyMasterPage() {
     }
     setIsSubmitting(true);
     try {
-      const res = await api.post("/insurance-companies", formData).catch(() => null);
-      if (res && res.data && res.data.status) {
-        showToast("Insurance company created successfully!", "success");
+      const res = await api.post("/insurance-companies", formData);
+      if (res?.data?.status) {
+        showToast(res.data.message || "Insurance company created successfully!", "success");
+        setShowAddModal(false);
+        setFormData({
+          name: "",
+          status: "active",
+        });
+        fetchCompanies();
+        fetchStats();
       } else {
-        const stored = getStoredInsuranceCompanies();
-        const newObj = {
-          id: Date.now(),
-          ...formData,
-        };
-        stored.unshift(newObj);
-        saveStoredInsuranceCompanies(stored);
-        showToast("Insurance company added successfully!", "success");
+        showToast(res?.data?.message || "Failed to create insurance company.", "error");
       }
-      setShowAddModal(false);
-      setFormData({
-        name: "",
-        status: "active",
-      });
-      fetchCompanies();
-      fetchStats();
     } catch (err) {
-      showToast(err?.response?.data?.message || "Failed to add insurance company", "error");
+      showToast(extractApiErrorMessage(err, "Failed to add insurance company."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -180,20 +174,17 @@ export default function InsuranceCompanyMasterPage() {
     }
     setIsSubmitting(true);
     try {
-      const res = await api.put(`/insurance-companies/${editCompany.id}`, editCompany).catch(() => null);
-      if (res && res.data && res.data.status) {
-        showToast("Insurance company updated successfully!", "success");
+      const res = await api.put(`/insurance-companies/${editCompany.id}`, editCompany);
+      if (res?.data?.status) {
+        showToast(res.data.message || "Insurance company updated successfully!", "success");
+        setEditCompany(null);
+        fetchCompanies();
+        fetchStats();
       } else {
-        const stored = getStoredInsuranceCompanies();
-        const updated = stored.map((c) => (String(c.id) === String(editCompany.id) ? { ...c, ...editCompany } : c));
-        saveStoredInsuranceCompanies(updated);
-        showToast("Insurance company updated successfully!", "success");
+        showToast(res?.data?.message || "Failed to update insurance company.", "error");
       }
-      setEditCompany(null);
-      fetchCompanies();
-      fetchStats();
     } catch (err) {
-      showToast(err?.response?.data?.message || "Failed to update company", "error");
+      showToast(extractApiErrorMessage(err, "Failed to update insurance company."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -204,20 +195,17 @@ export default function InsuranceCompanyMasterPage() {
     if (!deleteTarget) return;
     setIsSubmitting(true);
     try {
-      const res = await api.delete(`/insurance-companies/${deleteTarget.id}`).catch(() => null);
-      if (res && res.data && res.data.status) {
-        showToast("Insurance company deleted successfully!", "success");
+      const res = await api.delete(`/insurance-companies/${deleteTarget.id}`);
+      if (res?.data?.status) {
+        showToast(res.data.message || "Insurance company deleted successfully!", "success");
+        setDeleteTarget(null);
+        fetchCompanies();
+        fetchStats();
       } else {
-        const stored = getStoredInsuranceCompanies();
-        const filtered = stored.filter((c) => String(c.id) !== String(deleteTarget.id));
-        saveStoredInsuranceCompanies(filtered);
-        showToast("Insurance company deleted successfully!", "success");
+        showToast(res?.data?.message || "Failed to delete insurance company.", "error");
       }
-      setDeleteTarget(null);
-      fetchCompanies();
-      fetchStats();
     } catch (err) {
-      showToast(err?.response?.data?.message || "Failed to delete company", "error");
+      showToast(extractApiErrorMessage(err, "Failed to delete insurance company."), "error");
     } finally {
       setIsSubmitting(false);
     }

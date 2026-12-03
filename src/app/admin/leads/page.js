@@ -17,6 +17,7 @@ import {
   FOLLOW_UP_STATUS_OPTIONS,
   getCurrentTimeHHMM,
   toTimeInputValue,
+  extractApiErrorMessage,
 } from "@/utils/followUpOptions";
 
 // Helper to filter brands based on vehicle segment
@@ -678,7 +679,7 @@ export default function LeadsPage() {
         if (newLeadId && formData.posting) {
           saveLocalPosting(newLeadId, formData.posting);
         }
-        showToast(`Lead created for "${formData.name}"!`, "success");
+        showToast(response.data.message || "Lead created successfully!", "success");
         setFormData({
           name: "",
           email: "",
@@ -709,11 +710,12 @@ export default function LeadsPage() {
         setPendingDuplicateSubmit(false);
         setShowAddModal(false);
         fetchLeads(); // Refresh list
+      } else {
+        showToast(response.data?.message || "Failed to create customer lead.", "error");
       }
     } catch (error) {
       console.log("Create Error:", error);
-      const msg = error.response?.data?.message || "Failed to create customer lead.";
-      showToast(msg, "error");
+      showToast(extractApiErrorMessage(error, "Failed to create customer lead."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -815,14 +817,15 @@ export default function LeadsPage() {
         if (editLead?.id && editLead.posting) {
           saveLocalPosting(editLead.id, editLead.posting);
         }
-        showToast(`Lead for "${editLead.name}" updated!`, "success");
+        showToast(response.data.message || "Lead updated successfully!", "success");
         setEditLead(null);
         fetchLeads(); // Refresh list
+      } else {
+        showToast(response.data?.message || "Failed to update lead.", "error");
       }
     } catch (error) {
       console.log("Update Error:", error);
-      const msg = error.response?.data?.message || "Failed to update lead.";
-      showToast(msg, "error");
+      showToast(extractApiErrorMessage(error, "Failed to update lead."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -835,9 +838,11 @@ export default function LeadsPage() {
     try {
       const response = await axios.delete(`${API_URL}/leads/${deleteTarget.id}`);
       if (response.data && response.data.status) {
-        showToast(`Lead record for "${deleteTarget.name}" deleted!`, "success");
+        showToast(response.data.message || "Lead deleted successfully!", "success");
         setDeleteTarget(null);
         fetchLeads(); // Refresh list
+      } else {
+        showToast(response.data?.message || "Failed to delete lead.", "error");
       }
     } catch (error) {
       console.log("Delete Error:", error);
@@ -1225,17 +1230,22 @@ export default function LeadsPage() {
         lead_status_name: "Follow-up",
       };
 
-      const response = await axios.post(`${API_URL}/follow-ups`, payload).catch(() => null);
+      const response = await axios.post(`${API_URL}/follow-ups`, payload);
+
+      if (response?.data?.status === false) {
+        showToast(response.data.message || "Failed to record follow-up interaction.", "error");
+        return;
+      }
 
       showToast(
-        response?.data?.message || `Follow-up call interaction logged for ${followUpForm.customer}!`,
+        response?.data?.message || "Follow-up recorded successfully!",
         "success"
       );
       setShowFollowUpModal(false);
       fetchLeads();
     } catch (error) {
       console.error("Follow-up error:", error);
-      setShowFollowUpModal(false);
+      showToast(extractApiErrorMessage(error, "Failed to record follow-up interaction."), "error");
     } finally {
       setIsSubmittingFollowUp(false);
     }
@@ -3864,7 +3874,9 @@ export default function LeadsPage() {
                 <div className="modal-body-custom">
                   <div className="row g-3">
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-semibold small">Customer Name</label>
+                      <label className="form-label text-dark fw-semibold small">
+                        Customer Name <span className="text-danger">*</span>
+                      </label>
                       <input
                         type="text"
                         className="form-control"
@@ -3875,7 +3887,9 @@ export default function LeadsPage() {
                     </div>
 
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-semibold small">Phone Number</label>
+                      <label className="form-label text-dark fw-semibold small">
+                        Phone Number <span className="text-danger">*</span>
+                      </label>
                       <input
                         type="tel"
                         className="form-control"
@@ -3886,11 +3900,14 @@ export default function LeadsPage() {
                     </div>
 
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-semibold small">Inquiry Source</label>
+                      <label className="form-label text-dark fw-semibold small">
+                        Inquiry Source <span className="text-danger">*</span>
+                      </label>
                       <select
                         className="form-select"
                         value={followUpForm.type}
                         onChange={(e) => setFollowUpForm({ ...followUpForm, type: e.target.value })}
+                        required
                       >
                         {FOLLOW_UP_INQUIRY_SOURCES.map((src) => (
                           <option key={src.value} value={src.value}>{src.label}</option>
@@ -3899,7 +3916,9 @@ export default function LeadsPage() {
                     </div>
 
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-semibold small">Status</label>
+                      <label className="form-label text-dark fw-semibold small">
+                        Status <span className="text-danger">*</span>
+                      </label>
                       <select
                         className="form-select"
                         value={followUpForm.outcome}
@@ -3912,6 +3931,7 @@ export default function LeadsPage() {
                             request_discount: isNeg ? followUpForm.request_discount : false,
                           });
                         }}
+                        required
                       >
                         {FOLLOW_UP_STATUS_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>{opt}</option>

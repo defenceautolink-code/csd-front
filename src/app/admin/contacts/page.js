@@ -6,6 +6,7 @@ import axios from "axios";
 import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import { getAuthenticatedUser, getRoleDashboardPath } from "@/utils/auth";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 
@@ -95,15 +96,17 @@ export default function AdminContactsPage() {
         { headers: getAuthHeaders() }
       );
       if (res.data && res.data.status) {
-        showToast("Contact inquiry deleted successfully.", "success");
+        showToast(res.data.message || "Contact inquiry deleted successfully!", "success");
         setDeletingInquiry(null);
         if (selectedInquiry?.id === deletingInquiry.id) {
           setSelectedInquiry(null);
         }
         fetchInquiries();
+      } else {
+        showToast(res.data?.message || "Failed to delete contact inquiry.", "error");
       }
     } catch (err) {
-      showToast("Failed to delete inquiry.", "error");
+      showToast(extractApiErrorMessage(err, "Failed to delete inquiry."), "error");
     } finally {
       setIsDeleting(false);
     }

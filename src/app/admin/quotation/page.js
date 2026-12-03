@@ -14,6 +14,7 @@ import * as XLSX from "xlsx";
 import { logActivity } from "@/utils/activityLogger";
 import ConvertDealModal from "@/app/admin/leads/ConvertDealModal";
 import discountApprovalApi from "@/services/discountApprovalApi";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 export default function QuotationMainPage() {
   const [selectedQuoteForDeal, setSelectedQuoteForDeal] = useState(null);
@@ -762,14 +763,16 @@ export default function QuotationMainPage() {
 
       const res = await quotationApi.createQuotation(payload);
       if (res && res.status && res.data) {
-        showToast(`Quotation #${res.data.quotation_number} saved and added to Quotations!`, "success");
+        showToast(res.message || "Quotation saved successfully!", "success");
         setActiveTab("records");
         loadQuotationsList(1, searchTerm, statusFilter, startDate, endDate, pagination.per_page, recordView);
         return res.data;
+      } else {
+        showToast(res?.message || "Failed to save quotation.", "error");
       }
     } catch (err) {
       console.error("Save quotation error:", err);
-      showToast(err.response?.data?.message || "Failed to save quotation.", "error");
+      showToast(extractApiErrorMessage(err, "Failed to save quotation."), "error");
     } finally {
       setIsSaving(false);
     }
@@ -803,13 +806,15 @@ export default function QuotationMainPage() {
         });
 
         if (mailRes && mailRes.status) {
-          showToast(`Quotation #${quoteObj.quotation_number} emailed to ${clientEmail} with attached PDF!`, "success");
+          showToast(mailRes.message || `Quotation #${quoteObj.quotation_number} emailed to ${clientEmail} with attached PDF!`, "success");
           setShowEmailModal(false);
+        } else {
+          showToast(mailRes?.message || "Failed to send email to client.", "error");
         }
       }
     } catch (mailErr) {
       console.error("Email send error:", mailErr);
-      showToast(mailErr.response?.data?.message || "Failed to send email to client.", "error");
+      showToast(extractApiErrorMessage(mailErr, "Failed to send email to client."), "error");
     } finally {
       setIsSendingEmail(false);
     }
@@ -1071,31 +1076,6 @@ export default function QuotationMainPage() {
               </button>
             )}
 
-            {can("quotation.email") && activeTab === "maker" && (
-              <button
-                type="button"
-                className="btn btn-outline-custom d-flex align-items-center gap-1"
-                style={{ color: "#facc15", borderColor: "rgba(234, 179, 8, 0.4)" }}
-                onClick={handleOpenEmailModal}
-              >
-                <i className="bi bi-envelope-fill"></i>
-                <span>Email Client</span>
-              </button>
-            )}
-
-            <button
-              type="button"
-              className={`btn btn-sm ${recordView === "trash" ? "btn-danger text-white shadow-sm" : "btn-outline-custom"} ms-2`}
-              onClick={() => {
-                const next = recordView === "trash" ? "active" : "trash";
-                setRecordView(next);
-                setPagination((prev) => ({ ...prev, current_page: 1 }));
-              }}
-              title={recordView === "trash" ? "Back to Active Quotations" : "View Deleted Quotations"}
-            >
-              <i className={`bi ${recordView === "trash" ? "bi-arrow-left" : "bi-trash text-danger"} me-1`}></i>
-              <span>{recordView === "trash" ? "Active Quotations" : "Trash"}</span>
-            </button>
             {/* Tab switch between Live Generator and All Saved Quotes */}
             {can("quotation.saved_view") && (
               <button
@@ -2227,7 +2207,6 @@ export default function QuotationMainPage() {
               setSelectedQuoteForDeal(null);
             }}
             onSuccess={() => {
-              showToast("Quotation successfully converted to Booking!", "success");
               loadQuotationsList(currentPage, searchTerm, statusFilter, startDate, endDate);
             }}
             showToast={showToast}

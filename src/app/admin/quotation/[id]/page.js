@@ -366,7 +366,7 @@ export default function QuotationDetailsPage() {
         @media print {
           @page {
             size: A4 portrait;
-            margin: 6mm 8mm;
+            margin: 4mm 8mm;
           }
           html, body {
             width: 100% !important;
@@ -408,8 +408,9 @@ export default function QuotationDetailsPage() {
             position: relative !important;
             width: 100% !important;
             max-width: 100% !important;
+            min-height: auto !important;
             margin: 0 !important;
-            padding: 10px 15px !important;
+            padding: 6px 12px !important;
             background: #ffffff !important;
             box-shadow: none !important;
             border: none !important;
@@ -418,6 +419,47 @@ export default function QuotationDetailsPage() {
             page-break-after: avoid !important;
             page-break-inside: avoid !important;
             break-inside: avoid !important;
+          }
+          #printableQuoteCard .quotation-print-header {
+            margin-bottom: 6px !important;
+            padding-bottom: 4px !important;
+          }
+          #printableQuoteCard .quotation-print-header img {
+            height: 62px !important;
+          }
+          #printableQuoteCard .quotation-print-office {
+            margin-top: 4px !important;
+            font-size: 0.72rem !important;
+            line-height: 1.3 !important;
+          }
+          #printableQuoteCard .quotation-print-meta {
+            margin-top: 6px !important;
+            margin-bottom: 6px !important;
+          }
+          #printableQuoteCard .quotation-grid-table th {
+            padding: 6px 10px !important;
+            font-size: 0.8rem !important;
+          }
+          #printableQuoteCard .quotation-grid-table td {
+            padding: 4.5px 10px !important;
+            font-size: 0.8rem !important;
+          }
+          #printableQuoteCard .quotation-print-terms {
+            margin-top: 8px !important;
+            padding: 6px 10px !important;
+            font-size: 0.72rem !important;
+            line-height: 1.32 !important;
+          }
+          #printableQuoteCard .quotation-print-exec {
+            margin-top: 8px !important;
+            padding-top: 6px !important;
+            font-size: 0.76rem !important;
+          }
+          #printableQuoteCard .quotation-print-branches {
+            margin-top: 6px !important;
+            padding-top: 5px !important;
+            font-size: 0.71rem !important;
+            line-height: 1.32 !important;
           }
         }
         :global(.quotation-grid-table),
@@ -508,19 +550,19 @@ export default function QuotationDetailsPage() {
             id="printableQuoteCard"
             style={{ minHeight: "680px" }}
           >
-            {/* Background Logo Watermark (visible over transparent cells without blocking clicks) */}
+            {/* Background Logo Watermark (SS 1 DA emblem spanning table + delivery notice) */}
             <img
-              src="/image/logo.png"
+              src="/image/da-mark.png"
               alt=""
               aria-hidden="true"
               style={{
                 position: "absolute",
-                top: "52%",
+                top: "56%",
                 left: "50%",
                 transform: "translate(-50%, -50%)",
                 width: "520px",
-                maxWidth: "85%",
-                opacity: 0.16,
+                maxWidth: "84%",
+                opacity: 0.14,
                 mixBlendMode: "multiply",
                 pointerEvents: "none",
                 userSelect: "none",
@@ -529,49 +571,49 @@ export default function QuotationDetailsPage() {
             />
 
             <div style={{ position: "relative", zIndex: 1 }}>
-              {/* Header: Website Logo + Red DEFENCE AUTOLINK + Grey Address Box */}
-              <div className="d-flex align-items-center justify-content-between mb-3 pb-2">
-                {/* Brand Logo */}
-                <div className="d-flex align-items-center" style={{ width: "34%" }}>
-                  <img
-                    src="/image/logo.png"
-                    alt="Defence Autolink Logo"
-                    style={{ height: "120px", width: "auto", maxWidth: "100%", objectFit: "contain" }}
-                  />
+              {/* Official Letterhead Header (SS 1 Top Format) */}
+              <div
+                className="mb-3 pb-2 quotation-print-header"
+                style={{ borderBottom: "1.5px solid #475569" }}
+              >
+                <div className="d-flex align-items-center justify-content-between gap-3">
+                  {/* Left: DA Emblem */}
+                  <div className="d-flex align-items-center" style={{ width: "34%" }}>
+                    <img
+                      src="/image/da-mark.png"
+                      alt="Defence Autolink Logo"
+                      style={{ height: "86px", width: "auto", maxWidth: "100%", objectFit: "contain" }}
+                    />
+                  </div>
+
+                  {/* Right: Wordmark */}
+                  <div className="text-end" style={{ width: "66%" }}>
+                    <div className="d-flex flex-column align-items-end">
+                      <img
+                        src="/image/da-wordmark.png"
+                        alt="Defence Autolink - CSD Multi Brand Car Dealer"
+                        style={{ height: "78px", width: "auto", maxWidth: "100%", objectFit: "contain" }}
+                      />
+                    </div>
+                  </div>
                 </div>
 
-                {/* Main Red Heading & Grey Address Box */}
-                <div className="text-center" style={{ width: "66%" }}>
-                  <h3
-                    className="mb-1 text-uppercase fw-bold"
-                    style={{
-                      color: "#b91c1c",
-                      fontSize: "1.6rem",
-                      letterSpacing: "1.5px",
-                      fontFamily: "inherit",
-                    }}
-                  >
-                    DEFENCE AUTOLINK
-                  </h3>
-                  <div
-                    className="p-2 rounded-2"
-                    style={{
-                      background: "rgba(226, 232, 240, 0.88)",
-                      fontSize: "0.74rem",
-                      fontWeight: "600",
-                      color: "#1e293b",
-                      lineHeight: "1.3",
-                    }}
-                  >
-                    D-601, S G BUSINESS HUB, S G HIGHWAY,
-                    <br />
-                    Ahmedabad, Gujarat - 382470
+                {/* Head Office & E-mail centered */}
+                <div
+                  className="text-center mt-2 quotation-print-office"
+                  style={{ fontSize: "0.78rem", color: "#0f172a", lineHeight: "1.45" }}
+                >
+                  <div>
+                    <strong>Head Office :</strong> D/601, 6th Floor, SG Business Hub, Nr. Gota Flyover, S. G. Highway, Gota, Ahmedabad-380060.
+                  </div>
+                  <div>
+                    <strong>E-mail :</strong> defenceautolink@gmail.com
                   </div>
                 </div>
               </div>
 
               {/* Client + Mobile (Left), QUOTATION Badge (Center) & Date (Right) */}
-              <div className="d-flex align-items-start justify-content-between mb-3 mt-3 gap-2">
+              <div className="d-flex align-items-start justify-content-between mb-3 mt-3 gap-2 quotation-print-meta">
                 <div className="fw-bold text-start" style={{ width: "38%", fontSize: "0.86rem", color: "#0f172a", lineHeight: "1.45" }}>
                   {clientName && (
                     <div>
@@ -769,7 +811,7 @@ export default function QuotationDetailsPage() {
             </div>
 
             {/* Terms & Conditions */}
-            <div className="mt-3 p-3 border rounded-2" style={{ backgroundColor: "rgba(248, 250, 252, 0.85)", fontSize: "0.76rem", lineHeight: "1.5" }}>
+            <div className="mt-3 p-3 border rounded-2 quotation-print-terms" style={{ backgroundColor: "transparent", fontSize: "0.76rem", lineHeight: "1.5" }}>
               <div className="fw-bold text-dark mb-1" style={{ fontSize: "0.82rem" }}>Terms &amp; Conditions:</div>
               <ol className="mb-0 ps-3 text-dark">
                 <li>Insurance &amp; Registration charge may change at the time of delivery in case price change of car.</li>
@@ -783,7 +825,7 @@ export default function QuotationDetailsPage() {
             </div>
 
             {/* Dealership Executive & Signature Footer */}
-            <div className="mt-4 pt-3 border-top d-flex justify-content-between align-items-end" style={{ fontSize: "0.8rem" }}>
+            <div className="mt-4 pt-3 border-top d-flex justify-content-between align-items-end quotation-print-exec" style={{ fontSize: "0.8rem" }}>
               <div>
                 <div className="fw-bold text-dark">
                   Executive: <span className="text-primary">{executiveName}</span>
@@ -796,6 +838,44 @@ export default function QuotationDetailsPage() {
                 <div className="text-muted" style={{ fontSize: "0.72rem" }}>
                   (Authorized Multi-Brand Dealership Signatory)
                 </div>
+              </div>
+            </div>
+
+            {/* Official Letterhead Branches & Social Footer (SS 1 Bottom Format) */}
+            <div
+              className="mt-3 pt-2 text-center quotation-print-branches"
+              style={{
+                borderTop: "1.5px solid #475569",
+                fontSize: "0.76rem",
+                lineHeight: "1.55",
+                color: "#0f172a",
+              }}
+            >
+              <div className="fw-bold" style={{ color: "#991b1b" }}>
+                : Branches :
+              </div>
+              <div className="fw-semibold" style={{ letterSpacing: "0.3px" }}>
+                Ahmedabad - Gandhinagar - Dhrangadhra - Vadodara - Bhavnagar
+              </div>
+              <div className="d-flex justify-content-center align-items-center gap-3 mt-1 flex-wrap fw-semibold">
+                <a
+                  href="https://www.defenceautolink.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="d-inline-flex align-items-center gap-1 text-decoration-none text-dark"
+                >
+                  <i className="bi bi-globe text-info"></i>
+                  <span>Website : www.defenceautolink.com</span>
+                </a>
+                <a
+                  href="https://instagram.com/defenceautolink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="d-inline-flex align-items-center gap-1 text-decoration-none text-dark"
+                >
+                  <i className="bi bi-instagram text-danger"></i>
+                  <span>defenceautolink</span>
+                </a>
               </div>
             </div>
             </div>
@@ -813,7 +893,6 @@ export default function QuotationDetailsPage() {
             setDealConvertLead(null);
           }}
           onSuccess={() => {
-            showToast("Quotation successfully converted to Booking Done!", "success");
             fetchQuotation();
           }}
           showToast={showToast}

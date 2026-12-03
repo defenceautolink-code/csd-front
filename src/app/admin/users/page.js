@@ -7,6 +7,7 @@ import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import { hasPermission, formatRoleDisplayName, normalizeRole } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 // Role Enum options matching Laravel UserRole Enum
 const ROLE_OPTIONS = [
@@ -91,11 +92,7 @@ export default function UsersPage() {
 
   // Helper to extract clear error message from Laravel response
   const getErrorMessage = (error, defaultMsg) => {
-    if (error.response?.data?.errors) {
-      const allErrors = Object.values(error.response.data.errors).flat();
-      if (allErrors.length > 0) return allErrors.join(" ");
-    }
-    return error.response?.data?.message || defaultMsg;
+    return extractApiErrorMessage(error, defaultMsg);
   };
 
   // 2. Fetch all users from Laravel backend
@@ -138,7 +135,7 @@ export default function UsersPage() {
     try {
       const res = await api.post(`/users/${id}/restore`);
       if (res.data?.status) {
-        showToast("User account restored successfully!", "success");
+        showToast(res.data.message || "User restored successfully!", "success");
         fetchUsers();
       } else {
         showToast(res.data?.message || "Failed to restore user.", "error");
@@ -155,7 +152,7 @@ export default function UsersPage() {
     try {
       const res = await api.delete(`/users/${permanentDeleteTarget.id}/force`);
       if (res.data?.status) {
-        showToast("User account permanently deleted forever.", "success");
+        showToast(res.data.message || "User permanently deleted successfully!", "success");
         setPermanentDeleteTarget(null);
         fetchUsers();
         fetchUserStats();
@@ -229,8 +226,13 @@ export default function UsersPage() {
       showToast("Please enter account password.", "error");
       return;
     }
-    if (!formData.phone.trim()) {
+    const addPhoneDigits = String(formData.phone || "").replace(/\D/g, "");
+    if (!addPhoneDigits) {
       showToast("Please enter contact number.", "error");
+      return;
+    }
+    if (addPhoneDigits.length !== 10) {
+      showToast("Contact number must be exactly 10 digits.", "error");
       return;
     }
     if (!formData.role) {
@@ -247,7 +249,7 @@ export default function UsersPage() {
         data.append("name", formData.name.trim());
         data.append("email", formData.email.trim());
         data.append("password", formData.password);
-        data.append("phone", formData.phone.trim());
+        data.append("phone", addPhoneDigits);
         data.append("role", formData.role);
         data.append("status", formData.status);
         data.append("profile_photo", formData.profile_photo);
@@ -259,14 +261,14 @@ export default function UsersPage() {
           name: formData.name.trim(),
           email: formData.email.trim(),
           password: formData.password,
-          phone: formData.phone.trim(),
+          phone: addPhoneDigits,
           role: formData.role,
           status: formData.status,
         });
       }
 
       if (response.data && response.data.status) {
-        showToast(`User "${formData.name}" created with role "${formData.role}"!`, "success");
+        showToast(response.data.message || "User created successfully!", "success");
         setFormData({
           name: "",
           email: "",
@@ -278,6 +280,8 @@ export default function UsersPage() {
         });
         setShowAddModal(false);
         fetchUsers(); // Refresh list
+      } else {
+        showToast(response.data?.message || "Failed to create user.", "error");
       }
     } catch (error) {
       console.error("Create Error:", error?.response?.data || error);
@@ -298,8 +302,13 @@ export default function UsersPage() {
       showToast("Please enter email address.", "error");
       return;
     }
-    if (!editUser.phone.trim()) {
+    const editPhoneDigits = String(editUser.phone || "").replace(/\D/g, "");
+    if (!editPhoneDigits) {
       showToast("Please enter contact number.", "error");
+      return;
+    }
+    if (editPhoneDigits.length !== 10) {
+      showToast("Contact number must be exactly 10 digits.", "error");
       return;
     }
     if (!editUser.role) {
@@ -316,7 +325,7 @@ export default function UsersPage() {
         data.append("_method", "PUT");
         data.append("name", editUser.name.trim());
         data.append("email", editUser.email.trim());
-        data.append("phone", editUser.phone.trim());
+        data.append("phone", editPhoneDigits);
         data.append("role", editUser.role);
         data.append("status", editUser.status);
         if (editUser.password) {
@@ -330,7 +339,7 @@ export default function UsersPage() {
         const payload = {
           name: editUser.name.trim(),
           email: editUser.email.trim(),
-          phone: editUser.phone.trim(),
+          phone: editPhoneDigits,
           role: editUser.role,
           status: editUser.status,
         };
@@ -342,9 +351,11 @@ export default function UsersPage() {
       }
 
       if (response.data && response.data.status) {
-        showToast(`User profile for "${editUser.name}" updated!`, "success");
+        showToast(response.data.message || "User updated successfully!", "success");
         setEditUser(null);
         fetchUsers(); // Refresh list
+      } else {
+        showToast(response.data?.message || "Failed to update user.", "error");
       }
     } catch (error) {
       console.error("Update Error:", error?.response?.data || error);
@@ -361,9 +372,11 @@ export default function UsersPage() {
     try {
       const response = await api.delete(`/users/${deleteTarget.id}`);
       if (response.data && response.data.status) {
-        showToast(`User account for "${deleteTarget.name}" deleted!`, "success");
+        showToast(response.data.message || "User deleted successfully!", "success");
         setDeleteTarget(null);
         fetchUsers(); // Refresh list
+      } else {
+        showToast(response.data?.message || "Failed to delete user.", "error");
       }
     } catch (error) {
       console.error("Delete Error:", error);
@@ -628,19 +641,21 @@ export default function UsersPage() {
                             {can("user.edit") && <button
                               className="btn-action btn-edit"
                               title="Edit User"
-                              onClick={() =>
+                              onClick={() => {
+                                const rawDigits = String(user.phone || "").replace(/\D/g, "");
+                                const cleanPhone = rawDigits.length > 10 ? rawDigits.slice(-10) : rawDigits;
                                 setEditUser({
                                   id: user.id,
                                   name: user.name,
                                   email: user.email,
-                                  phone: user.phone || "",
+                                  phone: cleanPhone,
                                   role: normalizeRole(user.role) === "receptionist" ? "Backoffice" : (user.role || "Sales Executive"),
                                   status: user.status || "Active",
                                   password: "",
                                   profile_photo: user.profile_photo,
                                   newPhoto: null,
-                                })
-                              }
+                                });
+                              }}
                             >
                               <i className="bi bi-pencil"></i>
                             </button>}
@@ -863,11 +878,18 @@ export default function UsersPage() {
                     </label>
                     <input
                       type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
                       className="form-control"
-                      placeholder="+91 98765 43210"
+                      placeholder="e.g. 9876543210"
                       required
                       value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          phone: e.target.value.replace(/\D/g, "").slice(0, 10),
+                        })
+                      }
                     />
                   </div>
 
@@ -1003,10 +1025,18 @@ export default function UsersPage() {
                     </label>
                     <input
                       type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
                       className="form-control"
+                      placeholder="e.g. 9876543210"
                       required
                       value={editUser.phone}
-                      onChange={(e) => setEditUser({ ...editUser, phone: e.target.value })}
+                      onChange={(e) =>
+                        setEditUser({
+                          ...editUser,
+                          phone: e.target.value.replace(/\D/g, "").slice(0, 10),
+                        })
+                      }
                     />
                   </div>
 

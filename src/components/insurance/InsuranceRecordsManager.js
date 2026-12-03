@@ -13,6 +13,7 @@ import Pagination from "@/components/common/Pagination";
 import insuranceCompanyApi from "@/services/insuranceCompanyApi";
 import { formatIndianCurrency } from "@/utils/numberToWords";
 import { logActivity } from "@/utils/activityLogger";
+import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
   const { showToast } = useToast();
@@ -246,7 +247,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
 
       const res = await insuranceApi.updateInsurance(editForm.id, payload);
       if (res && res.status) {
-        showToast("Insurance record updated successfully!", "success");
+        showToast(res.message || "Insurance record updated successfully!", "success");
         setShowEditModal(false);
         fetchRecords();
       } else {
@@ -254,7 +255,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
       }
     } catch (err) {
       console.error("Update error:", err);
-      showToast(err.response?.data?.message || err.message || "Failed to update record", "error");
+      showToast(extractApiErrorMessage(err, "Failed to update record"), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -305,7 +306,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
 
       const res = await insuranceApi.renewInsurance(renewForm.id, payload);
       if (res && res.status) {
-        showToast("Policy renewed successfully!", "success");
+        showToast(res.message || "Insurance policy renewed successfully!", "success");
         setShowRenewModal(false);
         fetchRecords();
       } else {
@@ -313,7 +314,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
       }
     } catch (err) {
       console.error("Renewal error:", err);
-      showToast(err.response?.data?.message || err.message || "Failed to renew policy", "error");
+      showToast(extractApiErrorMessage(err, "Failed to renew policy"), "error");
     } finally {
       setIsSubmitting(false);
     }
