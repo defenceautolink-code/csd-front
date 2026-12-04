@@ -217,11 +217,11 @@ export default function FollowUpPage() {
     customer: "",
     phone: "",
     vehicle: "",
-    outcome: "Interested / Call Back",
+    outcome: "",
     interaction_date: getTodayDate(),
     interaction_time: getCurrentTimeHHMM(),
     nextDate: "",
-    type: "Telephonic",
+    type: "",
     nextTime: "10:00",
     notes: "",
     request_discount: false,
@@ -527,6 +527,14 @@ export default function FollowUpPage() {
       showToast("Please select an existing customer lead before saving follow-up.", "warning");
       return;
     }
+    if (!callLog.type) {
+      showToast("Please select Inquiry Source.", "warning");
+      return;
+    }
+    if (!callLog.outcome) {
+      showToast("Please select Status.", "warning");
+      return;
+    }
 
     try {
       const now = new Date();
@@ -536,7 +544,7 @@ export default function FollowUpPage() {
         phone: callLog.phone,
         follow_up_date: callLog.interaction_date || now.toISOString().split("T")[0],
         follow_up_time: callLog.interaction_time || getCurrentTimeHHMM(),
-        type: callLog.type || "Telephonic",
+        type: callLog.type,
         notes: callLog.notes || "",
         next_follow_up_date: callLog.nextDate || null,
         next_follow_up_time: callLog.nextTime || "10:00",
@@ -840,11 +848,11 @@ export default function FollowUpPage() {
                     customer: "",
                     phone: "",
                     vehicle: "",
-                    outcome: "Interested / Call Back",
+                    outcome: "",
                     interaction_date: getTodayDate(),
                     interaction_time: getCurrentTimeHHMM(),
                     nextDate: "",
-                    type: "Telephonic",
+                    type: "",
                     nextTime: "10:00",
                     notes: "",
                     request_discount: false,
@@ -1257,11 +1265,11 @@ export default function FollowUpPage() {
                                         customer: item.customer,
                                         phone: item.phone,
                                         vehicle: item.vehicle,
-                                        outcome: item.outcome || "Interested / Call Back",
+                                        outcome: "",
                                         interaction_date: getTodayDate(),
                                         interaction_time: getCurrentTimeHHMM(),
                                         nextDate: item.dueTime && /^\d{4}-\d{2}-\d{2}$/.test(item.dueTime) ? item.dueTime : "",
-                                        type: "Telephonic",
+                                        type: "",
                                         nextTime: toTimeInputValue(item.next_follow_up_time, "10:00"),
                                         notes: "",
                                         request_discount: (item.outcome || "").toLowerCase().includes("negotiation") && existingDisc && existingDisc.status === "pending" ? true : false,
@@ -1615,6 +1623,7 @@ export default function FollowUpPage() {
                         onChange={(e) => setCallLog({ ...callLog, type: e.target.value })}
                         required
                       >
+                        <option value="">Select Inquiry Source</option>
                         {FOLLOW_UP_INQUIRY_SOURCES.map((src) => (
                           <option key={src.value} value={src.value}>{src.label}</option>
                         ))}
@@ -1639,6 +1648,7 @@ export default function FollowUpPage() {
                         }}
                         required
                       >
+                        <option value="">Select Status</option>
                         {FOLLOW_UP_STATUS_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>{opt}</option>
                         ))}

@@ -66,8 +66,8 @@ export default function DealsPage() {
   const [selectedDealForPayment, setSelectedDealForPayment] = useState(null);
   const [formInvoiceNo, setFormInvoiceNo] = useState("");
   const [formInvoiceDate, setFormInvoiceDate] = useState(() => new Date().toISOString().split("T")[0]);
-  const [formPaymentType, setFormPaymentType] = useState("Down Payment");
-  const [formPaymentMode, setFormPaymentMode] = useState("UPI / GPay");
+  const [formPaymentType, setFormPaymentType] = useState("");
+  const [formPaymentMode, setFormPaymentMode] = useState("");
   const [formAmountPaid, setFormAmountPaid] = useState("");
   const [formReceivedBy, setFormReceivedBy] = useState("");
   const [formTransactionRef, setFormTransactionRef] = useState("");
@@ -308,16 +308,16 @@ export default function DealsPage() {
     setSelectedDealForPayment(deal);
     setFormInvoiceNo(generateInvoiceNumber());
     setFormInvoiceDate(new Date().toISOString().split("T")[0]);
-    setFormPaymentType(defaultType);
-    setFormPaymentMode("UPI / GPay");
+    setFormPaymentType("");
+    setFormPaymentMode("");
     setFormAmountPaid("");
     setFormReceivedBy(defaultReceivedBy || "Accounts");
     setFormTransactionRef("");
     setFormBankName("HDFC Bank");
-    setFormRemarks(`${defaultType} payment for Deal ${deal.deal_number} - Customer: ${deal.customer_name}`);
+    setFormRemarks("");
     setFormLineItems([
       {
-        desc: `${defaultType} for ${deal.model_variant || "Vehicle"} (${deal.deal_number})`,
+        desc: `Payment for ${deal.model_variant || "Vehicle"} (${deal.deal_number})`,
         hsn: "998313",
         qty: 1,
         rate: "",
@@ -363,6 +363,16 @@ export default function DealsPage() {
   const handlePaymentSubmit = async (e) => {
     e.preventDefault();
     if (!selectedDealForPayment) return;
+
+    if (!formPaymentType) {
+      showToast("Please select Payment Type.", "warning");
+      return;
+    }
+
+    if (!formPaymentMode) {
+      showToast("Please select Payment Mode.", "warning");
+      return;
+    }
 
     const amountNum = Number(formAmountPaid) || 0;
     if (amountNum <= 0) {
@@ -1872,6 +1882,7 @@ export default function DealsPage() {
                       </label>
                       <select
                         className="form-select form-select-sm"
+                        required
                         value={formPaymentType}
                         onChange={(e) => {
                           const val = e.target.value;
@@ -1881,14 +1892,21 @@ export default function DealsPage() {
                               idx === 0
                                 ? {
                                   ...item,
-                                  desc: `${val} for ${selectedDealForPayment.model_variant || "Vehicle"} (${selectedDealForPayment.deal_number})`,
+                                  desc: val
+                                    ? `${val} for ${selectedDealForPayment.model_variant || "Vehicle"} (${selectedDealForPayment.deal_number})`
+                                    : `Payment for ${selectedDealForPayment.model_variant || "Vehicle"} (${selectedDealForPayment.deal_number})`,
                                 }
                                 : item
                             )
                           );
-                          setFormRemarks(`${val} payment for Deal ${selectedDealForPayment.deal_number} - Customer: ${selectedDealForPayment.customer_name}`);
+                          setFormRemarks(
+                            val
+                              ? `${val} payment for Deal ${selectedDealForPayment.deal_number} - Customer: ${selectedDealForPayment.customer_name}`
+                              : ""
+                          );
                         }}
                       >
+                        <option value="">Select Payment Type</option>
                         <option value="Down Payment">Down Payment</option>
                         <option value="Booking Amount">Booking Amount</option>
                         <option value="Part Payment">Part Payment</option>
@@ -1930,6 +1948,7 @@ export default function DealsPage() {
                       </label>
                       <select
                         className="form-select form-select-sm"
+                        required
                         value={formPaymentMode}
                         onChange={(e) => {
                           const nextMode = e.target.value;
@@ -1939,6 +1958,7 @@ export default function DealsPage() {
                           }
                         }}
                       >
+                        <option value="">Select Payment Mode</option>
                         <option value="UPI / GPay">UPI / GPay / QR</option>
                         <option value="NEFT / RTGS">NEFT / RTGS Bank Transfer</option>
                         <option value="Cheque / DD">Cheque / Demand Draft</option>
@@ -1962,7 +1982,7 @@ export default function DealsPage() {
                       </div>
                     )}
 
-                    {formPaymentMode !== "Cash" && (
+                    {formPaymentMode && formPaymentMode !== "Cash" && (
                       <>
                         <div className="col-12 col-md-6">
                           <label className="form-label small mb-1 fw-bold text-dark">

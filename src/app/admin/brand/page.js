@@ -63,7 +63,7 @@ export default function BrandPage() {
   // Form State for Adding Brand (matches user screenshot)
   const [formData, setFormData] = useState({
     name: "",
-    vehicle_type: ["4 Wheeler"], // Array of selected categories
+    vehicle_type: [], // Array of selected categories
     logo: null,
     status: "Active",
   });
@@ -109,13 +109,10 @@ export default function BrandPage() {
   // Helper for vehicle type checkbox toggling
   const handleTypeToggle = (type) => {
     setFormData((prev) => {
-      const current = [...prev.vehicle_type];
+      const current = Array.isArray(prev.vehicle_type) ? [...prev.vehicle_type] : [];
       const index = current.indexOf(type);
       if (index > -1) {
-        // Uncheck if at least 1 remains
-        if (current.length > 1) {
-          current.splice(index, 1);
-        }
+        current.splice(index, 1);
       } else {
         current.push(type);
       }
@@ -145,6 +142,10 @@ export default function BrandPage() {
       showToast("Please enter a brand name.", "error");
       return;
     }
+    if (!Array.isArray(formData.vehicle_type) || formData.vehicle_type.length === 0) {
+      showToast("Please select at least one Vehicle Type.", "error");
+      return;
+    }
     if (!formData.logo) {
       setLogoError("Brand logo image is required.");
       showToast("Brand logo image is required. Please upload a logo.", "error");
@@ -172,7 +173,7 @@ export default function BrandPage() {
         showToast(response.data.message || "Brand created successfully!", "success");
         setFormData({
           name: "",
-          vehicle_type: ["4 Wheeler"],
+          vehicle_type: [],
           logo: null,
           status: "Active",
         });
@@ -331,7 +332,7 @@ export default function BrandPage() {
               onClick={() => {
                 setFormData({
                   name: "",
-                  vehicle_type: ["4 Wheeler"],
+                  vehicle_type: [],
                   logo: null,
                   status: "Active",
                 });

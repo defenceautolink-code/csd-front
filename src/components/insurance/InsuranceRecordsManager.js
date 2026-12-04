@@ -271,7 +271,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
       id: record.id,
       customer_name: record.customer_name || "",
       vehicle_number: record.vehicle_number || record.registration_number || "",
-      insurance_company: record.insurance_company || "",
+      insurance_company: "",
       policy_number: record.policy_number ? `${record.policy_number}-RNW` : "",
       insurance_type: record.insurance_type || "Comprehensive",
       policy_start_date: currExp || new Date().toISOString().split("T")[0],
@@ -288,6 +288,10 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
   const handleSaveRenew = async (e) => {
     e.preventDefault();
     if (!renewForm.id) return;
+    if (!renewForm.insurance_company) {
+      showToast("Please select Insurance Provider.", "warning");
+      return;
+    }
     setIsSubmitting(true);
     try {
       const payload = {
@@ -1194,7 +1198,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                     <div className="row g-3">
                       <div className="col-12">
                         <label className="form-label small fw-semibold text-dark mb-1">
-                          Insurance Provider
+                          Insurance Provider <span className="text-danger">*</span>
                         </label>
                         <select
                           className="form-select form-select-sm"

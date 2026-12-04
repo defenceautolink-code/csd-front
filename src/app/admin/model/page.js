@@ -85,7 +85,7 @@ export default function ModelPage() {
 
   // Form State for Adding Model (matches user screenshot)
   const [formData, setFormData] = useState({
-    vehicle_segment: "4 Wheeler", // "2 Wheeler" or "4 Wheeler"
+    vehicle_segment: "", // "2 Wheeler" or "4 Wheeler"
     brand_id: "",
     name: "",
     status: "Active",
@@ -148,6 +148,10 @@ export default function ModelPage() {
   // 3. Create (Store) Model
   const handleAddSubmit = async (e) => {
     e.preventDefault();
+    if (!formData.vehicle_segment) {
+      showToast("Please select Vehicle Segment.", "error");
+      return;
+    }
     if (!formData.brand_id) {
       showToast("Please select a brand.", "error");
       return;
@@ -169,7 +173,7 @@ export default function ModelPage() {
       if (response.data && response.data.status) {
         showToast(response.data.message || "Vehicle model created successfully!", "success");
         setFormData({
-          vehicle_segment: "4 Wheeler",
+          vehicle_segment: "",
           brand_id: "",
           name: "",
           status: "Active",
@@ -312,8 +316,8 @@ export default function ModelPage() {
               className="btn btn-primary"
               onClick={() => {
                 setFormData({
-                  vehicle_segment: "4 Wheeler",
-                  brand_id: brands[0]?.id || "",
+                  vehicle_segment: "",
+                  brand_id: "",
                   name: "",
                   status: "Active",
                 });
@@ -628,10 +632,13 @@ export default function ModelPage() {
                     <select
                       className="form-select"
                       required
+                      disabled={!formData.vehicle_segment}
                       value={formData.brand_id}
                       onChange={(e) => setFormData({ ...formData, brand_id: e.target.value })}
                     >
-                      <option value="">Choose Brand</option>
+                      <option value="">
+                        {formData.vehicle_segment ? "Choose Brand" : "Select Vehicle Segment First"}
+                      </option>
                       {brands
                         .filter((b) => isBrandMatchingSegment(b, formData.vehicle_segment))
                         .map((b) => (

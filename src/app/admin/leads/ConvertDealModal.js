@@ -59,8 +59,8 @@ export default function ConvertDealModal({
     expected_delivery_date: "",
     initial_payment: {
       amount: "",
-      payment_type: "token_advance",
-      payment_mode: "upi",
+      payment_type: "",
+      payment_mode: "",
       transaction_reference: "",
       bank_name: "",
       received_by: "",
@@ -137,13 +137,13 @@ export default function ConvertDealModal({
         accessories_discount: "0",
         other_discount: "0",
         has_insurance: "No",
-        color: lead.color || "Standard",
+        color: "",
         vin_chassis_number: lead.vin_chassis_number || "",
         expected_delivery_date: deliveryStr,
         initial_payment: {
           amount: "",
-          payment_type: "token_advance",
-          payment_mode: "upi",
+          payment_type: "",
+          payment_mode: "",
           transaction_reference: "",
           bank_name: "",
           received_by: defaultReceivedBy,
@@ -274,6 +274,16 @@ export default function ConvertDealModal({
 
     if (!formData.color.trim()) {
       showToast("Please specify the vehicle color.", "error");
+      return;
+    }
+
+    if (!formData.initial_payment.payment_type) {
+      showToast("Please select Payment Type.", "error");
+      return;
+    }
+
+    if (!formData.initial_payment.payment_mode) {
+      showToast("Please select Payment Mode.", "error");
       return;
     }
 
@@ -789,10 +799,11 @@ export default function ConvertDealModal({
                 {/* Payment Type */}
                 <div className="col-md-3">
                   <label className="form-label text-dark fw-bold small mb-1">
-                    Payment Type
+                    Payment Type <span className="text-danger">*</span>
                   </label>
                   <select
                     className="form-select"
+                    required
                     value={formData.initial_payment.payment_type}
                     onChange={(e) =>
                       setFormData({
@@ -804,6 +815,7 @@ export default function ConvertDealModal({
                       })
                     }
                   >
+                    <option value="">Select Payment Type</option>
                     <option value="token_advance">Booking Amount</option>
                     <option value="down_payment">Down Payment</option>
                     <option value="part_payment">Part Payment</option>
@@ -813,10 +825,11 @@ export default function ConvertDealModal({
                 {/* Payment Mode */}
                 <div className="col-md-3">
                   <label className="form-label text-dark fw-bold small mb-1">
-                    Payment Mode
+                    Payment Mode <span className="text-danger">*</span>
                   </label>
                   <select
                     className="form-select"
+                    required
                     value={formData.initial_payment.payment_mode}
                     onChange={(e) => {
                       const nextMode = e.target.value;
@@ -833,6 +846,7 @@ export default function ConvertDealModal({
                       }));
                     }}
                   >
+                    <option value="">Select Payment Mode</option>
                     <option value="upi">UPI / QR Code</option>
                     <option value="neft_rtgs">NEFT / RTGS</option>
                     <option value="cash">Cash</option>
@@ -863,7 +877,7 @@ export default function ConvertDealModal({
                       }
                     />
                   </div>
-                ) : (
+                ) : formData.initial_payment.payment_mode ? (
                   <>
                     {/* Transaction Reference */}
                     <div className="col-md-6">
@@ -908,30 +922,30 @@ export default function ConvertDealModal({
                         }
                       />
                     </div>
-
-                    {/* Notes */}
-                    <div className="col-12">
-                      <label className="form-label text-dark fw-bold small mb-1">
-                        Payment Notes / Remarks
-                      </label>
-                      <input
-                        type="text"
-                        className="form-control"
-                        placeholder="e.g. Booking amount received"
-                        value={formData.initial_payment.notes}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            initial_payment: {
-                              ...formData.initial_payment,
-                              notes: e.target.value,
-                            },
-                          })
-                        }
-                      />
-                    </div>
                   </>
-                )}
+                ) : null}
+
+                {/* Notes */}
+                <div className="col-12">
+                  <label className="form-label text-dark fw-bold small mb-1">
+                    Payment Notes / Remarks
+                  </label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="e.g. Booking amount received"
+                    value={formData.initial_payment.notes}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        initial_payment: {
+                          ...formData.initial_payment,
+                          notes: e.target.value,
+                        },
+                      })
+                    }
+                  />
+                </div>
               </div>
             </div>
 

@@ -484,7 +484,7 @@ export default function UsersPage() {
                   email: "",
                   password: "",
                   phone: "",
-                  role: "Sales Executive",
+                  role: "",
                   profile_photo: null,
                   status: "Active",
                 });

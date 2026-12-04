@@ -10,20 +10,6 @@ import { formatIndianCurrency } from "@/utils/numberToWords";
 import Pagination from "@/components/common/Pagination";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
-const INSURANCE_COMPANIES = [
-  "ICICI Lombard",
-  "HDFC ERGO",
-  "Bajaj Allianz",
-  "Tata AIG",
-  "New India Assurance",
-  "Oriental Insurance",
-  "National Insurance",
-  "SBI General",
-  "Reliance General",
-  "Go Digit",
-  "Other",
-];
-
 const INSURANCE_TYPES = [
   "Comprehensive",
   "Zero Depreciation (B2B)",
@@ -47,7 +33,6 @@ export default function PendingInsuranceDealsPage() {
     insuranceCompanyApi.getActiveCompanies().then((res) => {
       if (Array.isArray(res) && res.length > 0) {
         setMasterCompanies(res);
-        setFormData((prev) => ({ ...prev, insurance_company: res[0].name }));
       }
     });
   }, []);
@@ -58,7 +43,7 @@ export default function PendingInsuranceDealsPage() {
 
   // Form State
   const [formData, setFormData] = useState({
-    insurance_company: "ICICI Lombard",
+    insurance_company: "",
     custom_company: "",
     policy_number: "",
     insurance_type: "Comprehensive",
@@ -126,7 +111,7 @@ export default function PendingInsuranceDealsPage() {
     const { expiryDate, reminderDate } = calculateDefaultDates(today, 15);
 
     setFormData({
-      insurance_company: "ICICI Lombard",
+      insurance_company: "",
       custom_company: "",
       policy_number: "",
       insurance_type: "Comprehensive",
@@ -167,6 +152,11 @@ export default function PendingInsuranceDealsPage() {
   const handleSubmitInsurance = async (e) => {
     e.preventDefault();
     if (!selectedDeal) return;
+
+    if (!formData.insurance_company) {
+      showToast("Please select Insurance Provider / Company.", "warning");
+      return;
+    }
 
     if (!formData.policy_number?.trim()) {
       showToast("Please enter a valid Policy Number.", "warning");
@@ -595,8 +585,8 @@ export default function PendingInsuranceDealsPage() {
                           required
                         >
                           <option value="">Select Insurance Company</option>
-                          {(masterCompanies.length > 0 ? masterCompanies.map((c) => c.name) : INSURANCE_COMPANIES).map((name) => (
-                            <option key={name} value={name}>{name}</option>
+                          {masterCompanies.map((c) => (
+                            <option key={c.id || c.name} value={c.name}>{c.name}</option>
                           ))}
                         </select>
                       </div>

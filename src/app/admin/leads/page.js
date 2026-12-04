@@ -305,8 +305,8 @@ export default function LeadsPage() {
   const [followUpForm, setFollowUpForm] = useState({
     customer: "",
     phone: "",
-    outcome: "Interested / Call Back",
-    type: "Telephonic",
+    outcome: "",
+    type: "",
     follow_up_date: new Date().toISOString().split("T")[0],
     follow_up_time: getCurrentTimeHHMM(),
     next_follow_up_date: "",
@@ -328,12 +328,12 @@ export default function LeadsPage() {
     state: "",
     birth_date: "",
     anniversary_date: "",
-    vehicle_segment: "4 Wheeler", // "2 Wheeler" or "4 Wheeler"
+    vehicle_segment: "", // "2 Wheeler" or "4 Wheeler"
     brand_id: "",
     model_id: "",
     variant_id: "",
     model_variant: "",
-    priority: "Hot", // "Hot", "Warm", "Cold"
+    priority: "", // "Hot", "Warm", "Cold"
     purchase_timeline: "Immediate (Within 7 Days)",
     variant_price: "",
     budget: "",
@@ -689,12 +689,12 @@ export default function LeadsPage() {
           state: "",
           birth_date: "",
           anniversary_date: "",
-          vehicle_segment: "4 Wheeler",
+          vehicle_segment: "",
           brand_id: "",
           model_id: "",
           variant_id: "",
           model_variant: "",
-          priority: "Hot",
+          priority: "",
           purchase_timeline: "Immediate (Within 7 Days)",
           variant_price: "",
           budget: "",
@@ -741,8 +741,16 @@ export default function LeadsPage() {
       showToast("Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.", "error");
       return;
     }
+    if (!formData.vehicle_segment) {
+      showToast("Please select Vehicle Segment.", "error");
+      return;
+    }
     if (!formData.model_variant && !formData.model_id) {
       showToast("Please select or enter desired variant/model.", "error");
+      return;
+    }
+    if (!formData.priority) {
+      showToast("Please select Lead Priority / Temperature.", "error");
       return;
     }
 
@@ -1197,8 +1205,8 @@ export default function LeadsPage() {
     setFollowUpForm({
       customer: lead.name || "",
       phone: lead.phone || "",
-      outcome: "Interested / Call Back",
-      type: "Telephonic",
+      outcome: "",
+      type: "",
       follow_up_date: today,
       follow_up_time: nowTime,
       next_follow_up_date: nextDateStr,
@@ -1215,6 +1223,14 @@ export default function LeadsPage() {
   const handleFollowUpSubmit = async (e) => {
     e.preventDefault();
     if (!followUpTarget) return;
+    if (!followUpForm.type) {
+      showToast("Please select Inquiry Source.", "error");
+      return;
+    }
+    if (!followUpForm.outcome) {
+      showToast("Please select Status.", "error");
+      return;
+    }
     setIsSubmittingFollowUp(true);
 
     try {
@@ -1222,11 +1238,11 @@ export default function LeadsPage() {
         lead_id: followUpTarget.id,
         follow_up_date: followUpForm.follow_up_date || new Date().toISOString().split("T")[0],
         follow_up_time: followUpForm.follow_up_time || getCurrentTimeHHMM(),
-        type: followUpForm.type || "Telephonic",
+        type: followUpForm.type,
         notes: followUpForm.notes || "",
         next_follow_up_date: followUpForm.next_follow_up_date || null,
         next_follow_up_time: followUpForm.next_follow_up_time || "10:00",
-        status: followUpForm.outcome || "Interested",
+        status: followUpForm.outcome,
         lead_status_name: "Follow-up",
       };
 
@@ -1582,12 +1598,12 @@ export default function LeadsPage() {
                   state: "",
                   birth_date: "",
                   anniversary_date: "",
-                  vehicle_segment: "4 Wheeler",
+                  vehicle_segment: "",
                   brand_id: "",
                   model_id: "",
                   variant_id: "",
                   model_variant: "",
-                  priority: "Hot",
+                  priority: "",
                   purchase_timeline: "Immediate (Within 7 Days)",
                   variant_price: "",
                   budget: "",
@@ -2597,13 +2613,16 @@ export default function LeadsPage() {
                       <select
                         className="form-select"
                         value={formData.brand_id}
+                        disabled={!formData.vehicle_segment}
                         onChange={(e) => {
                           const bId = e.target.value;
                           setFormData({ ...formData, brand_id: bId, model_id: "", variant_id: "", model_variant: "", variant_price: "" });
                           fetchAddModels(bId);
                         }}
                       >
-                        <option value="">Select Brand</option>
+                        <option value="">
+                          {formData.vehicle_segment ? "Select Brand" : "Select Segment First"}
+                        </option>
                         {brands
                           .filter((b) => isBrandMatchingSegment(b, formData.vehicle_segment))
                           .map((b) => (
@@ -3909,6 +3928,7 @@ export default function LeadsPage() {
                         onChange={(e) => setFollowUpForm({ ...followUpForm, type: e.target.value })}
                         required
                       >
+                        <option value="">Select Inquiry Source</option>
                         {FOLLOW_UP_INQUIRY_SOURCES.map((src) => (
                           <option key={src.value} value={src.value}>{src.label}</option>
                         ))}
@@ -3933,6 +3953,7 @@ export default function LeadsPage() {
                         }}
                         required
                       >
+                        <option value="">Select Status</option>
                         {FOLLOW_UP_STATUS_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>{opt}</option>
                         ))}
@@ -4200,12 +4221,12 @@ export default function LeadsPage() {
                       state: "",
                       birth_date: "",
                       anniversary_date: "",
-                      vehicle_segment: "4 Wheeler",
+                      vehicle_segment: "",
                       brand_id: "",
                       model_id: "",
                       variant_id: "",
                       model_variant: "",
-                      priority: "Hot",
+                      priority: "",
                       purchase_timeline: "Immediate (Within 7 Days)",
                       variant_price: "",
                       budget: "",
