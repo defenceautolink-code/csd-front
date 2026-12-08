@@ -1,4 +1,5 @@
 import api from "@/lib/axios";
+import { normalizeRole } from "@/utils/auth";
 
 /**
  * Unified User & Team API Service
@@ -7,6 +8,15 @@ export const userApi = {
   getUsers: async (params = {}) => {
     const response = await api.get("/users", { params });
     return response.data;
+  },
+
+  getSuperAdmins: async () => {
+    const response = await api.get("/users", { params: { per_page: 500 } });
+    const list = response.data?.data || response.data?.users || (Array.isArray(response.data) ? response.data : []);
+    return list.filter((u) => {
+      const r = normalizeRole(u?.role);
+      return r === "super_admin" || r === "admin";
+    });
   },
 
   getUser: async (id) => {

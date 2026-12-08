@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import dealApi from "@/services/dealApi";
 import quotationApi from "@/lib/quotationApi";
 import insuranceCompanyApi from "@/services/insuranceCompanyApi";
+import { userApi } from "@/services/userApi";
 import { numberToWords, formatIndianCurrency } from "@/utils/numberToWords";
 import {
   getLoggedInUserReceivedBy,
@@ -30,6 +31,11 @@ export default function ConvertDealModal({
   const [leadQuotations, setLeadQuotations] = useState([]);
   const [isLoadingQuotes, setIsLoadingQuotes] = useState(false);
   const [companyList, setCompanyList] = useState([]);
+  const [superAdmins, setSuperAdmins] = useState([]);
+
+  useEffect(() => {
+    userApi.getSuperAdmins().then(setSuperAdmins).catch(() => {});
+  }, []);
 
   useEffect(() => {
     insuranceCompanyApi.getActiveCompanies().then((res) => {
@@ -860,10 +866,8 @@ export default function ConvertDealModal({
                     <label className="form-label text-dark fw-bold small mb-1">
                       Received By (Person Name) <span className="text-danger">*</span>
                     </label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      placeholder="e.g. Executive / Staff Name"
+                    <select
+                      className="form-select"
                       required
                       value={formData.initial_payment.received_by}
                       onChange={(e) =>
@@ -875,7 +879,17 @@ export default function ConvertDealModal({
                           },
                         })
                       }
-                    />
+                    >
+                      <option value="">Select Super Admin</option>
+                      {superAdmins.map((admin) => {
+                        const displayName = admin.name || admin.full_name || admin.username || `Admin #${admin.id}`;
+                        return (
+                          <option key={admin.id} value={displayName}>
+                            {displayName}
+                          </option>
+                        );
+                      })}
+                    </select>
                   </div>
                 ) : formData.initial_payment.payment_mode ? (
                   <>

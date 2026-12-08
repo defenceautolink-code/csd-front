@@ -1311,14 +1311,26 @@ export default function FollowUpPage() {
                                 )}
 
                                 {/* Convert Booking */}
-                                <button
-                                  type="button"
-                                  className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-success fw-semibold"
-                                  onClick={() => handleOpenConvertDeal(item)}
-                                >
-                                  <i className="bi bi-trophy-fill text-success"></i>
-                                  <span>Convert Booking</span>
-                                </button>
+                                {!String(
+                                  item.outcome ||
+                                    item.status ||
+                                    item.lead_status ||
+                                    item.status_name ||
+                                    item.lead?.status_name ||
+                                    item.lead?.status?.name ||
+                                    ""
+                                )
+                                  .toLowerCase()
+                                  .includes("booking") && (
+                                  <button
+                                    type="button"
+                                    className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-success fw-semibold"
+                                    onClick={() => handleOpenConvertDeal(item)}
+                                  >
+                                    <i className="bi bi-trophy-fill text-success"></i>
+                                    <span>Convert Booking</span>
+                                  </button>
+                                )}
                               </div>
                             )}
                           </div>
@@ -1467,7 +1479,18 @@ export default function FollowUpPage() {
                               </div>
                             );
                           }
-                          if (isQuotationSent) {
+                          const isAlreadyBooked = String(
+                            item.outcome ||
+                              item.status ||
+                              item.lead_status ||
+                              item.status_name ||
+                              item.lead?.status_name ||
+                              item.lead?.status?.name ||
+                              ""
+                          )
+                            .toLowerCase()
+                            .includes("booking");
+                          if (isQuotationSent && !isAlreadyBooked) {
                             return (
                               <div className="mt-1">
                                 <button

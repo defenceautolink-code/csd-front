@@ -974,14 +974,16 @@ export default function LeadDetailPage() {
               <i className="bi bi-file-earmark-spreadsheet-fill me-1"></i>
               <span>Create Quotation</span>
             </Link>
-            <button
-              type="button"
-              className="btn btn-success d-inline-flex align-items-center gap-1 shadow-sm"
-              onClick={() => setShowConvertModal(true)}
-            >
-              <i className="bi bi-trophy-fill me-1"></i>
-              <span>Convert Booking</span>
-            </button>
+            {!(String(lead?.status_name || lead?.status?.name || "").toLowerCase().includes("booking") || Boolean(primaryDeal)) && (
+              <button
+                type="button"
+                className="btn btn-success d-inline-flex align-items-center gap-1 shadow-sm"
+                onClick={() => setShowConvertModal(true)}
+              >
+                <i className="bi bi-trophy-fill me-1"></i>
+                <span>Convert Booking</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -1324,22 +1326,24 @@ export default function LeadDetailPage() {
                               <i className="bi bi-calendar3 me-1"></i>
                               {fu.follow_up_date} {fu.follow_up_time ? `at ${fu.follow_up_time}` : ""}
                             </span>
-                            <button
-                              type="button"
-                              className="btn btn-sm btn-outline-danger border-0 p-1 rounded-circle d-flex align-items-center justify-content-center"
-                              style={{ width: "28px", height: "28px" }}
-                              title="Delete this Follow-Up Record"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setDeleteTarget({
-                                  type: "followup",
-                                  id: fu.id,
-                                  title: `${fu.type || "Follow-up"} on ${fu.follow_up_date || "date"} (${fu.outcome || fu.status || "Interaction"})`,
-                                });
-                              }}
-                            >
-                              <i className="bi bi-trash3 text-danger"></i>
-                            </button>
+                            {isSuperAdmin && (
+                              <button
+                                type="button"
+                                className="btn btn-sm btn-outline-danger border-0 p-1 rounded-circle d-flex align-items-center justify-content-center"
+                                style={{ width: "28px", height: "28px" }}
+                                title="Delete this Follow-Up Record"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setDeleteTarget({
+                                    type: "followup",
+                                    id: fu.id,
+                                    title: `${fu.type || "Follow-up"} on ${fu.follow_up_date || "date"} (${fu.outcome || fu.status || "Interaction"})`,
+                                  });
+                                }}
+                              >
+                                <i className="bi bi-trash3 text-danger"></i>
+                              </button>
+                            )}
                           </div>
                         </div>
 
@@ -1464,14 +1468,16 @@ export default function LeadDetailPage() {
                                 >
                                   <i className="bi bi-eye"></i>
                                 </Link>
-                                <button
-                                  type="button"
-                                  className="btn btn-sm btn-outline-danger"
-                                  onClick={() => setDeleteTarget({ type: "quotation", id: q.id, title: `Quotation #${q.quotation_number || q.id}` })}
-                                  title="Delete Quotation"
-                                >
-                                  <i className="bi bi-trash3"></i>
-                                </button>
+                                {isSuperAdmin && (
+                                  <button
+                                    type="button"
+                                    className="btn btn-sm btn-outline-danger"
+                                    onClick={() => setDeleteTarget({ type: "quotation", id: q.id, title: `Quotation #${q.quotation_number || q.id}` })}
+                                    title="Delete Quotation"
+                                  >
+                                    <i className="bi bi-trash3"></i>
+                                  </button>
+                                )}
                               </div>
                             </td>
                             <td className="fw-bold text-primary">{q.quotation_number || `#Q-${q.id}`}</td>
@@ -2296,10 +2302,7 @@ export default function LeadDetailPage() {
                       <tr>
                         <th style={{ width: "40px" }} className="text-center">#</th>
                         <th>Item Description</th>
-                        <th style={{ width: "90px" }} className="text-center">HSN/SAC</th>
-                        <th style={{ width: "70px" }} className="text-center">Qty</th>
-                        <th style={{ width: "130px" }} className="text-end">Rate (₹)</th>
-                        <th style={{ width: "140px" }} className="text-end">Amount (₹)</th>
+                        <th style={{ width: "160px" }} className="text-end">Amount (₹)</th>
                       </tr>
                     </thead>
                     <tbody style={{ fontSize: "0.88rem" }}>
@@ -2307,16 +2310,13 @@ export default function LeadDetailPage() {
                         <tr key={idx}>
                           <td className="text-center text-muted">{idx + 1}</td>
                           <td className="fw-semibold text-dark">{it.desc}</td>
-                          <td className="text-center font-monospace">{it.hsn || "998313"}</td>
-                          <td className="text-center">{it.qty || 1}</td>
-                          <td className="text-end">₹{formatIndianCurrency(it.rate || it.amount)}</td>
                           <td className="text-end fw-bold text-dark">₹{formatIndianCurrency(it.amount)}</td>
                         </tr>
                       ))}
                     </tbody>
                     <tfoot>
                       <tr>
-                        <td colSpan="5" className="text-end fw-bold text-dark pt-3">
+                        <td colSpan="2" className="text-end fw-bold text-dark pt-3">
                           Invoice Total:
                         </td>
                         <td className="text-end fw-bold fs-6 text-success pt-3">

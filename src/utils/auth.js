@@ -351,6 +351,8 @@ const ROLE_PERMISSIONS = {
     "invoice.generate",
     "invoice.view",
     "insurance.reminder",
+    "lead_source.manage",
+    "price.update",
     "website.blogs",
     "website.contacts",
   ],
@@ -497,6 +499,64 @@ export function canAccessAdminPath(pathname, customUser = undefined) {
 
   if (normalizedPath === "/admin/quotation" || normalizedPath.startsWith("/admin/quotation/")) {
     return hasPermission("quotation.view", user) || hasPermission("calculator.use", user);
+  }
+
+  const isAdminRole = currentRole === "super_admin" || currentRole === "admin";
+  const isManagerRole = currentRole === "sales_manager" || currentRole === "manager";
+  const isExecutiveRole = currentRole === "sales_executive" || currentRole === "executive" || currentRole === "sales";
+  const isBackofficeRole = currentRole === "receptionist" || currentRole === "backoffice";
+  const isAccountantRole = currentRole === "accountant";
+
+  // Task 10: KM Travel Logs -> only Admin, Sales Manager, Sales Executive
+  if (normalizedPath === "/admin/km-logs" || normalizedPath.startsWith("/admin/km-logs/")) {
+    return isAdminRole || isManagerRole || isExecutiveRole;
+  }
+
+  // Task 4: Generate Invoice -> only Admin, Backoffice, Accountant
+  if (normalizedPath === "/admin/invoice" || normalizedPath.startsWith("/admin/invoice/")) {
+    return isAdminRole || isBackofficeRole || isAccountantRole;
+  }
+
+  // Task 6: Pending Insurance Deals, Insurance Reminders, Insurance Records -> only Admin, Sales Manager, Backoffice
+  if (
+    normalizedPath === "/admin/deals/pending-insurance" ||
+    normalizedPath.startsWith("/admin/deals/pending-insurance/") ||
+    normalizedPath === "/admin/insurance" ||
+    normalizedPath.startsWith("/admin/insurance/") ||
+    normalizedPath === "/admin/insurance-reminders" ||
+    normalizedPath.startsWith("/admin/insurance-reminders/") ||
+    normalizedPath === "/admin/insurance-records" ||
+    normalizedPath.startsWith("/admin/insurance-records/")
+  ) {
+    if (!isAdminRole && !isManagerRole && !isBackofficeRole) return false;
+  }
+
+  // Task 7: User & Team Master -> only Admin
+  if (normalizedPath === "/admin/users" || normalizedPath.startsWith("/admin/users/")) {
+    if (!isAdminRole) return false;
+  }
+
+  // Task 8: Expense Details (Add Expense Entry) -> only Admin, Backoffice, Accountant
+  if (normalizedPath === "/admin/expense-detail" || normalizedPath.startsWith("/admin/expense-detail/")) {
+    return isAdminRole || isBackofficeRole || isAccountantRole;
+  }
+
+  // Task 9: Insurance Companies, Lead Source, Update Price, Brand, Model, Variant -> only Admin, Backoffice
+  if (
+    normalizedPath === "/admin/insurance-companies" ||
+    normalizedPath.startsWith("/admin/insurance-companies/") ||
+    normalizedPath === "/admin/lead-source" ||
+    normalizedPath.startsWith("/admin/lead-source/") ||
+    normalizedPath === "/admin/update-price" ||
+    normalizedPath.startsWith("/admin/update-price/") ||
+    normalizedPath === "/admin/brand" ||
+    normalizedPath.startsWith("/admin/brand/") ||
+    normalizedPath === "/admin/model" ||
+    normalizedPath.startsWith("/admin/model/") ||
+    normalizedPath === "/admin/variant" ||
+    normalizedPath.startsWith("/admin/variant/")
+  ) {
+    return isAdminRole || isBackofficeRole;
   }
 
   const requiredPermission = [

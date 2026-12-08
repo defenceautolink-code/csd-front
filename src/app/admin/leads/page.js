@@ -639,14 +639,16 @@ export default function LeadsPage() {
       addModels.find((m) => String(m.id) === String(formData.model_id))?.name || "General Inquiry"
     );
 
-    const selectedUser = usersList.find(
-      (u) => `${u.name} (${u.role || "Executive"})` === formData.assigned_user_name || u.name === formData.assigned_user_name
-    ) || (currentUser && (currentUser.role === "Sales Executive" || currentUser.role === "sales_executive") ? currentUser : null);
+    const selectedUser = formData.assigned_user_name
+      ? usersList.find(
+          (u) => `${u.name} (${u.role || "Executive"})` === formData.assigned_user_name || u.name === formData.assigned_user_name
+        )
+      : null;
 
     setIsSubmitting(true);
     try {
-      const assignedToId = selectedUser ? selectedUser.id : (currentUser && (currentUser.role === "Sales Executive" || currentUser.role === "sales_executive") ? currentUser.id : null);
-      const assignedName = formData.assigned_user_name || (selectedUser ? selectedUser.name : (currentUser?.name || ""));
+      const assignedToId = selectedUser ? selectedUser.id : null;
+      const assignedName = formData.assigned_user_name ? (selectedUser ? selectedUser.name : formData.assigned_user_name) : "";
 
       const response = await axios.post(`${API_URL}/leads`, {
         name: formData.name.trim(),

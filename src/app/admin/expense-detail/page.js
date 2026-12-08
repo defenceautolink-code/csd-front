@@ -93,7 +93,7 @@ export default function ExpenseDetailPage() {
       amount: Number(item.amount) || 0,
       invoice_no: item.reference_no || item.invoice_no || `EXP-${item.id}`,
       party_name: item.description || item.party_name || item.title || "-",
-      pay_by: item.creator?.name || item.pay_by || "Admin User",
+      pay_by: item.pay_by || item.creator?.name || "Admin User",
       payment_type: isOnline ? "Online" : "Offline",
       payment_method: item.payment_method || (isOnline ? "Bank Transfer" : "Cash"),
       reference_no: item.reference_no || "",
@@ -178,7 +178,7 @@ export default function ExpenseDetailPage() {
       ...initialFormState,
       title: "",
       category_id: "",
-      pay_by: getLoggedInUserReceivedBy(),
+      pay_by: "",
       date: new Date().toISOString().split("T")[0],
     });
     setShowAddModal(true);
@@ -196,12 +196,12 @@ export default function ExpenseDetailPage() {
       showToast("Please enter a valid expense amount.", "error");
       return;
     }
-    if (!formData.invoice_no.trim()) {
-      showToast("Please enter the invoice number.", "error");
+    if (!formData.party_name.trim()) {
+      showToast("Please enter the remark.", "error");
       return;
     }
-    if (!formData.party_name.trim()) {
-      showToast("Please enter the party/vendor name.", "error");
+    if (!formData.pay_by.trim()) {
+      showToast("Please enter payer name.", "error");
       return;
     }
 
@@ -216,6 +216,7 @@ export default function ExpenseDetailPage() {
     );
     const catId = selectedCat ? Number(selectedCat.id) : (Number(formData.category_id) || 1);
 
+    const addSuffix = formData.remark || formData.invoice_no.trim() || "";
     setIsSubmitting(true);
     try {
       const apiPayload = {
@@ -223,8 +224,9 @@ export default function ExpenseDetailPage() {
         category_id: catId,
         title: formData.title,
         description: formData.party_name
-          ? `${formData.party_name} - ${formData.remark || formData.invoice_no || ""}`
+          ? `${formData.party_name.trim()}${addSuffix ? ` - ${addSuffix}` : ""}`
           : (formData.remark || formData.title),
+        pay_by: formData.pay_by.trim(),
         amount: parseFloat(formData.amount),
         payment_method: formData.payment_type === "Offline" ? "Cash" : "Bank Transfer",
         reference_no: formData.payment_type === "Online" ? formData.reference_no.trim() : (formData.invoice_no.trim() || ""),
@@ -271,12 +273,12 @@ export default function ExpenseDetailPage() {
       showToast("Please enter a valid amount.", "error");
       return;
     }
-    if (!editItem.invoice_no.trim()) {
-      showToast("Please enter invoice number.", "error");
+    if (!editItem.party_name.trim()) {
+      showToast("Please enter the remark.", "error");
       return;
     }
-    if (!editItem.party_name.trim()) {
-      showToast("Please enter party name.", "error");
+    if (!(editItem.pay_by || "").trim()) {
+      showToast("Please enter payer name.", "error");
       return;
     }
     if (editItem.payment_type === "Online" && !editItem.reference_no.trim()) {
@@ -289,6 +291,7 @@ export default function ExpenseDetailPage() {
     );
     const catId = selectedCat ? Number(selectedCat.id) : 1;
 
+    const editSuffix = editItem.remark || (editItem.invoice_no || "").trim() || "";
     setIsSubmitting(true);
     try {
       const apiPayload = {
@@ -296,8 +299,9 @@ export default function ExpenseDetailPage() {
         category_id: catId,
         title: editItem.title,
         description: editItem.party_name
-          ? `${editItem.party_name} - ${editItem.remark || editItem.invoice_no || ""}`
+          ? `${editItem.party_name.trim()}${editSuffix ? ` - ${editSuffix}` : ""}`
           : (editItem.remark || editItem.title),
+        pay_by: editItem.pay_by.trim(),
         amount: parseFloat(editItem.amount),
         payment_method: editItem.payment_type === "Offline" ? "Cash" : "Bank Transfer",
         reference_no: editItem.payment_type === "Online" ? editItem.reference_no.trim() : (editItem.invoice_no.trim() || ""),
@@ -1017,13 +1021,12 @@ export default function ExpenseDetailPage() {
                     {/* Invoice Number */}
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-bold small mb-1">
-                        Invoice No <span className="text-danger">*</span>
+                        Invoice No <span className="text-muted fw-normal">(Optional)</span>
                       </label>
                       <input
                         type="text"
                         className="form-control"
                         placeholder="e.g. INV-2024-001 or Bill No"
-                        required
                         value={formData.invoice_no}
                         onChange={(e) =>
                           setFormData({ ...formData, invoice_no: e.target.value })
@@ -1048,12 +1051,12 @@ export default function ExpenseDetailPage() {
                     {/* Party Name */}
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-bold small mb-1">
-                        Party / Vendor Name <span className="text-danger">*</span>
+                        Remark <span className="text-danger">*</span>
                       </label>
                       <input
                         type="text"
                         className="form-control"
-                        placeholder="e.g. Torrent Power, Landlord Name..."
+                        placeholder="Enter remark..."
                         required
                         value={formData.party_name}
                         onChange={(e) =>
@@ -1062,19 +1065,15 @@ export default function ExpenseDetailPage() {
                       />
                     </div>
 
-                    {/* Pay By (Logged-in user name as requested) */}
+                    {/* Pay By */}
                     <div className="col-md-6">
-                      <div className="d-flex justify-content-between align-items-center mb-1">
-                        <label className="form-label text-dark fw-bold small mb-0">
-                          Pay By <span className="text-danger">*</span>
-                        </label>
-                        <span className="badge bg-info-subtle text-info font-monospace small">
-                          Auto-Detected
-                        </span>
-                      </div>
+                      <label className="form-label text-dark fw-bold small mb-1">
+                        Pay By <span className="text-danger">*</span>
+                      </label>
                       <input
                         type="text"
-                        className="form-control bg-light"
+                        className="form-control"
+                        placeholder="Enter payer name"
                         required
                         value={formData.pay_by}
                         onChange={(e) => setFormData({ ...formData, pay_by: e.target.value })}
@@ -1272,12 +1271,11 @@ export default function ExpenseDetailPage() {
                     {/* Invoice Number */}
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-bold small mb-1">
-                        Invoice No <span className="text-danger">*</span>
+                        Invoice No <span className="text-muted fw-normal">(Optional)</span>
                       </label>
                       <input
                         type="text"
                         className="form-control"
-                        required
                         value={editItem.invoice_no}
                         onChange={(e) =>
                           setEditItem({ ...editItem, invoice_no: e.target.value })
@@ -1302,7 +1300,7 @@ export default function ExpenseDetailPage() {
                     {/* Party Name */}
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-bold small mb-1">
-                        Party / Vendor Name <span className="text-danger">*</span>
+                        Remark <span className="text-danger">*</span>
                       </label>
                       <input
                         type="text"

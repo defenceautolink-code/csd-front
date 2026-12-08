@@ -5,7 +5,12 @@ import Link from "next/link";
 import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import Pagination from "@/components/common/Pagination";
-import dealApi from "@/services/dealApi";
+import dealApi, {
+  DELIVERY_STAGE_OPTIONS,
+  formatDeliveryStageLabel,
+  getDeliveryStageBadgeClass,
+} from "@/services/dealApi";
+import { userApi } from "@/services/userApi";
 import { formatIndianCurrency, numberToWords } from "@/utils/numberToWords";
 import { logActivity } from "@/utils/activityLogger";
 import { getLoggedInUserReceivedBy, extractApiErrorMessage } from "@/utils/followUpOptions";
@@ -20,19 +25,17 @@ export const generateInvoiceNumber = () => {
 };
 
 // Stage badge styling matching Vehicle Deals & Bookings
-export const getStageBadgeClass = (stage) => {
-  const s = String(stage || "").toLowerCase();
-  if (s.includes("delivered")) return "bg-success text-white";
-  if (s.includes("ready")) return "bg-primary text-white";
-  if (s.includes("transit")) return "bg-info text-dark";
-  if (s.includes("cancel")) return "bg-danger text-white";
-  return "bg-secondary text-white";
-};
+export const getStageBadgeClass = (stage) => getDeliveryStageBadgeClass(stage);
 
 export default function GenerateInvoicePage() {
   const { showToast } = useToast();
 
   // Active Deals from CRM Vehicle Deals & Bookings API
+  const [superAdmins, setSuperAdmins] = useState([]);
+
+  useEffect(() => {
+    userApi.getSuperAdmins().then(setSuperAdmins).catch(() => {});
+  }, []);
   const [deals, setDeals] = useState([]);
   const [isLoadingDeals, setIsLoadingDeals] = useState(true);
 
@@ -83,9 +86,6 @@ export default function GenerateInvoicePage() {
   const [formLineItems, setFormLineItems] = useState([
     {
       desc: "Token Booking Deposit / Installment Payment",
-      hsn: "998313",
-      qty: 1,
-      rate: "50000",
       amount: "50000",
     },
   ]);
@@ -190,9 +190,6 @@ export default function GenerateInvoicePage() {
             items: [
               {
                 desc: `${installmentTitle} for ${d.model_variant || "Vehicle"}`,
-                hsn: "998313",
-                qty: 1,
-                rate: amt,
                 amount: amt,
               },
             ],
@@ -362,9 +359,6 @@ export default function GenerateInvoicePage() {
     setFormLineItems([
       {
         desc: `${defaultType} for ${deal.model_variant || "Vehicle"} (${deal.deal_number})`,
-        hsn: "998313",
-        qty: 1,
-        rate: "",
         amount: "",
       },
     ]);
@@ -404,9 +398,6 @@ export default function GenerateInvoicePage() {
     setFormLineItems([
       {
         desc: "Booking Amount Payment",
-        hsn: "998313",
-        qty: 1,
-        rate: "",
         amount: "",
       },
     ]);
@@ -417,7 +408,7 @@ export default function GenerateInvoicePage() {
   const handleAddLineItem = () => {
     setFormLineItems((prev) => [
       ...prev,
-      { desc: "", hsn: "998313", qty: 1, rate: "", amount: "" },
+      { desc: "", amount: "" },
     ]);
   };
 
@@ -429,11 +420,6 @@ export default function GenerateInvoicePage() {
   const handleLineItemChange = (index, field, value) => {
     const updated = [...formLineItems];
     updated[index][field] = value;
-    if (field === "qty" || field === "rate") {
-      const q = Number(updated[index].qty) || 0;
-      const r = Number(updated[index].rate) || 0;
-      updated[index].amount = q * r;
-    }
     setFormLineItems(updated);
 
     const totalFromItems = updated.reduce(
@@ -540,9 +526,6 @@ export default function GenerateInvoicePage() {
           totalDealAmount: targetDeal.net_amount || targetDeal.total_amount,
           items: formLineItems.map((item) => ({
             desc: item.desc || formInstallmentTitle,
-            hsn: item.hsn || "998313",
-            qty: Number(item.qty) || 1,
-            rate: Number(item.rate) || amountNum,
             amount: Number(item.amount) || amountNum,
           })),
           remarks: formRemarks,
@@ -785,10 +768,12 @@ export default function GenerateInvoicePage() {
                     onChange={(e) => setStageFilter(e.target.value)}
                   >
                     <option value="All">All Stages</option>
-                    <option value="booking_confirmed">Booked</option>
-                    <option value="in_transit">In Transit</option>
-                    <option value="ready_for_delivery">Ready for Delivery</option>
-                    <option value="delivered">Delivered</option>
+                    <option value="booking_confirmed">Booking Confirmed</option>
+                    {DELIVERY_STAGE_OPTIONS.map((stage) => (
+                      <option key={stage.value} value={stage.value}>
+                        {stage.label}
+                      </option>
+                    ))}
                     <option value="cancelled">Cancelled</option>
                   </select>
                 </div>
@@ -1120,8 +1105,8 @@ export default function GenerateInvoicePage() {
 
                             {/* 6. Delivery Stage */}
                             <td>
-                              <span className={`badge text-capitalize px-2 py-1 ${getStageBadgeClass(deal.deal_status)}`}>
-                                {deal.deal_status?.replace(/_/g, " ") || "Booking Confirmed"}
+                              <span className={`badge px-2 py-1 ${getStageBadgeClass(deal.deal_status)}`}>
+                                {formatDeliveryStageLabel(deal.deal_status)}
                               </span>
                             </td>
 
@@ -1566,8 +1551,8 @@ export default function GenerateInvoicePage() {
                           <i className="bi bi-info-circle-fill text-primary me-1"></i>
                           Selected Deal Particulars ({selectedDealObject.deal_number})
                         </span>
-                        <span className={`badge text-capitalize ${getStageBadgeClass(selectedDealObject.deal_status)}`}>
-                          Stage: {selectedDealObject.deal_status?.replace(/_/g, " ")}
+                        <span className={`badge ${getStageBadgeClass(selectedDealObject.deal_status)}`}>
+                          Stage: {formatDeliveryStageLabel(selectedDealObject.deal_status)}
                         </span>
                       </div>
 
@@ -1675,7 +1660,7 @@ export default function GenerateInvoicePage() {
                           setFormLineItems((prev) =>
                             prev.map((item, idx) =>
                               idx === 0
-                                ? { ...item, rate: val, amount: (Number(item.qty) || 1) * (Number(val) || 0) }
+                                ? { ...item, amount: val }
                                 : item
                             )
                           );
@@ -1711,14 +1696,22 @@ export default function GenerateInvoicePage() {
                         <label className="form-label small mb-1 fw-bold text-dark">
                           Received By (Person Name) <span className="text-danger">*</span>
                         </label>
-                        <input
-                          type="text"
-                          className="form-control form-control-sm"
-                          placeholder="e.g. Cashier / Staff Name"
+                        <select
+                          className="form-select form-select-sm"
                           value={formReceivedBy}
                           onChange={(e) => setFormReceivedBy(e.target.value)}
                           required
-                        />
+                        >
+                          <option value="">Select Super Admin</option>
+                          {superAdmins.map((admin) => {
+                            const displayName = admin.name || admin.full_name || admin.username || `Admin #${admin.id}`;
+                            return (
+                              <option key={admin.id} value={displayName}>
+                                {displayName}
+                              </option>
+                            );
+                          })}
+                        </select>
                       </div>
                     )}
 
@@ -1795,10 +1788,7 @@ export default function GenerateInvoicePage() {
                         <thead className="table-light small">
                           <tr>
                             <th>Description</th>
-                            <th style={{ width: "90px" }}>HSN</th>
-                            <th style={{ width: "65px" }}>Qty</th>
-                            <th style={{ width: "110px" }}>Rate (₹)</th>
-                            <th style={{ width: "120px" }}>Amount (₹)</th>
+                            <th style={{ width: "160px" }}>Amount (₹)</th>
                             <th style={{ width: "35px" }}></th>
                           </tr>
                         </thead>
@@ -1812,30 +1802,6 @@ export default function GenerateInvoicePage() {
                                   value={item.desc}
                                   onChange={(e) => handleLineItemChange(idx, "desc", e.target.value)}
                                   required
-                                />
-                              </td>
-                              <td>
-                                <input
-                                  type="text"
-                                  className="form-control form-control-sm"
-                                  value={item.hsn}
-                                  onChange={(e) => handleLineItemChange(idx, "hsn", e.target.value)}
-                                />
-                              </td>
-                              <td>
-                                <input
-                                  type="number"
-                                  className="form-control form-control-sm"
-                                  value={item.qty}
-                                  onChange={(e) => handleLineItemChange(idx, "qty", e.target.value)}
-                                />
-                              </td>
-                              <td>
-                                <input
-                                  type="number"
-                                  className="form-control form-control-sm"
-                                  value={item.rate}
-                                  onChange={(e) => handleLineItemChange(idx, "rate", e.target.value)}
                                 />
                               </td>
                               <td>
@@ -2123,7 +2089,7 @@ export default function GenerateInvoicePage() {
                   <div className="d-flex align-items-center gap-2">
                     <i className="bi bi-receipt fs-4 text-warning"></i>
                     <h5 className="modal-title fw-bold text-white mb-0">
-                      Tax Invoice Voucher Preview
+                      Payment Receipt
                     </h5>
                     <span className="badge bg-light text-dark font-monospace ms-2">
                       {selectedInvoiceForSingleView.invoiceNo}
@@ -2156,7 +2122,7 @@ export default function GenerateInvoicePage() {
                           <img
                             src="/image/logo.png"
                             alt="Defence Autolink"
-                            style={{ height: "42px", objectFit: "contain" }}
+                            style={{ height: "60px", objectFit: "contain" }}
                             onError={(e) => {
                               e.target.style.display = "none";
                             }}
@@ -2169,9 +2135,8 @@ export default function GenerateInvoicePage() {
                           </span>
                         </div>
                         <div className="small text-muted" style={{ lineHeight: "1.4" }}>
-                          Multi-Brand Automotive CSD AFD Assistance Services<br />
-                          Main Ring Road Showroom, South Extension Part-II, New Delhi – 110049<br />
-                          GSTIN: <strong>07AAAAA0000A1Z5</strong> • Email: contact@defenceautolink.com
+                          Head Office : D/601, 6th Floor, SG Business Hub, Nr. Gota Flyover, S. G. Highway, Gota, Ahmedabad-380060.<br />
+                          Email: defenceautolink@gmail.com
                         </div>
                       </div>
 
@@ -2260,10 +2225,7 @@ export default function GenerateInvoicePage() {
                         <tr>
                           <th style={{ width: "40px" }} className="text-center">#</th>
                           <th>Item Description</th>
-                          <th style={{ width: "90px" }} className="text-center">HSN/SAC</th>
-                          <th style={{ width: "70px" }} className="text-center">Qty</th>
-                          <th style={{ width: "130px" }} className="text-end">Rate (₹)</th>
-                          <th style={{ width: "140px" }} className="text-end">Amount (₹)</th>
+                          <th style={{ width: "160px" }} className="text-end">Amount (₹)</th>
                         </tr>
                       </thead>
                       <tbody style={{ fontSize: "0.88rem" }}>
@@ -2271,16 +2233,13 @@ export default function GenerateInvoicePage() {
                           <tr key={idx}>
                             <td className="text-center text-muted">{idx + 1}</td>
                             <td className="fw-semibold text-dark">{it.desc}</td>
-                            <td className="text-center font-monospace">{it.hsn || "998313"}</td>
-                            <td className="text-center">{it.qty || 1}</td>
-                            <td className="text-end">₹{formatIndianCurrency(it.rate || it.amount)}</td>
                             <td className="text-end fw-bold text-dark">₹{formatIndianCurrency(it.amount)}</td>
                           </tr>
                         ))}
                       </tbody>
                       <tfoot>
                         <tr>
-                          <td colSpan="5" className="text-end fw-bold text-dark pt-3">
+                          <td colSpan="2" className="text-end fw-bold text-dark pt-3">
                             Invoice Total:
                           </td>
                           <td className="text-end fw-bold fs-6 text-success pt-3">
@@ -2354,9 +2313,9 @@ export default function GenerateInvoicePage() {
                         Terms & Conditions:
                       </span>
                       <ol className="small text-muted ps-3 mb-0" style={{ fontSize: "0.72rem", lineHeight: "1.4" }}>
-                        <li>This is an official computer-generated receipt for CSD AFD portal documentation.</li>
+                        <li>This is an official computer-generated receipt for your payment.</li>
                         <li>Token booking amounts are adjusted against final vehicle invoice upon delivery.</li>
-                        <li>Vehicle allocation is subject to availability and Army CSD AFD portal approval.</li>
+                        <li>Vehicle allocation is subject to availability and CSD AFD portal approval.</li>
                       </ol>
                     </div>
 
@@ -2373,10 +2332,10 @@ export default function GenerateInvoicePage() {
                         DEFENCE AUTOLINK AUTHORIZED
                       </div>
                       <div
-                        className="small fw-bold text-dark pt-3 border-top mx-auto"
-                        style={{ maxWidth: "180px" }}
+                        className="small fw-semibold text-muted pt-3 border-top mx-auto"
+                        style={{ maxWidth: "280px" }}
                       >
-                        Authorized Signatory
+                        This document does not require a physical signature.
                       </div>
                     </div>
                   </div>

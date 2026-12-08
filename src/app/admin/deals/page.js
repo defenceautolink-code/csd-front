@@ -6,7 +6,12 @@ import axios from "axios";
 import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import api from "@/lib/axios";
-import dealApi from "@/services/dealApi";
+import dealApi, {
+  DELIVERY_STAGE_OPTIONS,
+  formatDeliveryStageLabel,
+  getDeliveryStageBadgeClass,
+} from "@/services/dealApi";
+import { userApi } from "@/services/userApi";
 import { numberToWords, formatIndianCurrency } from "@/utils/numberToWords";
 import Pagination from "@/components/common/Pagination";
 import { logActivity } from "@/utils/activityLogger";
@@ -33,6 +38,11 @@ export default function DealsPage() {
   const { showToast } = useToast();
 
   const [deals, setDeals] = useState([]);
+  const [superAdmins, setSuperAdmins] = useState([]);
+
+  useEffect(() => {
+    userApi.getSuperAdmins().then(setSuperAdmins).catch(() => {});
+  }, []);
   const [pagination, setPagination] = useState({
     current_page: 1,
     last_page: 1,
@@ -318,9 +328,6 @@ export default function DealsPage() {
     setFormLineItems([
       {
         desc: `Payment for ${deal.model_variant || "Vehicle"} (${deal.deal_number})`,
-        hsn: "998313",
-        qty: 1,
-        rate: "",
         amount: "",
       },
     ]);
@@ -331,7 +338,7 @@ export default function DealsPage() {
   const handleAddLineItem = () => {
     setFormLineItems((prev) => [
       ...prev,
-      { desc: "", hsn: "998313", qty: 1, rate: "", amount: "" },
+      { desc: "", amount: "" },
     ]);
   };
 
@@ -343,11 +350,6 @@ export default function DealsPage() {
   const handleLineItemChange = (index, field, value) => {
     const updated = [...formLineItems];
     updated[index][field] = value;
-    if (field === "qty" || field === "rate") {
-      const q = Number(updated[index].qty) || 0;
-      const r = Number(updated[index].rate) || 0;
-      updated[index].amount = q * r;
-    }
     setFormLineItems(updated);
 
     const totalFromItems = updated.reduce(
@@ -456,9 +458,6 @@ export default function DealsPage() {
         totalDealAmount: d.net_amount || d.total_amount,
         items: formLineItems.map((item) => ({
           desc: item.desc || formPaymentType,
-          hsn: item.hsn || "998313",
-          qty: Number(item.qty) || 1,
-          rate: Number(item.rate) || amountNum,
           amount: Number(item.amount) || amountNum,
         })),
         remarks: formRemarks,
@@ -478,11 +477,9 @@ export default function DealsPage() {
 
   // Open Update Deal Modal
   const handleOpenUpdateDeal = (deal) => {
-    const rawStage = String(deal.raw_status || deal.deal_status || "booking_confirmed").toLowerCase();
-    const safeStage =
-      rawStage === "discount_pending" || rawStage === "discount_rejected"
-        ? "booking_confirmed"
-        : deal.raw_status || deal.deal_status || "booking_confirmed";
+    const rawStage = String(deal.raw_status || deal.deal_status || "").trim().toLowerCase();
+    const isValidStage = DELIVERY_STAGE_OPTIONS.some((opt) => opt.value === rawStage);
+    const safeStage = isValidStage ? rawStage : "";
 
     setSelectedDealForUpdate(deal);
     setUpdateForm({
@@ -792,7 +789,7 @@ export default function DealsPage() {
       d.net_amount,
       d.paid_amount,
       d.balance_amount,
-      `"${d.deal_status}"`,
+      `"${formatDeliveryStageLabel(d.deal_status)}"`,
       `"${d.payment_status}"`,
       `"${d.expected_delivery_date || ""}"`,
     ]);
@@ -817,15 +814,7 @@ export default function DealsPage() {
     });
   };
 
-  const getStageBadgeClass = (stage) => {
-    const s = String(stage || "").toLowerCase();
-    if (s.includes("delivered")) return "bg-success text-white";
-    if (s.includes("ready")) return "bg-primary text-white";
-    if (s.includes("transit")) return "bg-info text-dark";
-    if (s.includes("discount_pending")) return "bg-warning text-dark";
-    if (s.includes("discount_rejected") || s.includes("cancel")) return "bg-danger text-white";
-    return "bg-secondary text-white";
-  };
+  const getStageBadgeClass = (stage) => getDeliveryStageBadgeClass(stage);
 
   const payAmountNum = parseFloat(formAmountPaid) || 0;
 
@@ -1088,10 +1077,12 @@ export default function DealsPage() {
                     onChange={(e) => setStageFilter(e.target.value)}
                   >
                     <option value="All">All Stages</option>
-                    <option value="booking_confirmed">Booked</option>
-                    <option value="in_transit">In Transit</option>
-                    <option value="ready_for_delivery">Ready for Delivery</option>
-                    <option value="delivered">Delivered</option>
+                    <option value="booking_confirmed">Booking Confirmed</option>
+                    {DELIVERY_STAGE_OPTIONS.map((stage) => (
+                      <option key={stage.value} value={stage.value}>
+                        {stage.label}
+                      </option>
+                    ))}
                     <option value="cancelled">Cancelled</option>
                   </select>
                 </div>
@@ -1671,8 +1662,8 @@ export default function DealsPage() {
 
                         {/* 7. Delivery Stage */}
                         <td>
-                          <span className={`badge text-capitalize px-2 py-1 ${getStageBadgeClass(deal.deal_status)}`}>
-                            {deal.deal_status?.replace(/_/g, " ")}
+                          <span className={`badge px-2 py-1 ${getStageBadgeClass(deal.deal_status)}`}>
+                            {formatDeliveryStageLabel(deal.deal_status)}
                           </span>
                         </td>
 
@@ -1933,7 +1924,7 @@ export default function DealsPage() {
                           setFormLineItems((prev) =>
                             prev.map((item, idx) =>
                               idx === 0
-                                ? { ...item, rate: val, amount: (Number(item.qty) || 1) * (Number(val) || 0) }
+                                ? { ...item, amount: val }
                                 : item
                             )
                           );
@@ -1971,14 +1962,22 @@ export default function DealsPage() {
                         <label className="form-label small mb-1 fw-bold text-dark">
                           Received By (Person Name) <span className="text-danger">*</span>
                         </label>
-                        <input
-                          type="text"
-                          className="form-control form-control-sm"
-                          placeholder="e.g. Cashier / Staff Name"
+                        <select
+                          className="form-select form-select-sm"
                           value={formReceivedBy}
                           onChange={(e) => setFormReceivedBy(e.target.value)}
                           required
-                        />
+                        >
+                          <option value="">Select Super Admin</option>
+                          {superAdmins.map((admin) => {
+                            const displayName = admin.name || admin.full_name || admin.username || `Admin #${admin.id}`;
+                            return (
+                              <option key={admin.id} value={displayName}>
+                                {displayName}
+                              </option>
+                            );
+                          })}
+                        </select>
                       </div>
                     )}
 
@@ -2055,10 +2054,7 @@ export default function DealsPage() {
                         <thead className="table-light small">
                           <tr>
                             <th>Description</th>
-                            <th style={{ width: "90px" }}>HSN</th>
-                            <th style={{ width: "65px" }}>Qty</th>
-                            <th style={{ width: "110px" }}>Rate (₹)</th>
-                            <th style={{ width: "120px" }}>Amount (₹)</th>
+                            <th style={{ width: "160px" }}>Amount (₹)</th>
                             <th style={{ width: "35px" }}></th>
                           </tr>
                         </thead>
@@ -2072,30 +2068,6 @@ export default function DealsPage() {
                                   value={item.desc}
                                   onChange={(e) => handleLineItemChange(idx, "desc", e.target.value)}
                                   required
-                                />
-                              </td>
-                              <td>
-                                <input
-                                  type="text"
-                                  className="form-control form-control-sm"
-                                  value={item.hsn}
-                                  onChange={(e) => handleLineItemChange(idx, "hsn", e.target.value)}
-                                />
-                              </td>
-                              <td>
-                                <input
-                                  type="number"
-                                  className="form-control form-control-sm"
-                                  value={item.qty}
-                                  onChange={(e) => handleLineItemChange(idx, "qty", e.target.value)}
-                                />
-                              </td>
-                              <td>
-                                <input
-                                  type="number"
-                                  className="form-control form-control-sm"
-                                  value={item.rate}
-                                  onChange={(e) => handleLineItemChange(idx, "rate", e.target.value)}
                                 />
                               </td>
                               <td>
@@ -2210,11 +2182,12 @@ export default function DealsPage() {
                         onChange={(e) => setUpdateForm({ ...updateForm, deal_status: e.target.value })}
                         required
                       >
-                        <option value="booking_confirmed">Booking Confirmed</option>
-                        <option value="in_transit">In Transit</option>
-                        <option value="ready_for_delivery">Ready for Delivery</option>
-                        <option value="delivered">Delivered</option>
-                        <option value="cancelled">Cancelled</option>
+                        <option value="">-- Select Delivery Stage --</option>
+                        {DELIVERY_STAGE_OPTIONS.map((stage) => (
+                          <option key={stage.value} value={stage.value}>
+                            {stage.label}
+                          </option>
+                        ))}
                       </select>
                     </div>
 
@@ -2811,7 +2784,7 @@ export default function DealsPage() {
                   <div className="d-flex align-items-center gap-2">
                     <i className="bi bi-receipt fs-4 text-warning"></i>
                     <h5 className="modal-title fw-bold text-white mb-0">
-                      Tax Invoice Voucher Preview
+                      Payment Receipt
                     </h5>
                     <span className="badge bg-light text-dark font-monospace ms-2">
                       {selectedInvoiceForSingleView.invoiceNo}
@@ -2934,10 +2907,7 @@ export default function DealsPage() {
                         <tr>
                           <th style={{ width: "40px" }} className="text-center">#</th>
                           <th>Item Description</th>
-                          <th style={{ width: "90px" }} className="text-center">HSN/SAC</th>
-                          <th style={{ width: "70px" }} className="text-center">Qty</th>
-                          <th style={{ width: "130px" }} className="text-end">Rate (₹)</th>
-                          <th style={{ width: "140px" }} className="text-end">Amount (₹)</th>
+                          <th style={{ width: "160px" }} className="text-end">Amount (₹)</th>
                         </tr>
                       </thead>
                       <tbody style={{ fontSize: "0.88rem" }}>
@@ -2945,16 +2915,13 @@ export default function DealsPage() {
                           <tr key={idx}>
                             <td className="text-center text-muted">{idx + 1}</td>
                             <td className="fw-semibold text-dark">{it.desc}</td>
-                            <td className="text-center font-monospace">{it.hsn || "998313"}</td>
-                            <td className="text-center">{it.qty || 1}</td>
-                            <td className="text-end">₹{formatIndianCurrency(it.rate || it.amount)}</td>
                             <td className="text-end fw-bold text-dark">₹{formatIndianCurrency(it.amount)}</td>
                           </tr>
                         ))}
                       </tbody>
                       <tfoot>
                         <tr>
-                          <td colSpan="5" className="text-end fw-bold text-dark pt-3">
+                          <td colSpan="2" className="text-end fw-bold text-dark pt-3">
                             Invoice Total:
                           </td>
                           <td className="text-end fw-bold fs-6 text-success pt-3">
@@ -3028,9 +2995,9 @@ export default function DealsPage() {
                         Terms & Conditions:
                       </span>
                       <ol className="small text-muted ps-3 mb-0" style={{ fontSize: "0.72rem", lineHeight: "1.4" }}>
-                        <li>This is an official computer-generated receipt for CSD AFD portal documentation.</li>
+                        <li>This is an official computer-generated receipt for your payment.</li>
                         <li>Token booking amounts are adjusted against final vehicle invoice upon delivery.</li>
-                        <li>Vehicle allocation is subject to availability and Army CSD AFD portal approval.</li>
+                        <li>Vehicle allocation is subject to availability and CSD AFD portal approval.</li>
                       </ol>
                     </div>
 
@@ -3047,10 +3014,10 @@ export default function DealsPage() {
                         DEFENCE AUTOLINK AUTHORIZED
                       </div>
                       <div
-                        className="small fw-bold text-dark pt-3 border-top mx-auto"
-                        style={{ maxWidth: "180px" }}
+                        className="small fw-semibold text-muted pt-3 border-top mx-auto"
+                        style={{ maxWidth: "280px" }}
                       >
-                        Authorized Signatory
+                        This document does not require a physical signature.
                       </div>
                     </div>
                   </div>

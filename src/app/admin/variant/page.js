@@ -61,7 +61,7 @@ export default function VariantPage() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Form State for Adding Variant (matches user screenshot)
+  // Form State for Adding Variant 
   const [formData, setFormData] = useState({
     brand_id: "",
     model_id: "",
@@ -282,14 +282,14 @@ export default function VariantPage() {
   const filteredVariants = isServerPaginated
     ? variants
     : variants.filter((item) => {
-        const matchesSearch =
-          item.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          item.model?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          item.brand?.name?.toLowerCase().includes(searchTerm.toLowerCase());
-        const matchesBrand = !brandFilter || String(item.brand_id) === String(brandFilter);
-        const matchesModel = !modelFilter || String(item.model_id) === String(modelFilter);
-        return matchesSearch && matchesBrand && matchesModel;
-      });
+      const matchesSearch =
+        item.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        item.model?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        item.brand?.name?.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesBrand = !brandFilter || String(item.brand_id) === String(brandFilter);
+      const matchesModel = !modelFilter || String(item.model_id) === String(modelFilter);
+      return matchesSearch && matchesBrand && matchesModel;
+    });
 
   const totalVariants = isServerPaginated
     ? (serverPagination.total ?? variants.length)
@@ -302,9 +302,9 @@ export default function VariantPage() {
   const paginatedVariants = isServerPaginated
     ? variants
     : filteredVariants.slice(
-        (currentPage - 1) * perPage,
-        currentPage * perPage
-      );
+      (currentPage - 1) * perPage,
+      currentPage * perPage
+    );
 
   return (
     <AdminLayout>

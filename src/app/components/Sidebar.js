@@ -183,6 +183,18 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   <span>Follow-Ups</span>
                 </Link>
               </li>}
+              {canNavigate("/sales-executive/km-logs") && (
+                <li className="nav-item">
+                  <Link
+                    href="/sales-executive/km-logs"
+                    className={`nav-link ${isLinkActive("/sales-executive/km-logs") ? "active" : ""}`}
+                    onClick={onCloseMobile}
+                  >
+                    <i className="bi bi-speedometer2"></i>
+                    <span>KM Travel Logs</span>
+                  </Link>
+                </li>
+              )}
               {canNavigate("/sales-executive/call-recordings") && <li className="nav-item">
                 <Link
                   href="/sales-executive/call-recordings"
@@ -213,70 +225,6 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   <span>Deals & Bookings</span>
                 </Link>
               </li>
-              <li className="nav-item">
-                <Link
-                  href="/sales-executive/deals/pending-insurance"
-                  className={`nav-link ${isLinkActive("/sales-executive/deals/pending-insurance") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-shield-plus"></i>
-                  <span>Pending Insurance</span>
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
-                  href="/sales-executive/insurance"
-                  className={`nav-link ${isLinkActive("/sales-executive/insurance") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-shield-check"></i>
-                  <span>Insurance Reminders</span>
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
-                  href="/sales-executive/insurance-records"
-                  className={`nav-link ${isLinkActive("/sales-executive/insurance-records") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-file-earmark-medical-fill"></i>
-                  <span>Insurance Records</span>
-                </Link>
-              </li>
-            </ul>
-
-            <div className="nav-section-title">Vehicle Inventory</div>
-            <ul className="sidebar-nav">
-              <li className="nav-item">
-                <Link
-                  href="/sales-executive/brand"
-                  className={`nav-link ${isLinkActive("/sales-executive/brand") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-shield-shaded"></i>
-                  <span>Brands</span>
-                </Link>
-              </li>
-              {canNavigate("/sales-executive/model") && <li className="nav-item">
-                <Link
-                  href="/sales-executive/model"
-                  className={`nav-link ${isLinkActive("/sales-executive/model") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-car-front-fill"></i>
-                  <span>Models</span>
-                </Link>
-              </li>}
-              {canNavigate("/sales-executive/variant") && <li className="nav-item">
-                <Link
-                  href="/sales-executive/variant"
-                  className={`nav-link ${isLinkActive("/sales-executive/variant") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-tag-fill"></i>
-                  <span>Variants & Prices</span>
-                </Link>
-              </li>}
             </ul>
           </>
         )}
@@ -330,6 +278,18 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   <span>Follow-Ups</span>
                 </Link>
               </li>
+              {canNavigate("/sales-manager/km-logs") && (
+                <li className="nav-item">
+                  <Link
+                    href="/sales-manager/km-logs"
+                    className={`nav-link ${isLinkActive("/sales-manager/km-logs") ? "active" : ""}`}
+                    onClick={onCloseMobile}
+                  >
+                    <i className="bi bi-speedometer2"></i>
+                    <span>KM Travel Logs</span>
+                  </Link>
+                </li>
+              )}
               <li className="nav-item">
                 <Link
                   href="/sales-manager/call-recordings"
@@ -426,72 +386,12 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
             <ul className="sidebar-nav">
               <li className="nav-item">
                 <Link
-                  href="/sales-manager/brand"
-                  className={`nav-link ${isLinkActive("/sales-manager/brand") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-shield-shaded"></i>
-                  <span>Brands</span>
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
-                  href="/sales-manager/model"
-                  className={`nav-link ${isLinkActive("/sales-manager/model") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-car-front-fill"></i>
-                  <span>Models</span>
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
-                  href="/sales-manager/variant"
-                  className={`nav-link ${isLinkActive("/sales-manager/variant") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-tag-fill"></i>
-                  <span>Variants</span>
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
-                  href="/sales-manager/update-price"
-                  className={`nav-link ${isLinkActive("/sales-manager/update-price") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-currency-rupee"></i>
-                  <span>Update Price</span>
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
-                  href="/sales-manager/insurance-companies"
-                  className={`nav-link ${isLinkActive("/sales-manager/insurance-companies") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-building-fill-check"></i>
-                  <span>Insurance Companies</span>
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
                   href="/sales-manager/expense-master"
                   className={`nav-link ${isLinkActive("/sales-manager/expense-master") ? "active" : ""}`}
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-wallet2"></i>
                   <span>Expense</span>
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
-                  href="/sales-manager/lead-source"
-                  className={`nav-link ${isLinkActive("/sales-manager/lead-source") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-diagram-3-fill"></i>
-                  <span>Lead Sources</span>
                 </Link>
               </li>
             </ul>
@@ -565,6 +465,30 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   <span>Send Quotation</span>
                 </Link>
               </li>
+              {canNavigate("/receptionist/invoice") && (
+                <li className="nav-item">
+                  <Link
+                    href="/receptionist/invoice"
+                    className={`nav-link ${isLinkActive("/receptionist/invoice") ? "active" : ""}`}
+                    onClick={onCloseMobile}
+                  >
+                    <i className="bi bi-receipt-cutoff"></i>
+                    <span>Generate Invoice</span>
+                  </Link>
+                </li>
+              )}
+              {canNavigate("/receptionist/expense-detail") && (
+                <li className="nav-item">
+                  <Link
+                    href="/receptionist/expense-detail"
+                    className={`nav-link ${isLinkActive("/receptionist/expense-detail") ? "active" : ""}`}
+                    onClick={onCloseMobile}
+                  >
+                    <i className="bi bi-journal-text"></i>
+                    <span>Expense Details</span>
+                  </Link>
+                </li>
+              )}
               <li className="nav-item">
                 <Link
                   href="/receptionist/deals/pending-insurance"
@@ -632,6 +556,42 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   >
                     <i className="bi bi-tag-fill"></i>
                     <span>Variants & Pricing</span>
+                  </Link>
+                </li>
+              )}
+              {canNavigate("/receptionist/update-price") && (
+                <li className="nav-item">
+                  <Link
+                    href="/receptionist/update-price"
+                    className={`nav-link ${isLinkActive("/receptionist/update-price") ? "active" : ""}`}
+                    onClick={onCloseMobile}
+                  >
+                    <i className="bi bi-currency-rupee"></i>
+                    <span>Update Price</span>
+                  </Link>
+                </li>
+              )}
+              {canNavigate("/receptionist/insurance-companies") && (
+                <li className="nav-item">
+                  <Link
+                    href="/receptionist/insurance-companies"
+                    className={`nav-link ${isLinkActive("/receptionist/insurance-companies") ? "active" : ""}`}
+                    onClick={onCloseMobile}
+                  >
+                    <i className="bi bi-building-fill-check"></i>
+                    <span>Insurance Companies</span>
+                  </Link>
+                </li>
+              )}
+              {canNavigate("/receptionist/lead-source") && (
+                <li className="nav-item">
+                  <Link
+                    href="/receptionist/lead-source"
+                    className={`nav-link ${isLinkActive("/receptionist/lead-source") ? "active" : ""}`}
+                    onClick={onCloseMobile}
+                  >
+                    <i className="bi bi-diagram-3-fill"></i>
+                    <span>Lead Sources</span>
                   </Link>
                 </li>
               )}
@@ -795,6 +755,18 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   <span>Follow-Ups</span>
                 </Link>
               </li>
+              {canNavigate("/admin/km-logs") && (
+                <li className="nav-item">
+                  <Link
+                    href="/admin/km-logs"
+                    className={`nav-link ${isLinkActive("/admin/km-logs") ? "active" : ""}`}
+                    onClick={onCloseMobile}
+                  >
+                    <i className="bi bi-speedometer2"></i>
+                    <span>KM Travel Logs</span>
+                  </Link>
+                </li>
+              )}
               <li className="nav-item">
                 <Link
                   href="/admin/call-recordings"

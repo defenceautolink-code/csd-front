@@ -7,6 +7,58 @@ import {
 
 const CONVERTED_LEADS_KEY = "csd_converted_lead_ids";
 
+export const DELIVERY_STAGE_OPTIONS = [
+  { value: "csd_id_done", label: "CSD ID Done" },
+  { value: "loan_sanction_done", label: "Loan Sanction Done" },
+  { value: "demand_done", label: "Demand Done" },
+  { value: "demand_approval_done", label: "Demand Approval Done" },
+  { value: "loan_payment_done", label: "Loan Payment Done" },
+  { value: "customer_payment_done", label: "Customer Payment Done" },
+  { value: "po_released", label: "PO Released" },
+  { value: "delivered", label: "Delivered" },
+];
+
+const DELIVERY_STAGE_LABEL_MAP = {
+  ...Object.fromEntries(DELIVERY_STAGE_OPTIONS.map((opt) => [opt.value, opt.label])),
+  booking_confirmed: "Booking Confirmed",
+  in_transit: "In Transit",
+  ready_for_delivery: "Ready for Delivery",
+  cancelled: "Cancelled",
+};
+
+export function formatDeliveryStageLabel(stage) {
+  if (!stage) return "Booking Confirmed";
+  const key = String(stage).trim().toLowerCase();
+  if (DELIVERY_STAGE_LABEL_MAP[key]) return DELIVERY_STAGE_LABEL_MAP[key];
+  return String(stage)
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+export function getDeliveryStageBadgeClass(stage) {
+  const s = String(stage || "").trim().toLowerCase();
+  if (s === "delivered" || s.includes("delivered")) return "bg-success text-white";
+  if (s === "po_released" || s.includes("ready")) return "bg-primary text-white";
+  if (
+    s === "loan_payment_done" ||
+    s === "customer_payment_done" ||
+    s === "demand_approval_done" ||
+    s.includes("transit")
+  ) {
+    return "bg-info text-dark";
+  }
+  if (
+    s === "csd_id_done" ||
+    s === "loan_sanction_done" ||
+    s === "demand_done" ||
+    s.includes("discount_pending")
+  ) {
+    return "bg-warning-subtle text-dark border border-warning-subtle";
+  }
+  if (s.includes("discount_rejected") || s.includes("cancel")) return "bg-danger text-white";
+  return "bg-secondary text-white";
+}
+
 /**
  * Normalizes deal data returned from Laravel Backend API
  */

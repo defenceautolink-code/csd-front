@@ -495,15 +495,23 @@ export default function QuotationDetailsPage() {
               <span>All Quotes</span>
             </Link>
 
-            <button
-              type="button"
-              className="btn btn-success d-flex align-items-center gap-1 shadow-sm"
-              onClick={handleOpenConvertDeal}
-              title="Convert this Quotation to Booking Done"
-            >
-              <i className="bi bi-trophy-fill me-1"></i>
-              <span>Convert Booking</span>
-            </button>
+            {!(
+              Boolean(quotation?.deal_id || quotation?.lead?.deal_id) ||
+              String(quotation?.status || "").toLowerCase().includes("convert") ||
+              String(quotation?.status || "").toLowerCase().includes("booking") ||
+              String(quotation?.status || "").toLowerCase().includes("accepted") ||
+              String(quotation?.lead?.status_name || quotation?.lead?.status?.name || "").toLowerCase().includes("booking")
+            ) && (
+              <button
+                type="button"
+                className="btn btn-success d-flex align-items-center gap-1 shadow-sm"
+                onClick={handleOpenConvertDeal}
+                title="Convert this Quotation to Booking Done"
+              >
+                <i className="bi bi-trophy-fill me-1"></i>
+                <span>Convert Booking</span>
+              </button>
+            )}
 
             <button type="button" className="btn btn-outline-custom" onClick={handlePrint}>
               <i className="bi bi-printer-fill me-1"></i>
@@ -557,7 +565,7 @@ export default function QuotationDetailsPage() {
               aria-hidden="true"
               style={{
                 position: "absolute",
-                top: "56%",
+                top: "43%",
                 left: "50%",
                 transform: "translate(-50%, -50%)",
                 width: "520px",
@@ -798,12 +806,15 @@ export default function QuotationDetailsPage() {
                         textAlign: "center",
                         fontWeight: "800",
                         color: "#b91c1c",
-                        fontSize: "0.84rem",
+                        fontSize: "0.95rem",
                         letterSpacing: "0.3px",
                         backgroundColor: "rgba(255, 247, 237, 0.78)",
                       }}
                     >
-                      Price applicable at the time of delivery
+                      <div>Price applicable at the time of delivery</div>
+                      <div style={{ fontSize: "0.86rem", fontWeight: "700", color: "#991b1b", marginTop: "3px" }}>
+                        Note : This Quotation is not valid for Bank Loan Purpose
+                      </div>
                     </td>
                   </tr>
                 </tbody>
@@ -836,7 +847,7 @@ export default function QuotationDetailsPage() {
               <div className="text-end">
                 <div className="fw-bold text-dark">For DEFENCE AUTOLINK</div>
                 <div className="text-muted" style={{ fontSize: "0.72rem" }}>
-                  (Authorized Multi-Brand Dealership Signatory)
+                  This document does not require a physical signature.
                 </div>
               </div>
             </div>
@@ -855,7 +866,7 @@ export default function QuotationDetailsPage() {
                 : Branches :
               </div>
               <div className="fw-semibold" style={{ letterSpacing: "0.3px" }}>
-                Ahmedabad - Gandhinagar - Dhrangadhra - Vadodara - Bhavnagar
+                AHMEDABAD | GANDHINAGAR | DHRANGADHRA | VADODARA | BHAVNAGAR
               </div>
               <div className="d-flex justify-content-center align-items-center gap-3 mt-1 flex-wrap fw-semibold">
                 <a
