@@ -334,9 +334,24 @@ export default function QuotationDetailsPage() {
     return "0";
   };
 
+  const hasItem = (...patterns) =>
+    patterns.some((pattern) =>
+      quotation.items?.some(
+        (item) => item.item_name && item.item_name.toLowerCase().includes(pattern.toLowerCase())
+      )
+    );
+
   const gjRto = getItemVal("Gujarat RTO", "Gujarat State RTO", "GJ RTO");
   const bhRto = getItemVal("BH RTO", "BH Series");
   const crtm = getItemVal("CRTM");
+  const rtoRows = [
+    hasItem("Gujarat RTO", "Gujarat State RTO", "GJ RTO") && { label: "GUJARAT RTO", value: gjRto },
+    hasItem("BH RTO", "BH Series") && { label: "BH RTO", value: bhRto },
+    hasItem("CRTM") && { label: "CRTM", value: crtm },
+  ].filter(Boolean);
+  if (rtoRows.length === 0) {
+    rtoRows.push({ label: "GUJARAT RTO", value: gjRto });
+  }
   const insurance = getItemVal("Insurance");
   const accessories = getItemVal("Accessories");
   const amc = getItemVal("AMC");
@@ -706,29 +721,15 @@ export default function QuotationDetailsPage() {
                     </td>
                   </tr>
 
-                  {/* GUJARAT RTO */}
-                  <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>GUJARAT RTO</td>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
-                      {gjRto}
-                    </td>
-                  </tr>
-
-                  {/* BH RTO */}
-                  <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>BH RTO</td>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
-                      {bhRto}
-                    </td>
-                  </tr>
-
-                  {/* CRTM */}
-                  <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>CRTM</td>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
-                      {crtm}
-                    </td>
-                  </tr>
+                  {/* SELECTED RTO / CRTM ROW */}
+                  {rtoRows.map((row) => (
+                    <tr key={row.label}>
+                      <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>{row.label}</td>
+                      <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
+                        {row.value}
+                      </td>
+                    </tr>
+                  ))}
 
                   {/* INSURANCE */}
                   <tr>

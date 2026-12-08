@@ -99,6 +99,7 @@ function SendQuotationPageContent() {
   // FORM STATES - PRICE BREAKDOWN PARAMETERS
   // ----------------------------------------------------
   const [csdPrice, setCsdPrice] = useState("");
+  const [selectedRtoType, setSelectedRtoType] = useState("gujarat_rto");
   const [gjRto, setGjRto] = useState("");
   const [bhRto, setBhRto] = useState("");
   const [crtm, setCrtm] = useState("");
@@ -412,12 +413,22 @@ function SendQuotationPageContent() {
     return parseFloat(clean) || 0;
   };
 
+  const getSelectedRtoValue = () => {
+    if (selectedRtoType === "bh_rto") return bhRto;
+    if (selectedRtoType === "crtm") return crtm;
+    return gjRto;
+  };
+
+  const handleSelectedRtoValueChange = (value) => {
+    if (selectedRtoType === "bh_rto") setBhRto(value);
+    else if (selectedRtoType === "crtm") setCrtm(value);
+    else setGjRto(value);
+  };
+
   const calculateOnRoadTotal = () => {
     return (
       parseAmount(csdPrice) +
-      parseAmount(gjRto) +
-      parseAmount(bhRto) +
-      parseAmount(crtm) +
+      parseAmount(getSelectedRtoValue()) +
       parseAmount(insurance) +
       parseAmount(accessories) +
       parseAmount(amc) +
@@ -507,6 +518,7 @@ function SendQuotationPageContent() {
     setModelSpec("");
     setVariantFuel("PETROL");
     setCsdPrice("");
+    setSelectedRtoType("gujarat_rto");
     setGjRto("");
     setBhRto("");
     setCrtm("");
@@ -551,10 +563,23 @@ function SendQuotationPageContent() {
         },
       ];
 
+      const activeRtoItem =
+        selectedRtoType === "bh_rto"
+          ? { item_name: "BH RTO", description: "BH Series RTO & Road Tax", amount: parseAmount(bhRto) }
+          : selectedRtoType === "crtm"
+          ? { item_name: "CRTM", description: "CRTM Charges", amount: parseAmount(crtm) }
+          : { item_name: "Gujarat RTO", description: "Gujarat State RTO & Registration", amount: parseAmount(gjRto) };
+
+      itemsArray.push({
+        item_name: activeRtoItem.item_name,
+        description: activeRtoItem.description,
+        quantity: 1,
+        unit_price: activeRtoItem.amount,
+        discount: 0,
+        tax: 0,
+      });
+
       const chargeItems = [
-        { item_name: "Gujarat RTO", description: "Gujarat State RTO & Registration", amount: parseAmount(gjRto) },
-        { item_name: "BH RTO", description: "BH Series RTO & Road Tax", amount: parseAmount(bhRto) },
-        { item_name: "CRTM", description: "CRTM Charges", amount: parseAmount(crtm) },
         { item_name: "Insurance", description: "Comprehensive Vehicle Insurance", amount: parseAmount(insurance) },
         { item_name: "Accessories", description: "Dealership Accessories", amount: parseAmount(accessories) },
         { item_name: "AMC", description: "Annual Maintenance Contract (AMC)", amount: parseAmount(amc) },
@@ -1114,35 +1139,31 @@ function SendQuotationPageContent() {
                     />
                   </div>
                   <div className="col-md-6">
-                    <label className="form-label text-dark small fw-medium mb-1">Gujarat RTO</label>
-                    <input
-                      type="number"
-                      min="0"
-                      className="form-control form-control-sm"
-                      value={gjRto}
-                      onChange={(e) => setGjRto(e.target.value)}
-                      placeholder="0"
-                    />
+                    <label className="form-label text-dark small fw-medium mb-1">RTO / Registration Type</label>
+                    <select
+                      className="form-select form-select-sm"
+                      value={selectedRtoType}
+                      onChange={(e) => setSelectedRtoType(e.target.value)}
+                    >
+                      <option value="gujarat_rto">Gujarat RTO</option>
+                      <option value="bh_rto">BH RTO</option>
+                      <option value="crtm">CRTM</option>
+                    </select>
                   </div>
                   <div className="col-md-6">
-                    <label className="form-label text-dark small fw-medium mb-1">BH RTO</label>
+                    <label className="form-label text-dark small fw-medium mb-1">
+                      {selectedRtoType === "bh_rto"
+                        ? "BH RTO"
+                        : selectedRtoType === "crtm"
+                        ? "CRTM"
+                        : "Gujarat RTO"}
+                    </label>
                     <input
                       type="number"
                       min="0"
                       className="form-control form-control-sm"
-                      value={bhRto}
-                      onChange={(e) => setBhRto(e.target.value)}
-                      placeholder="0"
-                    />
-                  </div>
-                  <div className="col-md-6">
-                    <label className="form-label text-dark small fw-medium mb-1">CRTM</label>
-                    <input
-                      type="number"
-                      min="0"
-                      className="form-control form-control-sm"
-                      value={crtm}
-                      onChange={(e) => setCrtm(e.target.value)}
+                      value={getSelectedRtoValue()}
+                      onChange={(e) => handleSelectedRtoValueChange(e.target.value)}
                       placeholder="0"
                     />
                   </div>
