@@ -263,6 +263,11 @@ export default function ConvertDealModal({
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!formData.quotation_id) {
+      showToast("Please select a quotation before converting this lead to a deal.", "error");
+      return;
+    }
+
     if (!formData.total_amount || totalNum <= 0) {
       showToast("Please enter a valid total deal amount.", "error");
       return;
@@ -463,7 +468,10 @@ export default function ConvertDealModal({
                   <div>
                     <label className="form-label text-dark fw-bold small mb-0 d-flex align-items-center gap-1.5">
                       <i className="bi bi-file-earmark-spreadsheet-fill text-primary"></i>
-                      <span>Select Quotation to Link with Deal ({leadQuotations.length} available)</span>
+                      <span>
+                        Select Quotation to Link with Deal ({leadQuotations.length} available){" "}
+                        <span className="text-danger">*</span>
+                      </span>
                     </label>
                     <span className="text-muted d-block" style={{ fontSize: "11px" }}>
                       Choose which car quotation this customer is finalizing for booking:
@@ -550,7 +558,25 @@ export default function ConvertDealModal({
                   })}
                 </div>
               </div>
-            ) : null}
+            ) : (
+              <div className="mb-4 p-3 rounded border border-warning bg-warning-subtle d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div className="small text-dark">
+                  <i className="bi bi-exclamation-triangle-fill text-warning me-2"></i>
+                  <strong>Quotation Required:</strong> No quotation found for {lead.name}. Please create a quotation first before converting this lead to a deal.
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-primary"
+                  onClick={() => {
+                    onClose?.();
+                    router.push(`/admin/quotation/create?lead_id=${lead.id}`);
+                  }}
+                >
+                  <i className="bi bi-plus-circle me-1"></i>
+                  Create Quotation
+                </button>
+              </div>
+            )}
 
             {/* SECTION 1: Deal Financials */}
             <h6 className="fw-bold text-dark mb-2 d-flex align-items-center gap-2 border-bottom pb-1">

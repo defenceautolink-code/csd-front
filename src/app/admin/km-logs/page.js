@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import Pagination from "@/components/common/Pagination";
@@ -11,22 +13,44 @@ import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 const LEGACY_STORAGE_KEY = "csd_km_travel_logs";
 
+const formatINR = (val) =>
+  Number(val || 0).toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
 export default function KmLogsPage() {
   const { showToast } = useToast();
+  const pathname = usePathname();
   const [currentUser, setCurrentUser] = useState(null);
-  const [logs, setLogs] = useState([]);
+  const [rows, setRows] = useState([]);
   const [salesExecutives, setSalesExecutives] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [totalKm, setTotalKm] = useState(0);
+  const [totalAmount, setTotalAmount] = useState(0);
 
-  // Filters & Pagination
+  // Per-KM Rate State
+  const [perKmRate, setPerKmRate] = useState(0);
+  const [rateInput, setRateInput] = useState("");
+  const [isSavingRate, setIsSavingRate] = useState(false);
+
+  // Server-Side Filters & Pagination
   const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [selectedUserId, setSelectedUserId] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 10;
+  const [itemsPerPage, setItemsPerPage] = useState(10);
+  const [pagination, setPagination] = useState({
+    current_page: 1,
+    last_page: 1,
+    per_page: 10,
+    total: 0,
+  });
 
-  // Add / Edit Modal State
+  // Add / Edit KM Entry Modal State (Sales Executive Add/Edit)
   const [showModal, setShowModal] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -43,12 +67,23 @@ export default function KmLogsPage() {
     }
   }, []);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchTerm.trim());
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
+
   const roleNorm = normalizeRole(currentUser?.role);
   const isAdmin = roleNorm === "super_admin" || roleNorm === "admin";
   const isManager = roleNorm === "sales_manager" || roleNorm === "manager";
   const isExecutive =
     roleNorm === "sales_executive" || roleNorm === "executive" || roleNorm === "sales";
   const canFilterByUser = isAdmin || isManager;
+
+  const kmBasePath = pathname?.startsWith("/sales-manager")
+    ? "/sales-manager/km-logs"
+    : "/admin/km-logs";
 
   const fetchSalesExecutives = useCallback(async () => {
     try {
@@ -64,26 +99,107 @@ export default function KmLogsPage() {
     }
   }, []);
 
-  const fetchLogs = useCallback(async () => {
+  const fetchData = useCallback(async () => {
+    if (!currentUser?.role) return;
     setLoading(true);
     try {
-      const res = await api.get("/km-logs", { params: { per_page: 500 } });
-      const list = res.data?.data || res.data?.logs || (Array.isArray(res.data) ? res.data : []);
-      setLogs(Array.isArray(list) ? list : []);
+      const params = {
+        page: currentPage,
+        per_page: itemsPerPage,
+      };
+      if (debouncedSearch) params.search = debouncedSearch;
+
+      if (isExecutive) {
+        if (startDate) params.from_date = startDate;
+        if (endDate) params.to_date = endDate;
+        if (statusFilter !== "All") params.payment_status = statusFilter;
+        const res = await api.get("/km-logs", { params });
+        const list = res.data?.data || [];
+        setRows(Array.isArray(list) ? list : []);
+        setTotalKm(Number(res.data?.summary?.total_km ?? res.data?.total_km ?? 0));
+        setTotalAmount(Number(res.data?.summary?.total_amount ?? 0));
+        if (res.data?.pagination) {
+          setPagination(res.data.pagination);
+        }
+        if (res.data?.per_km_rate !== undefined && res.data?.per_km_rate !== null) {
+          const r = Number(res.data.per_km_rate) || 0;
+          setPerKmRate(r);
+          setRateInput(String(r));
+        }
+      } else {
+        if (selectedUserId) params.user_id = selectedUserId;
+        if (statusFilter !== "All") params.status = statusFilter;
+        const res = await api.get("/km-logs/summary", { params });
+        const list = res.data?.data || [];
+        setRows(Array.isArray(list) ? list : []);
+        setTotalKm(Number(res.data?.total_km ?? 0));
+        if (res.data?.pagination) {
+          setPagination(res.data.pagination);
+        }
+        if (res.data?.per_km_rate !== undefined && res.data?.per_km_rate !== null) {
+          const r = Number(res.data.per_km_rate) || 0;
+          setPerKmRate(r);
+          setRateInput(String(r));
+        }
+      }
     } catch (err) {
-      setLogs([]);
+      setRows([]);
       showToast(extractApiErrorMessage(err, "Failed to load KM travel logs."), "error");
     } finally {
       setLoading(false);
     }
-  }, [showToast]);
+  }, [
+    currentUser?.role,
+    isExecutive,
+    currentPage,
+    itemsPerPage,
+    debouncedSearch,
+    selectedUserId,
+    statusFilter,
+    startDate,
+    endDate,
+    showToast,
+  ]);
 
   useEffect(() => {
-    fetchLogs();
+    fetchData();
+  }, [fetchData]);
+
+  useEffect(() => {
     if (canFilterByUser) {
       fetchSalesExecutives();
     }
-  }, [fetchLogs, fetchSalesExecutives, canFilterByUser]);
+  }, [canFilterByUser, fetchSalesExecutives]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [debouncedSearch, selectedUserId, statusFilter, startDate, endDate, itemsPerPage]);
+
+  const handleSaveRate = async (e) => {
+    e.preventDefault();
+    const numericRate = Number(rateInput);
+    if (rateInput === "" || Number.isNaN(numericRate) || numericRate < 0) {
+      showToast("Please enter a valid per-KM rate (0 or greater).", "error");
+      return;
+    }
+
+    setIsSavingRate(true);
+    try {
+      const res = await api.put("/km-logs/rate", { per_km_rate: numericRate });
+      if (res.data?.status === false) {
+        showToast(res.data?.message || "Failed to update per-KM rate.", "error");
+        return;
+      }
+      const savedRate = Number(res.data?.data?.per_km_rate ?? numericRate);
+      setPerKmRate(savedRate);
+      setRateInput(String(savedRate));
+      showToast(res.data?.message || "Per-KM rate updated successfully!", "success");
+    } catch (err) {
+      showToast(extractApiErrorMessage(err, "Failed to update per-KM rate."), "error");
+    } finally {
+      setIsSavingRate(false);
+    }
+  };
 
   const handleOpenAdd = () => {
     setEditingItem(null);
@@ -96,6 +212,10 @@ export default function KmLogsPage() {
   };
 
   const handleOpenEdit = (item) => {
+    if (item.payment_status === "paid") {
+      showToast("Paid KM entry cannot be edited.", "warning");
+      return;
+    }
     setEditingItem(item);
     setFormData({
       date: item.date || new Date().toISOString().split("T")[0],
@@ -130,10 +250,9 @@ export default function KmLogsPage() {
           showToast(res.data?.message || "Failed to update KM entry.", "error");
           return;
         }
-        const updated = res.data?.data || { ...editingItem, ...payload };
-        setLogs((prev) => prev.map((item) => (item.id === editingItem.id ? updated : item)));
         showToast(res.data?.message || "KM entry updated successfully!", "success");
         setShowModal(false);
+        await fetchData();
         return;
       }
 
@@ -142,14 +261,9 @@ export default function KmLogsPage() {
         showToast(res.data?.message || "Failed to log KM entry.", "error");
         return;
       }
-      const created = res.data?.data;
-      if (created) {
-        setLogs((prev) => [created, ...prev]);
-      } else {
-        await fetchLogs();
-      }
       showToast(res.data?.message || "KM entry logged successfully!", "success");
       setShowModal(false);
+      await fetchData();
     } catch (err) {
       showToast(extractApiErrorMessage(err, "Failed to save KM entry."), "error");
     } finally {
@@ -157,72 +271,30 @@ export default function KmLogsPage() {
     }
   };
 
-  const handleDelete = async (id) => {
+  const handleDelete = async (item) => {
+    if (item.payment_status === "paid") {
+      showToast("Paid KM entry cannot be deleted.", "warning");
+      return;
+    }
     try {
-      const res = await api.delete(`/km-logs/${id}`);
+      const res = await api.delete(`/km-logs/${item.id}`);
       if (res.data?.status === false) {
         showToast(res.data?.message || "Failed to delete KM entry.", "error");
         return;
       }
-      setLogs((prev) => prev.filter((item) => item.id !== id));
       showToast(res.data?.message || "KM entry deleted successfully!", "success");
+      await fetchData();
     } catch (err) {
       showToast(extractApiErrorMessage(err, "Failed to delete KM entry."), "error");
     }
   };
 
-  const filteredLogs = useMemo(() => {
-    return logs.filter((item) => {
-      if (isExecutive && currentUser?.id && String(item.user_id) !== String(currentUser.id)) {
-        return false;
-      }
-      if (selectedUserId && String(item.user_id) !== String(selectedUserId)) {
-        return false;
-      }
-      if (startDate && item.date < startDate) {
-        return false;
-      }
-      if (endDate && item.date > endDate) {
-        return false;
-      }
-      if (searchTerm.trim()) {
-        const q = searchTerm.toLowerCase();
-        const matchRemark = (item.remark || "").toLowerCase().includes(q);
-        const matchUser = (item.user_name || "").toLowerCase().includes(q);
-        const matchDate = (item.date || "").toLowerCase().includes(q);
-        const matchKm = String(item.km || "").includes(q);
-        if (!matchRemark && !matchUser && !matchDate && !matchKm) return false;
-      }
-      return true;
-    });
-  }, [logs, isExecutive, currentUser, selectedUserId, startDate, endDate, searchTerm]);
-
-  const totalPages = Math.max(1, Math.ceil(filteredLogs.length / itemsPerPage));
-  const paginatedLogs = useMemo(() => {
-    const start = (currentPage - 1) * itemsPerPage;
-    return filteredLogs.slice(start, start + itemsPerPage);
-  }, [filteredLogs, currentPage]);
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [searchTerm, selectedUserId, startDate, endDate]);
-
-  const totalKm = useMemo(
-    () => filteredLogs.reduce((sum, item) => sum + Number(item.km || 0), 0),
-    [filteredLogs]
-  );
-
-  const canEditOrDelete = isAdmin || isExecutive;
-
-  const getExecutiveDisplayName = useCallback(
-    (item) => {
-      if (item?.user?.name) return item.user.name;
-      if (item?.user_name) return item.user_name;
-      const match = salesExecutives.find((u) => String(u.id) === String(item?.user_id));
-      return match?.name || match?.full_name || match?.username || "Sales Executive";
-    },
-    [salesExecutives]
-  );
+  // Live calculation for Add / Edit modal
+  const activeModalRate = editingItem
+    ? Number(editingItem.rate_per_km ?? perKmRate)
+    : perKmRate;
+  const activeModalKm = Number(formData.km) > 0 ? Number(formData.km) : 0;
+  const activeModalAmount = Math.round(activeModalKm * activeModalRate * 100) / 100;
 
   return (
     <AdminLayout>
@@ -235,13 +307,20 @@ export default function KmLogsPage() {
               <span>KM Travel Logs</span>
             </h1>
             <p className="text-muted small mb-0">
-              Track daily field travel distance and remarks for Sales Executives
+              Track daily field travel distance, per-KM rate, and reimbursement payments
             </p>
           </div>
-          <div className="page-header-actions d-flex align-items-center gap-2">
-            <span className="badge bg-primary-subtle text-primary fs-6 px-3 py-2">
-              Total: {totalKm.toFixed(1)} KM
-            </span>
+          <div className="page-header-actions d-flex flex-wrap align-items-center gap-2">
+            {!isExecutive && (
+              <>
+                <span className="badge bg-info-subtle text-dark border border-info-subtle fs-6 px-3 py-2">
+                  Rate: ₹{formatINR(perKmRate)} / km
+                </span>
+                <span className="badge bg-primary-subtle text-primary fs-6 px-3 py-2">
+                  Total: {totalKm.toFixed(1)} KM
+                </span>
+              </>
+            )}
             {isExecutive && (
               <button
                 type="button"
@@ -255,11 +334,64 @@ export default function KmLogsPage() {
           </div>
         </div>
 
+        {/* Admin Per-KM Rate Configuration Card */}
+        {isAdmin && (
+          <div className="card border-0 shadow-sm mb-3" style={{ borderRadius: "12px" }}>
+            <div className="card-body py-3 px-3">
+              <form onSubmit={handleSaveRate} className="row g-2 align-items-end">
+                <div className="col-md-5 col-lg-6">
+                  <div className="d-flex align-items-center gap-2">
+                    <div
+                      className="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0"
+                      style={{ width: "36px", height: "36px" }}
+                    >
+                      <i className="bi bi-currency-rupee fs-5"></i>
+                    </div>
+                    <div>
+                      <div className="fw-bold text-dark small">Per-KM Travel Rate (₹ / KM)</div>
+                      <div className="text-muted" style={{ fontSize: "12px" }}>
+                        Applies automatically to new KM entries. Older saved records retain their original locked rate.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="col-md-4 col-lg-3">
+                  <label className="form-label small fw-semibold text-muted mb-1">
+                    Rate per KM (₹)
+                  </label>
+                  <div className="input-group input-group-sm">
+                    <span className="input-group-text bg-light fw-bold">₹</span>
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      className="form-control fw-bold"
+                      placeholder="e.g. 5"
+                      value={rateInput}
+                      onChange={(e) => setRateInput(e.target.value)}
+                      required
+                    />
+                  </div>
+                </div>
+                <div className="col-md-3 col-lg-3">
+                  <button
+                    type="submit"
+                    className="btn btn-sm btn-primary w-100 fw-semibold"
+                    disabled={isSavingRate}
+                  >
+                    {isSavingRate ? "Updating..." : "Save Per-KM Price"}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+
         {/* Filters Card */}
         <div className="card border-0 shadow-sm mb-4" style={{ borderRadius: "12px" }}>
           <div className="card-body p-3">
-            <div className="row g-3 align-items-end">
-              <div className={canFilterByUser ? "col-md-4" : "col-md-6"}>
+            <div className="row g-2 align-items-end">
+              <div className={canFilterByUser ? "col-md-5" : "col-lg-3 col-md-4"}>
                 <label className="form-label small fw-semibold text-muted mb-1">Search</label>
                 <div className="input-group">
                   <span className="input-group-text bg-light border-end-0">
@@ -268,14 +400,14 @@ export default function KmLogsPage() {
                   <input
                     type="text"
                     className="form-control border-start-0"
-                    placeholder="Search by executive, remark, date, or KM..."
+                    placeholder="Search executive, remark, date..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
                 </div>
               </div>
               {canFilterByUser && (
-                <div className="col-md-3">
+                <div className="col-md-4">
                   <label className="form-label small fw-semibold text-muted mb-1">
                     Sales Executive
                   </label>
@@ -293,40 +425,83 @@ export default function KmLogsPage() {
                   </select>
                 </div>
               )}
-              <div className={canFilterByUser ? "col-md-2" : "col-md-3"}>
-                <label className="form-label small fw-semibold text-muted mb-1">From Date</label>
-                <input
-                  type="date"
-                  className="form-control"
-                  value={startDate}
-                  onChange={(e) => setStartDate(e.target.value)}
-                />
-              </div>
-              <div className={canFilterByUser ? "col-md-2" : "col-md-3"}>
-                <label className="form-label small fw-semibold text-muted mb-1">To Date</label>
-                <input
-                  type="date"
-                  className="form-control"
-                  value={endDate}
-                  onChange={(e) => setEndDate(e.target.value)}
-                />
-              </div>
-              {canFilterByUser && (startDate || endDate || selectedUserId || searchTerm) && (
-                <div className="col-md-1">
-                  <button
-                    type="button"
-                    className="btn btn-outline-secondary w-100"
-                    onClick={() => {
-                      setSearchTerm("");
-                      setSelectedUserId("");
-                      setStartDate("");
-                      setEndDate("");
-                    }}
-                    title="Reset Filters"
+              <div className={canFilterByUser ? "col-md-3" : "col-lg-2 col-md-2"}>
+                <label className="form-label small fw-semibold text-muted mb-1">Status</label>
+                <div className="d-flex gap-1">
+                  <select
+                    className="form-select"
+                    value={statusFilter}
+                    onChange={(e) => setStatusFilter(e.target.value)}
                   >
-                    <i className="bi bi-arrow-counterclockwise"></i>
-                  </button>
+                    <option value="All">All Status</option>
+                    <option value="unpaid">Unpaid</option>
+                    <option value="paid">Paid</option>
+                    {!isExecutive && <option value="partial">Partial</option>}
+                  </select>
+                  {canFilterByUser && (selectedUserId || searchTerm || statusFilter !== "All") && (
+                    <button
+                      type="button"
+                      className="btn btn-outline-secondary px-2"
+                      onClick={() => {
+                        setSearchTerm("");
+                        setSelectedUserId("");
+                        setStatusFilter("All");
+                      }}
+                      title="Reset Filters"
+                    >
+                      <i className="bi bi-arrow-counterclockwise"></i>
+                    </button>
+                  )}
                 </div>
+              </div>
+              {isExecutive && (
+                <>
+                  <div className="col-lg-2 col-md-3">
+                    <label className="form-label small fw-semibold text-muted mb-1">From Date</label>
+                    <input
+                      type="date"
+                      className="form-control"
+                      value={startDate}
+                      onChange={(e) => setStartDate(e.target.value)}
+                    />
+                  </div>
+                  <div className="col-lg-2 col-md-3">
+                    <label className="form-label small fw-semibold text-muted mb-1">To Date</label>
+                    <div className="d-flex gap-1">
+                      <input
+                        type="date"
+                        className="form-control"
+                        value={endDate}
+                        onChange={(e) => setEndDate(e.target.value)}
+                      />
+                      {(startDate || endDate || searchTerm || statusFilter !== "All") && (
+                        <button
+                          type="button"
+                          className="btn btn-outline-secondary px-2"
+                          onClick={() => {
+                            setSearchTerm("");
+                            setStatusFilter("All");
+                            setStartDate("");
+                            setEndDate("");
+                          }}
+                          title="Reset Filters"
+                        >
+                          <i className="bi bi-arrow-counterclockwise"></i>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <div className="col-lg-3 col-md-12">
+                    <div className="d-flex flex-wrap align-items-center justify-content-lg-end gap-2 pt-1">
+                      <span className="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-2">
+                        Total: {totalKm.toFixed(1)} KM
+                      </span>
+                      <span className="badge bg-success-subtle text-success border border-success-subtle px-2 py-2">
+                        Total ₹: ₹{formatINR(totalAmount)}
+                      </span>
+                    </div>
+                  </div>
+                </>
               )}
             </div>
           </div>
@@ -335,108 +510,232 @@ export default function KmLogsPage() {
         {/* Table Card */}
         <div className="table-card card border-0 shadow-sm" style={{ borderRadius: "12px", overflow: "hidden" }}>
           <div className="table-responsive">
-            <table className="table table-hover align-middle mb-0">
-              <thead className="table-light text-uppercase small">
-                <tr>
-                  <th style={{ width: "60px" }} className="text-center">#</th>
-                  <th style={{ width: "130px" }}>Date</th>
-                  <th>Sales Executive</th>
-                  <th style={{ width: "140px" }} className="text-end">Distance (KM)</th>
-                  <th>Remark</th>
-                  {canEditOrDelete && (
-                    <th style={{ width: "120px" }} className="text-center">Actions</th>
-                  )}
-                </tr>
-              </thead>
-              <tbody>
-                {loading ? (
+            {isExecutive ? (
+              <table className="table table-hover align-middle mb-0">
+                <thead className="table-light text-uppercase small">
                   <tr>
-                    <td colSpan={canEditOrDelete ? 6 : 5} className="text-center py-5">
-                      <div className="spinner-border spinner-border-sm text-primary me-2"></div>
-                      Loading KM logs...
-                    </td>
+                    <th style={{ width: "55px" }} className="text-center">#</th>
+                    <th style={{ width: "120px" }}>Date</th>
+                    <th style={{ width: "125px" }} className="text-end">Distance (KM)</th>
+                    <th style={{ width: "120px" }} className="text-end">Rate (₹/KM)</th>
+                    <th style={{ width: "130px" }} className="text-end">Amount (₹)</th>
+                    <th>Remark</th>
+                    <th style={{ width: "150px" }} className="text-center">Status</th>
+                    <th style={{ width: "110px" }} className="text-center">Actions</th>
                   </tr>
-                ) : paginatedLogs.length === 0 ? (
-                  <tr>
-                    <td colSpan={canEditOrDelete ? 6 : 5} className="text-center py-5 text-muted">
-                      <i className="bi bi-speedometer2 fs-2 d-block mb-2 opacity-50"></i>
-                      No KM travel logs found.
-                    </td>
-                  </tr>
-                ) : (
-                  paginatedLogs.map((item, idx) => (
-                    <tr key={item.id}>
-                      <td className="text-center text-muted">
-                        {(currentPage - 1) * itemsPerPage + idx + 1}
+                </thead>
+                <tbody>
+                  {loading ? (
+                    <tr>
+                      <td colSpan={8} className="text-center py-5">
+                        <div className="spinner-border spinner-border-sm text-primary me-2"></div>
+                        Loading KM logs...
                       </td>
-                      <td className="fw-semibold text-dark">{item.date}</td>
-                      <td>
-                        <span className="fw-medium text-dark">
-                          {getExecutiveDisplayName(item)}
-                        </span>
-                      </td>
-                      <td className="text-end fw-bold text-primary">
-                        {Number(item.km || 0).toFixed(1)} km
-                      </td>
-                      <td className="text-muted">{item.remark}</td>
-                      {canEditOrDelete && (
-                        <td className="text-center">
-                          <div className="d-inline-flex gap-1">
-                            <button
-                              type="button"
-                              className="btn btn-sm btn-outline-primary"
-                              onClick={() => handleOpenEdit(item)}
-                              title="Edit Entry"
-                            >
-                              <i className="bi bi-pencil-square"></i>
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-sm btn-outline-danger"
-                              onClick={() => handleDelete(item.id)}
-                              title="Delete Entry"
-                            >
-                              <i className="bi bi-trash3"></i>
-                            </button>
-                          </div>
-                        </td>
-                      )}
                     </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
+                  ) : rows.length === 0 ? (
+                    <tr>
+                      <td colSpan={8} className="text-center py-5 text-muted">
+                        <i className="bi bi-speedometer2 fs-2 d-block mb-2 opacity-50"></i>
+                        No KM travel logs found.
+                      </td>
+                    </tr>
+                  ) : (
+                    rows.map((item, idx) => {
+                      const isPaid = (item.payment_status || "unpaid").toLowerCase() === "paid";
+                      return (
+                        <tr key={item.id}>
+                          <td className="text-center text-muted">
+                            {(pagination.current_page - 1) * pagination.per_page + idx + 1}
+                          </td>
+                          <td className="fw-semibold text-dark">{item.date}</td>
+                          <td className="text-end fw-bold text-primary">
+                            {Number(item.km || 0).toFixed(1)} km
+                          </td>
+                          <td className="text-end text-muted">
+                            ₹{formatINR(item.rate_per_km)}
+                          </td>
+                          <td className="text-end fw-bold text-dark">
+                            ₹{formatINR(item.amount)}
+                          </td>
+                          <td className="text-muted">{item.remark}</td>
+                          <td className="text-center">
+                            {isPaid ? (
+                              <div>
+                                <span className="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
+                                  <i className="bi bi-check-circle-fill me-1"></i>Paid
+                                </span>
+                                {item.payment && (
+                                  <div className="text-muted mt-1" style={{ fontSize: "11px" }}>
+                                    {item.payment.payment_type}
+                                    {item.payment.payment_date ? ` • ${item.payment.payment_date}` : ""}
+                                  </div>
+                                )}
+                              </div>
+                            ) : (
+                              <span className="badge bg-warning-subtle text-dark border border-warning-subtle px-2 py-1">
+                                <i className="bi bi-clock-history me-1"></i>Unpaid
+                              </span>
+                            )}
+                          </td>
+                          <td className="text-center">
+                            {isPaid ? (
+                              <span className="text-muted small">Locked</span>
+                            ) : (
+                              <div className="d-inline-flex gap-1">
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-outline-primary"
+                                  onClick={() => handleOpenEdit(item)}
+                                  title="Edit Entry"
+                                >
+                                  <i className="bi bi-pencil-square"></i>
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-outline-danger"
+                                  onClick={() => handleDelete(item)}
+                                  title="Delete Entry"
+                                >
+                                  <i className="bi bi-trash3"></i>
+                                </button>
+                              </div>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+              </table>
+            ) : (
+              <table className="table table-hover align-middle mb-0">
+                <thead className="table-light text-uppercase small">
+                  <tr>
+                    <th style={{ width: "55px" }} className="text-center">#</th>
+                    <th>Sales Executive</th>
+                    <th style={{ width: "110px" }} className="text-center">Entries</th>
+                    <th style={{ width: "130px" }} className="text-end">Total KM</th>
+                    <th style={{ width: "140px" }} className="text-end">Paid (₹)</th>
+                    <th style={{ width: "160px" }} className="text-end">Unpaid Payable (₹)</th>
+                    <th style={{ width: "120px" }} className="text-center">Status</th>
+                    <th style={{ width: "140px" }} className="text-center">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {loading ? (
+                    <tr>
+                      <td colSpan={8} className="text-center py-5">
+                        <div className="spinner-border spinner-border-sm text-primary me-2"></div>
+                        Loading KM travel summary...
+                      </td>
+                    </tr>
+                  ) : rows.length === 0 ? (
+                    <tr>
+                      <td colSpan={8} className="text-center py-5 text-muted">
+                        <i className="bi bi-speedometer2 fs-2 d-block mb-2 opacity-50"></i>
+                        No KM travel logs found.
+                      </td>
+                    </tr>
+                  ) : (
+                    rows.map((exec, idx) => (
+                      <tr key={exec.user_id || exec.user_name}>
+                        <td className="text-center text-muted">
+                          {(pagination.current_page - 1) * pagination.per_page + idx + 1}
+                        </td>
+                        <td>
+                          <div className="fw-bold text-dark">{exec.user_name}</div>
+                          {exec.latest_date && (
+                            <div className="text-muted" style={{ fontSize: "11px" }}>
+                              Latest entry: {exec.latest_date}
+                            </div>
+                          )}
+                        </td>
+                        <td className="text-center">
+                          <span className="badge bg-light text-dark border">
+                            {exec.total_entries}
+                          </span>
+                        </td>
+                        <td className="text-end fw-bold text-primary">
+                          {Number(exec.total_km || 0).toFixed(1)} km
+                        </td>
+                        <td className="text-end fw-semibold text-success">
+                          ₹{formatINR(exec.paid_amount)}
+                        </td>
+                        <td className="text-end fw-bold text-danger">
+                          <div>₹{formatINR(exec.unpaid_amount)}</div>
+                          {Number(exec.unpaid_km || 0) > 0 && (
+                            <div className="text-muted fw-normal" style={{ fontSize: "11px" }}>
+                              ({Number(exec.unpaid_km).toFixed(1)} km unpaid)
+                            </div>
+                          )}
+                        </td>
+                        <td className="text-center">
+                          {exec.overall_status === "Paid" ? (
+                            <span className="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
+                              Paid
+                            </span>
+                          ) : exec.overall_status === "Partial" ? (
+                            <span className="badge bg-info-subtle text-dark border border-info-subtle px-2 py-1">
+                              Partial
+                            </span>
+                          ) : (
+                            <span className="badge bg-warning-subtle text-dark border border-warning-subtle px-2 py-1">
+                              Unpaid
+                            </span>
+                          )}
+                        </td>
+                        <td className="text-center">
+                          <Link
+                            href={`${kmBasePath}/${exec.user_id}`}
+                            className="btn btn-sm btn-primary d-inline-flex align-items-center gap-1"
+                          >
+                            <i className="bi bi-eye"></i>
+                            <span>{isAdmin ? "View & Pay" : "View"}</span>
+                          </Link>
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            )}
           </div>
 
-          <div className="card-footer bg-white border-top py-3 px-4">
+          <div className="card-footer bg-white border-top py-2 px-4">
             <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
+              currentPage={pagination.current_page}
+              lastPage={pagination.last_page}
+              total={pagination.total}
+              perPage={pagination.per_page}
               onPageChange={setCurrentPage}
-              totalItems={filteredLogs.length}
-              itemsPerPage={itemsPerPage}
+              onPerPageChange={(n) => {
+                setItemsPerPage(n);
+                setCurrentPage(1);
+              }}
+              perPageOptions={[10, 25, 50]}
+              itemName={isExecutive ? "KM logs" : "executives"}
             />
           </div>
         </div>
       </div>
 
-      {/* Add / Edit KM Entry Modal */}
+      {/* Add / Edit KM Entry Modal (Sales Executive) */}
       {showModal && (
         <div
           className="modal fade show d-block"
           tabIndex="-1"
-          style={{ backgroundColor: "rgba(19, 28, 39, 0.65)", zIndex: 1055 }}
+          style={{ backgroundColor: "rgba(19, 28, 39, 0.65)", zIndex: 1065 }}
         >
           <div className="modal-dialog modal-dialog-centered">
             <div className="modal-content border-0 shadow-lg" style={{ borderRadius: "14px" }}>
               <div className="modal-header border-bottom px-4 py-3">
-                <h5 className="modal-title fw-bold text-dark">
-                  <i className="bi bi-speedometer2 me-2 text-primary"></i>
+                <h5 className="modal-title fw-bold text-white mb-0">
+                  <i className="bi bi-speedometer2 me-2 text-warning"></i>
                   {editingItem ? "Edit KM Travel Entry" : "Log KM Travel Entry"}
                 </h5>
                 <button
                   type="button"
-                  className="btn-close"
+                  className="btn-close btn-close-white"
                   onClick={() => setShowModal(false)}
                 ></button>
               </div>
@@ -469,6 +768,23 @@ export default function KmLogsPage() {
                       onChange={(e) => setFormData({ ...formData, km: e.target.value })}
                     />
                   </div>
+
+                  {/* Live KM * Rate Multiplication Preview */}
+                  <div className="mb-3 p-3 rounded border bg-light d-flex align-items-center justify-content-between">
+                    <div>
+                      <div className="small text-muted">Per-KM Calculation</div>
+                      <div className="fw-semibold text-dark small">
+                        {activeModalKm.toFixed(1)} km × ₹{formatINR(activeModalRate)} / km
+                      </div>
+                    </div>
+                    <div className="text-end">
+                      <div className="small text-muted">Total Payable</div>
+                      <div className="fw-bold fs-5 text-success">
+                        ₹{formatINR(activeModalAmount)}
+                      </div>
+                    </div>
+                  </div>
+
                   <div className="mb-0">
                     <label className="form-label fw-bold small text-dark">
                       Remark <span className="text-danger">*</span>

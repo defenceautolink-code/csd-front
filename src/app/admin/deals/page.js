@@ -2832,10 +2832,10 @@ export default function DealsPage() {
                     <div className="col-5 text-end">
                       <div className="p-2 rounded bg-light border text-end d-inline-block">
                         <span className="badge bg-success-subtle text-success text-uppercase mb-1 d-block">
-                          OFFICIAL TAX INVOICE
+                          RECEIPT
                         </span>
                         <div className="small">
-                          Invoice No:{" "}
+                          Receipt No:{" "}
                           <strong className="font-monospace text-dark">
                             {selectedInvoiceForSingleView.invoiceNo}
                           </strong>

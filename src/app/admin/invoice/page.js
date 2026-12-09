@@ -2150,10 +2150,10 @@ export default function GenerateInvoicePage() {
                             letterSpacing: "0.5px",
                           }}
                         >
-                          OFFICIAL TAX INVOICE
+                          RECEIPT
                         </span>
                         <div className="small">
-                          Invoice No:{" "}
+                          Receipt No:{" "}
                           <strong className="font-monospace text-dark">
                             {selectedInvoiceForSingleView.invoiceNo}
                           </strong>

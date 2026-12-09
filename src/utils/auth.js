@@ -507,9 +507,12 @@ export function canAccessAdminPath(pathname, customUser = undefined) {
   const isBackofficeRole = currentRole === "receptionist" || currentRole === "backoffice";
   const isAccountantRole = currentRole === "accountant";
 
-  // Task 10: KM Travel Logs -> only Admin, Sales Manager, Sales Executive
-  if (normalizedPath === "/admin/km-logs" || normalizedPath.startsWith("/admin/km-logs/")) {
+  // Task 10: KM Travel Logs -> list for Admin, Sales Manager, Sales Executive; detail page for Admin & Sales Manager
+  if (normalizedPath === "/admin/km-logs") {
     return isAdminRole || isManagerRole || isExecutiveRole;
+  }
+  if (normalizedPath.startsWith("/admin/km-logs/")) {
+    return isAdminRole || isManagerRole;
   }
 
   // Task 4: Generate Invoice -> only Admin, Backoffice, Accountant

@@ -2236,10 +2236,10 @@ export default function LeadDetailPage() {
                   </div>
                   <div className="text-end">
                     <span className="badge bg-success text-white fs-6 px-3 py-1 text-uppercase fw-bold">
-                      Tax Invoice / Payment Receipt
+                      RECEIPT
                     </span>
                     <div className="small text-muted mt-2">
-                      Invoice No: <strong className="text-dark font-monospace">{selectedInvoiceForSingleView.invoiceNo}</strong>
+                      Receipt No: <strong className="text-dark font-monospace">{selectedInvoiceForSingleView.invoiceNo}</strong>
                     </div>
                     <div className="small text-muted">
                       Date: <strong>{selectedInvoiceForSingleView.date}</strong> {selectedInvoiceForSingleView.time}
