@@ -191,7 +191,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                     onClick={onCloseMobile}
                   >
                     <i className="bi bi-speedometer2"></i>
-                    <span>KM Travel Logs</span>
+                    <span>Petrol Allowance</span>
                   </Link>
                 </li>
               )}
@@ -286,7 +286,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                     onClick={onCloseMobile}
                   >
                     <i className="bi bi-speedometer2"></i>
-                    <span>KM Travel Logs</span>
+                    <span>Petrol Allowance</span>
                   </Link>
                 </li>
               )}
@@ -763,7 +763,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                     onClick={onCloseMobile}
                   >
                     <i className="bi bi-speedometer2"></i>
-                    <span>KM Travel Logs</span>
+                    <span>Petrol Allowance</span>
                   </Link>
                 </li>
               )}

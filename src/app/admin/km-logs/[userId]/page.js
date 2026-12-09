@@ -280,11 +280,11 @@ export default function ExecutiveKmLogsDetailPage() {
               className="btn btn-sm btn-outline-secondary mb-2 d-inline-flex align-items-center gap-1"
             >
               <i className="bi bi-arrow-left"></i>
-              <span>Back to KM Travel Logs</span>
+              <span>Back to Petrol Allowance</span>
             </Link>
             <h1 className="page-title mt-1 d-flex align-items-center gap-2">
               <i className="bi bi-person-badge text-primary"></i>
-              <span>KM Travel Records — {execDisplayName}</span>
+              <span>Petrol Allowance — {execDisplayName}</span>
             </h1>
             <p className="text-muted small mb-0">
               Filter by date range or status, review travel entries, and process payments

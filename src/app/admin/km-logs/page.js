@@ -304,7 +304,7 @@ export default function KmLogsPage() {
           <div>
             <h1 className="page-title mt-1 d-flex align-items-center gap-2">
               <i className="bi bi-speedometer2 text-primary"></i>
-              <span>KM Travel Logs</span>
+              <span>Petrol Allowance</span>
             </h1>
             <p className="text-muted small mb-0">
               Track daily field travel distance, per-KM rate, and reimbursement payments
