@@ -647,14 +647,14 @@ export default function ExpenseDetailPage() {
                 </select>
 
                 {/* Date Filter: From */}
-                <div className="input-group input-group-sm" style={{ width: "160px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
                   <span className="input-group-text bg-light text-muted px-2" title="From Date">
                     <i className="bi bi-calendar-event me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>From</span>
                   </span>
                   <input
                     type="date"
-                    className="form-control form-control-sm px-1"
+                    className="form-control form-control-sm"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
                     title="Expense date from"
@@ -662,14 +662,14 @@ export default function ExpenseDetailPage() {
                 </div>
 
                 {/* Date Filter: To */}
-                <div className="input-group input-group-sm" style={{ width: "155px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "175px" }}>
                   <span className="input-group-text bg-light text-muted px-2" title="To Date">
                     <i className="bi bi-calendar-check me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>To</span>
                   </span>
                   <input
                     type="date"
-                    className="form-control form-control-sm px-1"
+                    className="form-control form-control-sm"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
                     title="Expense date to"

@@ -133,7 +133,7 @@ export default function DealsPage() {
   const [refundForm, setRefundForm] = useState({
     total_received: 0,
     refund_amount: "0",
-    payment_mode: "Bank Transfer (NEFT/RTGS)",
+    payment_mode: "",
     transaction_reference: "",
     bank_name: "HDFC Bank",
     refund_date: new Date().toISOString().split("T")[0],
@@ -682,7 +682,7 @@ export default function DealsPage() {
     setRefundForm({
       total_received: totalPaid,
       refund_amount: String(totalPaid),
-      payment_mode: "Bank Transfer (NEFT/RTGS)",
+      payment_mode: "",
       transaction_reference: "",
       bank_name: "HDFC Bank",
       refund_date: new Date().toISOString().split("T")[0],
@@ -712,6 +712,11 @@ export default function DealsPage() {
     }
     if (refundNum > totalPaid) {
       showToast(`Refund amount cannot exceed total paid amount (₹${formatIndianCurrency(totalPaid)}).`, "error");
+      return;
+    }
+
+    if (!refundForm.payment_mode) {
+      showToast("Please select a refund payment mode.", "error");
       return;
     }
 
@@ -1064,15 +1069,15 @@ export default function DealsPage() {
               </div>
 
               {/* Filters & Search */}
-              <div className="d-flex flex-wrap align-items-center gap-2 ms-auto">
+              <div className="d-flex flex-wrap align-items-center gap-2">
                 {/* Stage Filter */}
-                <div className="input-group input-group-sm" style={{ width: "165px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
                   <span className="input-group-text bg-light text-muted px-2" title="Delivery Stage">
                     <i className="bi bi-truck me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>Stage</span>
                   </span>
                   <select
-                    className="form-select form-select-sm px-1"
+                    className="form-select form-select-sm"
                     value={stageFilter}
                     onChange={(e) => setStageFilter(e.target.value)}
                   >
@@ -1088,13 +1093,13 @@ export default function DealsPage() {
                 </div>
 
                 {/* Payment Status Filter */}
-                <div className="input-group input-group-sm" style={{ width: "160px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "200px" }}>
                   <span className="input-group-text bg-light text-muted px-2" title="Payment Status">
                     <i className="bi bi-credit-card me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>Payment</span>
                   </span>
                   <select
-                    className="form-select form-select-sm px-1"
+                    className="form-select form-select-sm"
                     value={paymentFilter}
                     onChange={(e) => setPaymentFilter(e.target.value)}
                   >
@@ -1106,28 +1111,28 @@ export default function DealsPage() {
                 </div>
 
                 {/* Booking Date From */}
-                <div className="input-group input-group-sm" style={{ width: "155px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
                   <span className="input-group-text bg-light text-muted px-2">
                     <i className="bi bi-calendar-event me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>From</span>
                   </span>
                   <input
                     type="date"
-                    className="form-control form-control-sm px-1"
+                    className="form-control form-control-sm"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
                   />
                 </div>
 
                 {/* Booking Date To */}
-                <div className="input-group input-group-sm" style={{ width: "150px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "175px" }}>
                   <span className="input-group-text bg-light text-muted px-2">
                     <i className="bi bi-calendar-check me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>To</span>
                   </span>
                   <input
                     type="date"
-                    className="form-control form-control-sm px-1"
+                    className="form-control form-control-sm"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
                   />
@@ -1275,18 +1280,20 @@ export default function DealsPage() {
                                     </button>
                                   )}
 
-                                {/* Update Deal, Discount & Stage */}
-                                <button
-                                  type="button"
-                                  className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-dark"
-                                  onClick={() => {
-                                    setActiveActionMenuId(null);
-                                    handleOpenUpdateDeal(deal);
-                                  }}
-                                >
-                                  <i className="bi bi-pencil-square text-warning"></i>
-                                  <span>Update Deal & Discount</span>
-                                </button>
+                                {/* Update Deal, Discount & Stage (Hidden for cancelled deals) */}
+                                {recordView !== "trash" && deal.deal_status !== "cancelled" && (
+                                  <button
+                                    type="button"
+                                    className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-dark"
+                                    onClick={() => {
+                                      setActiveActionMenuId(null);
+                                      handleOpenUpdateDeal(deal);
+                                    }}
+                                  >
+                                    <i className="bi bi-pencil-square text-warning"></i>
+                                    <span>Update Deal & Discount</span>
+                                  </button>
+                                )}
 
                                 {/* View Voucher & History */}
                                 <button
@@ -1301,8 +1308,8 @@ export default function DealsPage() {
                                   <span>View Voucher & Ledger</span>
                                 </button>
 
-                                {/* Linked Quotation */}
-                                {deal.quotation_id && (
+                                {/* Linked Quotation (Hidden for cancelled deals) */}
+                                {deal.quotation_id && deal.deal_status !== "cancelled" && (
                                   <Link
                                     href={`/admin/quotation/${deal.quotation_id}`}
                                     className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-dark text-decoration-none"
@@ -1328,16 +1335,9 @@ export default function DealsPage() {
                                   </button>
                                 )}
 
-                                {recordView !== "trash" && deal.deal_status === "cancelled" && (
-                                  <div className="px-3 py-1.5 text-danger small fst-italic">
-                                    <i className="bi bi-x-circle me-1"></i> Deal Cancelled
-                                  </div>
-                                )}
-
-                                <div className="dropdown-divider my-1"></div>
-
-                                {recordView === "trash" ? (
+                                {recordView === "trash" && (
                                   <>
+                                    <div className="dropdown-divider my-1"></div>
                                     {/* Restore Deal */}
                                     <button
                                       type="button"
@@ -1364,7 +1364,7 @@ export default function DealsPage() {
                                       <span>Delete Permanently</span>
                                     </button>
                                   </>
-                                ) : null}
+                                )}
                               </div>
                             )}
                           </div>
@@ -3174,6 +3174,7 @@ export default function DealsPage() {
                             onChange={(e) => setRefundForm({ ...refundForm, payment_mode: e.target.value })}
                             required
                           >
+                            <option value="">Select Payment Mode</option>
                             <option value="CASH">Cash</option>
                             <option value="Bank Transfer (NEFT/RTGS)">Bank Transfer (NEFT/RTGS)</option>
                             <option value="UPI / GPay">UPI / Google Pay / PhonePe</option>
@@ -3182,7 +3183,7 @@ export default function DealsPage() {
                           </select>
                         </div>
 
-                        {!(refundForm.payment_mode === "CASH" || refundForm.payment_mode === "Cash") && (
+                        {Boolean(refundForm.payment_mode) && !(refundForm.payment_mode === "CASH" || refundForm.payment_mode === "Cash") && (
                           <>
                             <div className="col-12 col-md-6">
                               <label className="form-label small fw-bold text-dark">

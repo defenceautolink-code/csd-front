@@ -1050,13 +1050,13 @@ export default function FollowUpPage() {
               {/* Right Filter Controls: Outcome Filter + Date Range (Start & End) + Search */}
               <div className="d-flex align-items-center gap-2 flex-wrap">
                 {/* Call Outcome Filter */}
-                <div className="input-group input-group-sm" style={{ width: "190px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "205px" }}>
                   <span className="input-group-text bg-light text-muted px-2" title="Call Outcome">
                     <i className="bi bi-funnel me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>Outcome</span>
                   </span>
                   <select
-                    className="form-select form-select-sm px-1"
+                    className="form-select form-select-sm"
                     value={outcomeFilter}
                     onChange={(e) => setOutcomeFilter(e.target.value)}
                   >
@@ -1068,14 +1068,14 @@ export default function FollowUpPage() {
                 </div>
 
                 {/* Start Date */}
-                <div className="input-group input-group-sm" style={{ width: "165px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
                   <span className="input-group-text bg-light text-muted px-2" title="Start Date">
                     <i className="bi bi-calendar-event me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>From</span>
                   </span>
                   <input
                     type="date"
-                    className="form-control form-control-sm px-1"
+                    className="form-control form-control-sm"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
                     title="Filter from start date"
@@ -1083,14 +1083,14 @@ export default function FollowUpPage() {
                 </div>
 
                 {/* End Date */}
-                <div className="input-group input-group-sm" style={{ width: "160px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "175px" }}>
                   <span className="input-group-text bg-light text-muted px-2" title="End Date">
                     <i className="bi bi-calendar-check me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>To</span>
                   </span>
                   <input
                     type="date"
-                    className="form-control form-control-sm px-1"
+                    className="form-control form-control-sm"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
                     title="Filter to end date"

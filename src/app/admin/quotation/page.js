@@ -1750,14 +1750,14 @@ export default function QuotationMainPage() {
               </div>
               <div className="d-flex align-items-center gap-2 flex-wrap">
                 {/* Start Date */}
-                <div className="input-group input-group-sm" style={{ width: "165px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
                   <span className="input-group-text bg-light text-muted px-2" title="Start Date">
                     <i className="bi bi-calendar-event me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>From</span>
                   </span>
                   <input
                     type="date"
-                    className="form-control form-control-sm px-1"
+                    className="form-control form-control-sm"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
                     title="Filter from date"
@@ -1765,14 +1765,14 @@ export default function QuotationMainPage() {
                 </div>
 
                 {/* End Date */}
-                <div className="input-group input-group-sm" style={{ width: "160px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "175px" }}>
                   <span className="input-group-text bg-light text-muted px-2" title="End Date">
                     <i className="bi bi-calendar-check me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>To</span>
                   </span>
                   <input
                     type="date"
-                    className="form-control form-control-sm px-1"
+                    className="form-control form-control-sm"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
                     title="Filter to date"
@@ -1780,13 +1780,13 @@ export default function QuotationMainPage() {
                 </div>
 
                 {/* Status Filter */}
-                <div className="input-group input-group-sm" style={{ width: "155px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
                   <span className="input-group-text bg-light text-muted px-2" title="Filter by Status">
                     <i className="bi bi-funnel me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>Status</span>
                   </span>
                   <select
-                    className="form-select form-select-sm px-1"
+                    className="form-select form-select-sm"
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
                   >
@@ -2228,7 +2228,7 @@ export default function QuotationMainPage() {
               setSelectedQuoteForDeal(null);
             }}
             onSuccess={() => {
-              loadQuotationsList(currentPage, searchTerm, statusFilter, startDate, endDate);
+              loadQuotationsList(pagination.current_page || 1, searchTerm, statusFilter, startDate, endDate, pagination.per_page, recordView);
             }}
             showToast={showToast}
           />

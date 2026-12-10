@@ -13,6 +13,7 @@ import dealApi, {
 import { userApi } from "@/services/userApi";
 import { formatIndianCurrency, numberToWords } from "@/utils/numberToWords";
 import { logActivity } from "@/utils/activityLogger";
+import { printElement } from "@/utils/printElement";
 import { getLoggedInUserReceivedBy, extractApiErrorMessage } from "@/utils/followUpOptions";
 
 // Helper to generate Invoice Number in exact required format: DAL-/YYYY/MM/XXXX
@@ -596,9 +597,14 @@ export default function GenerateInvoicePage() {
     });
   };
 
-  // Print Invoice Handler
+  // Print Invoice Handler (isolated single-page print iframe via shared printElement helper)
   const handlePrintInvoice = () => {
-    window.print();
+    printElement(
+      "printableInvoiceArea",
+      selectedInvoiceForSingleView?.invoiceNo
+        ? `Payment Receipt - ${selectedInvoiceForSingleView.invoiceNo}`
+        : "Payment Receipt"
+    );
   };
 
   return (
@@ -757,13 +763,13 @@ export default function GenerateInvoicePage() {
             <div className="d-flex flex-wrap align-items-center gap-2 justify-content-between">
               <div className="d-flex flex-wrap align-items-center gap-2">
                 {/* Stage Filter */}
-                <div className="input-group input-group-sm" style={{ width: "165px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
                   <span className="input-group-text bg-light text-muted px-2" title="Delivery Stage">
                     <i className="bi bi-truck me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>Stage</span>
                   </span>
                   <select
-                    className="form-select form-select-sm px-1"
+                    className="form-select form-select-sm"
                     value={stageFilter}
                     onChange={(e) => setStageFilter(e.target.value)}
                   >
@@ -779,13 +785,13 @@ export default function GenerateInvoicePage() {
                 </div>
 
                 {/* Payment Status Filter */}
-                <div className="input-group input-group-sm" style={{ width: "160px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "200px" }}>
                   <span className="input-group-text bg-light text-muted px-2" title="Payment Status">
                     <i className="bi bi-credit-card me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>Payment</span>
                   </span>
                   <select
-                    className="form-select form-select-sm px-1"
+                    className="form-select form-select-sm"
                     value={paymentFilter}
                     onChange={(e) => setPaymentFilter(e.target.value)}
                   >
@@ -797,28 +803,28 @@ export default function GenerateInvoicePage() {
                 </div>
 
                 {/* Date From */}
-                <div className="input-group input-group-sm" style={{ width: "155px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
                   <span className="input-group-text bg-light text-muted px-2">
                     <i className="bi bi-calendar-event me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>From</span>
                   </span>
                   <input
                     type="date"
-                    className="form-control form-control-sm px-1"
+                    className="form-control form-control-sm"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
                   />
                 </div>
 
                 {/* Date To */}
-                <div className="input-group input-group-sm" style={{ width: "155px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "175px" }}>
                   <span className="input-group-text bg-light text-muted px-2">
                     <i className="bi bi-calendar-event me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>To</span>
                   </span>
                   <input
                     type="date"
-                    className="form-control form-control-sm px-1"
+                    className="form-control form-control-sm"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
                   />
@@ -2066,6 +2072,7 @@ export default function GenerateInvoicePage() {
             </div>
           </div>
         )}
+      </div>
 
         {/* =====================================================================
             MODAL 3: VIEW & PRINT OFFICIAL DAL TAX INVOICE VOUCHER
@@ -2370,46 +2377,57 @@ export default function GenerateInvoicePage() {
             </div>
           </div>
         )}
-      </div>
 
       <style jsx global>{`
         @media print {
-          /* Hide everything on the page */
-          body * {
-            visibility: hidden !important;
+          @page {
+            size: A4 portrait;
+            margin: 10mm;
           }
 
-          /* Show the printable invoice area and its contents */
-          #printableInvoiceArea,
-          #printableInvoiceArea * {
-            visibility: visible !important;
+          html,
+          body {
+            height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #ffffff !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
           }
 
-          /* Position the invoice at the top left of the printed page */
-          #printableInvoiceArea {
-            position: absolute !important;
-            left: 0 !important;
-            top: 0 !important;
+          /* Collapse sidebar, header, main page wrapper, and underlying modals so no blank trailing pages print */
+          body:has(#printableInvoiceArea) .app-sidebar,
+          body:has(#printableInvoiceArea) .app-header,
+          body:has(#printableInvoiceArea) .container-fluid,
+          body:has(#printableInvoiceArea) .modal:not(:has(#printableInvoiceArea)),
+          body:has(#printableInvoiceArea) .modal-header,
+          body:has(#printableInvoiceArea) .modal-footer,
+          body:has(#printableInvoiceArea) .btn-close,
+          body:has(#printableInvoiceArea) .no-print {
+            display: none !important;
+          }
+
+          body:has(#printableInvoiceArea) .app-main-content {
+            margin-left: 0 !important;
             width: 100% !important;
             max-width: 100% !important;
-            margin: 0 !important;
-            padding: 20px !important;
-            background: #ffffff !important;
-            box-shadow: none !important;
-            border: none !important;
-            overflow: visible !important;
+            min-height: 0 !important;
+            height: auto !important;
           }
 
-          /* Ensure modal containers do not constrain height or clip overflow */
-          .modal,
-          .modal-dialog,
-          .modal-content,
-          .modal-dialog-scrollable,
-          .modal-body {
+          /* Reset printable modal containers to flow statically on a single sheet */
+          .modal:has(#printableInvoiceArea),
+          .modal:has(#printableInvoiceArea) .modal-dialog,
+          .modal:has(#printableInvoiceArea) .modal-content {
             position: static !important;
+            display: block !important;
             overflow: visible !important;
             max-height: none !important;
             height: auto !important;
+            width: 100% !important;
+            max-width: 100% !important;
             background: transparent !important;
             box-shadow: none !important;
             border: none !important;
@@ -2417,19 +2435,16 @@ export default function GenerateInvoicePage() {
             padding: 0 !important;
           }
 
-          /* Hide UI controls and modal elements from print */
-          .no-print,
-          .modal-header,
-          .modal-footer,
-          .btn-close,
-          .modal-backdrop {
-            display: none !important;
-            visibility: hidden !important;
-          }
-
-          @page {
-            size: A4 portrait;
-            margin: 12mm;
+          #printableInvoiceArea {
+            position: static !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 12px !important;
+            background: #ffffff !important;
+            box-shadow: none !important;
+            border: none !important;
+            overflow: visible !important;
           }
         }
       `}</style>

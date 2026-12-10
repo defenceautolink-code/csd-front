@@ -755,6 +755,10 @@ export default function LeadsPage() {
       showToast("Please select Lead Priority / Temperature.", "error");
       return;
     }
+    if (!formData.assigned_user_name) {
+      showToast("Please select Assigned Executive.", "error");
+      return;
+    }
 
     if (confirmedDuplicatePhone !== cleanPhone) {
       const existing = await checkDuplicatePhone(cleanPhone);
@@ -1546,79 +1550,84 @@ export default function LeadsPage() {
               <span>{isTriggeringWishes ? "Sending..." : "Send Today's Wishes"}</span>
             </button>} */}
 
-            <Link href="/admin/follow-up" className="btn btn-outline-custom">
-              <i className="bi bi-telephone-outbound-fill text-warning"></i>
-              <span>Follow-Ups Hub</span>
-            </Link>
+            {recordView !== "trash" && (
+              <>
+                <Link href="/admin/follow-up" className="btn btn-outline-custom">
+                  <i className="bi bi-telephone-outbound-fill text-warning"></i>
+                  <span>Follow-Ups Hub</span>
+                </Link>
 
-            {can("lead.send_quotation") && <Link href="/admin/quotation" className="btn btn-outline-custom">
-              <i className="bi bi-file-earmark-spreadsheet-fill text-primary"></i>
-              <span>Send Quotation</span>
-            </Link>}
+                {can("lead.send_quotation") && <Link href="/admin/quotation" className="btn btn-outline-custom">
+                  <i className="bi bi-file-earmark-spreadsheet-fill text-primary"></i>
+                  <span>Send Quotation</span>
+                </Link>}
 
-            {isSuperAdmin && <button
-              className="btn btn-outline-custom"
-              onClick={() => handleExportCSV(false)}
-              title="Download entire leads database as CSV"
-            >
-              <i className="bi bi-file-earmark-arrow-down"></i>
-              <span>Export CSV</span>
-            </button>}
+                {isSuperAdmin && <button
+                  className="btn btn-outline-custom"
+                  onClick={() => handleExportCSV(false)}
+                  title="Download entire leads database as CSV"
+                >
+                  <i className="bi bi-file-earmark-arrow-down"></i>
+                  <span>Export CSV</span>
+                </button>}
 
-            <Link
-              href="/admin/lead-dates"
-              className="btn btn-outline-custom d-flex align-items-center gap-1"
-              title="Quickly edit Birth and Anniversary dates directly"
-            >
-              <i className="bi bi-calendar-heart text-danger"></i>
-              <span>Manage Dates</span>
-            </Link>
+                <Link
+                  href="/admin/lead-dates"
+                  className="btn btn-outline-custom d-flex align-items-center gap-1"
+                  title="Quickly edit Birth and Anniversary dates directly"
+                >
+                  <i className="bi bi-calendar-heart text-danger"></i>
+                  <span>Manage Dates</span>
+                </Link>
 
-            {isSuperAdmin && (
-              <button
-                className="btn btn-outline-custom d-flex align-items-center gap-1"
-                onClick={() => setShowImportModal(true)}
-                title="Import leads from CSV/Excel file"
-              >
-                <i className="bi bi-file-earmark-arrow-up text-success"></i>
-                <span>Import Leads</span>
-              </button>
+                {isSuperAdmin && (
+                  <button
+                    className="btn btn-outline-custom d-flex align-items-center gap-1"
+                    onClick={() => setShowImportModal(true)}
+                    title="Import leads from CSV/Excel file"
+                  >
+                    <i className="bi bi-file-earmark-arrow-up text-success"></i>
+                    <span>Import Leads</span>
+                  </button>
+                )}
+
+                {can("lead.create") && <button
+                  className="btn btn-primary"
+                  onClick={() => {
+                    setDuplicateLeadInfo(null);
+                    setConfirmedDuplicatePhone("");
+                    setPendingDuplicateSubmit(false);
+                    setFormData({
+                      name: "",
+                      email: "",
+                      phone: "",
+                      city: "",
+                      posting: "",
+                      state: "",
+                      birth_date: "",
+                      anniversary_date: "",
+                      vehicle_segment: "",
+                      brand_id: "",
+                      model_id: "",
+                      variant_id: "",
+                      model_variant: "",
+                      priority: "",
+                      purchase_timeline: "Immediate (Within 7 Days)",
+                      variant_price: "",
+                      budget: "",
+                      source_id: "",
+                      status_id: statuses[0]?.id || "",
+                      status_name: "New",
+                      assigned_user_name: "",
+                    });
+                    setShowAddModal(true);
+                  }}
+                >
+                  <i className="bi bi-plus-circle"></i>
+                  <span>Add Customer Lead</span>
+                </button>}
+              </>
             )}
-
-            {can("lead.create") && <button
-              className="btn btn-primary"
-              onClick={() => {
-                setDuplicateLeadInfo(null);
-                setConfirmedDuplicatePhone("");
-                setPendingDuplicateSubmit(false);
-                setFormData({
-                  name: "",
-                  email: "",
-                  phone: "",
-                  city: "",
-                  posting: "",
-                  state: "",
-                  birth_date: "",
-                  anniversary_date: "",
-                  vehicle_segment: "",
-                  brand_id: "",
-                  model_id: "",
-                  variant_id: "",
-                  model_variant: "",
-                  priority: "",
-                  purchase_timeline: "Immediate (Within 7 Days)",
-                  variant_price: "",
-                  budget: "",
-                  source_id: sources[0]?.id || "",
-                  status_id: statuses[0]?.id || "",
-                  assigned_user_name: currentUser?.name ? `${currentUser.name} (${currentUser.role || "Sales Executive"})` : "",
-                });
-                setShowAddModal(true);
-              }}
-            >
-              <i className="bi bi-plus-circle"></i>
-              <span>Add Customer Lead</span>
-            </button>}
           </div>
         </div>
 
@@ -1957,14 +1966,14 @@ export default function LeadsPage() {
               </div>
 
               {/* Created Date Filter: From */}
-              <div className="input-group input-group-sm" style={{ width: "155px" }}>
+              <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
                 <span className="input-group-text bg-light text-muted px-2" title="Filter by Created Date From">
                   <i className="bi bi-calendar-event me-1 text-primary"></i>
                   <span style={{ fontSize: "11px", fontWeight: "600" }}>From</span>
                 </span>
                 <input
                   type="date"
-                  className="form-control form-control-sm px-1"
+                  className="form-control form-control-sm"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
                   title="Filter by created date from"
@@ -1972,14 +1981,14 @@ export default function LeadsPage() {
               </div>
 
               {/* Created Date Filter: To */}
-              <div className="input-group input-group-sm" style={{ width: "150px" }}>
+              <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "175px" }}>
                 <span className="input-group-text bg-light text-muted px-2" title="Filter by Created Date To">
                   <i className="bi bi-calendar-check me-1 text-primary"></i>
                   <span style={{ fontSize: "11px", fontWeight: "600" }}>To</span>
                 </span>
                 <input
                   type="date"
-                  className="form-control form-control-sm px-1"
+                  className="form-control form-control-sm"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
                   title="Filter by created date to"
@@ -2856,11 +2865,14 @@ export default function LeadsPage() {
                     </div>
 
                     <div className="col-md-4">
-                      <label className="form-label text-dark fw-bold small">Assigned Executive</label>
+                      <label className="form-label text-dark fw-bold small">
+                        Assigned Executive <span className="text-danger">*</span>
+                      </label>
                       <select
                         className="form-select"
                         value={formData.assigned_user_name}
                         onChange={(e) => setFormData({ ...formData, assigned_user_name: e.target.value })}
+                        required
                       >
                         <option value="">Choose Executive</option>
                         {executiveOptions.map((opt, idx) => (
@@ -4149,7 +4161,7 @@ export default function LeadsPage() {
               >
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-6 fw-bold">
                   <i className="bi bi-exclamation-triangle-fill fs-5" style={{ color: "#DCE9A2" }}></i>
-                  <span>Lead Already Exists</span>
+                  <span>{duplicateLeadInfo.in_trash ? "Lead Already Exists in Trash" : "Lead Already Exists"}</span>
                 </h5>
                 <button
                   type="button"
@@ -4163,7 +4175,15 @@ export default function LeadsPage() {
 
               <div className="modal-body-custom p-4">
                 <p className="text-muted small mb-3">
-                  This mobile number (<strong className="text-dark">{duplicateLeadInfo.phone || formData.phone}</strong>) is already registered in Leads Pipeline:
+                  {duplicateLeadInfo.in_trash ? (
+                    <>
+                      This mobile number (<strong className="text-dark">{duplicateLeadInfo.phone || formData.phone}</strong>) is already registered in a deleted lead currently in <strong>Trash</strong>:
+                    </>
+                  ) : (
+                    <>
+                      This mobile number (<strong className="text-dark">{duplicateLeadInfo.phone || formData.phone}</strong>) is already registered in Leads Pipeline:
+                    </>
+                  )}
                 </p>
 
                 <div
@@ -4191,16 +4211,29 @@ export default function LeadsPage() {
                   </div>
                 </div>
 
-                <div
-                  className="text-center fw-bold py-2 px-3 rounded-3 border small"
-                  style={{
-                    backgroundColor: "#F4F8E8",
-                    borderColor: "#C5D882",
-                    color: "#3F4912",
-                  }}
-                >
-                  Do you still want to create this lead?
-                </div>
+                {duplicateLeadInfo.in_trash ? (
+                  <div
+                    className="text-center fw-semibold py-2 px-3 rounded-3 border small"
+                    style={{
+                      backgroundColor: "#FEF2F2",
+                      borderColor: "#FCA5A5",
+                      color: "#991B1B",
+                    }}
+                  >
+                    Please restore this lead or permanently delete it from Trash before adding this number again.
+                  </div>
+                ) : (
+                  <div
+                    className="text-center fw-bold py-2 px-3 rounded-3 border small"
+                    style={{
+                      backgroundColor: "#F4F8E8",
+                      borderColor: "#C5D882",
+                      color: "#3F4912",
+                    }}
+                  >
+                    Do you still want to create this lead?
+                  </div>
+                )}
               </div>
 
               <div className="modal-footer-custom d-flex justify-content-end gap-2 px-4 py-3 bg-light border-top">
@@ -4208,57 +4241,62 @@ export default function LeadsPage() {
                   type="button"
                   className="btn btn-outline-custom fw-semibold px-4"
                   onClick={() => {
+                    const wasTrash = Boolean(duplicateLeadInfo?.in_trash);
                     setDuplicateLeadInfo(null);
                     setConfirmedDuplicatePhone("");
                     setPendingDuplicateSubmit(false);
-                    setShowAddModal(false);
-                    setAddModels([]);
-                    setAddVariants([]);
-                    setFormData({
-                      name: "",
-                      email: "",
-                      phone: "",
-                      city: "",
-                      posting: "",
-                      state: "",
-                      birth_date: "",
-                      anniversary_date: "",
-                      vehicle_segment: "",
-                      brand_id: "",
-                      model_id: "",
-                      variant_id: "",
-                      model_variant: "",
-                      priority: "",
-                      purchase_timeline: "Immediate (Within 7 Days)",
-                      variant_price: "",
-                      budget: "",
-                      source_id: "",
-                      status_id: "",
-                      status_name: "New",
-                      assigned_user_name: "",
-                    });
-                    router.push(getLeadsBaseHref());
-                  }}
-                >
-                  No
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-primary fw-semibold px-4"
-                  disabled={isSubmitting}
-                  onClick={async () => {
-                    const cleanPhone = (formData.phone || "").trim().replace(/\D/g, "");
-                    setConfirmedDuplicatePhone(cleanPhone);
-                    setDuplicateLeadInfo(null);
-                    const shouldSubmitNow = pendingDuplicateSubmit;
-                    setPendingDuplicateSubmit(false);
-                    if (shouldSubmitNow && cleanPhone.length === 10) {
-                      await createLeadRecord(cleanPhone);
+                    if (!wasTrash) {
+                      setShowAddModal(false);
+                      setAddModels([]);
+                      setAddVariants([]);
+                      setFormData({
+                        name: "",
+                        email: "",
+                        phone: "",
+                        city: "",
+                        posting: "",
+                        state: "",
+                        birth_date: "",
+                        anniversary_date: "",
+                        vehicle_segment: "",
+                        brand_id: "",
+                        model_id: "",
+                        variant_id: "",
+                        model_variant: "",
+                        priority: "",
+                        purchase_timeline: "Immediate (Within 7 Days)",
+                        variant_price: "",
+                        budget: "",
+                        source_id: "",
+                        status_id: "",
+                        status_name: "New",
+                        assigned_user_name: "",
+                      });
+                      router.push(getLeadsBaseHref());
                     }
                   }}
                 >
-                  Yes
+                  {duplicateLeadInfo.in_trash ? "Close" : "No"}
                 </button>
+                {!duplicateLeadInfo.in_trash && (
+                  <button
+                    type="button"
+                    className="btn btn-primary fw-semibold px-4"
+                    disabled={isSubmitting}
+                    onClick={async () => {
+                      const cleanPhone = (formData.phone || "").trim().replace(/\D/g, "");
+                      setConfirmedDuplicatePhone(cleanPhone);
+                      setDuplicateLeadInfo(null);
+                      const shouldSubmitNow = pendingDuplicateSubmit;
+                      setPendingDuplicateSubmit(false);
+                      if (shouldSubmitNow && cleanPhone.length === 10) {
+                        await createLeadRecord(cleanPhone);
+                      }
+                    }}
+                  >
+                    Yes
+                  </button>
+                )}
               </div>
             </div>
           </div>

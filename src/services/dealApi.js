@@ -208,16 +208,19 @@ export function normalizeDeal(d) {
     actual_delivery_date: d.actual_delivery_date || "",
     notes: d.notes || "",
     has_insurance:
-      d.has_insurance === true ||
-        d.has_insurance === 1 ||
-        d.has_insurance === "Yes" ||
-        d.insurance === "Yes" ||
-        d.insurance === true ||
-        (typeof d.notes === "string" &&
-          (d.notes.toLowerCase().includes("insurance included: yes") ||
-            d.notes.toLowerCase().includes("insurance: yes") ||
-            d.notes.toLowerCase().includes("insurance:yes") ||
-            /insurance.*yes/i.test(d.notes)))
+      rawStage === "cancelled" && (!Array.isArray(d.insurances) || d.insurances.length === 0)
+        ? "No"
+        : d.has_insurance === true ||
+          d.has_insurance === 1 ||
+          d.has_insurance === "Yes" ||
+          d.insurance === "Yes" ||
+          d.insurance === true ||
+          (Array.isArray(d.insurances) && d.insurances.length > 0) ||
+          (typeof d.notes === "string" &&
+            (d.notes.toLowerCase().includes("insurance included: yes") ||
+              d.notes.toLowerCase().includes("insurance: yes") ||
+              d.notes.toLowerCase().includes("insurance:yes") ||
+              /insurance.*yes/i.test(d.notes)))
         ? "Yes"
         : "No",
     insurance_amount: Number(d.insurance_amount || 0),

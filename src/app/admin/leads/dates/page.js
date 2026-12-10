@@ -668,26 +668,26 @@ export default function LeadDatesPage() {
 
                 {/* Date Range: From & To */}
                 <div className="d-flex align-items-center gap-1">
-                  <div className="input-group input-group-sm" style={{ width: "140px" }}>
+                  <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "175px" }}>
                     <span className="input-group-text bg-light text-muted px-2 py-0" style={{ fontSize: "11px", fontWeight: "600" }}>
                       From
                     </span>
                     <input
                       type="date"
-                      className="form-control form-control-sm px-1"
+                      className="form-control form-control-sm"
                       value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
                       title="Filter records by date from"
                     />
                   </div>
 
-                  <div className="input-group input-group-sm" style={{ width: "140px" }}>
+                  <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "165px" }}>
                     <span className="input-group-text bg-light text-muted px-2 py-0" style={{ fontSize: "11px", fontWeight: "600" }}>
                       To
                     </span>
                     <input
                       type="date"
-                      className="form-control form-control-sm px-1"
+                      className="form-control form-control-sm"
                       value={endDate}
                       onChange={(e) => setEndDate(e.target.value)}
                       title="Filter records by date to"
