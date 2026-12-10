@@ -41,7 +41,7 @@ export default function DealsPage() {
   const [superAdmins, setSuperAdmins] = useState([]);
 
   useEffect(() => {
-    userApi.getSuperAdmins().then(setSuperAdmins).catch(() => {});
+    userApi.getSuperAdmins().then(setSuperAdmins).catch(() => { });
   }, []);
   const [pagination, setPagination] = useState({
     current_page: 1,
@@ -524,12 +524,12 @@ export default function DealsPage() {
       const payload = !canEditDiscount
         ? stageFields
         : {
-            ...updateForm,
-            cash_discount: cashDisc,
-            accessories_discount: accDiscStr,
-            other_discount: otherDisc,
-            discount_amount: totalDisc,
-          };
+          ...updateForm,
+          cash_discount: cashDisc,
+          accessories_discount: accDiscStr,
+          other_discount: otherDisc,
+          discount_amount: totalDisc,
+        };
       const res = await dealApi.updateDeal(selectedDealForUpdate.id, payload);
       showToast(res.message || "Deal details and delivery stage updated!", "success");
       setShowUpdateModal(false);
@@ -1546,8 +1546,8 @@ export default function DealsPage() {
                                       fontSize: "11px",
                                       cursor:
                                         recordView !== "trash" &&
-                                        deal.deal_status !== "cancelled" &&
-                                        String(deal.discount_approval_status || "").toLowerCase() === "pending"
+                                          deal.deal_status !== "cancelled" &&
+                                          String(deal.discount_approval_status || "").toLowerCase() === "pending"
                                           ? "pointer"
                                           : "default",
                                     }}
@@ -1646,8 +1646,8 @@ export default function DealsPage() {
                             <div className="d-flex justify-content-between align-items-center mt-1">
                               <span
                                 className={`badge ${deal.payment_status === "Fully Paid"
-                                    ? "bg-success text-white"
-                                    : "bg-warning text-dark"
+                                  ? "bg-success text-white"
+                                  : "bg-warning text-dark"
                                   } px-2 py-0.5`}
                                 style={{ fontSize: "10px" }}
                               >
@@ -1707,586 +1707,586 @@ export default function DealsPage() {
         </div>
       </div>
 
-        {/* ===================================================================
+      {/* ===================================================================
             MODAL 1: GENERATE TAX INVOICE & RECORD PAYMENT (ADD BILL)
             =================================================================== */}
-        {showPaymentModal && selectedDealForPayment && (
-          <div
-            className="modal fade show d-block"
-            tabIndex="-1"
-            style={{ backgroundColor: "rgba(19, 28, 39, 0.65)", zIndex: 1050 }}
-          >
-            <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-              <form
-                onSubmit={handlePaymentSubmit}
-                className="modal-content border-0 shadow-lg"
-                style={{ borderRadius: "14px", overflow: "hidden" }}
-              >
-                {/* Header */}
-                <div
-                  className="modal-header px-4 py-3"
-                  style={{
-                    backgroundColor: "#131C27",
-                    color: "#DCE9A2",
-                  }}
-                >
-                  <div className="d-flex align-items-center gap-2">
-                    <i className="bi bi-receipt fs-4 text-warning"></i>
-                    <div>
-                      <h5 className="modal-title fw-bold text-white mb-0">
-                        Generate Tax Invoice & Record Payment
-                      </h5>
-                      <span className="small" style={{ color: "#DCE9A2" }}>
-                        Links directly to Vehicle Deals & Bookings Database
-                      </span>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn-close btn-close-white"
-                    onClick={() => setShowPaymentModal(false)}
-                  ></button>
-                </div>
-
-                {/* Body */}
-                <div className="modal-body px-4 py-3">
-                  {/* Deal Selector (Locked for this deal) */}
-                  <div className="mb-3">
-                    <div className="d-flex align-items-center justify-content-between mb-1">
-                      <label className="form-label fw-bold text-dark small mb-0">
-                        Select Vehicle Deal <span className="text-danger">*</span>
-                      </label>
-                      <span className="badge bg-secondary-subtle text-secondary small fw-normal">
-                        <i className="bi bi-lock-fill me-1"></i>Deal Locked
-                      </span>
-                    </div>
-                    <div className="input-group">
-                      <span className="input-group-text bg-white">
-                        <i className="bi bi-lock-fill text-muted"></i>
-                      </span>
-                      <input
-                        type="text"
-                        className="form-control bg-light text-muted"
-                        value={`${selectedDealForPayment.customer_name} (${selectedDealForPayment.deal_number})`}
-                        disabled
-                        readOnly
-                      />
-                    </div>
-                  </div>
-
-                  {/* Top Bar: Invoice Number & Date */}
-                  <div className="row g-2 mb-3">
-                    <div className="col-12 col-md-6">
-                      <label className="form-label small mb-1 fw-bold text-dark">
-                        Invoice Number (DAL-/)
-                      </label>
-                      <input
-                        type="text"
-                        className="form-control form-control-sm font-monospace fw-bold bg-light"
-                        value={formInvoiceNo}
-                        readOnly
-                      />
-                    </div>
-                    <div className="col-12 col-md-6">
-                      <label className="form-label small mb-1 fw-bold text-dark">
-                        Invoice Date <span className="text-danger">*</span>
-                      </label>
-                      <input
-                        type="date"
-                        className="form-control form-control-sm"
-                        value={formInvoiceDate}
-                        onChange={(e) => setFormInvoiceDate(e.target.value)}
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  {/* Customer & Vehicle Info Snapshot */}
-                  <div className="p-3 bg-light rounded border mb-3">
-                    <div className="d-flex align-items-center justify-content-between border-bottom pb-2 mb-2">
-                      <span className="fw-bold text-dark small">
-                        <i className="bi bi-info-circle-fill text-primary me-1"></i>
-                        Selected Deal Particulars ({selectedDealForPayment.deal_number})
-                      </span>
-                      <span className="badge bg-primary text-white text-capitalize">
-                        Stage: {selectedDealForPayment.deal_status?.replace(/_/g, " ") || "Booking Confirmed"}
-                      </span>
-                    </div>
-
-                    <div className="row g-2">
-                      <div className="col-12 col-md-4">
-                        <label className="form-label small mb-0 text-muted">Customer Name</label>
-                        <div className="fw-bold text-dark">{selectedDealForPayment.customer_name}</div>
-                      </div>
-                      <div className="col-12 col-md-4">
-                        <label className="form-label small mb-0 text-muted">Customer Phone</label>
-                        <div className="fw-semibold text-dark">{selectedDealForPayment.customer_phone || "-"}</div>
-                      </div>
-                      <div className="col-12 col-md-4">
-                        <label className="form-label small mb-0 text-muted">City & State</label>
-                        <div className="small text-dark">{selectedDealForPayment.customer_city || "Gujarat"}</div>
-                      </div>
-                      <div className="col-12 col-md-6 mt-2">
-                        <label className="form-label small mb-0 text-muted">Vehicle Model & Variant</label>
-                        <div className="fw-bold text-primary">{selectedDealForPayment.model_variant}</div>
-                      </div>
-                      <div className="col-12 col-md-3 mt-2">
-                        <label className="form-label small mb-0 text-muted">Color</label>
-                        <div className="text-dark fw-semibold">{selectedDealForPayment.color || "Standard"}</div>
-                      </div>
-                      <div className="col-12 col-md-3 mt-2">
-                        <label className="form-label small mb-0 text-muted">Insurance</label>
-                        <div>
-                          {selectedDealForPayment.has_insurance === "Yes" ? (
-                            <span className="badge bg-success-subtle text-success">Insurance: Yes</span>
-                          ) : (
-                            <span className="badge bg-secondary-subtle text-muted">Insurance: No</span>
-                          )}
-                        </div>
-                      </div>
-                      <div className="col-12 col-md-4 mt-2">
-                        <label className="form-label small mb-0 text-muted">Total Deal Net Amount</label>
-                        <div className="fw-bold text-dark">
-                          ₹{formatIndianCurrency(selectedDealForPayment.net_amount || selectedDealForPayment.total_amount)}
-                        </div>
-                      </div>
-                      <div className="col-12 col-md-4 mt-2">
-                        <label className="form-label small mb-0 text-muted">Already Paid</label>
-                        <div className="fw-bold text-success">
-                          ₹{formatIndianCurrency(selectedDealForPayment.paid_amount || selectedDealForPayment.total_paid || 0)}
-                        </div>
-                      </div>
-                      <div className="col-12 col-md-4 mt-2">
-                        <label className="form-label small mb-0 text-muted">Balance Due</label>
-                        <div className="fw-bold text-danger">
-                          ₹{formatIndianCurrency(selectedDealForPayment.balance_amount || 0)}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Payment Details */}
-                  <div className="row g-2 mb-3">
-                    <div className="col-12 col-md-6">
-                      <label className="form-label small mb-1 fw-bold text-dark">
-                        Payment Type <span className="text-danger">*</span>
-                      </label>
-                      <select
-                        className="form-select form-select-sm"
-                        required
-                        value={formPaymentType}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setFormPaymentType(val);
-                          setFormLineItems((prev) =>
-                            prev.map((item, idx) =>
-                              idx === 0
-                                ? {
-                                  ...item,
-                                  desc: val
-                                    ? `${val} for ${selectedDealForPayment.model_variant || "Vehicle"} (${selectedDealForPayment.deal_number})`
-                                    : `Payment for ${selectedDealForPayment.model_variant || "Vehicle"} (${selectedDealForPayment.deal_number})`,
-                                }
-                                : item
-                            )
-                          );
-                          setFormRemarks(
-                            val
-                              ? `${val} payment for Deal ${selectedDealForPayment.deal_number} - Customer: ${selectedDealForPayment.customer_name}`
-                              : ""
-                          );
-                        }}
-                      >
-                        <option value="">Select Payment Type</option>
-                        <option value="Down Payment">Down Payment</option>
-                        <option value="Booking Amount">Booking Amount</option>
-                        <option value="Part Payment">Part Payment</option>
-                      </select>
-                    </div>
-
-                    <div className="col-12 col-md-6">
-                      <label className="form-label small mb-1 fw-bold text-dark">
-                        Amount Paid (₹) <span className="text-danger">*</span>
-                        <span className="text-muted fw-normal ms-1">
-                          (Due: ₹{formatIndianCurrency(selectedDealForPayment.balance_amount || 0)})
-                        </span>
-                      </label>
-                      <input
-                        type="number"
-                        min="1"
-                        step="any"
-                        placeholder="Enter amount"
-                        className="form-control form-control-sm fw-bold text-success"
-                        value={formAmountPaid}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          setFormAmountPaid(val);
-                          setFormLineItems((prev) =>
-                            prev.map((item, idx) =>
-                              idx === 0
-                                ? { ...item, amount: val }
-                                : item
-                            )
-                          );
-                        }}
-                        required
-                      />
-                    </div>
-
-                    <div className="col-12 col-md-6">
-                      <label className="form-label small mb-1 fw-bold text-dark">
-                        Payment Mode <span className="text-danger">*</span>
-                      </label>
-                      <select
-                        className="form-select form-select-sm"
-                        required
-                        value={formPaymentMode}
-                        onChange={(e) => {
-                          const nextMode = e.target.value;
-                          setFormPaymentMode(nextMode);
-                          if (nextMode === "Cash" && !formReceivedBy.trim()) {
-                            setFormReceivedBy(getLoggedInUserReceivedBy() || "Accounts");
-                          }
-                        }}
-                      >
-                        <option value="">Select Payment Mode</option>
-                        <option value="UPI / GPay">UPI / GPay / QR</option>
-                        <option value="NEFT / RTGS">NEFT / RTGS Bank Transfer</option>
-                        <option value="Cheque / DD">Cheque / Demand Draft</option>
-                        <option value="Cash">Cash</option>
-                      </select>
-                    </div>
-
-                    {formPaymentMode === "Cash" && (
-                      <div className="col-12 col-md-6">
-                        <label className="form-label small mb-1 fw-bold text-dark">
-                          Received By (Person Name) <span className="text-danger">*</span>
-                        </label>
-                        <select
-                          className="form-select form-select-sm"
-                          value={formReceivedBy}
-                          onChange={(e) => setFormReceivedBy(e.target.value)}
-                          required
-                        >
-                          <option value="">Select Super Admin</option>
-                          {superAdmins.map((admin) => {
-                            const displayName = admin.name || admin.full_name || admin.username || `Admin #${admin.id}`;
-                            return (
-                              <option key={admin.id} value={displayName}>
-                                {displayName}
-                              </option>
-                            );
-                          })}
-                        </select>
-                      </div>
-                    )}
-
-                    {formPaymentMode && formPaymentMode !== "Cash" && (
-                      <>
-                        <div className="col-12 col-md-6">
-                          <label className="form-label small mb-1 fw-bold text-dark">
-                            UTR / Transaction Reference <span className="text-danger">*</span>
-                          </label>
-                          <input
-                            type="text"
-                            className="form-control form-control-sm font-monospace"
-                            placeholder="e.g. UTR192837482"
-                            value={formTransactionRef}
-                            onChange={(e) => setFormTransactionRef(e.target.value)}
-                            required
-                          />
-                        </div>
-
-                        <div className="col-12">
-                          <label className="form-label small mb-1 fw-bold text-dark">Bank Name</label>
-                          <input
-                            type="text"
-                            className="form-control form-control-sm"
-                            placeholder="e.g. HDFC Bank, SBI"
-                            value={formBankName}
-                            onChange={(e) => setFormBankName(e.target.value)}
-                          />
-                        </div>
-                      </>
-                    )}
-
-                    {formPaymentMode === "Cash" && (
-                      <div className="col-12">
-                        <div className="p-2 px-3 bg-light border border-success-subtle rounded d-flex align-items-center gap-2 text-success small">
-                          <i className="bi bi-cash-stack fs-5 text-success"></i>
-                          <div>
-                            <strong>Cash Receipt Mode:</strong> Direct counter cash collection. Received by: <strong>{formReceivedBy || "Accounts"}</strong>.
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Remarks / Internal Notes */}
-                  <div className="mb-3">
-                    <label className="form-label small fw-bold text-dark mb-1">
-                      Remarks / Internal Notes
-                    </label>
-                    <textarea
-                      className="form-control form-control-sm"
-                      rows="2"
-                      placeholder="Add payment notes or remarks..."
-                      value={formRemarks}
-                      onChange={(e) => setFormRemarks(e.target.value)}
-                    ></textarea>
-                  </div>
-
-                  {/* Line Items Table */}
-                  <div className="mb-3">
-                    <div className="d-flex align-items-center justify-content-between mb-1">
-                      <label className="form-label small fw-bold text-dark mb-0">Invoice Item Details</label>
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-link p-0 text-primary small text-decoration-none"
-                        onClick={handleAddLineItem}
-                      >
-                        <i className="bi bi-plus-circle me-1"></i>Add Item
-                      </button>
-                    </div>
-
-                    <div className="table-responsive border rounded">
-                      <table className="table table-sm table-bordered align-middle mb-0">
-                        <thead className="table-light small">
-                          <tr>
-                            <th>Description</th>
-                            <th style={{ width: "160px" }}>Amount (₹)</th>
-                            <th style={{ width: "35px" }}></th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {formLineItems.map((item, idx) => (
-                            <tr key={idx}>
-                              <td>
-                                <input
-                                  type="text"
-                                  className="form-control form-control-sm"
-                                  value={item.desc}
-                                  onChange={(e) => handleLineItemChange(idx, "desc", e.target.value)}
-                                  required
-                                />
-                              </td>
-                              <td>
-                                <input
-                                  type="number"
-                                  className="form-control form-control-sm fw-bold text-success"
-                                  value={item.amount}
-                                  onChange={(e) => handleLineItemChange(idx, "amount", e.target.value)}
-                                />
-                              </td>
-                              <td className="text-center">
-                                {formLineItems.length > 1 && (
-                                  <button
-                                    type="button"
-                                    className="btn btn-sm btn-link text-danger p-0"
-                                    onClick={() => handleRemoveLineItem(idx)}
-                                  >
-                                    <i className="bi bi-trash"></i>
-                                  </button>
-                                )}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Footer */}
-                <div className="modal-footer px-4 py-3 bg-light d-flex justify-content-between">
-                  <button
-                    type="button"
-                    className="btn btn-outline-secondary"
-                    onClick={() => setShowPaymentModal(false)}
-                    disabled={isSubmittingPayment}
-                  >
-                    Cancel
-                  </button>
-
-                  <button
-                    type="submit"
-                    className="btn text-white px-4 fw-bold shadow d-flex align-items-center gap-2"
-                    style={{
-                      backgroundColor: "var(--primary, #58632A)",
-                      borderColor: "var(--primary, #58632A)",
-                    }}
-                    disabled={isSubmittingPayment}
-                  >
-                    {isSubmittingPayment ? (
-                      <>
-                        <span className="spinner-border spinner-border-sm" role="status"></span>
-                        <span>Saving to Database...</span>
-                      </>
-                    ) : (
-                      <>
-                        <i className="bi bi-check2-circle fs-5"></i>
-                        <span>Generate & Save Invoice</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
-
-        {/* ===================================================================
-            MODAL 2: UPDATE DEAL STAGE & DETAILS
-            =================================================================== */}
-        {showUpdateModal && selectedDealForUpdate && (
-          <div className="modal-backdrop-custom">
-            <div
-              className="modal-dialog-custom"
-              onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "600px" }}
+      {showPaymentModal && selectedDealForPayment && (
+        <div
+          className="modal fade show d-block"
+          tabIndex="-1"
+          style={{ backgroundColor: "rgba(19, 28, 39, 0.65)", zIndex: 1050 }}
+        >
+          <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <form
+              onSubmit={handlePaymentSubmit}
+              className="modal-content border-0 shadow-lg"
+              style={{ borderRadius: "14px", overflow: "hidden" }}
             >
-              <div className="modal-header-custom d-flex justify-content-between align-items-center">
+              {/* Header */}
+              <div
+                className="modal-header px-4 py-3"
+                style={{
+                  backgroundColor: "#131C27",
+                  color: "#DCE9A2",
+                }}
+              >
                 <div className="d-flex align-items-center gap-2">
-                  <i className="bi bi-pencil-square text-warning fs-5"></i>
-                  <h5 className="modal-title-custom text-white mb-0 fw-bold">
-                    Update Deal & Delivery Stage
-                  </h5>
+                  <i className="bi bi-receipt fs-4 text-warning"></i>
+                  <div>
+                    <h5 className="modal-title fw-bold text-white mb-0">
+                      Generate Tax Invoice & Record Payment
+                    </h5>
+                    <span className="small" style={{ color: "#DCE9A2" }}>
+                      Links directly to Vehicle Deals & Bookings Database
+                    </span>
+                  </div>
                 </div>
                 <button
                   type="button"
                   className="btn-close btn-close-white"
-                  onClick={() => setShowUpdateModal(false)}
+                  onClick={() => setShowPaymentModal(false)}
                 ></button>
               </div>
 
-              <form onSubmit={handleUpdateDealSubmit}>
-                <div className="modal-body-custom py-3">
-                  {/* Deal Header */}
-                  <div className="p-3 mb-3 bg-light rounded border d-flex justify-content-between align-items-center">
-                    <div>
-                      <span className="small text-muted text-uppercase fw-bold">Deal Reference</span>
-                      <h6 className="mb-0 text-dark fw-bold">{selectedDealForUpdate.deal_number}</h6>
-                      <div className="small text-muted">{selectedDealForUpdate.customer_name} ({selectedDealForUpdate.model_variant})</div>
-                    </div>
+              {/* Body */}
+              <div className="modal-body px-4 py-3">
+                {/* Deal Selector (Locked for this deal) */}
+                <div className="mb-3">
+                  <div className="d-flex align-items-center justify-content-between mb-1">
+                    <label className="form-label fw-bold text-dark small mb-0">
+                      Select Vehicle Deal <span className="text-danger">*</span>
+                    </label>
+                    <span className="badge bg-secondary-subtle text-secondary small fw-normal">
+                      <i className="bi bi-lock-fill me-1"></i>Deal Locked
+                    </span>
+                  </div>
+                  <div className="input-group">
+                    <span className="input-group-text bg-white">
+                      <i className="bi bi-lock-fill text-muted"></i>
+                    </span>
+                    <input
+                      type="text"
+                      className="form-control bg-light text-muted"
+                      value={`${selectedDealForPayment.customer_name} (${selectedDealForPayment.deal_number})`}
+                      disabled
+                      readOnly
+                    />
+                  </div>
+                </div>
+
+                {/* Top Bar: Invoice Number & Date */}
+                <div className="row g-2 mb-3">
+                  <div className="col-12 col-md-6">
+                    <label className="form-label small mb-1 fw-bold text-dark">
+                      Invoice Number (DAL-/)
+                    </label>
+                    <input
+                      type="text"
+                      className="form-control form-control-sm font-monospace fw-bold bg-light"
+                      value={formInvoiceNo}
+                      readOnly
+                    />
+                  </div>
+                  <div className="col-12 col-md-6">
+                    <label className="form-label small mb-1 fw-bold text-dark">
+                      Invoice Date <span className="text-danger">*</span>
+                    </label>
+                    <input
+                      type="date"
+                      className="form-control form-control-sm"
+                      value={formInvoiceDate}
+                      onChange={(e) => setFormInvoiceDate(e.target.value)}
+                      required
+                    />
+                  </div>
+                </div>
+
+                {/* Customer & Vehicle Info Snapshot */}
+                <div className="p-3 bg-light rounded border mb-3">
+                  <div className="d-flex align-items-center justify-content-between border-bottom pb-2 mb-2">
+                    <span className="fw-bold text-dark small">
+                      <i className="bi bi-info-circle-fill text-primary me-1"></i>
+                      Selected Deal Particulars ({selectedDealForPayment.deal_number})
+                    </span>
+                    <span className="badge bg-primary text-white text-capitalize">
+                      Stage: {selectedDealForPayment.deal_status?.replace(/_/g, " ") || "Booking Confirmed"}
+                    </span>
                   </div>
 
-                  <div className="row g-3">
-                    {/* Deal Status / Delivery Stage */}
-                    <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small mb-1">
-                        Delivery Stage <span className="text-danger">*</span>
+                  <div className="row g-2">
+                    <div className="col-12 col-md-4">
+                      <label className="form-label small mb-0 text-muted">Customer Name</label>
+                      <div className="fw-bold text-dark">{selectedDealForPayment.customer_name}</div>
+                    </div>
+                    <div className="col-12 col-md-4">
+                      <label className="form-label small mb-0 text-muted">Customer Phone</label>
+                      <div className="fw-semibold text-dark">{selectedDealForPayment.customer_phone || "-"}</div>
+                    </div>
+                    <div className="col-12 col-md-4">
+                      <label className="form-label small mb-0 text-muted">City & State</label>
+                      <div className="small text-dark">{selectedDealForPayment.customer_city || "Gujarat"}</div>
+                    </div>
+                    <div className="col-12 col-md-6 mt-2">
+                      <label className="form-label small mb-0 text-muted">Vehicle Model & Variant</label>
+                      <div className="fw-bold text-primary">{selectedDealForPayment.model_variant}</div>
+                    </div>
+                    <div className="col-12 col-md-3 mt-2">
+                      <label className="form-label small mb-0 text-muted">Color</label>
+                      <div className="text-dark fw-semibold">{selectedDealForPayment.color || "Standard"}</div>
+                    </div>
+                    <div className="col-12 col-md-3 mt-2">
+                      <label className="form-label small mb-0 text-muted">Insurance</label>
+                      <div>
+                        {selectedDealForPayment.has_insurance === "Yes" ? (
+                          <span className="badge bg-success-subtle text-success">Insurance: Yes</span>
+                        ) : (
+                          <span className="badge bg-secondary-subtle text-muted">Insurance: No</span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="col-12 col-md-4 mt-2">
+                      <label className="form-label small mb-0 text-muted">Total Deal Net Amount</label>
+                      <div className="fw-bold text-dark">
+                        ₹{formatIndianCurrency(selectedDealForPayment.net_amount || selectedDealForPayment.total_amount)}
+                      </div>
+                    </div>
+                    <div className="col-12 col-md-4 mt-2">
+                      <label className="form-label small mb-0 text-muted">Already Paid</label>
+                      <div className="fw-bold text-success">
+                        ₹{formatIndianCurrency(selectedDealForPayment.paid_amount || selectedDealForPayment.total_paid || 0)}
+                      </div>
+                    </div>
+                    <div className="col-12 col-md-4 mt-2">
+                      <label className="form-label small mb-0 text-muted">Balance Due</label>
+                      <div className="fw-bold text-danger">
+                        ₹{formatIndianCurrency(selectedDealForPayment.balance_amount || 0)}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Payment Details */}
+                <div className="row g-2 mb-3">
+                  <div className="col-12 col-md-6">
+                    <label className="form-label small mb-1 fw-bold text-dark">
+                      Payment Type <span className="text-danger">*</span>
+                    </label>
+                    <select
+                      className="form-select form-select-sm"
+                      required
+                      value={formPaymentType}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setFormPaymentType(val);
+                        setFormLineItems((prev) =>
+                          prev.map((item, idx) =>
+                            idx === 0
+                              ? {
+                                ...item,
+                                desc: val
+                                  ? `${val} for ${selectedDealForPayment.model_variant || "Vehicle"} (${selectedDealForPayment.deal_number})`
+                                  : `Payment for ${selectedDealForPayment.model_variant || "Vehicle"} (${selectedDealForPayment.deal_number})`,
+                              }
+                              : item
+                          )
+                        );
+                        setFormRemarks(
+                          val
+                            ? `${val} payment for Deal ${selectedDealForPayment.deal_number} - Customer: ${selectedDealForPayment.customer_name}`
+                            : ""
+                        );
+                      }}
+                    >
+                      <option value="">Select Payment Type</option>
+                      <option value="Down Payment">Down Payment</option>
+                      <option value="Booking Amount">Booking Amount</option>
+                      <option value="Part Payment">Part Payment</option>
+                    </select>
+                  </div>
+
+                  <div className="col-12 col-md-6">
+                    <label className="form-label small mb-1 fw-bold text-dark">
+                      Amount Paid (₹) <span className="text-danger">*</span>
+                      <span className="text-muted fw-normal ms-1">
+                        (Due: ₹{formatIndianCurrency(selectedDealForPayment.balance_amount || 0)})
+                      </span>
+                    </label>
+                    <input
+                      type="number"
+                      min="1"
+                      step="any"
+                      placeholder="Enter amount"
+                      className="form-control form-control-sm fw-bold text-success"
+                      value={formAmountPaid}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setFormAmountPaid(val);
+                        setFormLineItems((prev) =>
+                          prev.map((item, idx) =>
+                            idx === 0
+                              ? { ...item, amount: val }
+                              : item
+                          )
+                        );
+                      }}
+                      required
+                    />
+                  </div>
+
+                  <div className="col-12 col-md-6">
+                    <label className="form-label small mb-1 fw-bold text-dark">
+                      Payment Mode <span className="text-danger">*</span>
+                    </label>
+                    <select
+                      className="form-select form-select-sm"
+                      required
+                      value={formPaymentMode}
+                      onChange={(e) => {
+                        const nextMode = e.target.value;
+                        setFormPaymentMode(nextMode);
+                        if (nextMode === "Cash" && !formReceivedBy.trim()) {
+                          setFormReceivedBy(getLoggedInUserReceivedBy() || "Accounts");
+                        }
+                      }}
+                    >
+                      <option value="">Select Payment Mode</option>
+                      <option value="UPI / GPay">UPI / GPay / QR</option>
+                      <option value="NEFT / RTGS">NEFT / RTGS Bank Transfer</option>
+                      <option value="Cheque / DD">Cheque / Demand Draft</option>
+                      <option value="Cash">Cash</option>
+                    </select>
+                  </div>
+
+                  {formPaymentMode === "Cash" && (
+                    <div className="col-12 col-md-6">
+                      <label className="form-label small mb-1 fw-bold text-dark">
+                        Received By (Person Name) <span className="text-danger">*</span>
                       </label>
                       <select
-                        className="form-select"
-                        value={updateForm.deal_status}
-                        onChange={(e) => setUpdateForm({ ...updateForm, deal_status: e.target.value })}
+                        className="form-select form-select-sm"
+                        value={formReceivedBy}
+                        onChange={(e) => setFormReceivedBy(e.target.value)}
                         required
                       >
-                        <option value="">-- Select Delivery Stage --</option>
-                        {DELIVERY_STAGE_OPTIONS.map((stage) => (
-                          <option key={stage.value} value={stage.value}>
-                            {stage.label}
-                          </option>
-                        ))}
+                        <option value="">Select Super Admin</option>
+                        {superAdmins.map((admin) => {
+                          const displayName = admin.name || admin.full_name || admin.username || `Admin #${admin.id}`;
+                          return (
+                            <option key={admin.id} value={displayName}>
+                              {displayName}
+                            </option>
+                          );
+                        })}
                       </select>
                     </div>
+                  )}
 
-                    {/* Color */}
-                    <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small mb-1">Vehicle Color</label>
-                      <input
-                        type="text"
-                        className="form-control"
-                        placeholder="e.g. Polar White, Phantom Black"
-                        value={updateForm.color}
-                        onChange={(e) => setUpdateForm({ ...updateForm, color: e.target.value })}
-                      />
-                    </div>
+                  {formPaymentMode && formPaymentMode !== "Cash" && (
+                    <>
+                      <div className="col-12 col-md-6">
+                        <label className="form-label small mb-1 fw-bold text-dark">
+                          UTR / Transaction Reference <span className="text-danger">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          className="form-control form-control-sm font-monospace"
+                          placeholder="e.g. UTR192837482"
+                          value={formTransactionRef}
+                          onChange={(e) => setFormTransactionRef(e.target.value)}
+                          required
+                        />
+                      </div>
 
-                    {/* VIN / Chassis Number */}
-                    <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small mb-1">VIN / Chassis Number</label>
-                      <input
-                        type="text"
-                        className="form-control font-monospace"
-                        placeholder="e.g. MALBA81CLNM123456"
-                        value={updateForm.vin_chassis_number}
-                        onChange={(e) => setUpdateForm({ ...updateForm, vin_chassis_number: e.target.value })}
-                      />
-                    </div>
-
-                    {/* Expected Delivery Date */}
-                    <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small mb-1">Expected Delivery Date</label>
-                      <input
-                        type="date"
-                        className="form-control"
-                        min={getTodayDate()}
-                        onClick={(e) => {
-                          try {
-                            e.target.showPicker?.();
-                          } catch (err) { }
-                        }}
-                        value={updateForm.expected_delivery_date}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          const today = getTodayDate();
-                          if (val && val < today) {
-                            setUpdateForm({ ...updateForm, expected_delivery_date: today });
-                            return;
-                          }
-                          setUpdateForm({ ...updateForm, expected_delivery_date: val });
-                        }}
-                      />
-                    </div>
-
-                    {/* Engine Number */}
-                    <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small mb-1">Engine Number</label>
-                      <input
-                        type="text"
-                        className="form-control font-monospace"
-                        placeholder="e.g. K15C123456"
-                        value={updateForm.engine_number}
-                        onChange={(e) => setUpdateForm({ ...updateForm, engine_number: e.target.value })}
-                      />
-                    </div>
-
-                    {/* Registration Number */}
-                    <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small mb-1">Registration / RTO No.</label>
-                      <input
-                        type="text"
-                        className="form-control"
-                        placeholder="e.g. GJ-01-AB-1234"
-                        value={updateForm.registration_number}
-                        onChange={(e) => setUpdateForm({ ...updateForm, registration_number: e.target.value })}
-                      />
-                    </div>
-
-                    {/* Notes */}
-                    <div className="col-12">
-                      <label className="form-label text-dark fw-bold small mb-1">Deal Notes / Remarks</label>
-                      <textarea
-                        className="form-control"
-                        rows="2"
-                        placeholder="Enter any notes or special requirements..."
-                        value={updateForm.notes}
-                        onChange={(e) => setUpdateForm({ ...updateForm, notes: e.target.value })}
-                      ></textarea>
-                    </div>
-
-                    {/* Discount Breakdown Section (3 Fields - Editable ONLY while Pending Approval) */}
-                    {String(selectedDealForUpdate.discount_approval_status || "").toLowerCase() !== "pending" ? (
                       <div className="col-12">
-                        <div className="p-2 px-3 bg-light text-secondary border rounded small fw-semibold">
-                          <i className="bi bi-lock-fill me-1"></i>
-                          Discount can only be edited while status is Pending Approval (current:{" "}
-                          <span className="text-capitalize">{selectedDealForUpdate.discount_approval_status || "No Discount"}</span>
-                          ).
+                        <label className="form-label small mb-1 fw-bold text-dark">Bank Name</label>
+                        <input
+                          type="text"
+                          className="form-control form-control-sm"
+                          placeholder="e.g. HDFC Bank, SBI"
+                          value={formBankName}
+                          onChange={(e) => setFormBankName(e.target.value)}
+                        />
+                      </div>
+                    </>
+                  )}
+
+                  {formPaymentMode === "Cash" && (
+                    <div className="col-12">
+                      <div className="p-2 px-3 bg-light border border-success-subtle rounded d-flex align-items-center gap-2 text-success small">
+                        <i className="bi bi-cash-stack fs-5 text-success"></i>
+                        <div>
+                          <strong>Cash Receipt Mode:</strong> Direct counter cash collection. Received by: <strong>{formReceivedBy || "Accounts"}</strong>.
                         </div>
                       </div>
-                    ) : (
+                    </div>
+                  )}
+                </div>
+
+                {/* Remarks / Internal Notes */}
+                <div className="mb-3">
+                  <label className="form-label small fw-bold text-dark mb-1">
+                    Remarks / Internal Notes
+                  </label>
+                  <textarea
+                    className="form-control form-control-sm"
+                    rows="2"
+                    placeholder="Add payment notes or remarks..."
+                    value={formRemarks}
+                    onChange={(e) => setFormRemarks(e.target.value)}
+                  ></textarea>
+                </div>
+
+                {/* Line Items Table */}
+                <div className="mb-3">
+                  <div className="d-flex align-items-center justify-content-between mb-1">
+                    <label className="form-label small fw-bold text-dark mb-0">Invoice Item Details</label>
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-link p-0 text-primary small text-decoration-none"
+                      onClick={handleAddLineItem}
+                    >
+                      <i className="bi bi-plus-circle me-1"></i>Add Item
+                    </button>
+                  </div>
+
+                  <div className="table-responsive border rounded">
+                    <table className="table table-sm table-bordered align-middle mb-0">
+                      <thead className="table-light small">
+                        <tr>
+                          <th>Description</th>
+                          <th style={{ width: "160px" }}>Amount (₹)</th>
+                          <th style={{ width: "35px" }}></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {formLineItems.map((item, idx) => (
+                          <tr key={idx}>
+                            <td>
+                              <input
+                                type="text"
+                                className="form-control form-control-sm"
+                                value={item.desc}
+                                onChange={(e) => handleLineItemChange(idx, "desc", e.target.value)}
+                                required
+                              />
+                            </td>
+                            <td>
+                              <input
+                                type="number"
+                                className="form-control form-control-sm fw-bold text-success"
+                                value={item.amount}
+                                onChange={(e) => handleLineItemChange(idx, "amount", e.target.value)}
+                              />
+                            </td>
+                            <td className="text-center">
+                              {formLineItems.length > 1 && (
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-link text-danger p-0"
+                                  onClick={() => handleRemoveLineItem(idx)}
+                                >
+                                  <i className="bi bi-trash"></i>
+                                </button>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              {/* Footer */}
+              <div className="modal-footer px-4 py-3 bg-light d-flex justify-content-between">
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary"
+                  onClick={() => setShowPaymentModal(false)}
+                  disabled={isSubmittingPayment}
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  className="btn text-white px-4 fw-bold shadow d-flex align-items-center gap-2"
+                  style={{
+                    backgroundColor: "var(--primary, #58632A)",
+                    borderColor: "var(--primary, #58632A)",
+                  }}
+                  disabled={isSubmittingPayment}
+                >
+                  {isSubmittingPayment ? (
+                    <>
+                      <span className="spinner-border spinner-border-sm" role="status"></span>
+                      <span>Saving to Database...</span>
+                    </>
+                  ) : (
+                    <>
+                      <i className="bi bi-check2-circle fs-5"></i>
+                      <span>Generate & Save Invoice</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ===================================================================
+            MODAL 2: UPDATE DEAL STAGE & DETAILS
+            =================================================================== */}
+      {showUpdateModal && selectedDealForUpdate && (
+        <div className="modal-backdrop-custom">
+          <div
+            className="modal-dialog-custom"
+            onClick={(e) => e.stopPropagation()}
+            style={{ maxWidth: "600px" }}
+          >
+            <div className="modal-header-custom d-flex justify-content-between align-items-center">
+              <div className="d-flex align-items-center gap-2">
+                <i className="bi bi-pencil-square text-warning fs-5"></i>
+                <h5 className="modal-title-custom text-white mb-0 fw-bold">
+                  Update Deal & Delivery Stage
+                </h5>
+              </div>
+              <button
+                type="button"
+                className="btn-close btn-close-white"
+                onClick={() => setShowUpdateModal(false)}
+              ></button>
+            </div>
+
+            <form onSubmit={handleUpdateDealSubmit}>
+              <div className="modal-body-custom py-3">
+                {/* Deal Header */}
+                <div className="p-3 mb-3 bg-light rounded border d-flex justify-content-between align-items-center">
+                  <div>
+                    <span className="small text-muted text-uppercase fw-bold">Deal Reference</span>
+                    <h6 className="mb-0 text-dark fw-bold">{selectedDealForUpdate.deal_number}</h6>
+                    <div className="small text-muted">{selectedDealForUpdate.customer_name} ({selectedDealForUpdate.model_variant})</div>
+                  </div>
+                </div>
+
+                <div className="row g-3">
+                  {/* Deal Status / Delivery Stage */}
+                  <div className="col-md-6">
+                    <label className="form-label text-dark fw-bold small mb-1">
+                      Delivery Stage <span className="text-danger">*</span>
+                    </label>
+                    <select
+                      className="form-select"
+                      value={updateForm.deal_status}
+                      onChange={(e) => setUpdateForm({ ...updateForm, deal_status: e.target.value })}
+                      required
+                    >
+                      <option value="">-- Select Delivery Stage --</option>
+                      {DELIVERY_STAGE_OPTIONS.map((stage) => (
+                        <option key={stage.value} value={stage.value}>
+                          {stage.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Color */}
+                  <div className="col-md-6">
+                    <label className="form-label text-dark fw-bold small mb-1">Vehicle Color</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="e.g. Polar White, Phantom Black"
+                      value={updateForm.color}
+                      onChange={(e) => setUpdateForm({ ...updateForm, color: e.target.value })}
+                    />
+                  </div>
+
+                  {/* VIN / Chassis Number */}
+                  <div className="col-md-6">
+                    <label className="form-label text-dark fw-bold small mb-1">VIN / Chassis Number</label>
+                    <input
+                      type="text"
+                      className="form-control font-monospace"
+                      placeholder="e.g. MALBA81CLNM123456"
+                      value={updateForm.vin_chassis_number}
+                      onChange={(e) => setUpdateForm({ ...updateForm, vin_chassis_number: e.target.value })}
+                    />
+                  </div>
+
+                  {/* Expected Delivery Date */}
+                  <div className="col-md-6">
+                    <label className="form-label text-dark fw-bold small mb-1">Expected Delivery Date</label>
+                    <input
+                      type="date"
+                      className="form-control"
+                      min={getTodayDate()}
+                      onClick={(e) => {
+                        try {
+                          e.target.showPicker?.();
+                        } catch (err) { }
+                      }}
+                      value={updateForm.expected_delivery_date}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        const today = getTodayDate();
+                        if (val && val < today) {
+                          setUpdateForm({ ...updateForm, expected_delivery_date: today });
+                          return;
+                        }
+                        setUpdateForm({ ...updateForm, expected_delivery_date: val });
+                      }}
+                    />
+                  </div>
+
+                  {/* Engine Number */}
+                  <div className="col-md-6">
+                    <label className="form-label text-dark fw-bold small mb-1">Engine Number</label>
+                    <input
+                      type="text"
+                      className="form-control font-monospace"
+                      placeholder="e.g. K15C123456"
+                      value={updateForm.engine_number}
+                      onChange={(e) => setUpdateForm({ ...updateForm, engine_number: e.target.value })}
+                    />
+                  </div>
+
+                  {/* Registration Number */}
+                  <div className="col-md-6">
+                    <label className="form-label text-dark fw-bold small mb-1">Registration / RTO No.</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="e.g. GJ-01-AB-1234"
+                      value={updateForm.registration_number}
+                      onChange={(e) => setUpdateForm({ ...updateForm, registration_number: e.target.value })}
+                    />
+                  </div>
+
+                  {/* Notes */}
+                  <div className="col-12">
+                    <label className="form-label text-dark fw-bold small mb-1">Deal Notes / Remarks</label>
+                    <textarea
+                      className="form-control"
+                      rows="2"
+                      placeholder="Enter any notes or special requirements..."
+                      value={updateForm.notes}
+                      onChange={(e) => setUpdateForm({ ...updateForm, notes: e.target.value })}
+                    ></textarea>
+                  </div>
+
+                  {/* Discount Breakdown Section (3 Fields - Editable ONLY while Pending Approval) */}
+                  {String(selectedDealForUpdate.discount_approval_status || "").toLowerCase() !== "pending" ? (
+                    <div className="col-12">
+                      <div className="p-2 px-3 bg-light text-secondary border rounded small fw-semibold">
+                        <i className="bi bi-lock-fill me-1"></i>
+                        Discount can only be edited while status is Pending Approval (current:{" "}
+                        <span className="text-capitalize">{selectedDealForUpdate.discount_approval_status || "No Discount"}</span>
+                        ).
+                      </div>
+                    </div>
+                  ) : (
                     <div className="col-12">
                       <div className="p-3 bg-light rounded border">
                         <div className="d-flex justify-content-between align-items-center mb-2">
@@ -2354,383 +2354,663 @@ export default function DealsPage() {
                         </div>
                       </div>
                     </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="modal-footer-custom d-flex justify-content-end gap-2 pt-3">
+                <button
+                  type="button"
+                  className="btn btn-outline-custom"
+                  onClick={() => setShowUpdateModal(false)}
+                  disabled={isSubmittingUpdate}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="btn btn-primary d-inline-flex align-items-center gap-1"
+                  disabled={isSubmittingUpdate}
+                >
+                  <i className="bi bi-check-circle"></i>
+                  <span>{isSubmittingUpdate ? "Saving..." : "Save Changes"}</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ===================================================================
+            MODAL 3: DELETE CONFIRMATION
+            =================================================================== */}
+      {/* Move to Trash Modal */}
+      {deleteTarget && (
+        <div className="modal-backdrop-custom">
+          <div className="modal-dialog-custom modal-sm" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "420px" }}>
+            <div className="modal-header-custom bg-danger text-white">
+              <h5 className="modal-title-custom text-white mb-0 fs-6 fw-bold">
+                <i className="bi bi-trash-fill me-2"></i> Move to Trash
+              </h5>
+              <button
+                type="button"
+                className="btn-close btn-close-white"
+                onClick={() => !isDeleting && setDeleteTarget(null)}
+                disabled={isDeleting}
+              ></button>
+            </div>
+            <div className="modal-body-custom p-4 text-center">
+              <p className="mb-2 text-dark">
+                Move Deal <strong>{deleteTarget.deal_number}</strong> to trash?
+              </p>
+              <div className="text-secondary small">Customer: {deleteTarget.customer_name}</div>
+              <div className="text-muted small mt-2">You can restore this deal anytime from the Trash tab.</div>
+            </div>
+            <div className="modal-footer-custom d-flex justify-content-between p-3">
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-secondary"
+                onClick={() => setDeleteTarget(null)}
+                disabled={isDeleting}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-danger d-flex align-items-center gap-1"
+                onClick={handleDeleteDeal}
+                disabled={isDeleting}
+              >
+                {isDeleting ? (
+                  <>
+                    <span className="spinner-border spinner-border-sm" role="status"></span>
+                    <span>Moving...</span>
+                  </>
+                ) : (
+                  <>
+                    <i className="bi bi-trash"></i>
+                    <span>Move to Trash</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Restore Deal Modal */}
+      {restoreTarget && (
+        <div className="modal-backdrop-custom">
+          <div className="modal-dialog-custom modal-sm" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "420px" }}>
+            <div className="modal-header-custom bg-success text-white">
+              <h5 className="modal-title-custom text-white mb-0 fs-6 fw-bold">
+                <i className="bi bi-arrow-counterclockwise me-2"></i> Restore Deal
+              </h5>
+              <button
+                type="button"
+                className="btn-close btn-close-white"
+                onClick={() => !isRestoring && setRestoreTarget(null)}
+                disabled={isRestoring}
+              ></button>
+            </div>
+            <div className="modal-body-custom p-4 text-center">
+              <p className="mb-2 text-dark">
+                Restore Deal <strong>{restoreTarget.deal_number}</strong> back to active deals?
+              </p>
+              <div className="text-secondary small">Customer: {restoreTarget.customer_name}</div>
+            </div>
+            <div className="modal-footer-custom d-flex justify-content-between p-3">
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-secondary"
+                onClick={() => setRestoreTarget(null)}
+                disabled={isRestoring}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-success d-flex align-items-center gap-1"
+                onClick={handleRestoreDeal}
+                disabled={isRestoring}
+              >
+                {isRestoring ? (
+                  <>
+                    <span className="spinner-border spinner-border-sm" role="status"></span>
+                    <span>Restoring...</span>
+                  </>
+                ) : (
+                  <>
+                    <i className="bi bi-check-circle"></i>
+                    <span>Yes, Restore Deal</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Permanent Force Delete Deal Modal */}
+      {forceDeleteTarget && (
+        <div className="modal-backdrop-custom">
+          <div className="modal-dialog-custom modal-sm" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "420px" }}>
+            <div className="modal-header-custom bg-danger text-white">
+              <h5 className="modal-title-custom text-white mb-0 fs-6 fw-bold">
+                <i className="bi bi-exclamation-triangle-fill me-2"></i> Permanent Delete
+              </h5>
+              <button
+                type="button"
+                className="btn-close btn-close-white"
+                onClick={() => !isForceDeleting && setForceDeleteTarget(null)}
+                disabled={isForceDeleting}
+              ></button>
+            </div>
+            <div className="modal-body-custom p-4 text-center">
+              <p className="mb-2 text-dark">
+                Are you sure you want to permanently delete deal <strong>{forceDeleteTarget.deal_number}</strong>?
+              </p>
+              <div className="text-secondary small">Customer: {forceDeleteTarget.customer_name}</div>
+              <div className="text-danger small mt-2 fw-bold">
+                ⚠️ This cannot be undone. All linked payment records will also be erased.
+              </div>
+            </div>
+            <div className="modal-footer-custom d-flex justify-content-between p-3">
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-secondary"
+                onClick={() => setForceDeleteTarget(null)}
+                disabled={isForceDeleting}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-danger d-flex align-items-center gap-1"
+                onClick={handleForceDeleteDeal}
+                disabled={isForceDeleting}
+              >
+                {isForceDeleting ? (
+                  <>
+                    <span className="spinner-border spinner-border-sm" role="status"></span>
+                    <span>Deleting...</span>
+                  </>
+                ) : (
+                  <>
+                    <i className="bi bi-trash3-fill"></i>
+                    <span>Delete Forever</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ===================================================================
+            MODAL 4: VIEW DEAL VOUCHER & PAYMENT HISTORY
+            =================================================================== */}
+      {viewDeal && (
+        <div className="modal-backdrop-custom">
+          <div
+            className="modal-dialog-custom modal-lg"
+            onClick={(e) => e.stopPropagation()}
+            id="printable-deal-ledger"
+          >
+            <div className="modal-header-custom d-flex justify-content-between align-items-center">
+              <div className="d-flex align-items-center gap-2">
+                <i className="bi bi-receipt text-info fs-5"></i>
+                <h5 className="modal-title-custom text-white mb-0 fw-bold">
+                  Deal Order Voucher & Ledger
+                </h5>
+              </div>
+              <button
+                type="button"
+                className="btn-close btn-close-white"
+                onClick={() => setViewDeal(null)}
+              ></button>
+            </div>
+
+            <div className="modal-body-custom py-3">
+              {/* Official Dealership Header (Visible on Print) */}
+              <div className="d-none print-only-block text-center border-bottom pb-3 mb-3">
+                <div style={{ fontSize: "24px", fontWeight: "800", color: "#131C27", letterSpacing: "0.5px" }}>
+                  DEFENCE AUTOLINK
+                </div>
+                <div style={{ fontSize: "11px", color: "#64748b", lineHeight: "1.4" }}>
+                  Head Office : D/601, 6th Floor, SG Business Hub, Nr. Gota Flyover, S. G. Highway, Gota, Ahmedabad-380060.<br />
+                  Email: defenceautolink@gmail.com
+                </div>
+                <div style={{ marginTop: "8px", fontSize: "14px", fontWeight: "700", color: "#0f172a", textTransform: "uppercase", letterSpacing: "0.5px", textDecoration: "underline" }}>
+                  OFFICIAL VEHICLE DEAL ORDER VOUCHER & PAYMENT RECEIPT
+                </div>
+                <div className="d-flex justify-content-between align-items-center mt-3 small text-muted px-2" style={{ fontSize: "12px" }}>
+                  <span><strong>Deal Reference:</strong> <span className="font-monospace text-dark fw-bold">{viewDeal.deal_number}</span></span>
+                  <span><strong>Booking Date:</strong> <span className="text-dark fw-semibold">{viewDeal.created_at ? viewDeal.created_at.split("T")[0] : new Date().toISOString().split("T")[0]}</span></span>
+                  <span><strong>Status:</strong> <span className={viewDeal.deal_status === "cancelled" ? "text-danger fw-bold" : "text-success fw-bold"}>{viewDeal.deal_status === "cancelled" ? "Cancelled" : "Booking Confirmed"}</span></span>
+                </div>
+              </div>
+
+              {/* Summary Banner */}
+              <div className="p-3 mb-3 bg-light rounded border d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                  <span className="small text-muted text-uppercase fw-bold">Customer</span>
+                  <h5 className="mb-0 text-dark fw-bold">{viewDeal.customer_name}</h5>
+                  <div className="small text-muted">{viewDeal.customer_phone} • {viewDeal.customer_email || "N/A"}</div>
+                </div>
+                <div>
+                  <span className="small text-muted text-uppercase fw-bold">Vehicle Specification</span>
+                  <div className="fw-bold text-primary">{viewDeal.model_variant}</div>
+                  <div className="small text-muted">
+                    Color: {viewDeal.color || "Standard"} • VIN: {viewDeal.vin_chassis_number || "Pending"}
+                  </div>
+                  <div className="mt-1">
+                    {viewDeal.has_insurance === "Yes" ? (
+                      <span className="badge bg-success-subtle text-success border border-success-subtle" style={{ fontSize: "11px" }}>
+                        <i className="bi bi-shield-check me-1"></i>Insurance: Yes
+                      </span>
+                    ) : (
+                      <span className="badge bg-secondary-subtle text-muted border" style={{ fontSize: "11px" }}>
+                        Insurance: No
+                      </span>
                     )}
                   </div>
                 </div>
+                <div className="text-end">
+                  <span className="small text-muted text-uppercase fw-bold">Deal Value</span>
+                  <h5 className="mb-0 text-dark fw-bold">₹{formatIndianCurrency(viewDeal.net_amount)}</h5>
+                  <div className="small text-muted fst-italic" style={{ fontSize: "11px" }}>
+                    {numberToWords(viewDeal.net_amount)}
+                  </div>
+                </div>
+              </div>
 
-                <div className="modal-footer-custom d-flex justify-content-end gap-2 pt-3">
+              {/* Financial Ledger Breakdown */}
+              {(() => {
+                const isCancelled = viewDeal.deal_status === "cancelled";
+                const netVal = Number(viewDeal.net_amount || viewDeal.total_amount || 0);
+                const paymentsList = Array.isArray(viewDeal.payments) ? viewDeal.payments : [];
+                const recVal = Math.max(
+                  Number(viewDeal.paid_amount || viewDeal.total_paid || 0),
+                  paymentsList.filter((p) => p.status !== "rejected").reduce((s, p) => s + (Number(p.amount) || 0), 0)
+                );
+                const dueVal = isCancelled ? 0 : Math.max(0, netVal - recVal);
+
+                return (
+                  <div className="row g-2 mb-3 text-center">
+                    <div className="col-4">
+                      <div className="p-2 border rounded bg-white">
+                        <span className="small text-muted">Total Net Amount</span>
+                        <div className="fw-bold text-dark fs-6">
+                          ₹{formatIndianCurrency(netVal)}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="col-4">
+                      <div className="p-2 border rounded bg-success-subtle">
+                        <span className="small text-muted">Total Received</span>
+                        <div className="fw-bold text-success fs-6">
+                          ₹{formatIndianCurrency(recVal)}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="col-4">
+                      <div className="p-2 border rounded bg-danger-subtle">
+                        <span className="small text-muted">Balance Due</span>
+                        <div className="fw-bold text-danger fs-6">
+                          ₹{formatIndianCurrency(dueVal)}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {/* Payment History Table */}
+              <h6 className="fw-bold text-dark mb-2 d-flex align-items-center gap-1 border-bottom pb-1">
+                <i className="bi bi-clock-history text-primary"></i> Payment Receipts Ledger
+              </h6>
+
+              {(!viewDeal.payments || viewDeal.payments.length === 0) ? (
+                <p className="text-muted small py-2">No payment transactions recorded yet.</p>
+              ) : (
+                <div className="table-responsive" style={{ minHeight: "360px" }}>
+                  <table className="table table-sm table-bordered align-middle mb-0">
+                    <thead className="table-light small">
+                      <tr>
+                        <th>Date</th>
+                        <th>Receipt #</th>
+                        <th>Type</th>
+                        <th>Mode</th>
+                        <th>Reference / UTR</th>
+                        <th>Bank</th>
+                        <th>Received By</th>
+                        <th className="text-end">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody className="small">
+                      {viewDeal.payments.map((p, idx) => (
+                        <tr key={p.id || idx}>
+                          <td>{p.payment_date || new Date().toISOString().split("T")[0]}</td>
+                          <td className="font-monospace text-primary fw-bold">
+                            {p.receipt_number || `#REC-${p.id}`}
+                          </td>
+                          <td>
+                            <span className="badge bg-light text-dark border">
+                              {p.payment_type?.replace(/_/g, " ").toUpperCase()}
+                            </span>
+                          </td>
+                          <td>
+                            <span className="badge bg-info-subtle text-info">
+                              {p.payment_mode?.toUpperCase()}
+                            </span>
+                          </td>
+                          <td className="font-monospace">{p.transaction_reference || "-"}</td>
+                          <td>{p.bank_name || "-"}</td>
+                          <td className="fw-semibold text-dark">
+                            {p.received_by || p.recorded_by_name || p.recorded_by?.name || "-"}
+                          </td>
+                          <td className="text-end fw-bold text-success">
+                            ₹{formatIndianCurrency(p.amount)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {/* Official Terms & Seal (Visible on Print) */}
+              <div className="d-none print-only-flex justify-content-between align-items-end mt-4 pt-3 border-top">
+                <div style={{ maxWidth: "60%" }}>
+                  <span className="small fw-bold text-dark d-block mb-1">Terms & Conditions:</span>
+                  <ol className="small text-muted ps-3 mb-0" style={{ fontSize: "0.72rem", lineHeight: "1.4" }}>
+                    <li>This is an official computer-generated voucher for your booking.</li>
+                    <li>Token booking amounts are adjusted against final vehicle invoice upon delivery.</li>
+                    <li>Vehicle allocation is subject to availability and CSD AFD portal approval.</li>
+                  </ol>
+                </div>
+                <div className="text-center">
+                  <div
+                    className="mb-1 d-inline-block px-3 py-1 rounded"
+                    style={{
+                      border: "2px dashed #58632A",
+                      color: "#58632A",
+                      fontWeight: 700,
+                      fontSize: "0.75rem",
+                    }}
+                  >
+                    DEFENCE AUTOLINK AUTHORIZED
+                  </div>
+                  <div className="small fw-semibold text-muted pt-2 border-top" style={{ fontSize: "0.75rem" }}>
+                    This document does not require a physical signature.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="modal-footer-custom d-flex justify-content-between align-items-center pt-3">
+              <button
+                type="button"
+                className="btn btn-outline-custom"
+                onClick={() => setViewDeal(null)}
+              >
+                Close
+              </button>
+              <div className="d-flex gap-2">
+                <button
+                  type="button"
+                  className="btn btn-primary d-inline-flex align-items-center gap-1"
+                  onClick={() => printElement("printable-deal-ledger", "Deal Order Voucher & Ledger")}
+                >
+                  <i className="bi bi-printer"></i>
+                  <span>Print Deal Receipt</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* ===================================================================
+            MODAL 5: VIEW & PRINT OFFICIAL DAL TAX INVOICE VOUCHER PREVIEW
+            =================================================================== */}
+      {selectedInvoiceForSingleView && (
+        <div
+          className="modal fade show d-block"
+          tabIndex="-1"
+          style={{ backgroundColor: "rgba(19, 28, 39, 0.75)", zIndex: 1060 }}
+        >
+          <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div className="modal-content border-0 shadow-lg" style={{ borderRadius: "14px", overflow: "hidden" }}>
+              {/* Modal Top Control Bar (Hidden on print) */}
+              <div
+                className="modal-header px-4 py-3 no-print"
+                style={{
+                  backgroundColor: "#131C27",
+                  color: "#DCE9A2",
+                }}
+              >
+                <div className="d-flex align-items-center gap-2">
+                  <i className="bi bi-receipt fs-4 text-warning"></i>
+                  <h5 className="modal-title fw-bold text-white mb-0">
+                    Payment Receipt
+                  </h5>
+                  <span className="badge bg-light text-dark font-monospace ms-2">
+                    {selectedInvoiceForSingleView.invoiceNo}
+                  </span>
+                </div>
+                <div className="d-flex align-items-center gap-2">
                   <button
                     type="button"
-                    className="btn btn-outline-custom"
-                    onClick={() => setShowUpdateModal(false)}
-                    disabled={isSubmittingUpdate}
+                    className="btn btn-sm btn-outline-light d-flex align-items-center gap-1"
+                    onClick={() => printElement("printable-single-invoice-voucher", "Tax Invoice Voucher")}
                   >
-                    Cancel
+                    <i className="bi bi-printer-fill"></i>
+                    <span>Print Voucher</span>
                   </button>
                   <button
-                    type="submit"
-                    className="btn btn-primary d-inline-flex align-items-center gap-1"
-                    disabled={isSubmittingUpdate}
-                  >
-                    <i className="bi bi-check-circle"></i>
-                    <span>{isSubmittingUpdate ? "Saving..." : "Save Changes"}</span>
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
-
-        {/* ===================================================================
-            MODAL 3: DELETE CONFIRMATION
-            =================================================================== */}
-        {/* Move to Trash Modal */}
-        {deleteTarget && (
-          <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom modal-sm" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "420px" }}>
-              <div className="modal-header-custom bg-danger text-white">
-                <h5 className="modal-title-custom text-white mb-0 fs-6 fw-bold">
-                  <i className="bi bi-trash-fill me-2"></i> Move to Trash
-                </h5>
-                <button
-                  type="button"
-                  className="btn-close btn-close-white"
-                  onClick={() => !isDeleting && setDeleteTarget(null)}
-                  disabled={isDeleting}
-                ></button>
-              </div>
-              <div className="modal-body-custom p-4 text-center">
-                <p className="mb-2 text-dark">
-                  Move Deal <strong>{deleteTarget.deal_number}</strong> to trash?
-                </p>
-                <div className="text-secondary small">Customer: {deleteTarget.customer_name}</div>
-                <div className="text-muted small mt-2">You can restore this deal anytime from the Trash tab.</div>
-              </div>
-              <div className="modal-footer-custom d-flex justify-content-between p-3">
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline-secondary"
-                  onClick={() => setDeleteTarget(null)}
-                  disabled={isDeleting}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-danger d-flex align-items-center gap-1"
-                  onClick={handleDeleteDeal}
-                  disabled={isDeleting}
-                >
-                  {isDeleting ? (
-                    <>
-                      <span className="spinner-border spinner-border-sm" role="status"></span>
-                      <span>Moving...</span>
-                    </>
-                  ) : (
-                    <>
-                      <i className="bi bi-trash"></i>
-                      <span>Move to Trash</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Restore Deal Modal */}
-        {restoreTarget && (
-          <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom modal-sm" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "420px" }}>
-              <div className="modal-header-custom bg-success text-white">
-                <h5 className="modal-title-custom text-white mb-0 fs-6 fw-bold">
-                  <i className="bi bi-arrow-counterclockwise me-2"></i> Restore Deal
-                </h5>
-                <button
-                  type="button"
-                  className="btn-close btn-close-white"
-                  onClick={() => !isRestoring && setRestoreTarget(null)}
-                  disabled={isRestoring}
-                ></button>
-              </div>
-              <div className="modal-body-custom p-4 text-center">
-                <p className="mb-2 text-dark">
-                  Restore Deal <strong>{restoreTarget.deal_number}</strong> back to active deals?
-                </p>
-                <div className="text-secondary small">Customer: {restoreTarget.customer_name}</div>
-              </div>
-              <div className="modal-footer-custom d-flex justify-content-between p-3">
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline-secondary"
-                  onClick={() => setRestoreTarget(null)}
-                  disabled={isRestoring}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-success d-flex align-items-center gap-1"
-                  onClick={handleRestoreDeal}
-                  disabled={isRestoring}
-                >
-                  {isRestoring ? (
-                    <>
-                      <span className="spinner-border spinner-border-sm" role="status"></span>
-                      <span>Restoring...</span>
-                    </>
-                  ) : (
-                    <>
-                      <i className="bi bi-check-circle"></i>
-                      <span>Yes, Restore Deal</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Permanent Force Delete Deal Modal */}
-        {forceDeleteTarget && (
-          <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom modal-sm" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "420px" }}>
-              <div className="modal-header-custom bg-danger text-white">
-                <h5 className="modal-title-custom text-white mb-0 fs-6 fw-bold">
-                  <i className="bi bi-exclamation-triangle-fill me-2"></i> Permanent Delete
-                </h5>
-                <button
-                  type="button"
-                  className="btn-close btn-close-white"
-                  onClick={() => !isForceDeleting && setForceDeleteTarget(null)}
-                  disabled={isForceDeleting}
-                ></button>
-              </div>
-              <div className="modal-body-custom p-4 text-center">
-                <p className="mb-2 text-dark">
-                  Are you sure you want to permanently delete deal <strong>{forceDeleteTarget.deal_number}</strong>?
-                </p>
-                <div className="text-secondary small">Customer: {forceDeleteTarget.customer_name}</div>
-                <div className="text-danger small mt-2 fw-bold">
-                  ⚠️ This cannot be undone. All linked payment records will also be erased.
+                    type="button"
+                    className="btn-close btn-close-white"
+                    onClick={() => setSelectedInvoiceForSingleView(null)}
+                  ></button>
                 </div>
               </div>
-              <div className="modal-footer-custom d-flex justify-content-between p-3">
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline-secondary"
-                  onClick={() => setForceDeleteTarget(null)}
-                  disabled={isForceDeleting}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-danger d-flex align-items-center gap-1"
-                  onClick={handleForceDeleteDeal}
-                  disabled={isForceDeleting}
-                >
-                  {isForceDeleting ? (
-                    <>
-                      <span className="spinner-border spinner-border-sm" role="status"></span>
-                      <span>Deleting...</span>
-                    </>
-                  ) : (
-                    <>
-                      <i className="bi bi-trash3-fill"></i>
-                      <span>Delete Forever</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
 
-        {/* ===================================================================
-            MODAL 4: VIEW DEAL VOUCHER & PAYMENT HISTORY
-            =================================================================== */}
-        {viewDeal && (
-          <div className="modal-backdrop-custom">
-            <div
-              className="modal-dialog-custom modal-lg"
-              onClick={(e) => e.stopPropagation()}
-              id="printable-deal-ledger"
-            >
-              <div className="modal-header-custom d-flex justify-content-between align-items-center">
-                <div className="d-flex align-items-center gap-2">
-                  <i className="bi bi-receipt text-info fs-5"></i>
-                  <h5 className="modal-title-custom text-white mb-0 fw-bold">
-                    Deal Order Voucher & Ledger
-                  </h5>
-                </div>
-                <button
-                  type="button"
-                  className="btn-close btn-close-white"
-                  onClick={() => setViewDeal(null)}
-                ></button>
-              </div>
-
-              <div className="modal-body-custom py-3">
-                {/* Official Dealership Header (Visible on Print) */}
-                <div className="d-none print-only-block text-center border-bottom pb-3 mb-3">
-                  <div style={{ fontSize: "24px", fontWeight: "800", color: "#131C27", letterSpacing: "0.5px" }}>
-                    DEFENCE AUTOLINK
-                  </div>
-                  <div style={{ fontSize: "11px", color: "#64748b", lineHeight: "1.4" }}>
-                    Head Office : D/601, 6th Floor, SG Business Hub, Nr. Gota Flyover, S. G. Highway, Gota, Ahmedabad-380060.<br />
-                    Email: defenceautolink@gmail.com
-                  </div>
-                  <div style={{ marginTop: "8px", fontSize: "14px", fontWeight: "700", color: "#0f172a", textTransform: "uppercase", letterSpacing: "0.5px", textDecoration: "underline" }}>
-                    OFFICIAL VEHICLE DEAL ORDER VOUCHER & PAYMENT RECEIPT
-                  </div>
-                  <div className="d-flex justify-content-between align-items-center mt-3 small text-muted px-2" style={{ fontSize: "12px" }}>
-                    <span><strong>Deal Reference:</strong> <span className="font-monospace text-dark fw-bold">{viewDeal.deal_number}</span></span>
-                    <span><strong>Booking Date:</strong> <span className="text-dark fw-semibold">{viewDeal.created_at ? viewDeal.created_at.split("T")[0] : new Date().toISOString().split("T")[0]}</span></span>
-                    <span><strong>Status:</strong> <span className={viewDeal.deal_status === "cancelled" ? "text-danger fw-bold" : "text-success fw-bold"}>{viewDeal.deal_status === "cancelled" ? "Cancelled" : "Booking Confirmed"}</span></span>
-                  </div>
-                </div>
-
-                {/* Summary Banner */}
-                <div className="p-3 mb-3 bg-light rounded border d-flex flex-wrap justify-content-between align-items-center gap-3">
-                  <div>
-                    <span className="small text-muted text-uppercase fw-bold">Customer</span>
-                    <h5 className="mb-0 text-dark fw-bold">{viewDeal.customer_name}</h5>
-                    <div className="small text-muted">{viewDeal.customer_phone} • {viewDeal.customer_email || "N/A"}</div>
-                  </div>
-                  <div>
-                    <span className="small text-muted text-uppercase fw-bold">Vehicle Specification</span>
-                    <div className="fw-bold text-primary">{viewDeal.model_variant}</div>
-                    <div className="small text-muted">
-                      Color: {viewDeal.color || "Standard"} • VIN: {viewDeal.vin_chassis_number || "Pending"}
+              {/* Printable Invoice Voucher Body */}
+              <div className="modal-body p-4 bg-white" id="printable-single-invoice-voucher">
+                {/* Voucher Header */}
+                <div className="row pb-3 mb-3 border-bottom align-items-center">
+                  <div className="col-7">
+                    <div className="d-flex align-items-center gap-2">
+                      <span
+                        className="px-2.5 py-1 fw-bold text-white rounded font-monospace"
+                        style={{ backgroundColor: "var(--primary, #58632A)", letterSpacing: "1px", fontSize: "14px" }}
+                      >
+                        DAL
+                      </span>
+                      <div>
+                        <h4 className="fw-bold mb-0 text-dark" style={{ letterSpacing: "0.5px" }}>
+                          DEFENCE AUTOLINK
+                        </h4>
+                        <span className="small text-muted" style={{ fontSize: "11px" }}>
+                          Official Multi-Brand Automotive Showroom • CSD AFD Invoicing
+                        </span>
+                      </div>
                     </div>
-                    <div className="mt-1">
-                      {viewDeal.has_insurance === "Yes" ? (
-                        <span className="badge bg-success-subtle text-success border border-success-subtle" style={{ fontSize: "11px" }}>
-                          <i className="bi bi-shield-check me-1"></i>Insurance: Yes
-                        </span>
-                      ) : (
-                        <span className="badge bg-secondary-subtle text-muted border" style={{ fontSize: "11px" }}>
-                          Insurance: No
-                        </span>
+                  </div>
+                  <div className="col-5 text-end">
+                    <div className="p-2 rounded bg-light border text-end d-inline-block">
+                      <span className="badge bg-success-subtle text-success text-uppercase mb-1 d-block">
+                        RECEIPT
+                      </span>
+                      <div className="small">
+                        Receipt No:{" "}
+                        <strong className="font-monospace text-dark">
+                          {selectedInvoiceForSingleView.invoiceNo}
+                        </strong>
+                      </div>
+                      <div className="small text-muted">
+                        Date: <strong>{selectedInvoiceForSingleView.date}</strong>
+                      </div>
+                      <div className="small text-muted">
+                        Deal Ref:{" "}
+                        <strong className="font-monospace text-dark">
+                          {selectedInvoiceForSingleView.dealNumber || "DEAL-CSD"}
+                        </strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Customer & Vehicle Grid */}
+                <div className="row g-3 mb-4">
+                  <div className="col-6">
+                    <div className="border rounded p-3 h-100 bg-light">
+                      <span className="small text-uppercase fw-bold text-muted d-block mb-1">
+                        Billed To (Customer Particulars):
+                      </span>
+                      <div className="fw-bold text-dark fs-6 mb-1">
+                        {selectedInvoiceForSingleView.customerName}
+                      </div>
+                      <div className="small text-muted">
+                        Mobile: <strong>{selectedInvoiceForSingleView.mobile}</strong>
+                      </div>
+                      {selectedInvoiceForSingleView.email && (
+                        <div className="small text-muted">
+                          Email: {selectedInvoiceForSingleView.email}
+                        </div>
                       )}
+                      <div className="small text-muted">
+                        City: {selectedInvoiceForSingleView.city || "Ahmedabad, Gujarat"}
+                      </div>
                     </div>
                   </div>
-                  <div className="text-end">
-                    <span className="small text-muted text-uppercase fw-bold">Deal Value</span>
-                    <h5 className="mb-0 text-dark fw-bold">₹{formatIndianCurrency(viewDeal.net_amount)}</h5>
-                    <div className="small text-muted fst-italic" style={{ fontSize: "11px" }}>
-                      {numberToWords(viewDeal.net_amount)}
+
+                  <div className="col-6">
+                    <div className="border rounded p-3 h-100 bg-light">
+                      <span className="small text-uppercase fw-bold text-muted d-block mb-1">
+                        Vehicle Booking Details:
+                      </span>
+                      <div className="fw-bold text-primary fs-6 mb-1">
+                        {selectedInvoiceForSingleView.vehicle}
+                      </div>
+                      <div className="small text-muted">
+                        Color: <strong>{selectedInvoiceForSingleView.color || "Standard"}</strong>
+                      </div>
+                      {selectedInvoiceForSingleView.vin && (
+                        <div className="small text-muted font-monospace">
+                          VIN / Chassis: {selectedInvoiceForSingleView.vin}
+                        </div>
+                      )}
+                      <div className="small text-muted">
+                        Payment Type: <strong>{selectedInvoiceForSingleView.installmentTitle}</strong>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Financial Ledger Breakdown */}
-                {(() => {
-                  const isCancelled = viewDeal.deal_status === "cancelled";
-                  const netVal = Number(viewDeal.net_amount || viewDeal.total_amount || 0);
-                  const paymentsList = Array.isArray(viewDeal.payments) ? viewDeal.payments : [];
-                  const recVal = Math.max(
-                    Number(viewDeal.paid_amount || viewDeal.total_paid || 0),
-                    paymentsList.filter((p) => p.status !== "rejected").reduce((s, p) => s + (Number(p.amount) || 0), 0)
-                  );
-                  const dueVal = isCancelled ? 0 : Math.max(0, netVal - recVal);
+                {/* Line Items Table */}
+                <div className="table-responsive mb-3">
+                  <table className="table table-bordered align-middle mb-0">
+                    <thead className="table-light small text-uppercase">
+                      <tr>
+                        <th style={{ width: "40px" }} className="text-center">#</th>
+                        <th>Item Description</th>
+                        <th style={{ width: "160px" }} className="text-end">Amount (₹)</th>
+                      </tr>
+                    </thead>
+                    <tbody style={{ fontSize: "0.88rem" }}>
+                      {(selectedInvoiceForSingleView.items || []).map((it, idx) => (
+                        <tr key={idx}>
+                          <td className="text-center text-muted">{idx + 1}</td>
+                          <td className="fw-semibold text-dark">{it.desc}</td>
+                          <td className="text-end fw-bold text-dark">₹{formatIndianCurrency(it.amount)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <td colSpan="2" className="text-end fw-bold text-dark pt-3">
+                          Invoice Total:
+                        </td>
+                        <td className="text-end fw-bold fs-6 text-success pt-3">
+                          ₹{formatIndianCurrency(selectedInvoiceForSingleView.amountPaid)}
+                        </td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
 
-                  return (
-                    <div className="row g-2 mb-3 text-center">
-                      <div className="col-4">
-                        <div className="p-2 border rounded bg-white">
-                          <span className="small text-muted">Total Net Amount</span>
-                          <div className="fw-bold text-dark fs-6">
-                            ₹{formatIndianCurrency(netVal)}
-                          </div>
+                {/* Payment Details */}
+                <div className="row g-3 mb-4">
+                  <div className="col-7">
+                    <div className="border rounded p-3 bg-light">
+                      <span className="small text-uppercase fw-bold text-muted d-block mb-1">
+                        Payment Mode & Verification:
+                      </span>
+                      <div className="small">
+                        <div>
+                          Payment Method: <strong>{selectedInvoiceForSingleView.paymentMode}</strong>
                         </div>
-                      </div>
-                      <div className="col-4">
-                        <div className="p-2 border rounded bg-success-subtle">
-                          <span className="small text-muted">Total Received</span>
-                          <div className="fw-bold text-success fs-6">
-                            ₹{formatIndianCurrency(recVal)}
+                        {selectedInvoiceForSingleView.paymentMode?.toLowerCase() !== "cash" && (
+                          <div>
+                            UTR / Transaction Ref:{" "}
+                            <strong className="font-monospace text-dark">
+                              {selectedInvoiceForSingleView.transactionRef || "Verified"}
+                            </strong>
                           </div>
-                        </div>
-                      </div>
-                      <div className="col-4">
-                        <div className="p-2 border rounded bg-danger-subtle">
-                          <span className="small text-muted">Balance Due</span>
-                          <div className="fw-bold text-danger fs-6">
-                            ₹{formatIndianCurrency(dueVal)}
+                        )}
+                        {selectedInvoiceForSingleView.receivedBy && (
+                          <div>
+                            Received By: <strong>{selectedInvoiceForSingleView.receivedBy}</strong>
                           </div>
-                        </div>
+                        )}
+                        {selectedInvoiceForSingleView.remarks && (
+                          <div className="mt-1 text-muted">
+                            Remarks: {selectedInvoiceForSingleView.remarks}
+                          </div>
+                        )}
                       </div>
                     </div>
-                  );
-                })()}
-
-                {/* Payment History Table */}
-                <h6 className="fw-bold text-dark mb-2 d-flex align-items-center gap-1 border-bottom pb-1">
-                  <i className="bi bi-clock-history text-primary"></i> Payment Receipts Ledger
-                </h6>
-
-                {(!viewDeal.payments || viewDeal.payments.length === 0) ? (
-                  <p className="text-muted small py-2">No payment transactions recorded yet.</p>
-                ) : (
-                  <div className="table-responsive" style={{ minHeight: "360px" }}>
-                    <table className="table table-sm table-bordered align-middle mb-0">
-                      <thead className="table-light small">
-                        <tr>
-                          <th>Date</th>
-                          <th>Receipt #</th>
-                          <th>Type</th>
-                          <th>Mode</th>
-                          <th>Reference / UTR</th>
-                          <th>Bank</th>
-                          <th>Received By</th>
-                          <th className="text-end">Amount</th>
-                        </tr>
-                      </thead>
-                      <tbody className="small">
-                        {viewDeal.payments.map((p, idx) => (
-                          <tr key={p.id || idx}>
-                            <td>{p.payment_date || new Date().toISOString().split("T")[0]}</td>
-                            <td className="font-monospace text-primary fw-bold">
-                              {p.receipt_number || `#REC-${p.id}`}
-                            </td>
-                            <td>
-                              <span className="badge bg-light text-dark border">
-                                {p.payment_type?.replace(/_/g, " ").toUpperCase()}
-                              </span>
-                            </td>
-                            <td>
-                              <span className="badge bg-info-subtle text-info">
-                                {p.payment_mode?.toUpperCase()}
-                              </span>
-                            </td>
-                            <td className="font-monospace">{p.transaction_reference || "-"}</td>
-                            <td>{p.bank_name || "-"}</td>
-                            <td className="fw-semibold text-dark">
-                              {p.received_by || p.recorded_by_name || p.recorded_by?.name || "-"}
-                            </td>
-                            <td className="text-end fw-bold text-success">
-                              ₹{formatIndianCurrency(p.amount)}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
                   </div>
-                )}
 
-                {/* Official Terms & Seal (Visible on Print) */}
-                <div className="d-none print-only-flex justify-content-between align-items-end mt-4 pt-3 border-top">
-                  <div style={{ maxWidth: "60%" }}>
-                    <span className="small fw-bold text-dark d-block mb-1">Terms & Conditions:</span>
+                  <div className="col-5">
+                    <div className="border rounded p-3 bg-light text-end">
+                      <div className="d-flex justify-content-between small text-muted mb-1">
+                        <span>Total Agreed Deal Value:</span>
+                        <strong className="text-dark">
+                          ₹{formatIndianCurrency(selectedInvoiceForSingleView.totalDealAmount)}
+                        </strong>
+                      </div>
+                      <div className="d-flex justify-content-between small text-muted mb-1">
+                        <span>Paid in this Invoice:</span>
+                        <strong className="text-success">
+                          ₹{formatIndianCurrency(selectedInvoiceForSingleView.amountPaid)}
+                        </strong>
+                      </div>
+                      <hr className="my-2" />
+                      <div className="d-flex justify-content-between fw-bold">
+                        <span>Invoice Status:</span>
+                        <span className="text-success">RECEIVED / PAID</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Signatures & Terms */}
+                <div className="row pt-4 mt-2 border-top align-items-end">
+                  <div className="col-7">
+                    <span className="small fw-bold text-dark d-block mb-1">
+                      Terms & Conditions:
+                    </span>
                     <ol className="small text-muted ps-3 mb-0" style={{ fontSize: "0.72rem", lineHeight: "1.4" }}>
-                      <li>This is an official computer-generated voucher for your booking.</li>
+                      <li>This is an official computer-generated receipt for your payment.</li>
                       <li>Token booking amounts are adjusted against final vehicle invoice upon delivery.</li>
                       <li>Vehicle allocation is subject to availability and CSD AFD portal approval.</li>
                     </ol>
                   </div>
-                  <div className="text-center">
+
+                  <div className="col-5 text-center">
                     <div
                       className="mb-1 d-inline-block px-3 py-1 rounded"
                       style={{
@@ -2742,769 +3022,27 @@ export default function DealsPage() {
                     >
                       DEFENCE AUTOLINK AUTHORIZED
                     </div>
-                    <div className="small fw-semibold text-muted pt-2 border-top" style={{ fontSize: "0.75rem" }}>
+                    <div
+                      className="small fw-semibold text-muted pt-3 border-top mx-auto"
+                      style={{ maxWidth: "280px" }}
+                    >
                       This document does not require a physical signature.
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="modal-footer-custom d-flex justify-content-between align-items-center pt-3">
+              {/* Footer Controls */}
+              <div className="modal-footer px-4 py-3 bg-light no-print d-flex justify-content-between">
                 <button
                   type="button"
-                  className="btn btn-outline-custom"
-                  onClick={() => setViewDeal(null)}
+                  className="btn btn-outline-secondary"
+                  onClick={() => setSelectedInvoiceForSingleView(null)}
                 >
-                  Close
+                  Close Preview
                 </button>
+
                 <div className="d-flex gap-2">
-                  <button
-                    type="button"
-                    className="btn btn-primary d-inline-flex align-items-center gap-1"
-                    onClick={() => printElement("printable-deal-ledger", "Deal Order Voucher & Ledger")}
-                  >
-                    <i className="bi bi-printer"></i>
-                    <span>Print Deal Receipt</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-        {/* ===================================================================
-            MODAL 5: VIEW & PRINT OFFICIAL DAL TAX INVOICE VOUCHER PREVIEW
-            =================================================================== */}
-        {selectedInvoiceForSingleView && (
-          <div
-            className="modal fade show d-block"
-            tabIndex="-1"
-            style={{ backgroundColor: "rgba(19, 28, 39, 0.75)", zIndex: 1060 }}
-          >
-            <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-              <div className="modal-content border-0 shadow-lg" style={{ borderRadius: "14px", overflow: "hidden" }}>
-                {/* Modal Top Control Bar (Hidden on print) */}
-                <div
-                  className="modal-header px-4 py-3 no-print"
-                  style={{
-                    backgroundColor: "#131C27",
-                    color: "#DCE9A2",
-                  }}
-                >
-                  <div className="d-flex align-items-center gap-2">
-                    <i className="bi bi-receipt fs-4 text-warning"></i>
-                    <h5 className="modal-title fw-bold text-white mb-0">
-                      Payment Receipt
-                    </h5>
-                    <span className="badge bg-light text-dark font-monospace ms-2">
-                      {selectedInvoiceForSingleView.invoiceNo}
-                    </span>
-                  </div>
-                  <div className="d-flex align-items-center gap-2">
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-outline-light d-flex align-items-center gap-1"
-                      onClick={() => printElement("printable-single-invoice-voucher", "Tax Invoice Voucher")}
-                    >
-                      <i className="bi bi-printer-fill"></i>
-                      <span>Print Voucher</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-close btn-close-white"
-                      onClick={() => setSelectedInvoiceForSingleView(null)}
-                    ></button>
-                  </div>
-                </div>
-
-                {/* Printable Invoice Voucher Body */}
-                <div className="modal-body p-4 bg-white" id="printable-single-invoice-voucher">
-                  {/* Voucher Header */}
-                  <div className="row pb-3 mb-3 border-bottom align-items-center">
-                    <div className="col-7">
-                      <div className="d-flex align-items-center gap-2">
-                        <span
-                          className="px-2.5 py-1 fw-bold text-white rounded font-monospace"
-                          style={{ backgroundColor: "var(--primary, #58632A)", letterSpacing: "1px", fontSize: "14px" }}
-                        >
-                          DAL
-                        </span>
-                        <div>
-                          <h4 className="fw-bold mb-0 text-dark" style={{ letterSpacing: "0.5px" }}>
-                            DEFENCE AUTOLINK
-                          </h4>
-                          <span className="small text-muted" style={{ fontSize: "11px" }}>
-                            Official Multi-Brand Automotive Showroom • CSD AFD Invoicing
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="col-5 text-end">
-                      <div className="p-2 rounded bg-light border text-end d-inline-block">
-                        <span className="badge bg-success-subtle text-success text-uppercase mb-1 d-block">
-                          RECEIPT
-                        </span>
-                        <div className="small">
-                          Receipt No:{" "}
-                          <strong className="font-monospace text-dark">
-                            {selectedInvoiceForSingleView.invoiceNo}
-                          </strong>
-                        </div>
-                        <div className="small text-muted">
-                          Date: <strong>{selectedInvoiceForSingleView.date}</strong>
-                        </div>
-                        <div className="small text-muted">
-                          Deal Ref:{" "}
-                          <strong className="font-monospace text-dark">
-                            {selectedInvoiceForSingleView.dealNumber || "DEAL-CSD"}
-                          </strong>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Customer & Vehicle Grid */}
-                  <div className="row g-3 mb-4">
-                    <div className="col-6">
-                      <div className="border rounded p-3 h-100 bg-light">
-                        <span className="small text-uppercase fw-bold text-muted d-block mb-1">
-                          Billed To (Customer Particulars):
-                        </span>
-                        <div className="fw-bold text-dark fs-6 mb-1">
-                          {selectedInvoiceForSingleView.customerName}
-                        </div>
-                        <div className="small text-muted">
-                          Mobile: <strong>{selectedInvoiceForSingleView.mobile}</strong>
-                        </div>
-                        {selectedInvoiceForSingleView.email && (
-                          <div className="small text-muted">
-                            Email: {selectedInvoiceForSingleView.email}
-                          </div>
-                        )}
-                        <div className="small text-muted">
-                          City: {selectedInvoiceForSingleView.city || "Ahmedabad, Gujarat"}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="col-6">
-                      <div className="border rounded p-3 h-100 bg-light">
-                        <span className="small text-uppercase fw-bold text-muted d-block mb-1">
-                          Vehicle Booking Details:
-                        </span>
-                        <div className="fw-bold text-primary fs-6 mb-1">
-                          {selectedInvoiceForSingleView.vehicle}
-                        </div>
-                        <div className="small text-muted">
-                          Color: <strong>{selectedInvoiceForSingleView.color || "Standard"}</strong>
-                        </div>
-                        {selectedInvoiceForSingleView.vin && (
-                          <div className="small text-muted font-monospace">
-                            VIN / Chassis: {selectedInvoiceForSingleView.vin}
-                          </div>
-                        )}
-                        <div className="small text-muted">
-                          Payment Type: <strong>{selectedInvoiceForSingleView.installmentTitle}</strong>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Line Items Table */}
-                  <div className="table-responsive mb-3">
-                    <table className="table table-bordered align-middle mb-0">
-                      <thead className="table-light small text-uppercase">
-                        <tr>
-                          <th style={{ width: "40px" }} className="text-center">#</th>
-                          <th>Item Description</th>
-                          <th style={{ width: "160px" }} className="text-end">Amount (₹)</th>
-                        </tr>
-                      </thead>
-                      <tbody style={{ fontSize: "0.88rem" }}>
-                        {(selectedInvoiceForSingleView.items || []).map((it, idx) => (
-                          <tr key={idx}>
-                            <td className="text-center text-muted">{idx + 1}</td>
-                            <td className="fw-semibold text-dark">{it.desc}</td>
-                            <td className="text-end fw-bold text-dark">₹{formatIndianCurrency(it.amount)}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                      <tfoot>
-                        <tr>
-                          <td colSpan="2" className="text-end fw-bold text-dark pt-3">
-                            Invoice Total:
-                          </td>
-                          <td className="text-end fw-bold fs-6 text-success pt-3">
-                            ₹{formatIndianCurrency(selectedInvoiceForSingleView.amountPaid)}
-                          </td>
-                        </tr>
-                      </tfoot>
-                    </table>
-                  </div>
-
-                  {/* Payment Details */}
-                  <div className="row g-3 mb-4">
-                    <div className="col-7">
-                      <div className="border rounded p-3 bg-light">
-                        <span className="small text-uppercase fw-bold text-muted d-block mb-1">
-                          Payment Mode & Verification:
-                        </span>
-                        <div className="small">
-                          <div>
-                            Payment Method: <strong>{selectedInvoiceForSingleView.paymentMode}</strong>
-                          </div>
-                          {selectedInvoiceForSingleView.paymentMode?.toLowerCase() !== "cash" && (
-                            <div>
-                              UTR / Transaction Ref:{" "}
-                              <strong className="font-monospace text-dark">
-                                {selectedInvoiceForSingleView.transactionRef || "Verified"}
-                              </strong>
-                            </div>
-                          )}
-                          {selectedInvoiceForSingleView.receivedBy && (
-                            <div>
-                              Received By: <strong>{selectedInvoiceForSingleView.receivedBy}</strong>
-                            </div>
-                          )}
-                          {selectedInvoiceForSingleView.remarks && (
-                            <div className="mt-1 text-muted">
-                              Remarks: {selectedInvoiceForSingleView.remarks}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="col-5">
-                      <div className="border rounded p-3 bg-light text-end">
-                        <div className="d-flex justify-content-between small text-muted mb-1">
-                          <span>Total Agreed Deal Value:</span>
-                          <strong className="text-dark">
-                            ₹{formatIndianCurrency(selectedInvoiceForSingleView.totalDealAmount)}
-                          </strong>
-                        </div>
-                        <div className="d-flex justify-content-between small text-muted mb-1">
-                          <span>Paid in this Invoice:</span>
-                          <strong className="text-success">
-                            ₹{formatIndianCurrency(selectedInvoiceForSingleView.amountPaid)}
-                          </strong>
-                        </div>
-                        <hr className="my-2" />
-                        <div className="d-flex justify-content-between fw-bold">
-                          <span>Invoice Status:</span>
-                          <span className="text-success">RECEIVED / PAID</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Signatures & Terms */}
-                  <div className="row pt-4 mt-2 border-top align-items-end">
-                    <div className="col-7">
-                      <span className="small fw-bold text-dark d-block mb-1">
-                        Terms & Conditions:
-                      </span>
-                      <ol className="small text-muted ps-3 mb-0" style={{ fontSize: "0.72rem", lineHeight: "1.4" }}>
-                        <li>This is an official computer-generated receipt for your payment.</li>
-                        <li>Token booking amounts are adjusted against final vehicle invoice upon delivery.</li>
-                        <li>Vehicle allocation is subject to availability and CSD AFD portal approval.</li>
-                      </ol>
-                    </div>
-
-                    <div className="col-5 text-center">
-                      <div
-                        className="mb-1 d-inline-block px-3 py-1 rounded"
-                        style={{
-                          border: "2px dashed #58632A",
-                          color: "#58632A",
-                          fontWeight: 700,
-                          fontSize: "0.75rem",
-                        }}
-                      >
-                        DEFENCE AUTOLINK AUTHORIZED
-                      </div>
-                      <div
-                        className="small fw-semibold text-muted pt-3 border-top mx-auto"
-                        style={{ maxWidth: "280px" }}
-                      >
-                        This document does not require a physical signature.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Footer Controls */}
-                <div className="modal-footer px-4 py-3 bg-light no-print d-flex justify-content-between">
-                  <button
-                    type="button"
-                    className="btn btn-outline-secondary"
-                    onClick={() => setSelectedInvoiceForSingleView(null)}
-                  >
-                    Close Preview
-                  </button>
-
-                  <div className="d-flex gap-2">
-                    <button
-                      type="button"
-                      className="btn btn-primary d-flex align-items-center gap-1 fw-bold"
-                      style={{
-                        backgroundColor: "var(--primary, #58632A)",
-                        borderColor: "var(--primary, #58632A)",
-                      }}
-                      onClick={() => printElement("printable-single-invoice-voucher", "Tax Invoice Voucher")}
-                    >
-                      <i className="bi bi-printer-fill me-1"></i>
-                      <span>Print Invoice</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* =========================================================================
-            MODAL 6: MONEY RETURN & DEAL CANCELLATION (VOUCHER INPUT MODAL)
-            ========================================================================= */}
-        {showRefundModal && selectedDealForRefund && (
-          <div
-            className="modal fade show d-block"
-            tabIndex="-1"
-            style={{ backgroundColor: "rgba(0,0,0,0.65)", zIndex: 1060 }}
-            onClick={() => setShowRefundModal(false)}
-          >
-            <div
-              className="modal-dialog modal-dialog-centered modal-lg"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="modal-content border-0 shadow-lg" style={{ borderRadius: "16px", overflow: "hidden" }}>
-                {/* Header */}
-                <div
-                  className="modal-header px-4 py-3 text-white d-flex align-items-center justify-content-between"
-                  style={{ backgroundColor: "#2A3816" }}
-                >
-                  <div className="d-flex align-items-center gap-3">
-                    <div
-                      className="rounded-circle d-flex align-items-center justify-content-center text-white"
-                      style={{
-                        width: "42px",
-                        height: "42px",
-                        backgroundColor: "rgba(220, 38, 38, 0.3)",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                      }}
-                    >
-                      <i className="bi bi-arrow-counterclockwise fs-5 text-warning"></i>
-                    </div>
-                    <div>
-                      <h5 className="modal-title fw-bold text-white mb-0">
-                        Money Return & Deal Cancellation
-                      </h5>
-                      <span className="small" style={{ color: "#DCE9A2" }}>
-                        Deal #{selectedDealForRefund.deal_number} • Customer: {selectedDealForRefund.customer_name}
-                      </span>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn-close btn-close-white"
-                    onClick={() => setShowRefundModal(false)}
-                  ></button>
-                </div>
-
-                {/* Form Body */}
-                <form onSubmit={handleConfirmRefundCancel}>
-                  <div className="modal-body px-4 py-4">
-                    {/* Deal & Financial Summary Banner */}
-                    <div className="row g-3 mb-4">
-                      <div className="col-12 col-md-4">
-                        <div className="card bg-light border-0 p-3 rounded-3">
-                          <span className="small text-muted text-uppercase fw-semibold">Net Deal Amount</span>
-                          <h4 className="fw-bold text-dark my-1">
-                            ₹{formatIndianCurrency(selectedDealForRefund.net_amount || selectedDealForRefund.total_amount)}
-                          </h4>
-                          <span className="small text-muted">{selectedDealForRefund.model_variant}</span>
-                        </div>
-                      </div>
-                      <div className="col-12 col-md-4">
-                        <div className="card bg-success-subtle border-0 p-3 rounded-3">
-                          <span className="small text-success text-uppercase fw-semibold">Total Paid So Far</span>
-                          <h4 className="fw-bold text-success my-1">
-                            ₹{formatIndianCurrency(refundForm.total_received)}
-                          </h4>
-                          <span className="small text-success">Advance / Cleared Amount</span>
-                        </div>
-                      </div>
-                      <div className="col-12 col-md-4">
-                        <div className="card bg-danger-subtle border-0 p-3 rounded-3">
-                          <span className="small text-danger text-uppercase fw-semibold">Delivery Stage</span>
-                          <h4 className="fw-bold text-danger my-1">
-                            Cancelling Deal
-                          </h4>
-                          <span className="small text-danger">Balance Due will be set to ₹0</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Refund Inputs */}
-                    <div className="border rounded-3 p-3 bg-white mb-3 shadow-xs">
-                      <h6 className="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
-                        <i className="bi bi-cash-stack text-success"></i>
-                        Refund Payment Details
-                      </h6>
-
-                      <div className="row g-3">
-                        <div className="col-12 col-md-6">
-                          <label className="form-label small fw-bold text-success">
-                            Refund Amount to Return (₹) *
-                          </label>
-                          <div className="input-group">
-                            <span className="input-group-text bg-success-subtle text-success fw-bold">₹</span>
-                            <input
-                              type="number"
-                              min="0"
-                              max={refundForm.total_received}
-                              className="form-control fw-bold text-success fs-5"
-                              value={refundForm.refund_amount}
-                              onChange={(e) => handleRefundAmountChange(e.target.value)}
-                              required
-                            />
-                          </div>
-                          <span className="text-success small" style={{ fontSize: "11px" }}>
-                            Actual money returned to customer (Max: ₹{formatIndianCurrency(refundForm.total_received)}).
-                          </span>
-                        </div>
-
-                        <div className="col-12 col-md-6">
-                          <label className="form-label small fw-bold text-dark">
-                            Refund Payment Mode *
-                          </label>
-                          <select
-                            className="form-select"
-                            value={refundForm.payment_mode}
-                            onChange={(e) => setRefundForm({ ...refundForm, payment_mode: e.target.value })}
-                            required
-                          >
-                            <option value="">Select Payment Mode</option>
-                            <option value="CASH">Cash</option>
-                            <option value="Bank Transfer (NEFT/RTGS)">Bank Transfer (NEFT/RTGS)</option>
-                            <option value="UPI / GPay">UPI / Google Pay / PhonePe</option>
-                            <option value="Cheque">Cheque</option>
-                            <option value="Other">Other</option>
-                          </select>
-                        </div>
-
-                        {Boolean(refundForm.payment_mode) && !(refundForm.payment_mode === "CASH" || refundForm.payment_mode === "Cash") && (
-                          <>
-                            <div className="col-12 col-md-6">
-                              <label className="form-label small fw-bold text-dark">
-                                Transaction Ref / UTR / Cheque No
-                              </label>
-                              <input
-                                type="text"
-                                className="form-control font-monospace"
-                                placeholder="e.g. UTR123456789 / CHQ-9901"
-                                value={refundForm.transaction_reference}
-                                onChange={(e) => setRefundForm({ ...refundForm, transaction_reference: e.target.value })}
-                              />
-                            </div>
-
-                            <div className="col-12 col-md-6">
-                              <label className="form-label small fw-bold text-dark">
-                                Bank / Disbursed Account
-                              </label>
-                              <input
-                                type="text"
-                                className="form-control"
-                                placeholder="e.g. HDFC Bank Dealership A/c"
-                                value={refundForm.bank_name}
-                                onChange={(e) => setRefundForm({ ...refundForm, bank_name: e.target.value })}
-                              />
-                            </div>
-                          </>
-                        )}
-
-                        <div className="col-12 col-md-6">
-                          <label className="form-label small fw-bold text-dark">
-                            Cancellation Reason *
-                          </label>
-                          <input
-                            type="text"
-                            className="form-control"
-                            placeholder="Enter cancellation reason..."
-                            value={refundForm.reason}
-                            onChange={(e) => setRefundForm({ ...refundForm, reason: e.target.value })}
-                            required
-                          />
-                        </div>
-
-                        <div className="col-12">
-                          <label className="form-label small fw-bold text-dark">
-                            Additional Notes / Remarks
-                          </label>
-                          <textarea
-                            className="form-control"
-                            rows="2"
-                            placeholder="Optional cancellation notes or customer agreement reference..."
-                            value={refundForm.notes}
-                            onChange={(e) => setRefundForm({ ...refundForm, notes: e.target.value })}
-                          ></textarea>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Caution Alert */}
-                    <div className="alert alert-warning d-flex align-items-center gap-2 py-2 px-3 small mb-0 rounded-3">
-                      <i className="bi bi-exclamation-triangle-fill fs-5 text-warning"></i>
-                      <div>
-                        <strong>Notice:</strong> This action will mark this Deal as <strong>Cancelled</strong>, exclude it from <strong>Active Deals</strong> and <strong>Pipeline</strong>, set Pending Receivables to <strong>₹0</strong>, and generate a Credit Note / Refund Voucher.
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Footer */}
-                  <div className="modal-footer px-4 py-3 bg-light d-flex justify-content-between">
-                    <button
-                      type="button"
-                      className="btn btn-outline-secondary"
-                      onClick={() => setShowRefundModal(false)}
-                      disabled={isSubmittingRefund}
-                    >
-                      Close
-                    </button>
-                    <button
-                      type="submit"
-                      className="btn btn-danger d-inline-flex align-items-center gap-2 fw-bold px-4"
-                      disabled={isSubmittingRefund}
-                    >
-                      {isSubmittingRefund ? (
-                        <>
-                          <span className="spinner-border spinner-border-sm"></span>
-                          <span>Processing Refund...</span>
-                        </>
-                      ) : (
-                        <>
-                          <i className="bi bi-check-circle-fill"></i>
-                          <span>Confirm Refund & Cancel Deal</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* =========================================================================
-            MODAL 7: OFFICIAL PRINTABLE REFUND VOUCHER & CANCELLATION RECEIPT
-            ========================================================================= */}
-        {refundSuccessVoucher && (
-          <div
-            className="modal fade show d-block"
-            tabIndex="-1"
-            style={{ backgroundColor: "rgba(0,0,0,0.75)", zIndex: 1070 }}
-            onClick={() => setRefundSuccessVoucher(null)}
-          >
-            <div
-              className="modal-dialog modal-dialog-centered modal-lg print-modal-dialog"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div
-                className="modal-content border-0 shadow-lg print-card-content"
-                style={{ borderRadius: "16px", overflow: "hidden", backgroundColor: "#FFFFFF" }}
-              >
-                {/* Header */}
-                <div
-                  className="modal-header px-4 py-3 text-white d-flex align-items-center justify-content-between no-print"
-                  style={{ backgroundColor: "#2A3816" }}
-                >
-                  <div className="d-flex align-items-center gap-2">
-                    <i className="bi bi-receipt-cutoff fs-5 text-warning"></i>
-                    <div>
-                      <h5 className="modal-title fw-bold text-white mb-0">
-                        Refund Voucher & Cancellation Receipt
-                      </h5>
-                      <span className="small text-white-50">
-                        Voucher No: {refundSuccessVoucher.voucher_number} • Deal #{refundSuccessVoucher.deal_number}
-                      </span>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn-close btn-close-white"
-                    onClick={() => setRefundSuccessVoucher(null)}
-                  ></button>
-                </div>
-
-                {/* Printable Invoice Voucher Body */}
-                <div className="modal-body px-4 py-4 printable-deal-sheet" id="printable-refund-voucher">
-                  {/* Top Branding */}
-                  <div className="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
-                    <div>
-                      <h4 className="fw-bold mb-0" style={{ color: "var(--primary, #58632A)" }}>
-                        DEFENCE AUTOLINK
-                      </h4>
-                      <div className="small text-muted">
-                        CSD Canteen Authorized Military Automobile Consultancy
-                      </div>
-                      <div className="small text-muted">
-                        Reg. Address: CSD Depot Road, Ahmedabad, Gujarat, India
-                      </div>
-                      <div className="small text-muted">
-                        GSTIN: 24AAACD1234F1Z5 | Support: +91 98765 43210
-                      </div>
-                    </div>
-                    <div className="text-end">
-                      <span className="badge bg-danger text-white fs-6 px-3 py-1 text-uppercase fw-bold">
-                        Deal Cancelled • Refund Voucher
-                      </span>
-                      <div className="small text-muted mt-2">
-                        Voucher No: <strong className="text-dark font-monospace">{refundSuccessVoucher.voucher_number}</strong>
-                      </div>
-                      <div className="small text-muted">
-                        Receipt No: <strong className="text-dark font-monospace">{refundSuccessVoucher.receipt_number}</strong>
-                      </div>
-                      <div className="small text-muted">
-                        Date: <strong>{refundSuccessVoucher.date}</strong>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Customer & Vehicle Info */}
-                  <div className="row g-3 mb-3">
-                    <div className="col-6">
-                      <div className="border rounded p-3 h-100 bg-light">
-                        <span className="small text-uppercase fw-bold text-muted d-block mb-1">
-                          Customer Information:
-                        </span>
-                        <div className="fw-bold text-dark fs-6 mb-1">{refundSuccessVoucher.customer_name}</div>
-                        <div className="small text-muted">
-                          Phone: <strong>{refundSuccessVoucher.customer_phone || "—"}</strong>
-                        </div>
-                        <div className="small text-muted">
-                          Deal Number: <strong className="font-monospace text-primary">{refundSuccessVoucher.deal_number}</strong>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="col-6">
-                      <div className="border rounded p-3 h-100 bg-light">
-                        <span className="small text-uppercase fw-bold text-muted d-block mb-1">
-                          Booked Vehicle Particulars:
-                        </span>
-                        <div className="fw-bold text-primary fs-6 mb-1">{refundSuccessVoucher.vehicle}</div>
-                        <div className="small text-muted">
-                          Total Deal Value: <strong>₹{formatIndianCurrency(refundSuccessVoucher.total_deal_amount)}</strong>
-                        </div>
-                        <div className="small text-danger">
-                          Status: <strong>Cancelled / Refunded</strong>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Refund Breakdown Table */}
-                  <div className="table-responsive mb-3">
-                    <table className="table table-bordered align-middle mb-0">
-                      <thead className="table-light small text-uppercase">
-                        <tr>
-                          <th>Particulars</th>
-                          <th className="text-center" style={{ width: "160px" }}>Payment Mode</th>
-                          <th className="text-center" style={{ width: "180px" }}>Reference / UTR</th>
-                          <th className="text-end" style={{ width: "160px" }}>Amount (₹)</th>
-                        </tr>
-                      </thead>
-                      <tbody style={{ fontSize: "0.9rem" }}>
-                        <tr>
-                          <td>
-                            <strong>Advance / Payment Received for Booking</strong>
-                            <div className="small text-muted">Original customer installment payment credited</div>
-                          </td>
-                          <td className="text-center">—</td>
-                          <td className="text-center font-monospace small">Prior Credit</td>
-                          <td className="text-end fw-bold text-dark">
-                            ₹{formatIndianCurrency(refundSuccessVoucher.total_received)}
-                          </td>
-                        </tr>
-                        <tr className="bg-success-subtle">
-                          <td>
-                            <strong className="text-success fs-6">
-                              <i className="bi bi-check-circle-fill me-1"></i> Net Refund Amount Paid to Customer
-                            </strong>
-                            <div className="small text-muted">Disbursed back to customer's account</div>
-                          </td>
-                          <td className="text-center fw-semibold text-dark">
-                            {refundSuccessVoucher.payment_mode}
-                          </td>
-                          <td className="text-center font-monospace small text-dark">
-                            {refundSuccessVoucher.transaction_reference}
-                          </td>
-                          <td className="text-end fw-bold fs-5 text-success">
-                            ₹{formatIndianCurrency(refundSuccessVoucher.refund_amount)}
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-
-                  {/* Reason & Balance Due Summary */}
-                  <div className="row g-3 mb-4">
-                    <div className="col-7">
-                      <div className="border rounded p-3 bg-light">
-                        <span className="small text-uppercase fw-bold text-muted d-block mb-1">
-                          Cancellation Reason & Remarks:
-                        </span>
-                        <div className="small text-dark fw-semibold mb-1">
-                          {refundSuccessVoucher.reason}
-                        </div>
-                        <div className="small text-muted">
-                          Customer and dealership mutually agree that booking #{refundSuccessVoucher.deal_number} stands cancelled with full settlement of dues.
-                        </div>
-                      </div>
-                    </div>
-                    <div className="col-5">
-                      <div className="border rounded p-3 bg-light text-end">
-                        <div className="d-flex justify-content-between small text-muted mb-1">
-                          <span>Updated Deal Status:</span>
-                          <span className="badge bg-danger">CANCELLED</span>
-                        </div>
-                        <div className="d-flex justify-content-between small text-muted mb-1">
-                          <span>Pending Receivables:</span>
-                          <strong className="text-success">₹0.00 (Nil)</strong>
-                        </div>
-                        <hr className="my-2" />
-                        <div className="d-flex justify-content-between fw-bold">
-                          <span>Settlement Status:</span>
-                          <span className="text-success">REFUND COMPLETED</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Signatures */}
-                  <div className="row pt-4 mt-2">
-                    <div className="col-6 text-center">
-                      <div style={{ borderTop: "1px dashed #666", width: "200px", margin: "0 auto", paddingTop: "6px" }}>
-                        <span className="small text-muted fw-bold">Customer Signature</span>
-                      </div>
-                    </div>
-                    <div className="col-6 text-center">
-                      <div style={{ borderTop: "1px dashed #666", width: "200px", margin: "0 auto", paddingTop: "6px" }}>
-                        <span className="small text-muted fw-bold">Authorized Signatory / Seal</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Footer Controls */}
-                <div className="modal-footer px-4 py-3 bg-light no-print d-flex justify-content-between">
-                  <button
-                    type="button"
-                    className="btn btn-outline-secondary"
-                    onClick={() => setRefundSuccessVoucher(null)}
-                  >
-                    Close Preview
-                  </button>
-
                   <button
                     type="button"
                     className="btn btn-primary d-flex align-items-center gap-1 fw-bold"
@@ -3512,16 +3050,478 @@ export default function DealsPage() {
                       backgroundColor: "var(--primary, #58632A)",
                       borderColor: "var(--primary, #58632A)",
                     }}
-                    onClick={() => printElement("printable-refund-voucher", "Refund Voucher & Cancellation Receipt")}
+                    onClick={() => printElement("printable-single-invoice-voucher", "Tax Invoice Voucher")}
                   >
                     <i className="bi bi-printer-fill me-1"></i>
-                    <span>Print Refund Receipt</span>
+                    <span>Print Invoice</span>
                   </button>
                 </div>
               </div>
             </div>
           </div>
-        )}
+        </div>
+      )}
+
+      {/* =========================================================================
+            MODAL 6: MONEY RETURN & DEAL CANCELLATION (VOUCHER INPUT MODAL)
+            ========================================================================= */}
+      {showRefundModal && selectedDealForRefund && (
+        <div
+          className="modal fade show d-block"
+          tabIndex="-1"
+          style={{ backgroundColor: "rgba(0,0,0,0.65)", zIndex: 1060 }}
+          onClick={() => setShowRefundModal(false)}
+        >
+          <div
+            className="modal-dialog modal-dialog-centered modal-lg"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal-content border-0 shadow-lg" style={{ borderRadius: "16px", overflow: "hidden" }}>
+              {/* Header */}
+              <div
+                className="modal-header px-4 py-3 text-white d-flex align-items-center justify-content-between"
+                style={{ backgroundColor: "#2A3816" }}
+              >
+                <div className="d-flex align-items-center gap-3">
+                  <div
+                    className="rounded-circle d-flex align-items-center justify-content-center text-white"
+                    style={{
+                      width: "42px",
+                      height: "42px",
+                      backgroundColor: "rgba(220, 38, 38, 0.3)",
+                      border: "1px solid rgba(255,255,255,0.2)",
+                    }}
+                  >
+                    <i className="bi bi-arrow-counterclockwise fs-5 text-warning"></i>
+                  </div>
+                  <div>
+                    <h5 className="modal-title fw-bold text-white mb-0">
+                      Money Return & Deal Cancellation
+                    </h5>
+                    <span className="small" style={{ color: "#DCE9A2" }}>
+                      Deal #{selectedDealForRefund.deal_number} • Customer: {selectedDealForRefund.customer_name}
+                    </span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="btn-close btn-close-white"
+                  onClick={() => setShowRefundModal(false)}
+                ></button>
+              </div>
+
+              {/* Form Body */}
+              <form onSubmit={handleConfirmRefundCancel}>
+                <div className="modal-body px-4 py-4">
+                  {/* Deal & Financial Summary Banner */}
+                  <div className="row g-3 mb-4">
+                    <div className="col-12 col-md-4">
+                      <div className="card bg-light border-0 p-3 rounded-3">
+                        <span className="small text-muted text-uppercase fw-semibold">Net Deal Amount</span>
+                        <h4 className="fw-bold text-dark my-1">
+                          ₹{formatIndianCurrency(selectedDealForRefund.net_amount || selectedDealForRefund.total_amount)}
+                        </h4>
+                        <span className="small text-muted">{selectedDealForRefund.model_variant}</span>
+                      </div>
+                    </div>
+                    <div className="col-12 col-md-4">
+                      <div className="card bg-success-subtle border-0 p-3 rounded-3">
+                        <span className="small text-success text-uppercase fw-semibold">Total Paid So Far</span>
+                        <h4 className="fw-bold text-success my-1">
+                          ₹{formatIndianCurrency(refundForm.total_received)}
+                        </h4>
+                        <span className="small text-success">Advance / Cleared Amount</span>
+                      </div>
+                    </div>
+                    <div className="col-12 col-md-4">
+                      <div className="card bg-danger-subtle border-0 p-3 rounded-3">
+                        <span className="small text-danger text-uppercase fw-semibold">Delivery Stage</span>
+                        <h4 className="fw-bold text-danger my-1">
+                          Cancelling Deal
+                        </h4>
+                        <span className="small text-danger">Balance Due will be set to ₹0</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Refund Inputs */}
+                  <div className="border rounded-3 p-3 bg-white mb-3 shadow-xs">
+                    <h6 className="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
+                      <i className="bi bi-cash-stack text-success"></i>
+                      Refund Payment Details
+                    </h6>
+
+                    <div className="row g-3">
+                      <div className="col-12 col-md-6">
+                        <label className="form-label small fw-bold text-success">
+                          Refund Amount to Return (₹) *
+                        </label>
+                        <div className="input-group">
+                          <span className="input-group-text bg-success-subtle text-success fw-bold">₹</span>
+                          <input
+                            type="number"
+                            min="0"
+                            max={refundForm.total_received}
+                            className="form-control fw-bold text-success fs-5"
+                            value={refundForm.refund_amount}
+                            onChange={(e) => handleRefundAmountChange(e.target.value)}
+                            required
+                          />
+                        </div>
+                        <span className="text-success small" style={{ fontSize: "11px" }}>
+                          Actual money returned to customer (Max: ₹{formatIndianCurrency(refundForm.total_received)}).
+                        </span>
+                      </div>
+
+                      <div className="col-12 col-md-6">
+                        <label className="form-label small fw-bold text-dark">
+                          Refund Payment Mode *
+                        </label>
+                        <select
+                          className="form-select"
+                          value={refundForm.payment_mode}
+                          onChange={(e) => setRefundForm({ ...refundForm, payment_mode: e.target.value })}
+                          required
+                        >
+                          <option value="">Select Payment Mode</option>
+                          <option value="CASH">Cash</option>
+                          <option value="Bank Transfer (NEFT/RTGS)">Bank Transfer (NEFT/RTGS)</option>
+                          <option value="UPI / GPay">UPI / Google Pay / PhonePe</option>
+                          <option value="Cheque">Cheque</option>
+                          <option value="Other">Other</option>
+                        </select>
+                      </div>
+
+                      {Boolean(refundForm.payment_mode) && !(refundForm.payment_mode === "CASH" || refundForm.payment_mode === "Cash") && (
+                        <>
+                          <div className="col-12 col-md-6">
+                            <label className="form-label small fw-bold text-dark">
+                              Transaction Ref / UTR / Cheque No
+                            </label>
+                            <input
+                              type="text"
+                              className="form-control font-monospace"
+                              placeholder="e.g. UTR123456789 / CHQ-9901"
+                              value={refundForm.transaction_reference}
+                              onChange={(e) => setRefundForm({ ...refundForm, transaction_reference: e.target.value })}
+                            />
+                          </div>
+
+                          <div className="col-12 col-md-6">
+                            <label className="form-label small fw-bold text-dark">
+                              Bank / Disbursed Account
+                            </label>
+                            <input
+                              type="text"
+                              className="form-control"
+                              placeholder="e.g. HDFC Bank Dealership A/c"
+                              value={refundForm.bank_name}
+                              onChange={(e) => setRefundForm({ ...refundForm, bank_name: e.target.value })}
+                            />
+                          </div>
+                        </>
+                      )}
+
+                      <div className="col-12 col-md-6">
+                        <label className="form-label small fw-bold text-dark">
+                          Cancellation Reason *
+                        </label>
+                        <input
+                          type="text"
+                          className="form-control"
+                          placeholder="Enter cancellation reason..."
+                          value={refundForm.reason}
+                          onChange={(e) => setRefundForm({ ...refundForm, reason: e.target.value })}
+                          required
+                        />
+                      </div>
+
+                      <div className="col-12">
+                        <label className="form-label small fw-bold text-dark">
+                          Additional Notes / Remarks
+                        </label>
+                        <textarea
+                          className="form-control"
+                          rows="2"
+                          placeholder="Optional cancellation notes or customer agreement reference..."
+                          value={refundForm.notes}
+                          onChange={(e) => setRefundForm({ ...refundForm, notes: e.target.value })}
+                        ></textarea>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Caution Alert */}
+                  <div className="alert alert-warning d-flex align-items-center gap-2 py-2 px-3 small mb-0 rounded-3">
+                    <i className="bi bi-exclamation-triangle-fill fs-5 text-warning"></i>
+                    <div>
+                      <strong>Notice:</strong> This action will mark this Deal as <strong>Cancelled</strong>, exclude it from <strong>Active Deals</strong> and <strong>Pipeline</strong>, set Pending Receivables to <strong>₹0</strong>, and generate a Credit Note / Refund Voucher.
+                    </div>
+                  </div>
+                </div>
+
+                {/* Footer */}
+                <div className="modal-footer px-4 py-3 bg-light d-flex justify-content-between">
+                  <button
+                    type="button"
+                    className="btn btn-outline-secondary"
+                    onClick={() => setShowRefundModal(false)}
+                    disabled={isSubmittingRefund}
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="submit"
+                    className="btn btn-danger d-inline-flex align-items-center gap-2 fw-bold px-4"
+                    disabled={isSubmittingRefund}
+                  >
+                    {isSubmittingRefund ? (
+                      <>
+                        <span className="spinner-border spinner-border-sm"></span>
+                        <span>Processing Refund...</span>
+                      </>
+                    ) : (
+                      <>
+                        <i className="bi bi-check-circle-fill"></i>
+                        <span>Confirm Refund & Cancel Deal</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =========================================================================
+            MODAL 7: OFFICIAL PRINTABLE REFUND VOUCHER & CANCELLATION RECEIPT
+            ========================================================================= */}
+      {refundSuccessVoucher && (
+        <div
+          className="modal fade show d-block"
+          tabIndex="-1"
+          style={{ backgroundColor: "rgba(0,0,0,0.75)", zIndex: 1070 }}
+          onClick={() => setRefundSuccessVoucher(null)}
+        >
+          <div
+            className="modal-dialog modal-dialog-centered modal-lg print-modal-dialog"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div
+              className="modal-content border-0 shadow-lg print-card-content"
+              style={{ borderRadius: "16px", overflow: "hidden", backgroundColor: "#FFFFFF" }}
+            >
+              {/* Header */}
+              <div
+                className="modal-header px-4 py-3 text-white d-flex align-items-center justify-content-between no-print"
+                style={{ backgroundColor: "#2A3816" }}
+              >
+                <div className="d-flex align-items-center gap-2">
+                  <i className="bi bi-receipt-cutoff fs-5 text-warning"></i>
+                  <div>
+                    <h5 className="modal-title fw-bold text-white mb-0">
+                      Refund Voucher & Cancellation Receipt
+                    </h5>
+                    <span className="small text-white-50">
+                      Voucher No: {refundSuccessVoucher.voucher_number} • Deal #{refundSuccessVoucher.deal_number}
+                    </span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="btn-close btn-close-white"
+                  onClick={() => setRefundSuccessVoucher(null)}
+                ></button>
+              </div>
+
+              {/* Printable Invoice Voucher Body */}
+              <div className="modal-body px-4 py-4 printable-deal-sheet" id="printable-refund-voucher">
+                {/* Top Branding */}
+                <div className="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
+                  <div>
+                    <h4 className="fw-bold mb-0" style={{ color: "var(--primary, #58632A)" }}>
+                      DEFENCE AUTOLINK
+                    </h4>
+                    <div className="small text-muted">
+                      CSD Canteen Authorized Military Automobile Consultancy
+                    </div>
+                    <div className="small text-muted">
+                      Reg. Address: CSD Depot Road, Ahmedabad, Gujarat, India
+                    </div>
+                    <div className="small text-muted">
+                      GSTIN: 24AAACD1234F1Z5 | Support: +91 98765 43210
+                    </div>
+                  </div>
+                  <div className="text-end">
+                    <span className="badge bg-danger text-white fs-6 px-3 py-1 text-uppercase fw-bold">
+                      Deal Cancelled • Refund Voucher
+                    </span>
+                    <div className="small text-muted mt-2">
+                      Voucher No: <strong className="text-dark font-monospace">{refundSuccessVoucher.voucher_number}</strong>
+                    </div>
+                    <div className="small text-muted">
+                      Receipt No: <strong className="text-dark font-monospace">{refundSuccessVoucher.receipt_number}</strong>
+                    </div>
+                    <div className="small text-muted">
+                      Date: <strong>{refundSuccessVoucher.date}</strong>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Customer & Vehicle Info */}
+                <div className="row g-3 mb-3">
+                  <div className="col-6">
+                    <div className="border rounded p-3 h-100 bg-light">
+                      <span className="small text-uppercase fw-bold text-muted d-block mb-1">
+                        Customer Information:
+                      </span>
+                      <div className="fw-bold text-dark fs-6 mb-1">{refundSuccessVoucher.customer_name}</div>
+                      <div className="small text-muted">
+                        Phone: <strong>{refundSuccessVoucher.customer_phone || "—"}</strong>
+                      </div>
+                      <div className="small text-muted">
+                        Deal Number: <strong className="font-monospace text-primary">{refundSuccessVoucher.deal_number}</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="col-6">
+                    <div className="border rounded p-3 h-100 bg-light">
+                      <span className="small text-uppercase fw-bold text-muted d-block mb-1">
+                        Booked Vehicle Particulars:
+                      </span>
+                      <div className="fw-bold text-primary fs-6 mb-1">{refundSuccessVoucher.vehicle}</div>
+                      <div className="small text-muted">
+                        Total Deal Value: <strong>₹{formatIndianCurrency(refundSuccessVoucher.total_deal_amount)}</strong>
+                      </div>
+                      <div className="small text-danger">
+                        Status: <strong>Cancelled / Refunded</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Refund Breakdown Table */}
+                <div className="table-responsive mb-3">
+                  <table className="table table-bordered align-middle mb-0">
+                    <thead className="table-light small text-uppercase">
+                      <tr>
+                        <th>Particulars</th>
+                        <th className="text-center" style={{ width: "160px" }}>Payment Mode</th>
+                        <th className="text-center" style={{ width: "180px" }}>Reference / UTR</th>
+                        <th className="text-end" style={{ width: "160px" }}>Amount (₹)</th>
+                      </tr>
+                    </thead>
+                    <tbody style={{ fontSize: "0.9rem" }}>
+                      <tr>
+                        <td>
+                          <strong>Advance / Payment Received for Booking</strong>
+                          <div className="small text-muted">Original customer installment payment credited</div>
+                        </td>
+                        <td className="text-center">—</td>
+                        <td className="text-center font-monospace small">Prior Credit</td>
+                        <td className="text-end fw-bold text-dark">
+                          ₹{formatIndianCurrency(refundSuccessVoucher.total_received)}
+                        </td>
+                      </tr>
+                      <tr className="bg-success-subtle">
+                        <td>
+                          <strong className="text-success fs-6">
+                            <i className="bi bi-check-circle-fill me-1"></i> Net Refund Amount Paid to Customer
+                          </strong>
+                          <div className="small text-muted">Disbursed back to customer's account</div>
+                        </td>
+                        <td className="text-center fw-semibold text-dark">
+                          {refundSuccessVoucher.payment_mode}
+                        </td>
+                        <td className="text-center font-monospace small text-dark">
+                          {refundSuccessVoucher.transaction_reference}
+                        </td>
+                        <td className="text-end fw-bold fs-5 text-success">
+                          ₹{formatIndianCurrency(refundSuccessVoucher.refund_amount)}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Reason & Balance Due Summary */}
+                <div className="row g-3 mb-4">
+                  <div className="col-7">
+                    <div className="border rounded p-3 bg-light">
+                      <span className="small text-uppercase fw-bold text-muted d-block mb-1">
+                        Cancellation Reason & Remarks:
+                      </span>
+                      <div className="small text-dark fw-semibold mb-1">
+                        {refundSuccessVoucher.reason}
+                      </div>
+                      <div className="small text-muted">
+                        Customer and dealership mutually agree that booking #{refundSuccessVoucher.deal_number} stands cancelled with full settlement of dues.
+                      </div>
+                    </div>
+                  </div>
+                  <div className="col-5">
+                    <div className="border rounded p-3 bg-light text-end">
+                      <div className="d-flex justify-content-between small text-muted mb-1">
+                        <span>Updated Deal Status:</span>
+                        <span className="badge bg-danger">CANCELLED</span>
+                      </div>
+                      <div className="d-flex justify-content-between small text-muted mb-1">
+                        <span>Pending Receivables:</span>
+                        <strong className="text-success">₹0.00 (Nil)</strong>
+                      </div>
+                      <hr className="my-2" />
+                      <div className="d-flex justify-content-between fw-bold">
+                        <span>Settlement Status:</span>
+                        <span className="text-success">REFUND COMPLETED</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Signatures */}
+                <div className="row pt-4 mt-2">
+                  <div className="col-6 text-center">
+                    <div style={{ borderTop: "1px dashed #666", width: "200px", margin: "0 auto", paddingTop: "6px" }}>
+                      <span className="small text-muted fw-bold">Customer Signature</span>
+                    </div>
+                  </div>
+                  <div className="col-6 text-center">
+                    <div style={{ borderTop: "1px dashed #666", width: "200px", margin: "0 auto", paddingTop: "6px" }}>
+                      <span className="small text-muted fw-bold">Authorized Signatory / Seal</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Footer Controls */}
+              <div className="modal-footer px-4 py-3 bg-light no-print d-flex justify-content-between">
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary"
+                  onClick={() => setRefundSuccessVoucher(null)}
+                >
+                  Close Preview
+                </button>
+
+                <button
+                  type="button"
+                  className="btn btn-primary d-flex align-items-center gap-1 fw-bold"
+                  style={{
+                    backgroundColor: "var(--primary, #58632A)",
+                    borderColor: "var(--primary, #58632A)",
+                  }}
+                  onClick={() => printElement("printable-refund-voucher", "Refund Voucher & Cancellation Receipt")}
+                >
+                  <i className="bi bi-printer-fill me-1"></i>
+                  <span>Print Refund Receipt</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </AdminLayout>
   );
 }

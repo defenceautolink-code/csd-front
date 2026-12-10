@@ -206,11 +206,11 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
                 className="d-flex align-items-center justify-content-between px-2 py-1 mb-1 border-bottom"
                 style={{ borderColor: "rgba(255, 255, 255, 0.08)" }}
               >
-                <span className="text-muted small fw-semibold" style={{ fontSize: "11px", letterSpacing: "0.5px", textTransform: "uppercase" }}>
+                <span className="text-white small fw-semibold" style={{ color: "#FFFFFF", fontSize: "11px", letterSpacing: "0.5px", textTransform: "uppercase" }}>
                   Sidebar Pages ({filteredPages.length})
                 </span>
-                <span className="text-muted" style={{ fontSize: "10px" }}>
-                  Press <kbd style={{ padding: "1px 4px", fontSize: "10px", background: "rgba(255,255,255,0.1)", borderRadius: "3px" }}>↵</kbd> to open
+                <span className="text-white-50" style={{ fontSize: "10px" }}>
+                  Press <kbd style={{ padding: "1px 4px", fontSize: "10px", background: "rgba(255,255,255,0.1)", color: "#FFFFFF", borderRadius: "3px" }}>↵</kbd> to open
                 </span>
               </div>
 

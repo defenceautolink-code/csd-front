@@ -35,7 +35,7 @@ export default function GenerateInvoicePage() {
   const [superAdmins, setSuperAdmins] = useState([]);
 
   useEffect(() => {
-    userApi.getSuperAdmins().then(setSuperAdmins).catch(() => {});
+    userApi.getSuperAdmins().then(setSuperAdmins).catch(() => { });
   }, []);
   const [deals, setDeals] = useState([]);
   const [isLoadingDeals, setIsLoadingDeals] = useState(true);
@@ -614,14 +614,14 @@ export default function GenerateInvoicePage() {
         <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
             <div className="d-flex align-items-center gap-2 mb-1">
-              
-              
+
+
             </div>
             <h3 className="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
               <i className="bi bi-receipt-cutoff text-primary"></i>
               Vehicle Deals & Invoices Register
             </h3>
-            
+
           </div>
 
           <div className="d-flex flex-wrap align-items-center gap-2">
@@ -1071,13 +1071,12 @@ export default function GenerateInvoicePage() {
                                 </div>
                                 <div className="progress" style={{ height: "5px" }}>
                                   <div
-                                    className={`progress-bar ${
-                                      deal.deal_status === "cancelled"
+                                    className={`progress-bar ${deal.deal_status === "cancelled"
                                         ? "bg-secondary"
                                         : pctPaid === 100
-                                        ? "bg-success"
-                                        : "bg-warning"
-                                    }`}
+                                          ? "bg-success"
+                                          : "bg-warning"
+                                      }`}
                                     role="progressbar"
                                     style={{ width: `${deal.deal_status === "cancelled" ? 0 : pctPaid}%` }}
                                     aria-valuenow={deal.deal_status === "cancelled" ? 0 : pctPaid}
@@ -1087,20 +1086,19 @@ export default function GenerateInvoicePage() {
                                 </div>
                                 <div className="d-flex justify-content-between align-items-center mt-1">
                                   <span
-                                    className={`badge ${
-                                      deal.deal_status === "cancelled"
+                                    className={`badge ${deal.deal_status === "cancelled"
                                         ? "bg-secondary text-white"
                                         : deal.payment_status === "Fully Paid" || deal.computedBalanceDue === 0
-                                        ? "bg-success text-white"
-                                        : "bg-warning text-dark"
-                                    } px-2 py-0.5`}
+                                          ? "bg-success text-white"
+                                          : "bg-warning text-dark"
+                                      } px-2 py-0.5`}
                                     style={{ fontSize: "10px" }}
                                   >
                                     {deal.deal_status === "cancelled"
                                       ? "Refunded / Cancelled"
                                       : deal.computedBalanceDue === 0 && deal.computedTotalPaid > 0
-                                      ? "Fully Paid"
-                                      : deal.payment_status || "Partially Paid"}
+                                        ? "Fully Paid"
+                                        : deal.payment_status || "Partially Paid"}
                                   </span>
                                   <span className="text-muted" style={{ fontSize: "10px" }}>
                                     {deal.deal_status === "cancelled" ? "0%" : `${pctPaid}%`}
@@ -1203,162 +1201,162 @@ export default function GenerateInvoicePage() {
                       paginatedInvoices.map((inv, index) => {
                         const rowKey = inv.id || inv.invoiceNo || index;
                         return (
-                        <tr key={rowKey}>
-                          <td className="px-3 text-muted small">
-                            {(invoicesPage - 1) * invoicesPerPage + index + 1}
-                          </td>
+                          <tr key={rowKey}>
+                            <td className="px-3 text-muted small">
+                              {(invoicesPage - 1) * invoicesPerPage + index + 1}
+                            </td>
 
-                          {/* Action 3-Dots Dropdown */}
-                          <td className="px-3 text-center" onClick={(e) => e.stopPropagation()}>
-                            <div className="dropdown position-relative d-inline-block action-menu-container">
-                              <button
-                                type="button"
-                                className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center"
-                                style={{ width: "32px", height: "32px", cursor: "pointer" }}
-                                title="Actions"
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  e.stopPropagation();
-                                  setActiveActionMenuId((prev) => (prev === rowKey ? null : rowKey));
-                                }}
-                              >
-                                <i className="bi bi-three-dots-vertical fs-6 text-dark"></i>
-                              </button>
-
-                              {activeActionMenuId === rowKey && (
-                                <div
-                                  className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start"
-                                  style={{
-                                    minWidth: "170px",
-                                    zIndex: 1055,
-                                    top: "100%",
-                                    backgroundColor: "#FFFFFF",
+                            {/* Action 3-Dots Dropdown */}
+                            <td className="px-3 text-center" onClick={(e) => e.stopPropagation()}>
+                              <div className="dropdown position-relative d-inline-block action-menu-container">
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center"
+                                  style={{ width: "32px", height: "32px", cursor: "pointer" }}
+                                  title="Actions"
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    setActiveActionMenuId((prev) => (prev === rowKey ? null : rowKey));
                                   }}
-                                  onClick={(e) => e.stopPropagation()}
                                 >
-                                  <button
-                                    type="button"
-                                    className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-primary"
-                                    onClick={() => {
-                                      setActiveActionMenuId(null);
-                                      setSelectedInvoiceForSingleView(inv);
-                                    }}
-                                  >
-                                    <i className="bi bi-file-earmark-text"></i>
-                                    <span>View Bill</span>
-                                  </button>
+                                  <i className="bi bi-three-dots-vertical fs-6 text-dark"></i>
+                                </button>
 
-                                  {inv.parentDeal && (
+                                {activeActionMenuId === rowKey && (
+                                  <div
+                                    className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start"
+                                    style={{
+                                      minWidth: "170px",
+                                      zIndex: 1055,
+                                      top: "100%",
+                                      backgroundColor: "#FFFFFF",
+                                    }}
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
                                     <button
                                       type="button"
-                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-secondary"
+                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-primary"
                                       onClick={() => {
                                         setActiveActionMenuId(null);
-                                        setSelectedDealForMultiView(inv.parentDeal);
+                                        setSelectedInvoiceForSingleView(inv);
                                       }}
                                     >
-                                      <i className="bi bi-receipt"></i>
-                                      <span>View Deal Ledger</span>
+                                      <i className="bi bi-file-earmark-text"></i>
+                                      <span>View Bill</span>
                                     </button>
-                                  )}
+
+                                    {inv.parentDeal && (
+                                      <button
+                                        type="button"
+                                        className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-secondary"
+                                        onClick={() => {
+                                          setActiveActionMenuId(null);
+                                          setSelectedDealForMultiView(inv.parentDeal);
+                                        }}
+                                      >
+                                        <i className="bi bi-receipt"></i>
+                                        <span>View Deal Ledger</span>
+                                      </button>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+                            </td>
+
+                            {/* Invoice No */}
+                            <td>
+                              <span
+                                className="badge font-monospace px-2.5 py-1.5"
+                                style={{
+                                  background: "#F7F7F5",
+                                  color: "#131C27",
+                                  border: "1px solid #D9DDCC",
+                                  fontWeight: 700,
+                                  fontSize: "0.82rem",
+                                }}
+                              >
+                                {inv.invoiceNo}
+                              </span>
+                            </td>
+
+                            {/* Date & Time */}
+                            <td>
+                              <div className="fw-semibold text-dark">{inv.date}</div>
+                              <small className="text-muted">{inv.time}</small>
+                            </td>
+
+                            {/* Deal Number */}
+                            <td>
+                              <span className="badge bg-light text-primary border font-monospace px-2 py-1">
+                                {inv.dealNumber || "N/A"}
+                              </span>
+                            </td>
+
+                            {/* Customer */}
+                            <td>
+                              <div className="fw-bold text-dark">{inv.customerName}</div>
+                              <div className="text-muted small">
+                                <i className="bi bi-telephone me-1"></i>
+                                {inv.mobile}
+                              </div>
+                              {inv.city && (
+                                <div className="small text-secondary" style={{ fontSize: "11px" }}>
+                                  <i className="bi bi-geo-alt me-1"></i>{inv.city}
                                 </div>
                               )}
-                            </div>
-                          </td>
+                            </td>
 
-                          {/* Invoice No */}
-                          <td>
-                            <span
-                              className="badge font-monospace px-2.5 py-1.5"
-                              style={{
-                                background: "#F7F7F5",
-                                color: "#131C27",
-                                border: "1px solid #D9DDCC",
-                                fontWeight: 700,
-                                fontSize: "0.82rem",
-                              }}
-                            >
-                              {inv.invoiceNo}
-                            </span>
-                          </td>
-
-                          {/* Date & Time */}
-                          <td>
-                            <div className="fw-semibold text-dark">{inv.date}</div>
-                            <small className="text-muted">{inv.time}</small>
-                          </td>
-
-                          {/* Deal Number */}
-                          <td>
-                            <span className="badge bg-light text-primary border font-monospace px-2 py-1">
-                              {inv.dealNumber || "N/A"}
-                            </span>
-                          </td>
-
-                          {/* Customer */}
-                          <td>
-                            <div className="fw-bold text-dark">{inv.customerName}</div>
-                            <div className="text-muted small">
-                              <i className="bi bi-telephone me-1"></i>
-                              {inv.mobile}
-                            </div>
-                            {inv.city && (
-                              <div className="small text-secondary" style={{ fontSize: "11px" }}>
-                                <i className="bi bi-geo-alt me-1"></i>{inv.city}
-                              </div>
-                            )}
-                          </td>
-
-                          {/* Vehicle & Spec */}
-                          <td>
-                            <div className="fw-semibold text-dark">{inv.vehicle}</div>
-                            <div className="small text-muted d-flex align-items-center gap-1.5 mt-1">
-                              <span className="badge bg-light text-dark border">
-                                {inv.color || "Standard"}
-                              </span>
-                              {inv.vin && (
-                                <span className="badge bg-light text-secondary border font-monospace">
-                                  {inv.vin}
+                            {/* Vehicle & Spec */}
+                            <td>
+                              <div className="fw-semibold text-dark">{inv.vehicle}</div>
+                              <div className="small text-muted d-flex align-items-center gap-1.5 mt-1">
+                                <span className="badge bg-light text-dark border">
+                                  {inv.color || "Standard"}
                                 </span>
-                              )}
-                            </div>
-                          </td>
-
-                          {/* Installment Stage */}
-                          <td>
-                            <span className="badge bg-light text-dark border fw-semibold">
-                              {inv.installmentTitle}
-                            </span>
-                          </td>
-
-                          {/* Amount Paid */}
-                          <td className="text-end fw-bold text-success fs-6">
-                            ₹{formatIndianCurrency(inv.amountPaid)}
-                          </td>
-
-                          {/* Payment Mode & Ref */}
-                          <td>
-                            <div className="fw-semibold text-dark">{inv.paymentMode}</div>
-                            <div className="font-monospace text-muted small">
-                              {inv.paymentMode?.toLowerCase() === "cash" ? "Cash Receipt" : inv.transactionRef}
-                            </div>
-                            {inv.receivedBy && (
-                              <div className="text-muted" style={{ fontSize: "11px" }}>
-                                Rec: {inv.receivedBy}
+                                {inv.vin && (
+                                  <span className="badge bg-light text-secondary border font-monospace">
+                                    {inv.vin}
+                                  </span>
+                                )}
                               </div>
-                            )}
-                          </td>
+                            </td>
 
-                          {/* Status */}
-                          <td className="text-center">
-                            <span className="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
-                              <i className="bi bi-check2-circle me-1"></i>Paid
-                            </span>
-                          </td>
-                        </tr>
-                      );
-                    })
-                  )}
+                            {/* Installment Stage */}
+                            <td>
+                              <span className="badge bg-light text-dark border fw-semibold">
+                                {inv.installmentTitle}
+                              </span>
+                            </td>
+
+                            {/* Amount Paid */}
+                            <td className="text-end fw-bold text-success fs-6">
+                              ₹{formatIndianCurrency(inv.amountPaid)}
+                            </td>
+
+                            {/* Payment Mode & Ref */}
+                            <td>
+                              <div className="fw-semibold text-dark">{inv.paymentMode}</div>
+                              <div className="font-monospace text-muted small">
+                                {inv.paymentMode?.toLowerCase() === "cash" ? "Cash Receipt" : inv.transactionRef}
+                              </div>
+                              {inv.receivedBy && (
+                                <div className="text-muted" style={{ fontSize: "11px" }}>
+                                  Rec: {inv.receivedBy}
+                                </div>
+                              )}
+                            </td>
+
+                            {/* Status */}
+                            <td className="text-center">
+                              <span className="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
+                                <i className="bi bi-check2-circle me-1"></i>Paid
+                              </span>
+                            </td>
+                          </tr>
+                        );
+                      })
+                    )}
                   </tbody>
                 </table>
 
@@ -2074,309 +2072,309 @@ export default function GenerateInvoicePage() {
         )}
       </div>
 
-        {/* =====================================================================
+      {/* =====================================================================
             MODAL 3: VIEW & PRINT OFFICIAL DAL TAX INVOICE VOUCHER
             ===================================================================== */}
-        {selectedInvoiceForSingleView && (
-          <div
-            className="modal fade show d-block"
-            tabIndex="-1"
-            style={{ backgroundColor: "rgba(19, 28, 39, 0.75)", zIndex: 1060 }}
-          >
-            <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-              <div className="modal-content border-0 shadow-lg" style={{ borderRadius: "14px", overflow: "hidden" }}>
-                {/* Modal Top Control Bar (Hidden on print) */}
-                <div
-                  className="modal-header px-4 py-3 no-print d-flex justify-content-between align-items-center gap-3"
-                  style={{
-                    backgroundColor: "#131C27",
-                    color: "#DCE9A2",
-                  }}
-                >
-                  <div className="d-flex align-items-center gap-2">
-                    <i className="bi bi-receipt fs-4 text-warning"></i>
-                    <h5 className="modal-title fw-bold text-white mb-0">
-                      Payment Receipt
-                    </h5>
-                    <span className="badge bg-light text-dark font-monospace ms-2">
-                      {selectedInvoiceForSingleView.invoiceNo}
-                    </span>
-                  </div>
-                  <div className="d-flex align-items-center gap-3 ms-auto">
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-warning fw-bold d-flex align-items-center gap-2 px-3 shadow-sm"
-                      onClick={handlePrintInvoice}
-                    >
-                      <i className="bi bi-printer-fill"></i>
-                      <span>Print / Export PDF</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-close btn-close-white m-0"
-                      onClick={() => setSelectedInvoiceForSingleView(null)}
-                    ></button>
-                  </div>
+      {selectedInvoiceForSingleView && (
+        <div
+          className="modal fade show d-block"
+          tabIndex="-1"
+          style={{ backgroundColor: "rgba(19, 28, 39, 0.75)", zIndex: 1060 }}
+        >
+          <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div className="modal-content border-0 shadow-lg" style={{ borderRadius: "14px", overflow: "hidden" }}>
+              {/* Modal Top Control Bar (Hidden on print) */}
+              <div
+                className="modal-header px-4 py-3 no-print d-flex justify-content-between align-items-center gap-3"
+                style={{
+                  backgroundColor: "#131C27",
+                  color: "#DCE9A2",
+                }}
+              >
+                <div className="d-flex align-items-center gap-2">
+                  <i className="bi bi-receipt fs-4 text-warning"></i>
+                  <h5 className="modal-title fw-bold text-white mb-0">
+                    Payment Receipt
+                  </h5>
+                  <span className="badge bg-light text-dark font-monospace ms-2">
+                    {selectedInvoiceForSingleView.invoiceNo}
+                  </span>
                 </div>
-
-                {/* Printable Invoice Container */}
-                <div className="modal-body p-4 bg-white" id="printableInvoiceArea">
-                  {/* Invoice Header */}
-                  <div className="border-bottom pb-3 mb-4">
-                    <div className="d-flex justify-content-between align-items-start">
-                      <div>
-                        <div className="d-flex align-items-center gap-2 mb-1">
-                          <img
-                            src="/image/logo.png"
-                            alt="Defence Autolink"
-                            style={{ height: "60px", objectFit: "contain" }}
-                            onError={(e) => {
-                              e.target.style.display = "none";
-                            }}
-                          />
-                          <span
-                            className="fs-4 fw-bold"
-                            style={{ color: "#131C27", letterSpacing: "0.5px" }}
-                          >
-                            DEFENCE AUTOLINK
-                          </span>
-                        </div>
-                        <div className="small text-muted" style={{ lineHeight: "1.4" }}>
-                          Head Office : D/601, 6th Floor, SG Business Hub, Nr. Gota Flyover, S. G. Highway, Gota, Ahmedabad-380060.<br />
-                          Email: defenceautolink@gmail.com
-                        </div>
-                      </div>
-
-                      <div className="text-end">
-                        <span
-                          className="badge text-uppercase px-3 py-1.5 mb-2 d-inline-block"
-                          style={{
-                            backgroundColor: "var(--primary, #58632A)",
-                            color: "#FFFFFF",
-                            fontSize: "0.85rem",
-                            letterSpacing: "0.5px",
-                          }}
-                        >
-                          RECEIPT
-                        </span>
-                        <div className="small">
-                          Receipt No:{" "}
-                          <strong className="font-monospace text-dark">
-                            {selectedInvoiceForSingleView.invoiceNo}
-                          </strong>
-                        </div>
-                        <div className="small text-muted">
-                          Date: <strong>{selectedInvoiceForSingleView.date}</strong>
-                        </div>
-                        <div className="small text-muted">
-                          Deal Ref:{" "}
-                          <strong className="font-monospace text-dark">
-                            {selectedInvoiceForSingleView.dealNumber || "DEAL-CSD"}
-                          </strong>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Customer & Vehicle Grid */}
-                  <div className="row g-3 mb-4">
-                    <div className="col-6">
-                      <div className="border rounded p-3 h-100 bg-light">
-                        <span className="small text-uppercase fw-bold text-muted d-block mb-1">
-                          Billed To (Customer Particulars):
-                        </span>
-                        <div className="fw-bold text-dark fs-6 mb-1">
-                          {selectedInvoiceForSingleView.customerName}
-                        </div>
-                        <div className="small text-muted">
-                          Mobile: <strong>{selectedInvoiceForSingleView.mobile}</strong>
-                        </div>
-                        {selectedInvoiceForSingleView.email && (
-                          <div className="small text-muted">
-                            Email: {selectedInvoiceForSingleView.email}
-                          </div>
-                        )}
-                        <div className="small text-muted">
-                          City: {selectedInvoiceForSingleView.city || "Ahmedabad, Gujarat"}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="col-6">
-                      <div className="border rounded p-3 h-100 bg-light">
-                        <span className="small text-uppercase fw-bold text-muted d-block mb-1">
-                          Vehicle Booking Details:
-                        </span>
-                        <div className="fw-bold text-primary fs-6 mb-1">
-                          {selectedInvoiceForSingleView.vehicle}
-                        </div>
-                        <div className="small text-muted">
-                          Color: <strong>{selectedInvoiceForSingleView.color || "Standard"}</strong>
-                        </div>
-                        {selectedInvoiceForSingleView.vin && (
-                          <div className="small text-muted font-monospace">
-                            VIN / Chassis: {selectedInvoiceForSingleView.vin}
-                          </div>
-                        )}
-                        <div className="small text-muted">
-                          Payment Type: <strong>{selectedInvoiceForSingleView.installmentTitle}</strong>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Line Items Table */}
-                  <div className="table-responsive mb-3">
-                    <table className="table table-bordered align-middle mb-0">
-                      <thead className="table-light small text-uppercase">
-                        <tr>
-                          <th style={{ width: "40px" }} className="text-center">#</th>
-                          <th>Item Description</th>
-                          <th style={{ width: "160px" }} className="text-end">Amount (₹)</th>
-                        </tr>
-                      </thead>
-                      <tbody style={{ fontSize: "0.88rem" }}>
-                        {(selectedInvoiceForSingleView.items || []).map((it, idx) => (
-                          <tr key={idx}>
-                            <td className="text-center text-muted">{idx + 1}</td>
-                            <td className="fw-semibold text-dark">{it.desc}</td>
-                            <td className="text-end fw-bold text-dark">₹{formatIndianCurrency(it.amount)}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                      <tfoot>
-                        <tr>
-                          <td colSpan="2" className="text-end fw-bold text-dark pt-3">
-                            Invoice Total:
-                          </td>
-                          <td className="text-end fw-bold fs-6 text-success pt-3">
-                            ₹{formatIndianCurrency(selectedInvoiceForSingleView.amountPaid)}
-                          </td>
-                        </tr>
-                      </tfoot>
-                    </table>
-                  </div>
-
-                  {/* Payment Details & Multi-Bill Status */}
-                  <div className="row g-3 mb-4">
-                    <div className="col-7">
-                      <div className="border rounded p-3 bg-light">
-                        <span className="small text-uppercase fw-bold text-muted d-block mb-1">
-                          Payment Mode & Verification:
-                        </span>
-                        <div className="small">
-                          <div>
-                            Payment Method: <strong>{selectedInvoiceForSingleView.paymentMode}</strong>
-                          </div>
-                          {selectedInvoiceForSingleView.paymentMode?.toLowerCase() !== "cash" && (
-                            <div>
-                              UTR / Transaction Ref:{" "}
-                              <strong className="font-monospace text-dark">
-                                {selectedInvoiceForSingleView.transactionRef || "Verified"}
-                              </strong>
-                            </div>
-                          )}
-                          {selectedInvoiceForSingleView.receivedBy && (
-                            <div>
-                              Received By: <strong>{selectedInvoiceForSingleView.receivedBy}</strong>
-                            </div>
-                          )}
-                          {selectedInvoiceForSingleView.remarks && (
-                            <div className="mt-1 text-muted">
-                              Remarks: {selectedInvoiceForSingleView.remarks}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="col-5">
-                      <div className="border rounded p-3 bg-light text-end">
-                        <div className="d-flex justify-content-between small text-muted mb-1">
-                          <span>Total Agreed Deal Value:</span>
-                          <strong className="text-dark">
-                            ₹{formatIndianCurrency(selectedInvoiceForSingleView.totalDealAmount)}
-                          </strong>
-                        </div>
-                        <div className="d-flex justify-content-between small text-muted mb-1">
-                          <span>Paid in this Invoice:</span>
-                          <strong className="text-success">
-                            ₹{formatIndianCurrency(selectedInvoiceForSingleView.amountPaid)}
-                          </strong>
-                        </div>
-                        <hr className="my-2" />
-                        <div className="d-flex justify-content-between fw-bold">
-                          <span>Invoice Status:</span>
-                          <span className="text-success">RECEIVED / PAID</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Signatures & Terms */}
-                  <div className="row pt-4 mt-2 border-top align-items-end">
-                    <div className="col-7">
-                      <span className="small fw-bold text-dark d-block mb-1">
-                        Terms & Conditions:
-                      </span>
-                      <ol className="small text-muted ps-3 mb-0" style={{ fontSize: "0.72rem", lineHeight: "1.4" }}>
-                        <li>This is an official computer-generated receipt for your payment.</li>
-                        <li>Token booking amounts are adjusted against final vehicle invoice upon delivery.</li>
-                        <li>Vehicle allocation is subject to availability and CSD AFD portal approval.</li>
-                      </ol>
-                    </div>
-
-                    <div className="col-5 text-center">
-                      <div
-                        className="mb-1 d-inline-block px-3 py-1 rounded"
-                        style={{
-                          border: "2px dashed #58632A",
-                          color: "#58632A",
-                          fontWeight: 700,
-                          fontSize: "0.75rem",
-                        }}
-                      >
-                        DEFENCE AUTOLINK AUTHORIZED
-                      </div>
-                      <div
-                        className="small fw-semibold text-muted pt-3 border-top mx-auto"
-                        style={{ maxWidth: "280px" }}
-                      >
-                        This document does not require a physical signature.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Footer Controls */}
-                <div className="modal-footer px-4 py-3 bg-light no-print d-flex justify-content-between">
+                <div className="d-flex align-items-center gap-3 ms-auto">
                   <button
                     type="button"
-                    className="btn btn-outline-secondary"
-                    onClick={() => setSelectedInvoiceForSingleView(null)}
+                    className="btn btn-sm btn-warning fw-bold d-flex align-items-center gap-2 px-3 shadow-sm"
+                    onClick={handlePrintInvoice}
                   >
-                    Close Preview
+                    <i className="bi bi-printer-fill"></i>
+                    <span>Print / Export PDF</span>
                   </button>
+                  <button
+                    type="button"
+                    className="btn-close btn-close-white m-0"
+                    onClick={() => setSelectedInvoiceForSingleView(null)}
+                  ></button>
+                </div>
+              </div>
 
-                  <div className="d-flex gap-2">
-                    <button
-                      type="button"
-                      className="btn btn-primary d-flex align-items-center gap-1 fw-bold"
-                      style={{
-                        backgroundColor: "var(--primary, #58632A)",
-                        borderColor: "var(--primary, #58632A)",
-                      }}
-                      onClick={handlePrintInvoice}
-                    >
-                      <i className="bi bi-printer-fill me-1"></i>
-                      <span>Print Invoice</span>
-                    </button>
+              {/* Printable Invoice Container */}
+              <div className="modal-body p-4 bg-white" id="printableInvoiceArea">
+                {/* Invoice Header */}
+                <div className="border-bottom pb-3 mb-4">
+                  <div className="d-flex justify-content-between align-items-start">
+                    <div>
+                      <div className="d-flex align-items-center gap-2 mb-1">
+                        <img
+                          src="/image/logo.png"
+                          alt="Defence Autolink"
+                          style={{ height: "60px", objectFit: "contain" }}
+                          onError={(e) => {
+                            e.target.style.display = "none";
+                          }}
+                        />
+                        <span
+                          className="fs-4 fw-bold"
+                          style={{ color: "#131C27", letterSpacing: "0.5px" }}
+                        >
+                          DEFENCE AUTOLINK
+                        </span>
+                      </div>
+                      <div className="small text-muted" style={{ lineHeight: "1.4" }}>
+                        Head Office : D/601, 6th Floor, SG Business Hub, Nr. Gota Flyover, S. G. Highway, Gota, Ahmedabad-380060.<br />
+                        Email: defenceautolink@gmail.com
+                      </div>
+                    </div>
+
+                    <div className="text-end">
+                      <span
+                        className="badge text-uppercase px-3 py-1.5 mb-2 d-inline-block"
+                        style={{
+                          backgroundColor: "var(--primary, #58632A)",
+                          color: "#FFFFFF",
+                          fontSize: "0.85rem",
+                          letterSpacing: "0.5px",
+                        }}
+                      >
+                        RECEIPT
+                      </span>
+                      <div className="small">
+                        Receipt No:{" "}
+                        <strong className="font-monospace text-dark">
+                          {selectedInvoiceForSingleView.invoiceNo}
+                        </strong>
+                      </div>
+                      <div className="small text-muted">
+                        Date: <strong>{selectedInvoiceForSingleView.date}</strong>
+                      </div>
+                      <div className="small text-muted">
+                        Deal Ref:{" "}
+                        <strong className="font-monospace text-dark">
+                          {selectedInvoiceForSingleView.dealNumber || "DEAL-CSD"}
+                        </strong>
+                      </div>
+                    </div>
                   </div>
+                </div>
+
+                {/* Customer & Vehicle Grid */}
+                <div className="row g-3 mb-4">
+                  <div className="col-6">
+                    <div className="border rounded p-3 h-100 bg-light">
+                      <span className="small text-uppercase fw-bold text-muted d-block mb-1">
+                        Billed To (Customer Particulars):
+                      </span>
+                      <div className="fw-bold text-dark fs-6 mb-1">
+                        {selectedInvoiceForSingleView.customerName}
+                      </div>
+                      <div className="small text-muted">
+                        Mobile: <strong>{selectedInvoiceForSingleView.mobile}</strong>
+                      </div>
+                      {selectedInvoiceForSingleView.email && (
+                        <div className="small text-muted">
+                          Email: {selectedInvoiceForSingleView.email}
+                        </div>
+                      )}
+                      <div className="small text-muted">
+                        City: {selectedInvoiceForSingleView.city || "Ahmedabad, Gujarat"}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="col-6">
+                    <div className="border rounded p-3 h-100 bg-light">
+                      <span className="small text-uppercase fw-bold text-muted d-block mb-1">
+                        Vehicle Booking Details:
+                      </span>
+                      <div className="fw-bold text-primary fs-6 mb-1">
+                        {selectedInvoiceForSingleView.vehicle}
+                      </div>
+                      <div className="small text-muted">
+                        Color: <strong>{selectedInvoiceForSingleView.color || "Standard"}</strong>
+                      </div>
+                      {selectedInvoiceForSingleView.vin && (
+                        <div className="small text-muted font-monospace">
+                          VIN / Chassis: {selectedInvoiceForSingleView.vin}
+                        </div>
+                      )}
+                      <div className="small text-muted">
+                        Payment Type: <strong>{selectedInvoiceForSingleView.installmentTitle}</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Line Items Table */}
+                <div className="table-responsive mb-3">
+                  <table className="table table-bordered align-middle mb-0">
+                    <thead className="table-light small text-uppercase">
+                      <tr>
+                        <th style={{ width: "40px" }} className="text-center">#</th>
+                        <th>Item Description</th>
+                        <th style={{ width: "160px" }} className="text-end">Amount (₹)</th>
+                      </tr>
+                    </thead>
+                    <tbody style={{ fontSize: "0.88rem" }}>
+                      {(selectedInvoiceForSingleView.items || []).map((it, idx) => (
+                        <tr key={idx}>
+                          <td className="text-center text-muted">{idx + 1}</td>
+                          <td className="fw-semibold text-dark">{it.desc}</td>
+                          <td className="text-end fw-bold text-dark">₹{formatIndianCurrency(it.amount)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <td colSpan="2" className="text-end fw-bold text-dark pt-3">
+                          Invoice Total:
+                        </td>
+                        <td className="text-end fw-bold fs-6 text-success pt-3">
+                          ₹{formatIndianCurrency(selectedInvoiceForSingleView.amountPaid)}
+                        </td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+
+                {/* Payment Details & Multi-Bill Status */}
+                <div className="row g-3 mb-4">
+                  <div className="col-7">
+                    <div className="border rounded p-3 bg-light">
+                      <span className="small text-uppercase fw-bold text-muted d-block mb-1">
+                        Payment Mode & Verification:
+                      </span>
+                      <div className="small">
+                        <div>
+                          Payment Method: <strong>{selectedInvoiceForSingleView.paymentMode}</strong>
+                        </div>
+                        {selectedInvoiceForSingleView.paymentMode?.toLowerCase() !== "cash" && (
+                          <div>
+                            UTR / Transaction Ref:{" "}
+                            <strong className="font-monospace text-dark">
+                              {selectedInvoiceForSingleView.transactionRef || "Verified"}
+                            </strong>
+                          </div>
+                        )}
+                        {selectedInvoiceForSingleView.receivedBy && (
+                          <div>
+                            Received By: <strong>{selectedInvoiceForSingleView.receivedBy}</strong>
+                          </div>
+                        )}
+                        {selectedInvoiceForSingleView.remarks && (
+                          <div className="mt-1 text-muted">
+                            Remarks: {selectedInvoiceForSingleView.remarks}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="col-5">
+                    <div className="border rounded p-3 bg-light text-end">
+                      <div className="d-flex justify-content-between small text-muted mb-1">
+                        <span>Total Agreed Deal Value:</span>
+                        <strong className="text-dark">
+                          ₹{formatIndianCurrency(selectedInvoiceForSingleView.totalDealAmount)}
+                        </strong>
+                      </div>
+                      <div className="d-flex justify-content-between small text-muted mb-1">
+                        <span>Paid in this Invoice:</span>
+                        <strong className="text-success">
+                          ₹{formatIndianCurrency(selectedInvoiceForSingleView.amountPaid)}
+                        </strong>
+                      </div>
+                      <hr className="my-2" />
+                      <div className="d-flex justify-content-between fw-bold">
+                        <span>Invoice Status:</span>
+                        <span className="text-success">RECEIVED / PAID</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Signatures & Terms */}
+                <div className="row pt-4 mt-2 border-top align-items-end">
+                  <div className="col-7">
+                    <span className="small fw-bold text-dark d-block mb-1">
+                      Terms & Conditions:
+                    </span>
+                    <ol className="small text-muted ps-3 mb-0" style={{ fontSize: "0.72rem", lineHeight: "1.4" }}>
+                      <li>This is an official computer-generated receipt for your payment.</li>
+                      <li>Token booking amounts are adjusted against final vehicle invoice upon delivery.</li>
+                      <li>Vehicle allocation is subject to availability and CSD AFD portal approval.</li>
+                    </ol>
+                  </div>
+
+                  <div className="col-5 text-center">
+                    <div
+                      className="mb-1 d-inline-block px-3 py-1 rounded"
+                      style={{
+                        border: "2px dashed #58632A",
+                        color: "#58632A",
+                        fontWeight: 700,
+                        fontSize: "0.75rem",
+                      }}
+                    >
+                      DEFENCE AUTOLINK AUTHORIZED
+                    </div>
+                    <div
+                      className="small fw-semibold text-muted pt-3 border-top mx-auto"
+                      style={{ maxWidth: "280px" }}
+                    >
+                      This document does not require a physical signature.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Footer Controls */}
+              <div className="modal-footer px-4 py-3 bg-light no-print d-flex justify-content-between">
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary"
+                  onClick={() => setSelectedInvoiceForSingleView(null)}
+                >
+                  Close Preview
+                </button>
+
+                <div className="d-flex gap-2">
+                  <button
+                    type="button"
+                    className="btn btn-primary d-flex align-items-center gap-1 fw-bold"
+                    style={{
+                      backgroundColor: "var(--primary, #58632A)",
+                      borderColor: "var(--primary, #58632A)",
+                    }}
+                    onClick={handlePrintInvoice}
+                  >
+                    <i className="bi bi-printer-fill me-1"></i>
+                    <span>Print Invoice</span>
+                  </button>
                 </div>
               </div>
             </div>
           </div>
-        )}
+        </div>
+      )}
 
       <style jsx global>{`
         @media print {
