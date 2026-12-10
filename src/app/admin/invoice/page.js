@@ -785,7 +785,7 @@ export default function GenerateInvoicePage() {
                 </div>
 
                 {/* Payment Status Filter */}
-                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "200px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "225px" }}>
                   <span className="input-group-text bg-light text-muted px-2" title="Payment Status">
                     <i className="bi bi-credit-card me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>Payment</span>
@@ -803,7 +803,7 @@ export default function GenerateInvoicePage() {
                 </div>
 
                 {/* Date From */}
-                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "200px" }}>
                   <span className="input-group-text bg-light text-muted px-2">
                     <i className="bi bi-calendar-event me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>From</span>
@@ -817,7 +817,7 @@ export default function GenerateInvoicePage() {
                 </div>
 
                 {/* Date To */}
-                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "175px" }}>
+                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
                   <span className="input-group-text bg-light text-muted px-2">
                     <i className="bi bi-calendar-event me-1"></i>
                     <span style={{ fontSize: "11px", fontWeight: "600" }}>To</span>
