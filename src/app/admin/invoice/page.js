@@ -2087,7 +2087,7 @@ export default function GenerateInvoicePage() {
               <div className="modal-content border-0 shadow-lg" style={{ borderRadius: "14px", overflow: "hidden" }}>
                 {/* Modal Top Control Bar (Hidden on print) */}
                 <div
-                  className="modal-header px-4 py-3 no-print"
+                  className="modal-header px-4 py-3 no-print d-flex justify-content-between align-items-center gap-3"
                   style={{
                     backgroundColor: "#131C27",
                     color: "#DCE9A2",
@@ -2102,10 +2102,10 @@ export default function GenerateInvoicePage() {
                       {selectedInvoiceForSingleView.invoiceNo}
                     </span>
                   </div>
-                  <div className="d-flex align-items-center gap-2">
+                  <div className="d-flex align-items-center gap-3 ms-auto">
                     <button
                       type="button"
-                      className="btn btn-sm btn-warning fw-bold d-flex align-items-center gap-1 shadow-sm"
+                      className="btn btn-sm btn-warning fw-bold d-flex align-items-center gap-2 px-3 shadow-sm"
                       onClick={handlePrintInvoice}
                     >
                       <i className="bi bi-printer-fill"></i>
@@ -2113,7 +2113,7 @@ export default function GenerateInvoicePage() {
                     </button>
                     <button
                       type="button"
-                      className="btn-close btn-close-white"
+                      className="btn-close btn-close-white m-0"
                       onClick={() => setSelectedInvoiceForSingleView(null)}
                     ></button>
                   </div>
