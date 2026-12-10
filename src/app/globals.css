@@ -66,7 +66,7 @@
 
     --text-primary: #000000;
     --text-secondary: #000000;
-    --text-muted: #4B5563;
+    --text-muted: white;
     --text-white: #FFFFFF;
     --text-dark: #000000;
 
@@ -3558,6 +3558,7 @@ h1.page-title.text-white {
     transition: all 0.2s ease;
     text-decoration: none;
 }
+
 .btn-forgot-password-link:hover {
     color: #c75600;
     text-decoration: underline;
@@ -3578,8 +3579,13 @@ h1.page-title.text-white {
 }
 
 @keyframes fadeInForgotModal {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 .forgot-modal-card {
@@ -3594,8 +3600,15 @@ h1.page-title.text-white {
 }
 
 @keyframes scaleInForgotModal {
-    from { opacity: 0; transform: scale(0.95) translateY(10px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
 
 .forgot-modal-header {
@@ -3770,4 +3783,4 @@ h1.page-title.text-white {
     font-size: 0.75rem;
     padding: 2px 8px;
     border-radius: 12px;
-}
+}
