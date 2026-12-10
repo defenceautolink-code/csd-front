@@ -2574,14 +2574,12 @@ export default function DealsPage() {
               <div className="modal-body-custom py-3">
                 {/* Official Dealership Header (Visible on Print) */}
                 <div className="d-none print-only-block text-center border-bottom pb-3 mb-3">
-                  <div style={{ fontSize: "24px", fontWeight: "800", color: "#1e3a8a", letterSpacing: "0.5px" }}>
+                  <div style={{ fontSize: "24px", fontWeight: "800", color: "#131C27", letterSpacing: "0.5px" }}>
                     DEFENCE AUTOLINK
                   </div>
-                  <div style={{ fontSize: "11px", color: "#475569", fontWeight: "600", textTransform: "uppercase" }}>
-                    OFFICIAL MULTI-BRAND AUTOMOTIVE DEALERSHIP • SALES & SERVICES
-                  </div>
-                  <div style={{ fontSize: "11px", color: "#64748b" }}>
-                    Main Ring Road Showroom, South Extension Part-II, New Delhi – 110049 • GSTIN: 07AAAAA0000A1Z5
+                  <div style={{ fontSize: "11px", color: "#64748b", lineHeight: "1.4" }}>
+                    Head Office : D/601, 6th Floor, SG Business Hub, Nr. Gota Flyover, S. G. Highway, Gota, Ahmedabad-380060.<br />
+                    Email: defenceautolink@gmail.com
                   </div>
                   <div style={{ marginTop: "8px", fontSize: "14px", fontWeight: "700", color: "#0f172a", textTransform: "uppercase", letterSpacing: "0.5px", textDecoration: "underline" }}>
                     OFFICIAL VEHICLE DEAL ORDER VOUCHER & PAYMENT RECEIPT
@@ -2589,7 +2587,7 @@ export default function DealsPage() {
                   <div className="d-flex justify-content-between align-items-center mt-3 small text-muted px-2" style={{ fontSize: "12px" }}>
                     <span><strong>Deal Reference:</strong> <span className="font-monospace text-dark fw-bold">{viewDeal.deal_number}</span></span>
                     <span><strong>Booking Date:</strong> <span className="text-dark fw-semibold">{viewDeal.created_at ? viewDeal.created_at.split("T")[0] : new Date().toISOString().split("T")[0]}</span></span>
-                    <span><strong>Status:</strong> <span className="text-success fw-bold">Booking Confirmed</span></span>
+                    <span><strong>Status:</strong> <span className={viewDeal.deal_status === "cancelled" ? "text-danger fw-bold" : "text-success fw-bold"}>{viewDeal.deal_status === "cancelled" ? "Cancelled" : "Booking Confirmed"}</span></span>
                   </div>
                 </div>
 
@@ -2722,20 +2720,31 @@ export default function DealsPage() {
                   </div>
                 )}
 
-                {/* Official Signatures & Seal (Visible on Print) */}
-                <div className="d-none print-only-flex justify-content-between align-items-end mt-5 pt-4 border-top">
-                  <div className="text-center" style={{ minWidth: "220px" }}>
-                    <div style={{ borderBottom: "1px dashed #64748b", height: "45px" }}></div>
-                    <div className="small fw-semibold mt-1 text-dark">Customer Signature</div>
+                {/* Official Terms & Seal (Visible on Print) */}
+                <div className="d-none print-only-flex justify-content-between align-items-end mt-4 pt-3 border-top">
+                  <div style={{ maxWidth: "60%" }}>
+                    <span className="small fw-bold text-dark d-block mb-1">Terms & Conditions:</span>
+                    <ol className="small text-muted ps-3 mb-0" style={{ fontSize: "0.72rem", lineHeight: "1.4" }}>
+                      <li>This is an official computer-generated voucher for your booking.</li>
+                      <li>Token booking amounts are adjusted against final vehicle invoice upon delivery.</li>
+                      <li>Vehicle allocation is subject to availability and CSD AFD portal approval.</li>
+                    </ol>
                   </div>
-                  <div className="text-center" style={{ minWidth: "160px" }}>
-                    <div className="border border-secondary border-dashed text-secondary p-2 rounded mb-1" style={{ fontSize: "10px", letterSpacing: "1px" }}>
-                      OFFICIAL DEALERSHIP STAMP
+                  <div className="text-center">
+                    <div
+                      className="mb-1 d-inline-block px-3 py-1 rounded"
+                      style={{
+                        border: "2px dashed #58632A",
+                        color: "#58632A",
+                        fontWeight: 700,
+                        fontSize: "0.75rem",
+                      }}
+                    >
+                      DEFENCE AUTOLINK AUTHORIZED
                     </div>
-                  </div>
-                  <div className="text-center" style={{ minWidth: "220px" }}>
-                    <div style={{ borderBottom: "1px dashed #64748b", height: "45px" }}></div>
-                    <div className="small fw-semibold mt-1 text-dark">Authorized Signatory</div>
+                    <div className="small fw-semibold text-muted pt-2 border-top" style={{ fontSize: "0.75rem" }}>
+                      This document does not require a physical signature.
+                    </div>
                   </div>
                 </div>
               </div>
