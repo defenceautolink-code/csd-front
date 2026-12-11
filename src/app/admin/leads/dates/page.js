@@ -506,14 +506,16 @@ export default function LeadDatesPage() {
               </button>
             )}
 
-            <button
-              className="btn btn-outline-custom btn-sm d-flex align-items-center gap-1"
-              onClick={handleExportCSV}
-              title="Export current filtered view to CSV"
-            >
-              <i className="bi bi-file-earmark-arrow-down"></i>
-              <span>Export CSV</span>
-            </button>
+            {["super_admin", "admin"].includes(normalizeRole(currentUser?.role)) && (
+              <button
+                className="btn btn-outline-custom btn-sm d-flex align-items-center gap-1"
+                onClick={handleExportCSV}
+                title="Export current filtered view to CSV"
+              >
+                <i className="bi bi-file-earmark-arrow-down"></i>
+                <span>Export CSV</span>
+              </button>
+            )}
 
             <button
               className="btn btn-outline-custom btn-sm d-flex align-items-center gap-1"

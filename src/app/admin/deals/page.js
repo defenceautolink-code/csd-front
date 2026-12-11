@@ -15,6 +15,7 @@ import { userApi } from "@/services/userApi";
 import { numberToWords, formatIndianCurrency } from "@/utils/numberToWords";
 import Pagination from "@/components/common/Pagination";
 import { logActivity } from "@/utils/activityLogger";
+import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { printElement } from "@/utils/printElement";
 import {
   getLoggedInUserReceivedBy,
@@ -39,8 +40,11 @@ export default function DealsPage() {
 
   const [deals, setDeals] = useState([]);
   const [superAdmins, setSuperAdmins] = useState([]);
+  const [isAdminUser, setIsAdminUser] = useState(false);
 
   useEffect(() => {
+    const role = normalizeRole(getAuthenticatedUser()?.role);
+    setIsAdminUser(role === "super_admin" || role === "admin");
     userApi.getSuperAdmins().then(setSuperAdmins).catch(() => { });
   }, []);
   const [pagination, setPagination] = useState({
@@ -982,13 +986,15 @@ export default function DealsPage() {
               <i className="bi bi-funnel-fill"></i>
               <span>Convert Lead</span>
             </Link>
-            <button
-              className="btn btn-outline-custom d-flex align-items-center gap-2"
-              onClick={handleExportCSV}
-            >
-              <i className="bi bi-file-earmark-arrow-down"></i>
-              <span>Export CSV</span>
-            </button>
+            {isAdminUser && (
+              <button
+                className="btn btn-outline-custom d-flex align-items-center gap-2"
+                onClick={handleExportCSV}
+              >
+                <i className="bi bi-file-earmark-arrow-down"></i>
+                <span>Export CSV</span>
+              </button>
+            )}
           </div>
         </div>
 

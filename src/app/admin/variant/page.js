@@ -5,7 +5,7 @@ import Link from "next/link";
 import axios from "axios";
 import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
-import { hasPermission } from "@/utils/auth";
+import { hasPermission, normalizeRole } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
@@ -325,7 +325,7 @@ export default function VariantPage() {
           </div>
 
           <div className="page-header-actions d-flex align-items-center gap-2">
-            {can("variant.export") && <button
+            {["super_admin", "admin"].includes(normalizeRole(currentUser?.role)) && can("variant.export") && <button
               className="btn btn-outline-custom"
               onClick={() => showToast("Exporting variant price master as CSV...", "info")}
             >

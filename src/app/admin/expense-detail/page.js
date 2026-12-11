@@ -7,6 +7,7 @@ import { useToast } from "@/app/components/Toast";
 import Pagination from "@/components/common/Pagination";
 import expenseApi from "@/services/expenseApi";
 import { logActivity } from "@/utils/activityLogger";
+import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { extractApiErrorMessage, getLoggedInUserReceivedBy } from "@/utils/followUpOptions";
 
 export default function ExpenseDetailPage() {
@@ -17,7 +18,13 @@ export default function ExpenseDetailPage() {
   const [categoryMasters, setCategoryMasters] = useState([]);
   const [statsData, setStatsData] = useState(null);
   const [currentUser, setCurrentUser] = useState(null);
+  const [isAdminUser, setIsAdminUser] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const role = normalizeRole(getAuthenticatedUser()?.role);
+    setIsAdminUser(role === "super_admin" || role === "admin");
+  }, []);
 
   // Pagination & Server Pagination
   const [currentPage, setCurrentPage] = useState(1);
@@ -497,13 +504,15 @@ export default function ExpenseDetailPage() {
               <span>Expense Master</span>
             </Link> */}
 
-            <button
-              className="btn btn-outline-custom d-flex align-items-center gap-2"
-              onClick={handleExportCSV}
-            >
-              <i className="bi bi-file-earmark-arrow-down"></i>
-              <span>Export CSV</span>
-            </button>
+            {isAdminUser && (
+              <button
+                className="btn btn-outline-custom d-flex align-items-center gap-2"
+                onClick={handleExportCSV}
+              >
+                <i className="bi bi-file-earmark-arrow-down"></i>
+                <span>Export CSV</span>
+              </button>
+            )}
 
             <button
               className="btn btn-primary d-flex align-items-center gap-2"

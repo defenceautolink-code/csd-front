@@ -8,6 +8,7 @@ import { useToast } from "@/app/components/Toast";
 import Pagination from "@/components/common/Pagination";
 import * as XLSX from "xlsx";
 import { logActivity } from "@/utils/activityLogger";
+import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 export default function LeadSourcePage() {
@@ -20,6 +21,12 @@ export default function LeadSourcePage() {
   const [leadSources, setLeadSources] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
+  const [isAdminUser, setIsAdminUser] = useState(false);
+
+  useEffect(() => {
+    const role = normalizeRole(getAuthenticatedUser()?.role);
+    setIsAdminUser(role === "super_admin" || role === "admin");
+  }, []);
 
   // Dedicated Lead Source Stats State from Backend API
   const [sourceStats, setSourceStats] = useState({
@@ -273,14 +280,16 @@ export default function LeadSourcePage() {
           </div>
 
           <div className="page-header-actions d-flex align-items-center gap-2">
-            <button
-              className="btn btn-outline-custom"
-              onClick={handleExportExcel}
-              disabled={isExporting}
-            >
-              <i className={`bi ${isExporting ? "bi-hourglass-split" : "bi-file-earmark-excel"} text-success`}></i>
-              <span>{isExporting ? "Exporting..." : "Export Excel"}</span>
-            </button>
+            {isAdminUser && (
+              <button
+                className="btn btn-outline-custom"
+                onClick={handleExportExcel}
+                disabled={isExporting}
+              >
+                <i className={`bi ${isExporting ? "bi-hourglass-split" : "bi-file-earmark-excel"} text-success`}></i>
+                <span>{isExporting ? "Exporting..." : "Export Excel"}</span>
+              </button>
+            )}
             <button
               className="btn btn-primary"
               onClick={() => {

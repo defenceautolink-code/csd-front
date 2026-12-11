@@ -8,6 +8,7 @@ import priceMasterApi from "@/services/priceMasterApi";
 import api from "@/lib/axios";
 import Pagination from "@/components/common/Pagination";
 import { logActivity } from "@/utils/activityLogger";
+import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
 // Ordered list of all 11 Vehicle Price Master breakdown fields
@@ -64,6 +65,12 @@ export default function UpdatePricePage() {
   const [loading, setLoading] = useState(true);
   const [savingRowId, setSavingRowId] = useState(null);
   const [savingBulk, setSavingBulk] = useState(false);
+  const [isAdminUser, setIsAdminUser] = useState(false);
+
+  useEffect(() => {
+    const role = normalizeRole(getAuthenticatedUser()?.role);
+    setIsAdminUser(role === "super_admin" || role === "admin");
+  }, []);
 
   // Master Data
   const [variants, setVariants] = useState([]);
@@ -682,9 +689,6 @@ export default function UpdatePricePage() {
                     <i className="bi bi-tags-fill text-primary"></i>
                     Vehicle Price Master &amp; Bulk Updater
                   </h1>
-                  <p className="text-muted small mb-0">
-                    Manage CSD Price, Gujarat RTO, BH RTO, CRTM, Insurance, Accessories, AMC, MS Rewards, Service Charge, Model Difference, and Transportation in bulk or per variant.
-                  </p>
                 </div>
 
                 <div className="page-header-actions d-flex align-items-center gap-2">
@@ -692,10 +696,12 @@ export default function UpdatePricePage() {
                     <i className="bi bi-file-earmark-spreadsheet-fill text-primary"></i>
                     <span>Send Quotation</span>
                   </Link>
-                  <button className="btn btn-primary" onClick={handleExportPriceMaster}>
-                    <i className="bi bi-file-earmark-arrow-down"></i>
-                    <span>Export Price Sheet</span>
-                  </button>
+                  {isAdminUser && (
+                    <button className="btn btn-primary" onClick={handleExportPriceMaster}>
+                      <i className="bi bi-file-earmark-arrow-down"></i>
+                      <span>Export Price Sheet</span>
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -930,9 +936,6 @@ export default function UpdatePricePage() {
                 <div className="card-header bg-white py-3 d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom">
                   <div>
                     <h5 className="card-title text-dark mb-0 fw-bold">Vehicle Variants Price Register</h5>
-                    <small className="text-muted">
-                      Edit CSD Price inline, click <strong>Charges</strong> on any car to edit all 11 fields cleanly, or pick a Quick Column to edit one charge down the list.
-                    </small>
                   </div>
 
                   <div className="d-flex flex-wrap align-items-center gap-2">

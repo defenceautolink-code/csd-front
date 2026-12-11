@@ -362,36 +362,12 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
               </li>
               <li className="nav-item">
                 <Link
-                  href="/sales-manager/users"
-                  className={`nav-link ${isLinkActive("/sales-manager/users") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-people-fill"></i>
-                  <span>Users &amp; Team</span>
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
                   href="/sales-manager/expense-detail"
                   className={`nav-link ${isLinkActive("/sales-manager/expense-detail") ? "active" : ""}`}
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-journal-text"></i>
                   <span>Expense Details</span>
-                </Link>
-              </li>
-            </ul>
-
-            <div className="nav-section-title">Master Data</div>
-            <ul className="sidebar-nav">
-              <li className="nav-item">
-                <Link
-                  href="/sales-manager/expense-master"
-                  className={`nav-link ${isLinkActive("/sales-manager/expense-master") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-wallet2"></i>
-                  <span>Expense</span>
                 </Link>
               </li>
             </ul>

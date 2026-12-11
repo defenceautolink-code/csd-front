@@ -8,7 +8,7 @@ import { quotationApi } from "@/lib/quotationApi";
 import { salesExecutiveApi } from "@/lib/salesExecutiveApi";
 import api from "@/lib/axios";
 import { useToast } from "@/app/components/Toast";
-import { hasPermission } from "@/utils/auth";
+import { getAuthenticatedUser, hasPermission, normalizeRole } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
 import * as XLSX from "xlsx";
 import { logActivity } from "@/utils/activityLogger";
@@ -20,6 +20,12 @@ export default function QuotationMainPage() {
   const [selectedQuoteForDeal, setSelectedQuoteForDeal] = useState(null);
   const [showConvertDealModal, setShowConvertDealModal] = useState(false);
   const [activeActionMenuId, setActiveActionMenuId] = useState(null);
+  const [isAdminUser, setIsAdminUser] = useState(false);
+
+  useEffect(() => {
+    const role = normalizeRole(getAuthenticatedUser()?.role);
+    setIsAdminUser(role === "super_admin" || role === "admin");
+  }, []);
 
   // Searchable lead selector state (Task 10)
   const [leadSearchText, setLeadSearchText] = useState("");
@@ -1089,7 +1095,7 @@ export default function QuotationMainPage() {
                 </button>
               )
 
-            ) : (
+            ) : isAdminUser ? (
               <button
                 type="button"
                 className="btn btn-outline-success d-flex align-items-center gap-1 shadow-sm bg-white"
@@ -1099,7 +1105,7 @@ export default function QuotationMainPage() {
                 <i className="bi bi-file-earmark-excel-fill text-success"></i>
                 <span className="text-dark fw-medium">Export to Excel</span>
               </button>
-            )}
+            ) : null}
 
             {/* Tab switch between Live Generator and All Saved Quotes */}
             {can("quotation.saved_view") && (

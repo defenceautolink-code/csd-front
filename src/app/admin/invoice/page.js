@@ -13,6 +13,7 @@ import dealApi, {
 import { userApi } from "@/services/userApi";
 import { formatIndianCurrency, numberToWords } from "@/utils/numberToWords";
 import { logActivity } from "@/utils/activityLogger";
+import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { printElement } from "@/utils/printElement";
 import { getLoggedInUserReceivedBy, extractApiErrorMessage } from "@/utils/followUpOptions";
 
@@ -33,8 +34,11 @@ export default function GenerateInvoicePage() {
 
   // Active Deals from CRM Vehicle Deals & Bookings API
   const [superAdmins, setSuperAdmins] = useState([]);
+  const [isAdminUser, setIsAdminUser] = useState(false);
 
   useEffect(() => {
+    const role = normalizeRole(getAuthenticatedUser()?.role);
+    setIsAdminUser(role === "super_admin" || role === "admin");
     userApi.getSuperAdmins().then(setSuperAdmins).catch(() => { });
   }, []);
   const [deals, setDeals] = useState([]);
@@ -635,14 +639,16 @@ export default function GenerateInvoicePage() {
               <span>Refresh</span>
             </button>
 
-            <button
-              type="button"
-              className="btn btn-outline-dark d-flex align-items-center gap-1.5 shadow-sm"
-              onClick={handleExportAllInvoicesCSV}
-            >
-              <i className="bi bi-file-earmark-spreadsheet-fill text-success"></i>
-              <span>Export CSV</span>
-            </button>
+            {isAdminUser && (
+              <button
+                type="button"
+                className="btn btn-outline-dark d-flex align-items-center gap-1.5 shadow-sm"
+                onClick={handleExportAllInvoicesCSV}
+              >
+                <i className="bi bi-file-earmark-spreadsheet-fill text-success"></i>
+                <span>Export CSV</span>
+              </button>
+            )}
 
             <button
               type="button"

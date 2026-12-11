@@ -5,7 +5,7 @@ import Link from "next/link";
 import axios from "axios";
 import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
-import { hasPermission } from "@/utils/auth";
+import { hasPermission, normalizeRole } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 
@@ -305,7 +305,7 @@ export default function ModelPage() {
           </div>
 
           <div className="page-header-actions d-flex align-items-center gap-2">
-            {can("model.export") && <button
+            {["super_admin", "admin"].includes(normalizeRole(currentUser?.role)) && can("model.export") && <button
               className="btn btn-outline-custom"
               onClick={() => showToast("Exporting model catalog as CSV...", "info")}
             >

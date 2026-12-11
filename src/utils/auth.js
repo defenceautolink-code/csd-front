@@ -515,9 +515,9 @@ export function canAccessAdminPath(pathname, customUser = undefined) {
     return isAdminRole || isManagerRole;
   }
 
-  // Task 4: Generate Invoice -> only Admin, Backoffice, Accountant
+  // Task 4: Generate Invoice -> Admin, Sales Manager, Backoffice, Accountant
   if (normalizedPath === "/admin/invoice" || normalizedPath.startsWith("/admin/invoice/")) {
-    return isAdminRole || isBackofficeRole || isAccountantRole;
+    return isAdminRole || isManagerRole || isBackofficeRole || isAccountantRole;
   }
 
   // Task 6: Pending Insurance Deals, Insurance Reminders, Insurance Records -> only Admin, Sales Manager, Backoffice
@@ -539,9 +539,9 @@ export function canAccessAdminPath(pathname, customUser = undefined) {
     if (!isAdminRole) return false;
   }
 
-  // Task 8: Expense Details (Add Expense Entry) -> only Admin, Backoffice, Accountant
+  // Task 8: Expense Details (Add Expense Entry) -> Admin, Sales Manager, Backoffice, Accountant
   if (normalizedPath === "/admin/expense-detail" || normalizedPath.startsWith("/admin/expense-detail/")) {
-    return isAdminRole || isBackofficeRole || isAccountantRole;
+    return isAdminRole || isManagerRole || isBackofficeRole || isAccountantRole;
   }
 
   // Task 9: Insurance Companies, Lead Source, Update Price, Brand, Model, Variant -> only Admin, Backoffice

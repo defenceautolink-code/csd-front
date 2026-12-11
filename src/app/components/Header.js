@@ -10,13 +10,11 @@ import { getSidebarPages } from "@/utils/sidebarPages";
 export default function Header({ onToggleSidebar, onQuickAddLead }) {
   const router = useRouter();
   const { showToast } = useToast();
-  const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
-  const notifRef = useRef(null);
   const profileRef = useRef(null);
   const searchRef = useRef(null);
   const searchInputRef = useRef(null);
@@ -24,9 +22,6 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
   // Close dropdowns on outside click
   useEffect(() => {
     function handleClickOutside(event) {
-      if (notifRef.current && !notifRef.current.contains(event.target)) {
-        setShowNotifications(false);
-      }
       if (profileRef.current && !profileRef.current.contains(event.target)) {
         setShowProfileMenu(false);
       }
@@ -304,110 +299,6 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
           </button>
         ) : null}
 
-        {/* Notifications Dropdown */}
-        <div className="dropdown position-relative" ref={notifRef}>
-          <button
-            className="header-action-btn"
-            type="button"
-            title="Notifications"
-            onClick={() => {
-              setShowNotifications(!showNotifications);
-              setShowProfileMenu(false);
-            }}
-          >
-            <i className="bi bi-bell"></i>
-            <span className="badge-dot"></span>
-          </button>
-
-          {showNotifications && (
-            <div
-              className="dropdown-menu dropdown-menu-end shadow-lg p-2 show"
-              style={{
-                position: "absolute",
-                top: "100%",
-                right: 0,
-                minWidth: "320px",
-                background: "var(--card-bg)",
-                border: "1px solid var(--border-color)",
-                borderRadius: "12px",
-                zIndex: 1000,
-                marginTop: "8px",
-              }}
-            >
-              <div className="p-2 border-bottom d-flex justify-content-between align-items-center" style={{ borderColor: "var(--border-color) !important" }}>
-                <span className="fw-bold" style={{ color: "var(--text-primary)" }}>Notifications</span>
-                <span className="badge bg-primary-subtle text-primary rounded-pill">3 New</span>
-              </div>
-              <div>
-                <a
-                  className="dropdown-item py-2 text-wrap"
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    showToast("Navigating to Leads...", "info");
-                    setShowNotifications(false);
-                    router.push(currentUser?.role === "Sales Executive" ? "/sales-executive/leads" : "/admin/leads");
-                  }}
-                  style={{ borderRadius: "8px" }}
-                >
-                  <div className="d-flex align-items-start gap-2">
-                    <i className="bi bi-fire text-danger fs-6 mt-1"></i>
-                    <div>
-                      <p className="mb-0 fw-semibold small" style={{ color: "var(--text-primary)" }}>Active Leads Pipeline Ready</p>
-                      <span className="text-muted" style={{ fontSize: "0.75rem" }}>
-                        Check customer interactions
-                      </span>
-                    </div>
-                  </div>
-                </a>
-
-                <a
-                  className="dropdown-item py-2 text-wrap"
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    showToast("Opening Today's Scheduled Follow-ups...", "info");
-                    setShowNotifications(false);
-                    router.push("/admin/follow-up");
-                  }}
-                  style={{ borderRadius: "8px" }}
-                >
-                  <div className="d-flex align-items-start gap-2">
-                    <i className="bi bi-telephone-outbound text-warning fs-6 mt-1"></i>
-                    <div>
-                      <p className="mb-0 fw-semibold small" style={{ color: "var(--text-primary)" }}>5 Call Follow-ups Due Today</p>
-                      <span className="text-muted" style={{ fontSize: "0.75rem" }}>
-                        Grand Vitara & Thar inquiries pending
-                      </span>
-                    </div>
-                  </div>
-                </a>
-
-                <a
-                  className="dropdown-item py-2 text-wrap"
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    showToast("Catalog synchronized", "info");
-                    setShowNotifications(false);
-                  }}
-                  style={{ borderRadius: "8px" }}
-                >
-                  <div className="d-flex align-items-start gap-2">
-                    <i className="bi bi-shield-check text-success fs-6 mt-1"></i>
-                    <div>
-                      <p className="mb-0 fw-semibold small" style={{ color: "var(--text-primary)" }}>2W & 4W Brands Synchronized</p>
-                      <span className="text-muted" style={{ fontSize: "0.75rem" }}>
-                        Catalog updated with Maruti, Tata, RE
-                      </span>
-                    </div>
-                  </div>
-                </a>
-              </div>
-            </div>
-          )}
-        </div>
-
         {/* User Profile Dropdown */}
         <div className="dropdown position-relative" ref={profileRef}>
           <button
@@ -415,7 +306,6 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
             type="button"
             onClick={() => {
               setShowProfileMenu(!showProfileMenu);
-              setShowNotifications(false);
             }}
           >
             <div
