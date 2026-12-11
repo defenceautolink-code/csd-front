@@ -294,17 +294,15 @@ export const dealApi = {
       cash_discount: cashDiscount,
       accessories_discount: accessoriesDiscount,
       other_discount: otherDiscount,
-      has_insurance: payload.has_insurance ? true : false,
-      insurance: payload.insurance || (payload.has_insurance ? "Yes" : "No"),
+      has_insurance: payload.has_insurance !== false,
+      insurance: payload.insurance || "Yes",
       color: payload.color ? String(payload.color).trim() : "Standard",
       vin_chassis_number: payload.vin_chassis_number ? String(payload.vin_chassis_number).trim() : "",
       expected_delivery_date: payload.expected_delivery_date || null,
       quotation_id: payload.quotation_id ? Number(payload.quotation_id) : null,
       sales_executive_id: validExecId,
       user_id: currentUserId,
-      notes: payload.has_insurance
-        ? "Insurance Included: Yes"
-        : "Insurance Included: No",
+      notes: "Insurance Included: Yes",
       // Insurance Policy Details
       insurance_company: payload.insurance_company ? String(payload.insurance_company).trim() : null,
       policy_number: payload.policy_number ? String(payload.policy_number).trim() : null,
@@ -574,18 +572,6 @@ export const dealApi = {
    * Get all payments dynamically from backend 
    * @param {Object} [params]
    */
-    /**
-   * Add insurance to an existing deal that was converted without insurance
-   * @param {number|string} dealId
-   * @param {Object} payload
-   */
-  addInsurance: async (dealId, payload) => {
-    const response = await api.post(`/deals/${dealId}/insurance`, payload);
-    window.dispatchEvent(new Event("csd_deals_updated"));
-    window.dispatchEvent(new Event("csd_insurances_updated"));
-    return response.data;
-  },
-
   /**
    * Refund money & cancel an existing deal
    * @param {number|string} dealId

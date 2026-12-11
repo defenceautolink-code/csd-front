@@ -978,10 +978,6 @@ export default function DealsPage() {
               <span>{recordView === "trash" ? "Active Deals" : "Trash"}</span>
             </button>
 
-            <Link href="/admin/deals/pending-insurance" className="btn btn-outline-warning text-dark fw-semibold d-flex align-items-center gap-1 shadow-sm">
-              <i className="bi bi-shield-exclamation text-warning"></i>
-              <span>Pending Insurance</span>
-            </Link>
             <Link href="/admin/leads" className="btn btn-outline-primary d-flex align-items-center gap-1">
               <i className="bi bi-funnel-fill"></i>
               <span>Convert Lead</span>

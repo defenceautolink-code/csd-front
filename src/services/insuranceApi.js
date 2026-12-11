@@ -248,6 +248,27 @@ const insuranceApi = {
   },
 
   /**
+   * 4️⃣ Soft-delete (Move to Trash), Restore, and Permanently Delete Insurance Record
+   */
+  deleteInsurance: async (id) => {
+    const response = await api.delete(`/insurance-records/${id}`);
+    window.dispatchEvent(new Event("csd_insurances_updated"));
+    return response.data;
+  },
+
+  restoreInsurance: async (id) => {
+    const response = await api.post(`/insurance-records/${id}/restore`);
+    window.dispatchEvent(new Event("csd_insurances_updated"));
+    return response.data;
+  },
+
+  forceDeleteInsurance: async (id) => {
+    const response = await api.delete(`/insurance-records/${id}/force`);
+    window.dispatchEvent(new Event("csd_insurances_updated"));
+    return response.data;
+  },
+
+  /**
    * 5️⃣ Get Insurance KPI Statistics from Database
    * Method: GET
    * Endpoint: /api/insurances/stats

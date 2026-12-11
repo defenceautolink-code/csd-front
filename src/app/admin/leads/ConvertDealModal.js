@@ -58,7 +58,7 @@ export default function ConvertDealModal({
     cash_discount: "0",
     accessories_discount: "0",
     other_discount: "0",
-    has_insurance: "No", // default "No"
+    has_insurance: "Yes",
     insurance_amount: "",
     color: "",
     vin_chassis_number: "",
@@ -142,7 +142,7 @@ export default function ConvertDealModal({
         cash_discount: "0",
         accessories_discount: "0",
         other_discount: "0",
-        has_insurance: "No",
+        has_insurance: "Yes",
         color: "",
         vin_chassis_number: lead.vin_chassis_number || "",
         expected_delivery_date: deliveryStr,
@@ -229,7 +229,7 @@ export default function ConvertDealModal({
         cash_discount: "0",
         accessories_discount: "0",
         other_discount: "0",
-        has_insurance: "No",
+        has_insurance: "Yes",
       }));
       return;
     }
@@ -242,7 +242,7 @@ export default function ConvertDealModal({
       ...prev,
       quotation_id: quote.id,
       total_amount: finalTotal > 0 ? String(finalTotal) : prev.total_amount,
-      has_insurance: "No",
+      has_insurance: "Yes",
     }));
     showToast(`Selected Quotation #${quote.quotation_number || quote.id}`, "info");
   };
@@ -298,14 +298,8 @@ export default function ConvertDealModal({
       return;
     }
 
-    // If Insurance is selected as "Yes", open the Insurance Details popup instead of saving directly!
-    if (formData.has_insurance === "Yes") {
-      setShowInsurancePopup(true);
-      return;
-    }
-
-    // If Insurance is "No", proceed to direct deal save
-    await executeConvertDeal(false);
+    // Insurance is always included on deal conversion; proceed directly to Insurance Policy popup
+    setShowInsurancePopup(true);
   };
 
   const executeConvertDeal = async (withInsurance = false) => {
@@ -684,52 +678,6 @@ export default function ConvertDealModal({
                   </div>
                 </div>
               )}
-
-              {/* Insurance Included (Yes / No - Default: No) */}
-              <div className="col-md-6">
-                <label className="form-label text-dark fw-bold small mb-1 d-flex justify-content-between align-items-center">
-                  <span>
-                    <i className="bi bi-shield-check text-primary me-1"></i>
-                    Insurance Included?
-                  </span>
-                  <span className="badge bg-secondary-subtle text-muted" style={{ fontSize: "10px" }}>Default: No</span>
-                </label>
-                <div
-                  className="d-flex align-items-center gap-3 p-2 rounded border bg-light"
-                  style={{ height: "38px" }}
-                >
-                  <div className="form-check mb-0">
-                    <input
-                      className="form-check-input"
-                      type="radio"
-                      name="dealInsuranceToggle"
-                      id="insRadioNo"
-                      value="No"
-                      checked={formData.has_insurance === "No"}
-                      onChange={() => setFormData({ ...formData, has_insurance: "No" })}
-                    />
-                    <label className="form-check-label small fw-semibold text-dark" htmlFor="insRadioNo" style={{ cursor: "pointer" }}>
-                      No
-                    </label>
-                  </div>
-                  <div className="form-check mb-0">
-                    <input
-                      className="form-check-input"
-                      type="radio"
-                      name="dealInsuranceToggle"
-                      id="insRadioYes"
-                      value="Yes"
-                      checked={formData.has_insurance === "Yes"}
-                      onChange={() => setFormData({ ...formData, has_insurance: "Yes" })}
-                    />
-                    <label className="form-check-label small fw-bold text-success" htmlFor="insRadioYes" style={{ cursor: "pointer" }}>
-                      Yes
-                    </label>
-                  </div>
-                </div>
-
-                
-              </div>
             </div>
 
             {/* SECTION 2: Vehicle Delivery & Registration Info */}

@@ -1608,14 +1608,6 @@ export default function LeadDetailPage() {
             </div>
 
             <div className="d-flex align-items-center gap-2" onClick={(e) => e.stopPropagation()}>
-              <Link
-                href="/admin/deals/pending-insurance"
-                className="btn btn-sm btn-outline-custom d-inline-flex align-items-center gap-1 py-1 px-2.5"
-                style={{ fontSize: "0.8rem" }}
-              >
-                <i className="bi bi-shield-plus text-primary"></i>
-                <span>Pending Insurance Queue</span>
-              </Link>
               <button
                 type="button"
                 className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center"
@@ -1639,15 +1631,9 @@ export default function LeadDetailPage() {
                 <div className="text-center py-5 border rounded-3 bg-light">
                   <i className="bi bi-shield-x text-muted display-6"></i>
                   <h6 className="fw-bold text-dark mt-2 mb-1">No Insurance Policy Linked Yet</h6>
-                  <p className="text-muted small mb-3">
+                  <p className="text-muted small mb-0">
                     This customer does not have an active insurance policy on record.
                   </p>
-                  <Link
-                    href="/admin/deals/pending-insurance"
-                    className="btn btn-sm btn-primary"
-                  >
-                    <i className="bi bi-shield-plus me-1"></i> Check Pending Insurance Deals
-                  </Link>
                 </div>
               ) : (
                 <div className="d-flex flex-column gap-3">

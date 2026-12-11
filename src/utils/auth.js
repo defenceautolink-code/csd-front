@@ -520,10 +520,8 @@ export function canAccessAdminPath(pathname, customUser = undefined) {
     return isAdminRole || isManagerRole || isBackofficeRole || isAccountantRole;
   }
 
-  // Task 6: Pending Insurance Deals, Insurance Reminders, Insurance Records -> only Admin, Sales Manager, Backoffice
+  // Task 6: Insurance Reminders, Insurance Records -> only Admin, Sales Manager, Backoffice
   if (
-    normalizedPath === "/admin/deals/pending-insurance" ||
-    normalizedPath.startsWith("/admin/deals/pending-insurance/") ||
     normalizedPath === "/admin/insurance" ||
     normalizedPath.startsWith("/admin/insurance/") ||
     normalizedPath === "/admin/insurance-reminders" ||

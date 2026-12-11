@@ -32,6 +32,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
   const [errorMessage, setErrorMessage] = useState("");
 
   // Filter States
+  const [recordView, setRecordView] = useState("active"); // "active" | "trash"
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [fromDate, setFromDate] = useState("");
@@ -44,6 +45,10 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
   const [showRenewModal, setShowRenewModal] = useState(false);
   const [showViewModal, setShowViewModal] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState(null);
+  const [trashTarget, setTrashTarget] = useState(null);
+  const [restoreTarget, setRestoreTarget] = useState(null);
+  const [forceDeleteTarget, setForceDeleteTarget] = useState(null);
+  const [isProcessingTrash, setIsProcessingTrash] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [activeActionMenuId, setActiveActionMenuId] = useState(null);
   const [companyList, setCompanyList] = useState([]);
@@ -107,7 +112,11 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
       const params = {
         page: currentPage,
         per_page: perPage,
+        view: recordView,
       };
+      if (recordView === "trash") {
+        params.trash = 1;
+      }
 
       if (searchTerm.trim()) params.search = searchTerm.trim();
       if (statusFilter && statusFilter !== "all") params.status = statusFilter;
@@ -143,10 +152,16 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
     } finally {
       setIsLoading(false);
     }
-  }, [currentPage, perPage, searchTerm, statusFilter, fromDate, toDate]);
+  }, [currentPage, perPage, searchTerm, statusFilter, fromDate, toDate, recordView]);
 
   useEffect(() => {
     fetchRecords();
+  }, [fetchRecords]);
+
+  useEffect(() => {
+    const handleInsurancesUpdated = () => fetchRecords();
+    window.addEventListener("csd_insurances_updated", handleInsurancesUpdated);
+    return () => window.removeEventListener("csd_insurances_updated", handleInsurancesUpdated);
   }, [fetchRecords]);
 
   useEffect(() => {
@@ -330,6 +345,64 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
     setShowViewModal(true);
   };
 
+  // Trash / Restore / Permanent Delete Handlers
+  const handleConfirmMoveToTrash = async () => {
+    if (!trashTarget) return;
+    setIsProcessingTrash(true);
+    try {
+      const res = await insuranceApi.deleteInsurance(trashTarget.id);
+      if (res?.status) {
+        showToast(res.message || "Insurance record moved to Trash.", "success");
+        setTrashTarget(null);
+        fetchRecords();
+      } else {
+        showToast(res?.message || "Failed to move insurance record to Trash.", "error");
+      }
+    } catch (err) {
+      showToast(extractApiErrorMessage(err, "Failed to move insurance record to Trash."), "error");
+    } finally {
+      setIsProcessingTrash(false);
+    }
+  };
+
+  const handleConfirmRestore = async () => {
+    if (!restoreTarget) return;
+    setIsProcessingTrash(true);
+    try {
+      const res = await insuranceApi.restoreInsurance(restoreTarget.id);
+      if (res?.status) {
+        showToast(res.message || "Insurance record restored successfully.", "success");
+        setRestoreTarget(null);
+        fetchRecords();
+      } else {
+        showToast(res?.message || "Failed to restore insurance record.", "error");
+      }
+    } catch (err) {
+      showToast(extractApiErrorMessage(err, "Failed to restore insurance record."), "error");
+    } finally {
+      setIsProcessingTrash(false);
+    }
+  };
+
+  const handleConfirmForceDelete = async () => {
+    if (!forceDeleteTarget) return;
+    setIsProcessingTrash(true);
+    try {
+      const res = await insuranceApi.forceDeleteInsurance(forceDeleteTarget.id);
+      if (res?.status) {
+        showToast(res.message || "Insurance record permanently deleted.", "success");
+        setForceDeleteTarget(null);
+        fetchRecords();
+      } else {
+        showToast(res?.message || "Failed to permanently delete insurance record.", "error");
+      }
+    } catch (err) {
+      showToast(extractApiErrorMessage(err, "Failed to permanently delete insurance record."), "error");
+    } finally {
+      setIsProcessingTrash(false);
+    }
+  };
+
   // Export to CSV
   const handleExportCSV = () => {
     if (records.length === 0) {
@@ -431,24 +504,56 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
         <div className="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
           <div>
             <div className="d-flex align-items-center gap-2">
-              <h1 className="h4 fw-bold text-dark mb-0">Insurance Records</h1>
-              <span className="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1">
+              <h1 className="h4 fw-bold text-dark mb-0">
+                {recordView === "trash" ? (
+                  <span className="text-danger d-inline-flex align-items-center gap-2">
+                    <i className="bi bi-trash3-fill"></i>
+                    Trashed Insurance Archive
+                  </span>
+                ) : (
+                  "Insurance Records"
+                )}
+              </h1>
+              <span
+                className={`badge rounded-pill px-3 py-1 border ${
+                  recordView === "trash"
+                    ? "bg-danger-subtle text-danger border-danger-subtle"
+                    : "bg-primary-subtle text-primary border-primary-subtle"
+                }`}
+              >
                 {pagination.total} Total Records
               </span>
             </div>
 
           </div>
 
-          <div className="d-flex align-items-center gap-2">
+          <div className="d-flex align-items-center gap-2 flex-wrap">
             <button
               type="button"
-              className="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1 shadow-sm"
-              onClick={handleExportCSV}
-              disabled={isLoading || records.length === 0}
+              className={`btn btn-sm d-inline-flex align-items-center gap-1 shadow-sm ${
+                recordView === "trash" ? "btn-danger text-white" : "btn-outline-danger"
+              }`}
+              onClick={() => {
+                setRecordView((prev) => (prev === "trash" ? "active" : "trash"));
+                setCurrentPage(1);
+                setActiveActionMenuId(null);
+              }}
+              title={recordView === "trash" ? "Back to Active Insurance Records" : "View Deleted Insurance Archive"}
             >
-              <i className="bi bi-download"></i>
-              <span>Export CSV</span>
+              <i className={`bi ${recordView === "trash" ? "bi-arrow-left" : "bi-trash"}`}></i>
+              <span>{recordView === "trash" ? "Active Records" : "Trash"}</span>
             </button>
+            {recordView !== "trash" && (
+              <button
+                type="button"
+                className="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1 shadow-sm"
+                onClick={handleExportCSV}
+                disabled={isLoading || records.length === 0}
+              >
+                <i className="bi bi-download"></i>
+                <span>Export CSV</span>
+              </button>
+            )}
             <button
               type="button"
               className="btn btn-primary btn-sm d-inline-flex align-items-center gap-1 shadow-sm fw-semibold"
@@ -685,47 +790,96 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                               <i className="bi bi-three-dots-vertical fs-6 text-dark"></i>
                             </button>
 
-                            {activeActionMenuId === r.id && (
+                              {activeActionMenuId === r.id && (
                               <div
                                 className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start"
                                 style={{
-                                  minWidth: "160px",
+                                  minWidth: "175px",
                                   zIndex: 1050,
                                   top: "100%",
                                   backgroundColor: "#FFFFFF",
                                 }}
                                 onClick={(e) => e.stopPropagation()}
                               >
-                                <button
-                                  type="button"
-                                  className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-primary"
-                                  onClick={() => {
-                                    setActiveActionMenuId(null);
-                                    handleOpenEdit(r);
-                                  }}
-                                >
-                                  <i className="bi bi-pencil-square"></i> Edit Record
-                                </button>
-                                <button
-                                  type="button"
-                                  className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-success"
-                                  onClick={() => {
-                                    setActiveActionMenuId(null);
-                                    handleOpenRenew(r);
-                                  }}
-                                >
-                                  <i className="bi bi-arrow-repeat"></i> Renew Policy
-                                </button>
-                                <button
-                                  type="button"
-                                  className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-secondary"
-                                  onClick={() => {
-                                    setActiveActionMenuId(null);
-                                    handleOpenView(r);
-                                  }}
-                                >
-                                  <i className="bi bi-eye"></i> View Details
-                                </button>
+                                {recordView !== "trash" ? (
+                                  <>
+                                    <button
+                                      type="button"
+                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-primary"
+                                      onClick={() => {
+                                        setActiveActionMenuId(null);
+                                        handleOpenEdit(r);
+                                      }}
+                                    >
+                                      <i className="bi bi-pencil-square"></i> Edit Record
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-success"
+                                      onClick={() => {
+                                        setActiveActionMenuId(null);
+                                        handleOpenRenew(r);
+                                      }}
+                                    >
+                                      <i className="bi bi-arrow-repeat"></i> Renew Policy
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-secondary"
+                                      onClick={() => {
+                                        setActiveActionMenuId(null);
+                                        handleOpenView(r);
+                                      }}
+                                    >
+                                      <i className="bi bi-eye"></i> View Details
+                                    </button>
+                                    <div className="dropdown-divider my-1"></div>
+                                    <button
+                                      type="button"
+                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-danger"
+                                      onClick={() => {
+                                        setActiveActionMenuId(null);
+                                        setTrashTarget(r);
+                                      }}
+                                    >
+                                      <i className="bi bi-trash"></i> Move to Trash
+                                    </button>
+                                  </>
+                                ) : (
+                                  <>
+                                    <button
+                                      type="button"
+                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-secondary"
+                                      onClick={() => {
+                                        setActiveActionMenuId(null);
+                                        handleOpenView(r);
+                                      }}
+                                    >
+                                      <i className="bi bi-eye"></i> View Details
+                                    </button>
+                                    <div className="dropdown-divider my-1"></div>
+                                    <button
+                                      type="button"
+                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-success"
+                                      onClick={() => {
+                                        setActiveActionMenuId(null);
+                                        setRestoreTarget(r);
+                                      }}
+                                    >
+                                      <i className="bi bi-arrow-counterclockwise"></i> Restore Record
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-danger"
+                                      onClick={() => {
+                                        setActiveActionMenuId(null);
+                                        setForceDeleteTarget(r);
+                                      }}
+                                    >
+                                      <i className="bi bi-trash3-fill"></i> Delete Permanently
+                                    </button>
+                                  </>
+                                )}
                               </div>
                             )}
                           </div>
@@ -1553,15 +1707,122 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                   >
                     Close
                   </button>
-                  <button
-                    type="button"
-                    className="btn btn-primary btn-sm"
-                    onClick={() => {
-                      setShowViewModal(false);
-                      handleOpenEdit(selectedRecord);
-                    }}
-                  >
-                    <i className="bi bi-pencil me-1"></i> Edit Record
+                  {recordView !== "trash" && (
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() => {
+                        setShowViewModal(false);
+                        handleOpenEdit(selectedRecord);
+                      }}
+                    >
+                      <i className="bi bi-pencil me-1"></i> Edit Record
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Move to Trash Confirmation Modal */}
+        {trashTarget && (
+          <div className="modal fade show d-block" style={{ backgroundColor: "rgba(0,0,0,0.55)", zIndex: 1060 }} tabIndex="-1">
+            <div className="modal-dialog modal-dialog-centered modal-sm" style={{ maxWidth: "420px" }}>
+              <div className="modal-content border-0 shadow-lg rounded-3 overflow-hidden">
+                <div className="modal-header bg-danger text-white py-2.5 px-3">
+                  <h6 className="modal-title fw-bold mb-0 d-flex align-items-center gap-2 text-white">
+                    <i className="bi bi-trash-fill"></i>
+                    <span>Move to Trash</span>
+                  </h6>
+                  <button type="button" className="btn-close btn-close-white" disabled={isProcessingTrash} onClick={() => setTrashTarget(null)}></button>
+                </div>
+                <div className="modal-body p-4 text-center">
+                  <p className="mb-2 text-dark">
+                    Move insurance record for <strong>{trashTarget.customer_name || "Customer"}</strong> to Trash?
+                  </p>
+                  <div className="small text-muted">
+                    {trashTarget.model_variant || trashTarget.vehicle_name || ""}
+                    {trashTarget.policy_number ? ` • Policy: ${trashTarget.policy_number}` : ""}
+                  </div>
+                  <div className="small text-muted mt-2">You can restore this record anytime from Insurance Trash.</div>
+                </div>
+                <div className="modal-footer bg-light py-2 px-3 d-flex justify-content-between">
+                  <button type="button" className="btn btn-outline-secondary btn-sm" disabled={isProcessingTrash} onClick={() => setTrashTarget(null)}>
+                    Cancel
+                  </button>
+                  <button type="button" className="btn btn-danger btn-sm d-inline-flex align-items-center gap-1" disabled={isProcessingTrash} onClick={handleConfirmMoveToTrash}>
+                    <i className="bi bi-trash"></i>
+                    <span>{isProcessingTrash ? "Moving..." : "Move to Trash"}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Restore Confirmation Modal */}
+        {restoreTarget && (
+          <div className="modal fade show d-block" style={{ backgroundColor: "rgba(0,0,0,0.55)", zIndex: 1060 }} tabIndex="-1">
+            <div className="modal-dialog modal-dialog-centered modal-sm" style={{ maxWidth: "420px" }}>
+              <div className="modal-content border-0 shadow-lg rounded-3 overflow-hidden">
+                <div className="modal-header bg-success text-white py-2.5 px-3">
+                  <h6 className="modal-title fw-bold mb-0 d-flex align-items-center gap-2 text-white">
+                    <i className="bi bi-arrow-counterclockwise"></i>
+                    <span>Restore Insurance Record</span>
+                  </h6>
+                  <button type="button" className="btn-close btn-close-white" disabled={isProcessingTrash} onClick={() => setRestoreTarget(null)}></button>
+                </div>
+                <div className="modal-body p-4 text-center">
+                  <p className="mb-2 text-dark">
+                    Restore insurance record for <strong>{restoreTarget.customer_name || "Customer"}</strong> back to active records?
+                  </p>
+                  <div className="small text-muted">
+                    {restoreTarget.model_variant || restoreTarget.vehicle_name || ""}
+                    {restoreTarget.policy_number ? ` • Policy: ${restoreTarget.policy_number}` : ""}
+                  </div>
+                </div>
+                <div className="modal-footer bg-light py-2 px-3 d-flex justify-content-between">
+                  <button type="button" className="btn btn-outline-secondary btn-sm" disabled={isProcessingTrash} onClick={() => setRestoreTarget(null)}>
+                    Cancel
+                  </button>
+                  <button type="button" className="btn btn-success btn-sm d-inline-flex align-items-center gap-1" disabled={isProcessingTrash} onClick={handleConfirmRestore}>
+                    <i className="bi bi-check-circle"></i>
+                    <span>{isProcessingTrash ? "Restoring..." : "Yes, Restore"}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Permanent Force Delete Confirmation Modal */}
+        {forceDeleteTarget && (
+          <div className="modal fade show d-block" style={{ backgroundColor: "rgba(0,0,0,0.55)", zIndex: 1060 }} tabIndex="-1">
+            <div className="modal-dialog modal-dialog-centered modal-sm" style={{ maxWidth: "420px" }}>
+              <div className="modal-content border-0 shadow-lg rounded-3 overflow-hidden">
+                <div className="modal-header bg-danger text-white py-2.5 px-3">
+                  <h6 className="modal-title fw-bold mb-0 d-flex align-items-center gap-2 text-white">
+                    <i className="bi bi-exclamation-triangle-fill"></i>
+                    <span>Delete Permanently</span>
+                  </h6>
+                  <button type="button" className="btn-close btn-close-white" disabled={isProcessingTrash} onClick={() => setForceDeleteTarget(null)}></button>
+                </div>
+                <div className="modal-body p-4 text-center">
+                  <p className="mb-2 text-dark">
+                    Permanently delete insurance record for <strong>{forceDeleteTarget.customer_name || "Customer"}</strong>?
+                  </p>
+                  <div className="small text-danger fw-bold mt-2">
+                    This action cannot be undone. Renewal history for this policy will also be removed.
+                  </div>
+                </div>
+                <div className="modal-footer bg-light py-2 px-3 d-flex justify-content-between">
+                  <button type="button" className="btn btn-outline-secondary btn-sm" disabled={isProcessingTrash} onClick={() => setForceDeleteTarget(null)}>
+                    Cancel
+                  </button>
+                  <button type="button" className="btn btn-danger btn-sm d-inline-flex align-items-center gap-1" disabled={isProcessingTrash} onClick={handleConfirmForceDelete}>
+                    <i className="bi bi-trash3-fill"></i>
+                    <span>{isProcessingTrash ? "Deleting..." : "Delete Forever"}</span>
                   </button>
                 </div>
               </div>

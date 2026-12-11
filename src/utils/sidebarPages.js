@@ -25,7 +25,6 @@ export function getSidebarPages(currentUser) {
       { title: "Call Recordings", path: "/sales-executive/call-recordings", icon: "bi bi-mic-fill", section: "Conversion Desk", keywords: ["recording", "audio", "upload", "call proof", "voice"] },
       { title: "Send Quotation", path: "/sales-executive/quotation", icon: "bi bi-file-earmark-spreadsheet-fill", section: "Conversion Desk", keywords: ["quote", "quotation", "price quote", "estimate"] },
       { title: "Deals & Bookings", path: "/sales-executive/deals", icon: "bi bi-trophy-fill", section: "Conversion Desk", keywords: ["deals", "bookings", "won", "orders", "sales"] },
-      { title: "Pending Insurance", path: "/sales-executive/deals/pending-insurance", icon: "bi bi-shield-plus", section: "Conversion Desk", keywords: ["insurance", "pending insurance", "policy", "coverage"] },
       { title: "Insurance Reminders", path: "/sales-executive/insurance", icon: "bi bi-shield-check", section: "Conversion Desk", keywords: ["insurance", "reminders", "renewals", "policy"] },
       { title: "Insurance Records", path: "/sales-executive/insurance-records", icon: "bi bi-file-earmark-medical-fill", section: "Conversion Desk", keywords: ["insurance records", "policies", "policy list"] },
       // Vehicle Inventory
@@ -47,7 +46,6 @@ export function getSidebarPages(currentUser) {
       { title: "Upload Call Recordings", path: "/sales-manager/my-call-recordings", icon: "bi bi-cloud-arrow-up-fill", section: "Main Menu", keywords: ["recording", "upload", "my call recordings", "audio"] },
       { title: "Send Quotation", path: "/sales-manager/quotation", icon: "bi bi-file-earmark-spreadsheet-fill", section: "Main Menu", keywords: ["quotations", "approvals", "quote", "discount"] },
       { title: "Generate Invoice", path: "/sales-manager/invoice", icon: "bi bi-receipt-cutoff", section: "Main Menu", keywords: ["invoice", "generate invoice", "deals register", "billing", "tax invoice"] },
-      { title: "Pending Insurance", path: "/sales-manager/deals/pending-insurance", icon: "bi bi-shield-plus", section: "Main Menu", keywords: ["insurance", "pending insurance", "policy", "coverage"] },
       { title: "Insurance Reminders", path: "/sales-manager/insurance", icon: "bi bi-shield-check", section: "Main Menu", keywords: ["insurance", "renewals", "reminders", "policy"] },
       { title: "Insurance Records", path: "/sales-manager/insurance-records", icon: "bi bi-file-earmark-medical-fill", section: "Main Menu", keywords: ["insurance records", "policies", "policy list"] },
       { title: "Users & Team", path: "/sales-manager/users", icon: "bi bi-people-fill", section: "Main Menu", keywords: ["users", "team", "sales reps", "staff", "employees"] },
@@ -74,7 +72,6 @@ export function getSidebarPages(currentUser) {
       { title: "Send Quotation", path: "/receptionist/quotation", icon: "bi bi-file-earmark-spreadsheet-fill", section: "Backoffice", keywords: ["calculator", "quote", "quotation", "price"] },
       { title: "Generate Invoice", path: "/receptionist/invoice", icon: "bi bi-receipt-cutoff", section: "Backoffice", keywords: ["invoice", "generate invoice", "billing", "bill"] },
       { title: "Expense Details", path: "/receptionist/expense-detail", icon: "bi bi-journal-text", section: "Backoffice", keywords: ["expense details", "expenses", "vouchers", "spending"] },
-      { title: "Pending Insurance", path: "/receptionist/deals/pending-insurance", icon: "bi bi-shield-plus", section: "Backoffice", keywords: ["insurance", "pending insurance", "policy", "coverage"] },
       { title: "Insurance Reminders", path: "/receptionist/insurance", icon: "bi bi-shield-check", section: "Backoffice", keywords: ["insurance", "reminders", "renewals", "policy"] },
       { title: "Insurance Records", path: "/receptionist/insurance-records", icon: "bi bi-file-earmark-medical-fill", section: "Backoffice", keywords: ["insurance records", "policies", "policy list"] },
       // Vehicle Inventory & Master Data
@@ -116,7 +113,6 @@ export function getSidebarPages(currentUser) {
       { title: "Send Quotation", path: "/admin/quotation", icon: "bi bi-file-earmark-spreadsheet-fill", section: "Main Menu", keywords: ["quotation", "quote", "price estimate", "proposal"] },
       { title: "Deals & Bookings", path: "/admin/deals", icon: "bi bi-trophy-fill", section: "Main Menu", keywords: ["deals", "bookings", "won", "orders", "deliveries", "sales"] },
       { title: "Generate Invoice", path: "/admin/invoice", icon: "bi bi-receipt-cutoff", section: "Main Menu", keywords: ["invoice", "generate invoice", "bill", "billing", "tax invoice"] },
-      { title: "Pending Insurance", path: "/admin/deals/pending-insurance", icon: "bi bi-shield-plus", section: "Main Menu", keywords: ["insurance", "pending insurance", "policy", "coverage"] },
       { title: "Insurance Reminders", path: "/admin/insurance", icon: "bi bi-shield-check", section: "Main Menu", keywords: ["insurance reminders", "renewals", "due", "expiring"] },
       { title: "Insurance Records", path: "/admin/insurance-records", icon: "bi bi-file-earmark-medical-fill", section: "Main Menu", keywords: ["insurance records", "policies", "policy list"] },
       { title: "Users & Team", path: "/admin/users", icon: "bi bi-people-fill", section: "Main Menu", keywords: ["users", "team", "staff", "employees", "sales reps", "roles", "permissions"] },

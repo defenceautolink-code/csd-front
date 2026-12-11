@@ -332,16 +332,6 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
               </li>
               <li className="nav-item">
                 <Link
-                  href="/sales-manager/deals/pending-insurance"
-                  className={`nav-link ${isLinkActive("/sales-manager/deals/pending-insurance") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-shield-plus"></i>
-                  <span>Pending Insurance</span>
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
                   href="/sales-manager/insurance"
                   className={`nav-link ${isLinkActive("/sales-manager/insurance") ? "active" : ""}`}
                   onClick={onCloseMobile}
@@ -465,16 +455,6 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   </Link>
                 </li>
               )}
-              <li className="nav-item">
-                <Link
-                  href="/receptionist/deals/pending-insurance"
-                  className={`nav-link ${isLinkActive("/receptionist/deals/pending-insurance") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-shield-plus"></i>
-                  <span>Pending Insurance</span>
-                </Link>
-              </li>
               <li className="nav-item">
                 <Link
                   href="/receptionist/insurance"
@@ -744,7 +724,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
               <li className="nav-item">
                 <Link
                   href="/admin/deals"
-                  className={`nav-link ${isLinkActive("/admin/deals") && !isLinkActive("/admin/deals/pending-insurance") ? "active" : ""}`}
+                  className={`nav-link ${isLinkActive("/admin/deals") ? "active" : ""}`}
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-trophy-fill"></i>
@@ -817,16 +797,6 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
 
             <div className="nav-section-title">Insurance</div>
             <ul className="sidebar-nav">
-              <li className="nav-item">
-                <Link
-                  href="/admin/deals/pending-insurance"
-                  className={`nav-link ${isLinkActive("/admin/deals/pending-insurance") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-shield-plus"></i>
-                  <span>Pending Insurance</span>
-                </Link>
-              </li>
               <li className="nav-item">
                 <Link
                   href="/admin/insurance"
