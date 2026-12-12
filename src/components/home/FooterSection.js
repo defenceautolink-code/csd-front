@@ -103,6 +103,11 @@ export default function FooterSection() {
               <div className="csd-footer-widget csd-footer-links">
                 <h5 className="csd-footer-title">Useful Link</h5>
                 <ul className="csd-footer-nav">
+                  {!usefulLinks.some((item) => item.slug === "privacy-policy") && (
+                    <li>
+                      <Link href="/privacy-policy">Privacy Policy</Link>
+                    </li>
+                  )}
                   {usefulLinks && usefulLinks.length > 0 ? (
                     usefulLinks.map((item) => (
                       <li key={item.id}>
