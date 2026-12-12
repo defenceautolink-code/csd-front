@@ -128,9 +128,9 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
             Authorization: `Bearer ${token}`,
             Accept: "application/json",
           },
-        }).catch(() => {});
+        }).catch(() => { });
       }
-    } catch (_) {}
+    } catch (_) { }
     clearAuthSession();
     showToast("Signed out successfully", "info");
     setShowProfileMenu(false);

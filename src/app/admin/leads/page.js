@@ -238,7 +238,6 @@ export default function LeadsPage() {
   const [selectedLeadIds, setSelectedLeadIds] = useState([]);
   const [showBulkAssignModal, setShowBulkAssignModal] = useState(false);
   const [bulkAssignUser, setBulkAssignUser] = useState("");
-  const [bulkAssignRemarks, setBulkAssignRemarks] = useState("");
   const [showBulkDeleteModal, setShowBulkDeleteModal] = useState(false);
   const [openStatusDropdown, setOpenStatusDropdown] = useState(false);
   const [openPriorityDropdown, setOpenPriorityDropdown] = useState(false);
@@ -1317,13 +1316,11 @@ export default function LeadsPage() {
         ids: selectedLeadIds,
         assigned_to: userId,
         assigned_user_name: userName,
-        remarks: bulkAssignRemarks.trim() || undefined,
       });
       if (response.data && response.data.status) {
         showToast(response.data.message || `Assigned to ${userName}!`, "success");
         setShowBulkAssignModal(false);
         setBulkAssignUser("");
-        setBulkAssignRemarks("");
         setSelectedLeadIds([]);
         fetchLeads();
       }
@@ -1353,14 +1350,12 @@ export default function LeadsPage() {
               status_id: lead.status_id || null,
               assigned_to: userId,
               assigned_user_name: userName,
-              assignment_remarks: bulkAssignRemarks.trim() || undefined,
             });
           })
         );
         showToast(`Assigned ${selectedLeadIds.length} leads to "${userName}"!`, "success");
         setShowBulkAssignModal(false);
         setBulkAssignUser("");
-        setBulkAssignRemarks("");
         setSelectedLeadIds([]);
         fetchLeads();
       } catch (fallbackErr) {
@@ -3744,7 +3739,7 @@ export default function LeadsPage() {
                   </span>
                 </div>
 
-                <div className="mb-3">
+                <div>
                   <label className="form-label text-dark fw-bold small">
                     Choose Sales Executive <span className="text-danger">*</span>
                   </label>
@@ -3769,19 +3764,6 @@ export default function LeadsPage() {
                       </>
                     )}
                   </select>
-                </div>
-
-                <div>
-                  <label className="form-label text-dark fw-bold small">
-                    Remarks / Assignment Note <span className="text-muted small fw-normal">(Optional)</span>
-                  </label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    placeholder="e.g. Assigned for immediate follow-up on SUV requirement"
-                    value={bulkAssignRemarks}
-                    onChange={(e) => setBulkAssignRemarks(e.target.value)}
-                  />
                 </div>
               </div>
 
