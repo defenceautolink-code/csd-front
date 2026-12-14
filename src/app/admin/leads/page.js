@@ -2249,12 +2249,11 @@ export default function LeadsPage() {
                             <div className="d-flex align-items-center gap-2 flex-wrap">
                               <Link
                                 href={getLeadProfileHref(lead.id)}
-                                className="text-decoration-none"
+                                className="customer-name-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 hover-underline"
                                 title="Click to view complete 360 lead profile"
                               >
-                                <h6 className="mb-0 text-primary fw-bold" style={{ cursor: "pointer" }}>
-                                  {lead.name}
-                                </h6>
+                                <span>{lead.name}</span>
+                                <i className="bi bi-box-arrow-up-right" style={{ fontSize: "0.7rem" }}></i>
                               </Link>
                               {lead.is_birthday_today && (
                                 <span className="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-0" style={{ fontSize: "10px" }}>

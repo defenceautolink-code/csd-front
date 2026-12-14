@@ -228,6 +228,7 @@ export default function GenerateInvoicePage() {
       (d.invoices || []).forEach((inv) => {
         list.push({
           ...inv,
+          leadId: d.lead_id || d.lead?.id || null,
           dealNumber: d.deal_number,
           customerName: d.customer_name,
           mobile: d.customer_phone,
@@ -1010,7 +1011,18 @@ export default function GenerateInvoicePage() {
                             {/* 2. Customer Particulars */}
                             <td>
                               <div>
-                                <h6 className="mb-0 text-dark fw-bold">{deal.customer_name}</h6>
+                                {deal.lead_id || deal.lead?.id ? (
+                                  <Link
+                                    href={`/admin/leads/${deal.lead_id || deal.lead?.id}`}
+                                    className="customer-name-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 hover-underline"
+                                    title="Click to view Lead Details"
+                                  >
+                                    <span>{deal.customer_name}</span>
+                                    <i className="bi bi-box-arrow-up-right" style={{ fontSize: "0.7rem" }}></i>
+                                  </Link>
+                                ) : (
+                                  <h6 className="mb-0 text-dark fw-bold">{deal.customer_name}</h6>
+                                )}
                                 <div className="small text-muted">
                                   <i className="bi bi-telephone me-1"></i>
                                   {deal.customer_phone || "-"}
@@ -1301,7 +1313,18 @@ export default function GenerateInvoicePage() {
 
                             {/* Customer */}
                             <td>
-                              <div className="fw-bold text-dark">{inv.customerName}</div>
+                              {inv.leadId ? (
+                                <Link
+                                  href={`/admin/leads/${inv.leadId}`}
+                                  className="customer-name-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 hover-underline"
+                                  title="Click to view Lead Details"
+                                >
+                                  <span>{inv.customerName}</span>
+                                  <i className="bi bi-box-arrow-up-right" style={{ fontSize: "0.7rem" }}></i>
+                                </Link>
+                              ) : (
+                                <div className="fw-bold text-dark">{inv.customerName}</div>
+                              )}
                               <div className="text-muted small">
                                 <i className="bi bi-telephone me-1"></i>
                                 {inv.mobile}

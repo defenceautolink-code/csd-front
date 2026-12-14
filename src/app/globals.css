@@ -3784,3 +3784,14 @@ h1.page-title.text-white {
     padding: 2px 8px;
     border-radius: 12px;
 }
+
+.customer-name-link {
+    color: #0d6efd !important;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.customer-name-link:hover {
+    color: #0a58ca !important;
+    text-decoration: underline !important;
+}

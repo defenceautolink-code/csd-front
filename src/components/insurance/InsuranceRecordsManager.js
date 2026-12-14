@@ -890,10 +890,11 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                           {r.lead_id || r.customer_id || r.deal?.lead_id ? (
                             <Link
                               href={`/admin/leads/${r.lead_id || r.customer_id || r.deal?.lead_id}`}
-                              className="fw-semibold text-primary text-decoration-none hover-underline d-inline-block"
+                              className="customer-name-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 hover-underline"
                               title="Click to view Lead Details"
                             >
-                              {r.customer_name || "N/A"}
+                              <span>{r.customer_name || "N/A"}</span>
+                              <i className="bi bi-box-arrow-up-right" style={{ fontSize: "0.7rem" }}></i>
                             </Link>
                           ) : (
                             <div className="fw-semibold text-dark">{r.customer_name || "N/A"}</div>

@@ -834,11 +834,12 @@ export default function LeadDatesPage() {
                           <div className="lh-sm">
                             <Link
                               href={`/admin/leads/${lead.id}`}
-                              className="fw-bold text-dark text-decoration-none hover-primary d-inline-block text-truncate"
+                              className="customer-name-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 hover-underline text-truncate"
                               style={{ maxWidth: "90%" }}
                               title="Click to view full lead details"
                             >
-                              {lead.name || "Unnamed Prospect"}
+                              <span>{lead.name || "Unnamed Prospect"}</span>
+                              <i className="bi bi-box-arrow-up-right" style={{ fontSize: "0.7rem" }}></i>
                             </Link>
                             <div className="d-flex align-items-center gap-2 mt-1 flex-wrap">
                               {lead.phone && (

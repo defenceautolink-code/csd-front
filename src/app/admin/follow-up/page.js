@@ -1350,12 +1350,11 @@ export default function FollowUpPage() {
                               {item.lead_id || item.id ? (
                                 <Link
                                   href={getLeadProfileHref(item.lead_id || item.id)}
-                                  className="text-decoration-none"
+                                  className="customer-name-link fw-semibold small text-decoration-none d-inline-flex align-items-center gap-1 hover-underline"
                                   title="View Lead Details"
                                 >
-                                  <span className="text-primary fw-bold small" style={{ cursor: "pointer" }}>
-                                    {item.customer}
-                                  </span>
+                                  <span>{item.customer}</span>
+                                  <i className="bi bi-box-arrow-up-right" style={{ fontSize: "0.7rem" }}></i>
                                 </Link>
                               ) : (
                                 <span className="text-dark fw-bold small">{item.customer}</span>
