@@ -76,6 +76,14 @@ export default function LeadDatesPage() {
   // In-line Edit Tracking: { [leadId]: { birth_date: string, anniversary_date: string, isDirty: boolean, isSaving: boolean, isSaved: boolean } }
   const [rowEdits, setRowEdits] = useState({});
 
+  // Admin-only Automated WhatsApp Wish Switches
+  const [wishSettings, setWishSettings] = useState({
+    birthday_enabled: true,
+    anniversary_enabled: true,
+  });
+  const [wishSettingsLoading, setWishSettingsLoading] = useState(false);
+  const [savingWishToggle, setSavingWishToggle] = useState(null);
+
   useEffect(() => {
     if (typeof window !== "undefined") {
       const user = localStorage.getItem("user");
@@ -461,6 +469,75 @@ export default function LeadDatesPage() {
   };
 
   const homePath = useMemo(() => getRoleDashboardPath(currentUser?.role), [currentUser]);
+  const isAdmin = useMemo(
+    () => ["super_admin", "admin"].includes(normalizeRole(currentUser?.role)),
+    [currentUser]
+  );
+
+  // Fetch Admin-only WhatsApp Wish Auto-Send Toggles
+  useEffect(() => {
+    if (!isAdmin) return;
+    let cancelled = false;
+    const fetchWishSettings = async () => {
+      setWishSettingsLoading(true);
+      try {
+        const res = await axios.get(`${API_URL}/leads/wish-settings`, {
+          headers: getAuthHeaders(),
+        });
+        if (!cancelled && res.data?.status && res.data?.data) {
+          setWishSettings({
+            birthday_enabled: Boolean(res.data.data.birthday_enabled),
+            anniversary_enabled: Boolean(res.data.data.anniversary_enabled),
+          });
+        }
+      } catch (error) {
+        console.error("Failed to fetch wish settings:", error);
+      } finally {
+        if (!cancelled) setWishSettingsLoading(false);
+      }
+    };
+    fetchWishSettings();
+    return () => {
+      cancelled = true;
+    };
+  }, [isAdmin, getAuthHeaders]);
+
+  const handleToggleWishSetting = async (key, label) => {
+    if (!isAdmin || savingWishToggle) return;
+    const prevValue = Boolean(wishSettings[key]);
+    const nextValue = !prevValue;
+    setWishSettings((prev) => ({ ...prev, [key]: nextValue }));
+    setSavingWishToggle(key);
+
+    try {
+      const res = await axios.put(
+        `${API_URL}/leads/wish-settings`,
+        { [key]: nextValue },
+        { headers: getAuthHeaders() }
+      );
+      if (res.data?.status && res.data?.data) {
+        setWishSettings({
+          birthday_enabled: Boolean(res.data.data.birthday_enabled),
+          anniversary_enabled: Boolean(res.data.data.anniversary_enabled),
+        });
+        showToast(
+          `${label} WhatsApp auto-send turned ${nextValue ? "ON" : "OFF"}.`,
+          "success"
+        );
+      } else {
+        throw new Error(res.data?.message || "Failed to update setting");
+      }
+    } catch (error) {
+      setWishSettings((prev) => ({ ...prev, [key]: prevValue }));
+      showToast(
+        error?.response?.data?.message || `Unable to update ${label} setting.`,
+        "error"
+      );
+    } finally {
+      setSavingWishToggle(null);
+    }
+  };
+
   const leadsPath = useMemo(() => {
     const r = normalizeRole(currentUser?.role);
     if (r === "sales_executive" || r === "executive" || r === "sales") return "/sales-executive/leads";
@@ -469,6 +546,105 @@ export default function LeadDatesPage() {
     if (r === "accountant") return "/accountant/leads";
     return "/admin/leads";
   }, [currentUser]);
+
+  const todayIso = useMemo(() => new Date().toISOString().split("T")[0], []);
+
+  const renderRowActions = (lead, edit) => (
+    <div className="d-flex align-items-center justify-content-center gap-1">
+      {edit.isSaving ? (
+        <button className="btn btn-sm btn-outline-primary p-1" disabled title="Saving changes...">
+          <span className="spinner-border spinner-border-sm" role="status"></span>
+        </button>
+      ) : edit.isSaved ? (
+        <span className="badge bg-success-subtle text-success border border-success p-1" title="Saved!">
+          <i className="bi bi-check-lg fw-bold"></i> Saved
+        </span>
+      ) : edit.isDirty ? (
+        <button
+          className="btn btn-sm btn-success shadow-sm fw-semibold p-1 px-2"
+          onClick={() => handleSaveDates(lead.id)}
+          title="Save changed dates for this customer"
+        >
+          <i className="bi bi-check2"></i> Save
+        </button>
+      ) : (
+        <button
+          className="btn btn-sm btn-outline-secondary p-1"
+          onClick={() => handleSaveDates(lead.id)}
+          title="Save or re-confirm dates"
+        >
+          <i className="bi bi-floppy"></i>
+        </button>
+      )}
+
+      <Link
+        href={`/admin/leads/${lead.id}`}
+        className="btn btn-sm btn-outline-custom text-decoration-none p-1"
+        title="View Lead Details"
+      >
+        <i className="bi bi-eye"></i>
+      </Link>
+    </div>
+  );
+
+  const renderDateEditor = (lead, field, value, isToday) => {
+    const isBirth = field === "birth_date";
+    return (
+      <div className="d-flex flex-column gap-1" style={{ maxWidth: "100%" }}>
+        <div className="input-group input-group-sm">
+          <input
+            type="date"
+            className={`form-control form-control-sm px-2 ${
+              !value
+                ? isBirth
+                  ? "border-danger border-opacity-50 bg-danger bg-opacity-10"
+                  : "border-info border-opacity-50 bg-info bg-opacity-10"
+                : ""
+            }`}
+            value={value}
+            onChange={(e) => handleDateChange(lead.id, field, e.target.value)}
+            title={`Directly select or change customer ${isBirth ? "Birth" : "Anniversary"} Date`}
+            max={todayIso}
+          />
+          {value && (
+            <button
+              type="button"
+              className="btn btn-outline-secondary px-2"
+              onClick={() => handleClearDate(lead.id, field)}
+              title={`Clear ${isBirth ? "Birth" : "Anniversary"} Date`}
+            >
+              <i className="bi bi-x"></i>
+            </button>
+          )}
+        </div>
+
+        <div className="d-flex align-items-center gap-1" style={{ minHeight: "18px" }}>
+          {isToday ? (
+            <span className={`badge small ${isBirth ? "bg-danger text-white" : "bg-info text-white"}`} style={{ fontSize: "10px" }}>
+              {isBirth ? "🎉 Birthday Today!" : "💍 Anniversary Today!"}
+            </span>
+          ) : value ? (
+            <span className="text-muted small" style={{ fontSize: "11px" }}>
+              <i className={`bi ${isBirth ? "bi-calendar2-check text-success" : "bi-heart text-danger"} me-1`}></i>
+              {formatDisplayDate(value)}
+            </span>
+          ) : (
+            <span
+              className={`badge ${
+                isBirth
+                  ? "bg-danger-subtle text-danger border border-danger-subtle"
+                  : "bg-secondary-subtle text-muted border"
+              }`}
+              style={{ fontSize: "10px" }}
+            >
+              <i className={`bi ${isBirth ? "bi-exclamation-circle" : "bi-dash-circle"} me-1`}></i>
+              Not Set
+            </span>
+          )}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <AdminLayout>
@@ -506,7 +682,7 @@ export default function LeadDatesPage() {
               </button>
             )}
 
-            {["super_admin", "admin"].includes(normalizeRole(currentUser?.role)) && (
+            {isAdmin && (
               <button
                 className="btn btn-outline-custom btn-sm d-flex align-items-center gap-1"
                 onClick={handleExportCSV}
@@ -537,6 +713,83 @@ export default function LeadDatesPage() {
             </Link>
           </div>
         </div>
+
+        {/* Admin-Only WhatsApp Auto-Send Controls */}
+        {isAdmin && (
+          <div className="card border shadow-sm mb-3 bg-white">
+            <div className="card-body py-2 px-3 d-flex align-items-start align-items-md-center justify-content-between flex-wrap gap-2 gap-md-3">
+              <div className="d-flex align-items-center gap-2">
+                {/* <span className="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
+                  <i className="bi bi-whatsapp me-1"></i>
+                  Admin Controls
+                </span> */}
+                <span className="small fw-semibold text-dark">
+                  Daily Automated WhatsApp Wishes (08:00 AM IST):
+                </span>
+              </div>
+
+              <div className="d-flex align-items-center gap-2 gap-sm-3 flex-wrap w-100 w-lg-auto" style={{ flexBasis: "auto" }}>
+                {[
+                  {
+                    key: "birthday_enabled",
+                    id: "toggleBirthdayWishes",
+                    label: "Birthday Wishes",
+                    icon: "bi-cake2-fill text-danger",
+                  },
+                  {
+                    key: "anniversary_enabled",
+                    id: "toggleAnniversaryWishes",
+                    label: "Anniversary Wishes",
+                    icon: "bi-heart-fill text-info",
+                  },
+                ].map((item) => {
+                  const enabled = Boolean(wishSettings[item.key]);
+                  const isBusy = wishSettingsLoading || savingWishToggle === item.key;
+                  return (
+                    <div
+                      key={item.key}
+                      className="d-flex align-items-center justify-content-between gap-2 bg-light border rounded px-3 py-1 flex-grow-1 flex-sm-grow-0"
+                    >
+                      <div className="d-flex align-items-center gap-2">
+                        <i className={`bi ${item.icon}`}></i>
+                        <label
+                          className="form-check-label small fw-semibold mb-0"
+                          htmlFor={item.id}
+                          style={{ cursor: isBusy ? "wait" : "pointer" }}
+                        >
+                          {item.label}
+                        </label>
+                      </div>
+                      <div className="d-flex align-items-center gap-2">
+                        <div className="form-check form-switch mb-0">
+                          <input
+                            className="form-check-input"
+                            type="checkbox"
+                            role="switch"
+                            id={item.id}
+                            checked={enabled}
+                            disabled={isBusy}
+                            onChange={() => handleToggleWishSetting(item.key, item.label)}
+                            style={{ cursor: isBusy ? "wait" : "pointer", width: "2.4em", height: "1.25em" }}
+                          />
+                        </div>
+                        <span
+                          className={`badge ${
+                            enabled
+                              ? "bg-success-subtle text-success border border-success-subtle"
+                              : "bg-secondary-subtle text-secondary border"
+                          }`}
+                        >
+                          {enabled ? "ON" : "OFF"}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* 4 Interactive KPI Stat Cards */}
         <div className="row g-3 mb-4">
@@ -647,10 +900,10 @@ export default function LeadDatesPage() {
 
         {/* Main Records Table Card - Contained & Never Overflows */}
         <div className="card shadow-sm border" style={{ width: "100%", maxWidth: "100%", overflow: "hidden" }}>
-          {/* Card Header Toolbar - Single Row Alignment with Date Range */}
-          <div className="card-header bg-white border-bottom py-2 px-3">
-            <div className="d-flex align-items-center justify-content-between gap-2 flex-wrap">
-              {/* Left Side: Single Dropdown for Date Status Filter, Date Range (From - To), Target selector, and Records Count */}
+          {/* Card Header Toolbar - Responsive Filter & Search Layout */}
+          <div className="card-header bg-white border-bottom py-2 px-2 px-sm-3">
+            <div className="d-flex flex-column flex-xl-row align-items-stretch align-items-xl-center justify-content-between gap-2">
+              {/* Left Side: Date Status Filter, Date Range (From - To), Target selector, and Records Count */}
               <div className="d-flex align-items-center gap-2 flex-wrap">
                 <span className="text-muted small fw-semibold d-flex align-items-center gap-1 text-nowrap">
                   <i className="bi bi-funnel-fill text-primary"></i> Filter:
@@ -659,7 +912,7 @@ export default function LeadDatesPage() {
                   className="form-select form-select-sm fw-semibold shadow-sm"
                   value={dateFilter}
                   onChange={(e) => setDateFilter(e.target.value)}
-                  style={{ width: "190px" }}
+                  style={{ flex: "1 1 170px", maxWidth: "220px", minWidth: 0 }}
                 >
                   <option value="all">All Leads ({kpiStats.total})</option>
                   <option value="missing_birth_date">No Birth Date ({kpiStats.missingBirth})</option>
@@ -669,8 +922,8 @@ export default function LeadDatesPage() {
                 </select>
 
                 {/* Date Range: From & To */}
-                <div className="d-flex align-items-center gap-1">
-                  <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "175px" }}>
+                <div className="d-flex align-items-center gap-1 flex-wrap w-100 w-lg-auto" style={{ flex: "1 1 auto" }}>
+                  <div className="input-group input-group-sm" style={{ flex: "1 1 140px", minWidth: 0 }}>
                     <span className="input-group-text bg-light text-muted px-2 py-0" style={{ fontSize: "11px", fontWeight: "600" }}>
                       From
                     </span>
@@ -683,7 +936,7 @@ export default function LeadDatesPage() {
                     />
                   </div>
 
-                  <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "165px" }}>
+                  <div className="input-group input-group-sm" style={{ flex: "1 1 140px", minWidth: 0 }}>
                     <span className="input-group-text bg-light text-muted px-2 py-0" style={{ fontSize: "11px", fontWeight: "600" }}>
                       To
                     </span>
@@ -700,7 +953,7 @@ export default function LeadDatesPage() {
                     className="form-select form-select-sm shadow-sm"
                     value={dateRangeTarget}
                     onChange={(e) => setDateRangeTarget(e.target.value)}
-                    style={{ width: "120px", fontSize: "12px" }}
+                    style={{ flex: "1 1 115px", minWidth: 0, fontSize: "12px" }}
                     title="Choose date target to filter (Any Date / Birth Date / Anniversary)"
                   >
                     <option value="any">Any Date</option>
@@ -715,9 +968,9 @@ export default function LeadDatesPage() {
               </div>
 
               {/* Right Side: Search Bar & Reset */}
-              <div className="d-flex align-items-center gap-2 ms-auto">
+              <div className="d-flex align-items-center gap-2 ms-xl-auto">
                 {/* Search Bar */}
-                <div className="position-relative" style={{ width: "230px" }}>
+                <div className="position-relative flex-grow-1" style={{ minWidth: 0, maxWidth: "280px" }}>
                   <input
                     type="text"
                     className="form-control form-control-sm pe-4"
@@ -761,26 +1014,120 @@ export default function LeadDatesPage() {
             </div>
           </div>
 
-          {/* Table Container - Strict Horizontal Fit with Balanced Proportions */}
-          <div className="table-responsive" style={{ width: "100%", minHeight: "360px" }}>
-            <table className="table table-custom align-middle mb-0" style={{ width: "100%", tableLayout: "fixed" }}>
+          {/* Mobile Stacked Card View (< 768px) */}
+          <div className="d-block d-md-none">
+            {isLoading ? (
+              <div className="text-center py-5">
+                <div className="spinner-border text-primary" role="status">
+                  <span className="visually-hidden">Loading records...</span>
+                </div>
+                <div className="mt-2 text-muted small">Loading customer records...</div>
+              </div>
+            ) : paginatedLeads.length === 0 ? (
+              <div className="text-center py-5 px-3 text-muted">
+                <i className="bi bi-inbox fs-1 d-block mb-2 text-secondary opacity-50"></i>
+                <div className="fw-semibold">No lead records found matching current criteria.</div>
+                <div className="small mt-1">Try clearing search or switching filter tabs above.</div>
+              </div>
+            ) : (
+              <div>
+                {paginatedLeads.map((lead, index) => {
+                  const rowNumber = (currentPage - 1) * perPage + index + 1;
+                  const edit = rowEdits[lead.id] || {
+                    birth_date: formatDateForInput(lead.birth_date),
+                    anniversary_date: formatDateForInput(lead.anniversary_date),
+                    isDirty: false,
+                    isSaving: false,
+                    isSaved: false,
+                  };
+                  const bDateValue = edit.birth_date;
+                  const aDateValue = edit.anniversary_date;
+
+                  return (
+                    <div
+                      key={`mobile-${lead.id}`}
+                      className={`p-3 border-bottom ${edit.isDirty ? "bg-warning bg-opacity-10" : "bg-white"}`}
+                    >
+                      <div className="d-flex align-items-start justify-content-between gap-2 mb-2">
+                        <div style={{ minWidth: 0 }}>
+                          <div className="d-flex align-items-center gap-2">
+                            <span className="badge bg-light text-muted border">#{rowNumber}</span>
+                            <Link
+                              href={`/admin/leads/${lead.id}`}
+                              className="customer-name-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 text-truncate"
+                              style={{ maxWidth: "100%" }}
+                            >
+                              <span className="text-truncate">{lead.name || "Unnamed Prospect"}</span>
+                              <i className="bi bi-box-arrow-up-right flex-shrink-0" style={{ fontSize: "0.7rem" }}></i>
+                            </Link>
+                          </div>
+                          <div className="d-flex align-items-center gap-2 mt-1 flex-wrap small text-muted">
+                            {lead.phone && (
+                              <a href={`tel:${lead.phone}`} className="text-muted text-decoration-none d-flex align-items-center gap-1">
+                                <i className="bi bi-telephone text-primary" style={{ fontSize: "11px" }}></i>
+                                <span>{lead.phone}</span>
+                              </a>
+                            )}
+                            {(lead.city || lead.posting) && (
+                              <span className="text-truncate" style={{ fontSize: "11px", maxWidth: "100%" }}>
+                                <i className="bi bi-geo-alt me-1 text-secondary"></i>
+                                {lead.posting || lead.city}
+                              </span>
+                            )}
+                          </div>
+                          {(lead.model_variant || lead.brand_name) && (
+                            <div className="text-muted mt-1 small text-truncate" style={{ fontSize: "11px" }}>
+                              <i className="bi bi-car-front text-secondary me-1"></i>
+                              {lead.brand_name ? `${lead.brand_name} ` : ""}{lead.model_variant || ""}
+                            </div>
+                          )}
+                        </div>
+                        <div className="flex-shrink-0">{renderRowActions(lead, edit)}</div>
+                      </div>
+
+                      <div className="row g-2 mt-1">
+                        <div className="col-12">
+                          <label className="small fw-semibold text-muted d-flex align-items-center gap-1 mb-1">
+                            <i className="bi bi-cake2 text-danger"></i>
+                            <span>Birth Date</span>
+                          </label>
+                          {renderDateEditor(lead, "birth_date", bDateValue, isDateToday(bDateValue))}
+                        </div>
+                        <div className="col-12">
+                          <label className="small fw-semibold text-muted d-flex align-items-center gap-1 mb-1">
+                            <i className="bi bi-heart-fill text-info"></i>
+                            <span>Anniversary Date</span>
+                          </label>
+                          {renderDateEditor(lead, "anniversary_date", aDateValue, isDateToday(aDateValue))}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Desktop & Tablet Table View (>= 768px) */}
+          <div className="d-none d-md-block table-responsive" style={{ width: "100%", minHeight: "360px" }}>
+            <table className="table table-custom align-middle mb-0" style={{ width: "100%", minWidth: "840px" }}>
               <thead className="table-light">
                 <tr>
-                  <th style={{ width: "55px" }} className="text-center">NO.</th>
-                  <th style={{ width: "32%" }}>CUSTOMER DETAILS</th>
-                  <th style={{ width: "29%" }}>
-                    <div className="d-flex align-items-center gap-1 text-danger">
+                  <th style={{ width: "55px", minWidth: "55px" }} className="text-center">NO.</th>
+                  <th style={{ minWidth: "230px" }}>CUSTOMER DETAILS</th>
+                  <th style={{ width: "225px", minWidth: "215px" }}>
+                    <div className="d-flex align-items-center gap-1 text-danger text-nowrap">
                       <i className="bi bi-cake2"></i>
                       <span>BIRTH DATE (DOB)</span>
                     </div>
                   </th>
-                  <th style={{ width: "29%" }}>
-                    <div className="d-flex align-items-center gap-1 text-info">
+                  <th style={{ width: "225px", minWidth: "215px" }}>
+                    <div className="d-flex align-items-center gap-1 text-info text-nowrap">
                       <i className="bi bi-heart-fill"></i>
                       <span>ANNIVERSARY DATE</span>
                     </div>
                   </th>
-                  <th style={{ width: "95px" }} className="text-center">ACTION</th>
+                  <th style={{ width: "105px", minWidth: "105px" }} className="text-center">ACTION</th>
                 </tr>
               </thead>
               <tbody>
@@ -869,135 +1216,13 @@ export default function LeadDatesPage() {
                         </td>
 
                         {/* 3. Birth Date (Direct Inline Edit Input) */}
-                        <td>
-                          <div className="d-flex flex-column gap-1" style={{ maxWidth: "215px" }}>
-                            <div className="input-group input-group-sm">
-                              <input
-                                type="date"
-                                className={`form-control form-control-sm px-2 ${!bDateValue ? "border-danger border-opacity-50 bg-danger bg-opacity-10" : ""
-                                  }`}
-                                value={bDateValue}
-                                onChange={(e) => handleDateChange(lead.id, "birth_date", e.target.value)}
-                                title="Directly select or change customer Birth Date"
-                                max={new Date().toISOString().split("T")[0]}
-                              />
-                              {bDateValue && (
-                                <button
-                                  type="button"
-                                  className="btn btn-outline-secondary px-2"
-                                  onClick={() => handleClearDate(lead.id, "birth_date")}
-                                  title="Clear Birth Date"
-                                >
-                                  <i className="bi bi-x"></i>
-                                </button>
-                              )}
-                            </div>
-
-                            {/* Status Tag */}
-                            <div className="d-flex align-items-center gap-1" style={{ minHeight: "18px" }}>
-                              {isBDayToday ? (
-                                <span className="badge bg-danger text-white small" style={{ fontSize: "10px" }}>
-                                  🎉 Birthday Today!
-                                </span>
-                              ) : bDateValue ? (
-                                <span className="text-muted small" style={{ fontSize: "11px" }}>
-                                  <i className="bi bi-calendar2-check text-success me-1"></i>
-                                  {formatDisplayDate(bDateValue)}
-                                </span>
-                              ) : (
-                                <span className="badge bg-danger-subtle text-danger border border-danger-subtle" style={{ fontSize: "10px" }}>
-                                  <i className="bi bi-exclamation-circle me-1"></i>
-                                  Not Set
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        </td>
+                        <td>{renderDateEditor(lead, "birth_date", bDateValue, isBDayToday)}</td>
 
                         {/* 4. Anniversary Date (Direct Inline Edit Input) */}
-                        <td>
-                          <div className="d-flex flex-column gap-1" style={{ maxWidth: "215px" }}>
-                            <div className="input-group input-group-sm">
-                              <input
-                                type="date"
-                                className={`form-control form-control-sm px-2 ${!aDateValue ? "border-info border-opacity-50 bg-info bg-opacity-10" : ""
-                                  }`}
-                                value={aDateValue}
-                                onChange={(e) => handleDateChange(lead.id, "anniversary_date", e.target.value)}
-                                title="Directly select or change customer Anniversary Date"
-                                max={new Date().toISOString().split("T")[0]}
-                              />
-                              {aDateValue && (
-                                <button
-                                  type="button"
-                                  className="btn btn-outline-secondary px-2"
-                                  onClick={() => handleClearDate(lead.id, "anniversary_date")}
-                                  title="Clear Anniversary Date"
-                                >
-                                  <i className="bi bi-x"></i>
-                                </button>
-                              )}
-                            </div>
-
-                            {/* Status Tag */}
-                            <div className="d-flex align-items-center gap-1" style={{ minHeight: "18px" }}>
-                              {isAnnivToday ? (
-                                <span className="badge bg-info text-white small" style={{ fontSize: "10px" }}>
-                                  💍 Anniversary Today!
-                                </span>
-                              ) : aDateValue ? (
-                                <span className="text-muted small" style={{ fontSize: "11px" }}>
-                                  <i className="bi bi-heart text-danger me-1"></i>
-                                  {formatDisplayDate(aDateValue)}
-                                </span>
-                              ) : (
-                                <span className="badge bg-secondary-subtle text-muted border" style={{ fontSize: "10px" }}>
-                                  <i className="bi bi-dash-circle me-1"></i>
-                                  Not Set
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        </td>
+                        <td>{renderDateEditor(lead, "anniversary_date", aDateValue, isAnnivToday)}</td>
 
                         {/* 5. Action (Save / Saved Checkmark) */}
-                        <td className="text-center">
-                          <div className="d-flex align-items-center justify-content-center gap-1">
-                            {edit.isSaving ? (
-                              <button className="btn btn-sm btn-outline-primary p-1" disabled title="Saving changes...">
-                                <span className="spinner-border spinner-border-sm" role="status"></span>
-                              </button>
-                            ) : edit.isSaved ? (
-                              <span className="badge bg-success-subtle text-success border border-success p-1" title="Saved!">
-                                <i className="bi bi-check-lg fw-bold"></i> Saved
-                              </span>
-                            ) : edit.isDirty ? (
-                              <button
-                                className="btn btn-sm btn-success shadow-sm fw-semibold p-1 px-2"
-                                onClick={() => handleSaveDates(lead.id)}
-                                title="Save changed dates for this customer"
-                              >
-                                <i className="bi bi-check2"></i> Save
-                              </button>
-                            ) : (
-                              <button
-                                className="btn btn-sm btn-outline-secondary p-1"
-                                onClick={() => handleSaveDates(lead.id)}
-                                title="Save or re-confirm dates"
-                              >
-                                <i className="bi bi-floppy"></i>
-                              </button>
-                            )}
-
-                            <Link
-                              href={`/admin/leads/${lead.id}`}
-                              className="btn btn-sm btn-outline-custom text-decoration-none p-1"
-                              title="View Lead Details"
-                            >
-                              <i className="bi bi-eye"></i>
-                            </Link>
-                          </div>
-                        </td>
+                        <td className="text-center">{renderRowActions(lead, edit)}</td>
                       </tr>
                     );
                   })
