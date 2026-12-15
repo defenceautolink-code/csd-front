@@ -728,7 +728,7 @@ export default function LeadDatesPage() {
                 </span>
               </div>
 
-              <div className="d-flex align-items-center gap-2 gap-sm-3 flex-wrap w-100 w-lg-auto" style={{ flexBasis: "auto" }}>
+              <div className="d-flex align-items-center gap-2 gap-sm-3 flex-wrap">
                 {[
                   {
                     key: "birthday_enabled",
@@ -922,8 +922,8 @@ export default function LeadDatesPage() {
                 </select>
 
                 {/* Date Range: From & To */}
-                <div className="d-flex align-items-center gap-1 flex-wrap w-100 w-lg-auto" style={{ flex: "1 1 auto" }}>
-                  <div className="input-group input-group-sm" style={{ flex: "1 1 140px", minWidth: 0 }}>
+                <div className="d-flex align-items-center gap-1 flex-wrap" style={{ flex: "1 1 360px", minWidth: 0 }}>
+                  <div className="input-group input-group-sm" style={{ flex: "1 1 135px", minWidth: 0 }}>
                     <span className="input-group-text bg-light text-muted px-2 py-0" style={{ fontSize: "11px", fontWeight: "600" }}>
                       From
                     </span>
@@ -936,7 +936,7 @@ export default function LeadDatesPage() {
                     />
                   </div>
 
-                  <div className="input-group input-group-sm" style={{ flex: "1 1 140px", minWidth: 0 }}>
+                  <div className="input-group input-group-sm" style={{ flex: "1 1 135px", minWidth: 0 }}>
                     <span className="input-group-text bg-light text-muted px-2 py-0" style={{ fontSize: "11px", fontWeight: "600" }}>
                       To
                     </span>
@@ -953,7 +953,7 @@ export default function LeadDatesPage() {
                     className="form-select form-select-sm shadow-sm"
                     value={dateRangeTarget}
                     onChange={(e) => setDateRangeTarget(e.target.value)}
-                    style={{ flex: "1 1 115px", minWidth: 0, fontSize: "12px" }}
+                    style={{ flex: "0 1 115px", minWidth: "105px", fontSize: "12px" }}
                     title="Choose date target to filter (Any Date / Birth Date / Anniversary)"
                   >
                     <option value="any">Any Date</option>
@@ -1110,24 +1110,24 @@ export default function LeadDatesPage() {
 
           {/* Desktop & Tablet Table View (>= 768px) */}
           <div className="d-none d-md-block table-responsive" style={{ width: "100%", minHeight: "360px" }}>
-            <table className="table table-custom align-middle mb-0" style={{ width: "100%", minWidth: "840px" }}>
+            <table className="table table-custom align-middle mb-0" style={{ width: "100%", minWidth: "820px" }}>
               <thead className="table-light">
                 <tr>
                   <th style={{ width: "55px", minWidth: "55px" }} className="text-center">NO.</th>
-                  <th style={{ minWidth: "230px" }}>CUSTOMER DETAILS</th>
-                  <th style={{ width: "225px", minWidth: "215px" }}>
+                  <th style={{ width: "27%", minWidth: "215px" }}>CUSTOMER DETAILS</th>
+                  <th style={{ width: "30%", minWidth: "220px" }}>
                     <div className="d-flex align-items-center gap-1 text-danger text-nowrap">
                       <i className="bi bi-cake2"></i>
                       <span>BIRTH DATE (DOB)</span>
                     </div>
                   </th>
-                  <th style={{ width: "225px", minWidth: "215px" }}>
+                  <th style={{ width: "30%", minWidth: "220px" }}>
                     <div className="d-flex align-items-center gap-1 text-info text-nowrap">
                       <i className="bi bi-heart-fill"></i>
                       <span>ANNIVERSARY DATE</span>
                     </div>
                   </th>
-                  <th style={{ width: "105px", minWidth: "105px" }} className="text-center">ACTION</th>
+                  <th style={{ width: "100px", minWidth: "100px" }} className="text-center">ACTION</th>
                 </tr>
               </thead>
               <tbody>
