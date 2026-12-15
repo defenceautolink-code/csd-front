@@ -33,16 +33,13 @@ export default function PrivacyPolicyPage() {
         <section className="py-5 bg-white">
           <div className="container" style={{ maxWidth: "900px" }}>
             <article className="crm-page-article" style={{ fontSize: "15.5px", color: "#2d3748", lineHeight: "1.8" }}>
-              <p className="text-muted small mb-4">
+              {/* <p className="text-muted small mb-4">
                 Last Updated: December 2026 &bull; Defence Autolink
-              </p>
+              </p> */}
 
               <p className="mb-4">
-                At <strong>Defence Autolink</strong> (accessible at{" "}
-                <a href="https://www.defenceautolink.com" target="_blank" rel="noopener noreferrer">
-                  www.defenceautolink.com
-                </a>
-                ), protecting the privacy and personal information of our defence personnel,
+                At <strong>Defence Autolink</strong> 
+               , protecting the privacy and personal information of our defence personnel,
                 customers, and website visitors is one of our top priorities. This Privacy Policy
                 explains what information we collect, how we use it, and how we safeguard it.
               </p>
@@ -101,12 +98,12 @@ export default function PrivacyPolicyPage() {
                   Email:{" "}
                   <a href="mailto:defenceautolink@gmail.com">defenceautolink@gmail.com</a>
                 </div>
-                <div>
+                {/* <div>
                   Website:{" "}
                   <a href="https://www.defenceautolink.com" target="_blank" rel="noopener noreferrer">
                     www.defenceautolink.com
                   </a>
-                </div>
+                </div> */}
                 <div>Service Locations: Ahmedabad, Gandhinagar, Dhrangadhra, Vadodara, Bhavnagar</div>
               </div>
             </article>
