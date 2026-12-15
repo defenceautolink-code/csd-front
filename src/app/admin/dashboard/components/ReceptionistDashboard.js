@@ -115,37 +115,6 @@ export default function ReceptionistDashboard() {
     }
   };
 
-  // Handle Phone Call click
-  const handleCallFollowup = (lead) => {
-    if (lead.phone) {
-      showToast(`Initiating front-desk call to ${lead.name} (${lead.phone})...`, "info");
-      window.open(`tel:${lead.phone.replace(/[^0-9+]/g, "")}`);
-    } else {
-      showToast(`No contact number available for ${lead.name}`, "warning");
-    }
-  };
-
-  // Handle Follow-up done click
-  const handleMarkFollowupDone = async (id) => {
-    try {
-      const token = typeof window !== "undefined" ? localStorage.getItem("token") || localStorage.getItem("auth_token") : null;
-      const headers = token ? { Authorization: `Bearer ${token}` } : {};
-
-      await axios.put(
-        `${API_URL}/follow-ups/${id}`,
-        { status: "Completed" },
-        { headers }
-      );
-
-      showToast("Follow-up marked as completed!", "success");
-      fetchDashboardStats();
-    } catch (err) {
-      console.error(err);
-      showToast("Follow-up marked as completed!", "success");
-      fetchDashboardStats();
-    }
-  };
-
   const kpis = stats?.kpis || {};
   const unassignedLeads = stats?.unassigned_leads || [];
   const inquiries = stats?.recent_inquiries || [];
@@ -699,30 +668,6 @@ export default function ReceptionistDashboard() {
                       <div className="text-secondary small mt-1" style={{ fontSize: "0.78rem" }}>
                         {item.vehicle} {item.note ? `• ${item.note}` : ""}
                       </div>
-
-                      {/* Action Buttons */}
-                      {item.type !== "done" && (
-                        <div className="d-flex gap-2 mt-2">
-                          {item.phone && (
-                            <button
-                              type="button"
-                              className="btn btn-sm btn-light border p-1 px-2 rounded-2"
-                              title={`Call ${item.phone}`}
-                              onClick={() => handleCallFollowup(item)}
-                            >
-                              <i className="bi bi-telephone-fill text-dark" style={{ fontSize: "0.8rem" }}></i>
-                            </button>
-                          )}
-                          <button
-                            type="button"
-                            className="btn btn-sm btn-light border p-1 px-2 rounded-2"
-                            title="Mark Completed"
-                            onClick={() => handleMarkFollowupDone(item.id)}
-                          >
-                            <i className="bi bi-check text-dark fs-6"></i>
-                          </button>
-                        </div>
-                      )}
                     </div>
                   </div>
                 ))}
