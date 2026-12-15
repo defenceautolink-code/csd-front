@@ -594,13 +594,12 @@ export default function LeadDatesPage() {
         <div className="input-group input-group-sm">
           <input
             type="date"
-            className={`form-control form-control-sm px-2 ${
-              !value
+            className={`form-control form-control-sm px-2 ${!value
                 ? isBirth
                   ? "border-danger border-opacity-50 bg-danger bg-opacity-10"
                   : "border-info border-opacity-50 bg-info bg-opacity-10"
                 : ""
-            }`}
+              }`}
             value={value}
             onChange={(e) => handleDateChange(lead.id, field, e.target.value)}
             title={`Directly select or change customer ${isBirth ? "Birth" : "Anniversary"} Date`}
@@ -630,11 +629,10 @@ export default function LeadDatesPage() {
             </span>
           ) : (
             <span
-              className={`badge ${
-                isBirth
+              className={`badge ${isBirth
                   ? "bg-danger-subtle text-danger border border-danger-subtle"
                   : "bg-secondary-subtle text-muted border"
-              }`}
+                }`}
               style={{ fontSize: "10px" }}
             >
               <i className={`bi ${isBirth ? "bi-exclamation-circle" : "bi-dash-circle"} me-1`}></i>
@@ -774,11 +772,10 @@ export default function LeadDatesPage() {
                           />
                         </div>
                         <span
-                          className={`badge ${
-                            enabled
+                          className={`badge ${enabled
                               ? "bg-success-subtle text-success border border-success-subtle"
                               : "bg-secondary-subtle text-secondary border"
-                          }`}
+                            }`}
                         >
                           {enabled ? "ON" : "OFF"}
                         </span>
