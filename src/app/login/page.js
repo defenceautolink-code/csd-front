@@ -1,50 +1,43 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import React, { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { getRoleDashboardPath, setAuthSession } from "@/utils/auth";
 
 export default function LoginPage() {
-  const router = useRouter();
-
-  // Splash Screen State
-  const [showSplash, setShowSplash] = useState(false);
-  const [splashProgress, setSplashProgress] = useState(0);
-  const [splashStep, setSplashStep] = useState("Initializing encrypted handshake...");
-
-  // Form State
-  const [email, setEmail] = useState("admin@example.com");
-  const [password, setPassword] = useState("password");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
-  const [activeRole, setActiveRole] = useState("backend");
-  const [activeTab, setActiveTab] = useState("leads");
   const [isCapsLockOn, setIsCapsLockOn] = useState(false);
-  const [greeting, setGreeting] = useState("Good Day");
 
-  // Forgot Password Modal State
+  // Forgot Password OTP Modal State
   const [showForgotModal, setShowForgotModal] = useState(false);
+  const [forgotStep, setForgotStep] = useState("email"); // 'email' | 'otp' | 'reset' | 'done'
   const [forgotEmail, setForgotEmail] = useState("");
+  const [otpDigits, setOtpDigits] = useState(["", "", "", "", "", ""]);
+  const [otpCooldown, setOtpCooldown] = useState(0);
+  const [resetToken, setResetToken] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [forgotLoading, setForgotLoading] = useState(false);
   const [forgotError, setForgotError] = useState("");
-  const [forgotSuccess, setForgotSuccess] = useState("");
+  const [forgotInfo, setForgotInfo] = useState("");
+  const otpRefs = useRef([]);
 
-  // Dynamic Greeting & Clock & Expired Check
   useEffect(() => {
-    const hour = new Date().getHours();
-    if (hour < 12) {
-      setGreeting("Good Morning");
-    } else if (hour < 17) {
-      setGreeting("Good Afternoon");
-    } else {
-      setGreeting("Good Evening");
-    }
+    if (!showForgotModal || forgotStep !== "otp" || otpCooldown <= 0) return;
+    const timer = setInterval(() => {
+      setOtpCooldown((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [showForgotModal, forgotStep, otpCooldown]);
 
+  useEffect(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       if (params.get("expired") === "1") {
@@ -55,59 +48,6 @@ export default function LoginPage() {
     }
   }, []);
 
-  // Splash Screen Timer & Progress Simulation
-  useEffect(() => {
-    if (!showSplash) return;
-
-    const steps = [
-      { p: 25, label: "Establishing secure SSL connection..." },
-      { p: 55, label: "Loading Dealership 2W & 4W Inventory..." },
-      { p: 85, label: "Synchronizing real-time lead pipelines..." },
-      { p: 100, label: "Terminal Ready." },
-    ];
-
-    let currentStep = 0;
-    const interval = setInterval(() => {
-      if (currentStep < steps.length) {
-        setSplashProgress(steps[currentStep].p);
-        setSplashStep(steps[currentStep].label);
-        currentStep++;
-      } else {
-        clearInterval(interval);
-        setTimeout(() => {
-          setShowSplash(false);
-        }, 350);
-      }
-    }, 450);
-
-    return () => clearInterval(interval);
-  }, [showSplash]);
-
-  // Quick Demo Role Preset Handler
-  const handleRoleSelect = (role) => {
-    setActiveRole(role);
-    setErrorMessage("");
-    setSuccessMessage("");
-
-    if (role === "admin") {
-      setEmail("admin@example.com");
-      setPassword("password");
-    } else if (role === "manager") {
-      setEmail("neha.sharma@carcrm.com");
-      setPassword("password");
-    } else if (role === "executive") {
-      setEmail("rahul.verma@carcrm.com");
-      setPassword("password");
-    } else if (role === "receptionist") {
-      setEmail("pooja.iyer@carcrm.com");
-      setPassword("password");
-    } else if (role === "accountant") {
-      setEmail("amit.patel@carcrm.com");
-      setPassword("password");
-    }
-  };
-
-  // Caps Lock Key Detection
   const handleKeyDown = (e) => {
     if (e.getModifierState && e.getModifierState("CapsLock")) {
       setIsCapsLockOn(true);
@@ -116,7 +56,6 @@ export default function LoginPage() {
     }
   };
 
-  // Login Submit Handler
   const handleLogin = async (e) => {
     e.preventDefault();
 
@@ -182,307 +121,232 @@ export default function LoginPage() {
     }
   };
 
-  // Forgot Password Handler
-  const handleForgotPassword = async (e) => {
-    e.preventDefault();
-    if (!forgotEmail) {
+  const getApiUrl = () => process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+
+  const extractApiError = (error, fallback) => {
+    const errors = error?.response?.data?.errors;
+    if (errors && typeof errors === "object") {
+      const firstKey = Object.keys(errors)[0];
+      if (firstKey && Array.isArray(errors[firstKey]) && errors[firstKey][0]) {
+        return errors[firstKey][0];
+      }
+    }
+    return error?.response?.data?.message || fallback;
+  };
+
+  const openForgotModal = () => {
+    setForgotStep("email");
+    setForgotEmail(email || "");
+    setOtpDigits(["", "", "", "", "", ""]);
+    setOtpCooldown(0);
+    setResetToken("");
+    setNewPassword("");
+    setConfirmPassword("");
+    setShowNewPassword(false);
+    setShowConfirmPassword(false);
+    setForgotError("");
+    setForgotInfo("");
+    setShowForgotModal(true);
+  };
+
+  const closeForgotModal = () => {
+    if (!forgotLoading) {
+      setShowForgotModal(false);
+    }
+  };
+
+  const requestPasswordOtp = async () => {
+    const trimmedEmail = forgotEmail.trim();
+    if (!trimmedEmail) {
       setForgotError("Please enter your registered email address.");
       return;
     }
 
     setForgotLoading(true);
     setForgotError("");
-    setForgotSuccess("");
+    setForgotInfo("");
 
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
-      const response = await axios.post(`${apiUrl}/auth/forgot-password`, {
-        email: forgotEmail.trim(),
+      const response = await axios.post(`${getApiUrl()}/auth/forgot-password`, {
+        email: trimmedEmail,
       });
 
-      if (response.data && response.data.status) {
-        setForgotSuccess(
-          response.data.message || "Password reset link has been sent to your email!"
+      if (response.data?.status) {
+        setOtpDigits(["", "", "", "", "", ""]);
+        setOtpCooldown(45);
+        setForgotStep("otp");
+        setForgotInfo(
+          response.data.message || "A 6-digit verification OTP has been sent to your email."
         );
+        setTimeout(() => otpRefs.current[0]?.focus(), 80);
       }
     } catch (error) {
-      console.log("Forgot Password Error:", error);
-      const msg =
-        error.response?.data?.message ||
-        error.response?.data?.errors?.email?.[0] ||
-        "Failed to send password reset email. Please try again.";
-      setForgotError(msg);
+      setForgotError(
+        extractApiError(error, "Failed to send verification OTP. Please try again.")
+      );
+    } finally {
+      setForgotLoading(false);
+    }
+  };
+
+  const handleSendOtp = async (e) => {
+    e.preventDefault();
+    await requestPasswordOtp();
+  };
+
+  const handleOtpChange = (index, value) => {
+    const cleanDigit = value.replace(/\D/g, "").slice(-1);
+    const updated = [...otpDigits];
+    updated[index] = cleanDigit;
+    setOtpDigits(updated);
+    if (forgotError) setForgotError("");
+    if (cleanDigit && index < 5) {
+      otpRefs.current[index + 1]?.focus();
+    }
+  };
+
+  const handleOtpKeyDown = (index, e) => {
+    if (e.key === "Backspace" && !otpDigits[index] && index > 0) {
+      const updated = [...otpDigits];
+      updated[index - 1] = "";
+      setOtpDigits(updated);
+      otpRefs.current[index - 1]?.focus();
+    }
+  };
+
+  const handleOtpPaste = (e) => {
+    e.preventDefault();
+    const digits = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, 6).split("");
+    if (!digits.length) return;
+    const updated = ["", "", "", "", "", ""];
+    digits.forEach((digit, idx) => {
+      updated[idx] = digit;
+    });
+    setOtpDigits(updated);
+    if (forgotError) setForgotError("");
+    const focusIdx = Math.min(digits.length - 1, 5);
+    otpRefs.current[focusIdx]?.focus();
+  };
+
+  const handleVerifyOtp = async (e) => {
+    e.preventDefault();
+    const otpCode = otpDigits.join("");
+    if (otpCode.length !== 6) {
+      setForgotError("Please enter the complete 6-digit OTP.");
+      return;
+    }
+
+    setForgotLoading(true);
+    setForgotError("");
+    setForgotInfo("");
+
+    try {
+      const response = await axios.post(`${getApiUrl()}/auth/verify-otp`, {
+        email: forgotEmail.trim(),
+        otp: otpCode,
+      });
+
+      const token = response.data?.data?.reset_token;
+      if (response.data?.status && token) {
+        setResetToken(token);
+        setNewPassword("");
+        setConfirmPassword("");
+        setForgotStep("reset");
+        setForgotInfo("OTP verified! Set your new account password below.");
+      } else {
+        setForgotError("Could not verify OTP. Please request a new code.");
+      }
+    } catch (error) {
+      setForgotError(
+        extractApiError(error, "Invalid or expired OTP. Please verify and try again.")
+      );
+    } finally {
+      setForgotLoading(false);
+    }
+  };
+
+  const handleResetPasswordSubmit = async (e) => {
+    e.preventDefault();
+    if (newPassword.length < 6) {
+      setForgotError("New password must be at least 6 characters long.");
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setForgotError("New password and confirm password do not match.");
+      return;
+    }
+
+    setForgotLoading(true);
+    setForgotError("");
+    setForgotInfo("");
+
+    try {
+      const trimmedEmail = forgotEmail.trim();
+      const response = await axios.post(`${getApiUrl()}/auth/reset-password`, {
+        email: trimmedEmail,
+        token: resetToken,
+        password: newPassword,
+        password_confirmation: confirmPassword,
+      });
+
+      if (response.data?.status) {
+        setEmail(trimmedEmail);
+        setPassword("");
+        setForgotStep("done");
+      }
+    } catch (error) {
+      setForgotError(
+        extractApiError(error, "Failed to update password. Please try again.")
+      );
     } finally {
       setForgotLoading(false);
     }
   };
 
   return (
-    <div className="login-split-wrapper">
-      {/* ----------------------------------------------------
-          SPLASH INTRO OVERLAY
-          ---------------------------------------------------- */}
-      {showSplash && (
-        <div className="splash-overlay">
-          <div className="splash-ambient-glow-1"></div>
-          <div className="splash-ambient-glow-2"></div>
-          <div className="splash-grid-mesh"></div>
-
-          <div className="splash-content">
-            <div className="splash-logo-container">
-              <div className="splash-logo-ring"></div>
-              <div className="splash-logo-glow"></div>
-              <div className="splash-logo-box">
-                <img src="/image/logo.png" alt="Defence Autolink Emblem" />
-              </div>
-            </div>
-
-            <h1 className="splash-brand-name">
-              Defence <span>Autolink</span>
-            </h1>
-            <p className="splash-brand-tagline">
-              Automotive Dealership CRM Enterprise • 2W & 4W
-            </p>
-
-            <div className="splash-progress-wrapper">
-              <div className="splash-progress-info">
-                <span>{splashStep}</span>
-                <span>{splashProgress}%</span>
-              </div>
-              <div className="splash-progress-track">
-                <div
-                  className="splash-progress-fill"
-                  style={{ width: `${splashProgress}%` }}
-                ></div>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              className="splash-btn-skip"
-              onClick={() => setShowSplash(false)}
-            >
-              <span>Skip to Login</span>
-              <i className="bi bi-arrow-right"></i>
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* ----------------------------------------------------
-          LEFT SIDE: Luxury Automotive Hero & Showcase
-          ---------------------------------------------------- */}
-      <div className="login-hero-panel">
-        <div className="hero-glow-1"></div>
-        <div className="hero-glow-2"></div>
-        <div className="hero-glow-3"></div>
-        <div className="hero-grid-pattern"></div>
-
-        {/* Brand Header */}
-        <div className="hero-brand-header">
-          <div className="hero-brand-left">
-            <div className="hero-brand-logo">
-              <img src="/image/logo.png" alt="Defence Autolink Logo" />
-            </div>
-            <div>
-              <div className="hero-brand-title">Defence Autolink</div>
-              <div className="hero-brand-tag">Dealership CRM Enterprise</div>
-            </div>
-          </div>
-          <div className="hero-status-pill">
-            <span className="hero-status-dot"></span>
-            <span>Cloud Sync Active</span>
-          </div>
-        </div>
-
-        {/* Hero Main Content */}
-        <div className="hero-main-content">
-          <div className="hero-badge-pill">
-            <i className="bi bi-shield-check text-success"></i>
-            <span>Next-Gen Multi-Brand Dealership Management</span>
-          </div>
-
-          <h1 className="hero-heading">
-            Supercharge Your <span>Dealership Velocity</span> & Sales
-          </h1>
-          <p className="hero-description">
-            Complete luxury automotive CRM managing 2-Wheeler and 4-Wheeler leads pipeline, test drives, dynamic quotation sheets, automated follow-ups, and team performance analytics.
-          </p>
-
-          {/* Interactive Feature Tabs */}
-          <div className="hero-feature-tabs">
-            <button
-              type="button"
-              className={`hero-feature-tab ${activeTab === "leads" ? "active" : ""}`}
-              onClick={() => setActiveTab("leads")}
-            >
-              <i className="bi bi-funnel-fill"></i>
-              <span>Lead Velocity</span>
-            </button>
-            <button
-              type="button"
-              className={`hero-feature-tab ${activeTab === "fleet" ? "active" : ""}`}
-              onClick={() => setActiveTab("fleet")}
-            >
-              <i className="bi bi-car-front-fill"></i>
-              <span>Fleet Inventory</span>
-            </button>
-            <button
-              type="button"
-              className={`hero-feature-tab ${activeTab === "quotes" ? "active" : ""}`}
-              onClick={() => setActiveTab("quotes")}
-            >
-              <i className="bi bi-file-earmark-text-fill"></i>
-              <span>Smart Quotes</span>
-            </button>
-          </div>
-
-          {/* Feature Highlight Card */}
-          <div className="hero-feature-card">
-            <div className="hero-feature-icon">
-              {activeTab === "leads" && <i className="bi bi-lightning-charge-fill"></i>}
-              {activeTab === "fleet" && <i className="bi bi-shield-shaded"></i>}
-              {activeTab === "quotes" && <i className="bi bi-calculator-fill"></i>}
-            </div>
-            <div>
-              <div className="hero-feature-title">
-                {activeTab === "leads" && "AI-Driven Pipeline & WhatsApp Automation"}
-                {activeTab === "fleet" && "Real-Time 2W & 4W Multi-Location Stock Tracking"}
-                {activeTab === "quotes" && "Instant On-Road Pricing, RTO & EMI Matrix"}
-              </div>
-              <p className="hero-feature-desc">
-                {activeTab === "leads" && "Auto-assign inquiries instantly to sales reps, set SLA escalation timers, and trigger automated WhatsApp follow-ups."}
-                {activeTab === "fleet" && "Manage variant specifications, live showroom availability, booking status, and automated test-drive scheduling."}
-                {activeTab === "quotes" && "Generate PDF quotation sheets with dynamic state taxes, custom accessories, insurance breakdowns, and director approvals."}
-              </p>
-            </div>
-          </div>
-
-          {/* Floating Feature / KPI Metrics */}
-          <div className="hero-kpi-grid">
-            <div className="hero-kpi-card">
-              <div className="hero-kpi-icon">
-                <i className="bi bi-funnel-fill text-primary"></i>
-              </div>
-              <div>
-                <div className="hero-kpi-val">1,450+</div>
-                <div className="hero-kpi-lbl">Monthly Inquiries Handled</div>
-              </div>
-            </div>
-
-            <div className="hero-kpi-card">
-              <div className="hero-kpi-icon">
-                <i className="bi bi-graph-up-arrow text-warning"></i>
-              </div>
-              <div>
-                <div className="hero-kpi-val">34.8%</div>
-                <div className="hero-kpi-lbl">Pipeline Conversion Rate</div>
-              </div>
-            </div>
-
-            <div className="hero-kpi-card">
-              <div className="hero-kpi-icon">
-                <i className="bi bi-car-front-fill text-success"></i>
-              </div>
-              <div>
-                <div className="hero-kpi-val">350+</div>
-                <div className="hero-kpi-lbl">2W & 4W Vehicles Listed</div>
-              </div>
-            </div>
-
-            <div className="hero-kpi-card">
-              <div className="hero-kpi-icon">
-                <i className="bi bi-people-fill text-info"></i>
-              </div>
-              <div>
-                <div className="hero-kpi-val">28 Reps</div>
-                <div className="hero-kpi-lbl">Active Sales Executives</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Live Activity Ticker */}
-          <div className="hero-ticker-box">
-            <span className="hero-ticker-badge">LIVE TICKER</span>
-            <span className="hero-ticker-text">
-              🚗 New Test Drive booked: Mercedes-Benz E-Class • 2 mins ago • Assigned to Rajesh Kumar
-            </span>
-          </div>
-        </div>
-
-        {/* Footer info */}
-        <div className="hero-footer-note">
-          <span>&copy; 2026 Defence Autolink. All rights reserved.</span>
-          <span>v3.4.0 Secure Enterprise Portal</span>
-        </div>
+    <div className="login-page-shell">
+      {/* Scenic Automotive Background Image with Subtle Slow Zoom */}
+      <div className="login-scenic-bg-layer" aria-hidden="true">
+        <img
+          src="/image/loginbackground.png"
+          alt="Defence Autolink Luxury SUV Background"
+          className="login-scenic-bg-img"
+        />
+        <div className="login-scenic-bg-overlay"></div>
       </div>
 
-      {/* ----------------------------------------------------
-          RIGHT SIDE: Authentication Form Panel
-          ---------------------------------------------------- */}
-      <div className="login-form-panel">
-        <div className="login-form-box">
+      {/* Subtle Bottom-Left Dot Grid & Bottom-Right Olive/Gold Curved Accent */}
+      <div className="login-scenic-dotgrid" aria-hidden="true"></div>
+      <svg
+        className="login-scenic-ribbon"
+        viewBox="0 0 600 220"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M 110,220 C 260,185 430,115 600,0 L 600,32 C 455,142 300,198 165,220 Z"
+          fill="#D6A23A"
+          opacity="0.92"
+        />
+        <path
+          d="M 160,220 C 310,192 465,132 600,26 L 600,220 Z"
+          fill="#596522"
+        />
+      </svg>
+
+      <div className="login-center-stage">
+        <div className="login-floating-card">
+          <div className="login-brand-bar">
+            <div className="login-brand-logo">
+              <img src="/image/logo.png" alt="Defence Autolink Logo" />
+            </div>
+          </div>
+
           <div className="login-form-header">
-            <div className="login-greeting-badge">
-              <i className="bi bi-sun-fill text-warning"></i>
-              <span>{greeting}, Team</span>
-            </div>
-            <h2 className="login-title">Sign In to Terminal</h2>
-            <p className="login-subtitle">
-              Enter your credentials to access the dealership CRM workspace
-            </p>
+            <h2 className="login-title">Sign In</h2>
+            <p className="login-subtitle">Access your CRM workspace</p>
           </div>
 
-          {/* Quick Demo Preset Buttons */}
-          <div className="mb-2">
-            <label className="text-muted small fw-semibold mb-1 d-block">
-              Quick Demo Fill:
-            </label>
-            <div className="role-pills-wrapper d-flex flex-wrap gap-1">
-              <button
-                type="button"
-                className={`role-pill-btn ${activeRole === "admin" ? "active" : ""}`}
-                onClick={() => handleRoleSelect("admin")}
-              >
-                <i className="bi bi-shield-lock"></i>
-                <span>Super Admin</span>
-              </button>
-              <button
-                type="button"
-                className={`role-pill-btn ${activeRole === "manager" ? "active" : ""}`}
-                onClick={() => handleRoleSelect("manager")}
-              >
-                <i className="bi bi-person-badge"></i>
-                <span>Manager</span>
-              </button>
-              <button
-                type="button"
-                className={`role-pill-btn ${activeRole === "executive" ? "active" : ""}`}
-                onClick={() => handleRoleSelect("executive")}
-              >
-                <i className="bi bi-briefcase"></i>
-                <span>Sales Exec</span>
-              </button>
-              <button
-                type="button"
-                className={`role-pill-btn ${activeRole === "receptionist" ? "active" : ""}`}
-                onClick={() => handleRoleSelect("receptionist")}
-              >
-                <i className="bi bi-door-open"></i>
-                <span>Backoffice</span>
-              </button>
-              <button
-                type="button"
-                className={`role-pill-btn ${activeRole === "accountant" ? "active" : ""}`}
-                onClick={() => handleRoleSelect("accountant")}
-              >
-                <i className="bi bi-calculator"></i>
-                <span>Accountant</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Error Alert Box */}
           {errorMessage && (
             <div className="alert alert-danger py-2 px-3 small rounded-3 mb-3 d-flex align-items-center gap-2">
               <i className="bi bi-exclamation-circle-fill flex-shrink-0"></i>
@@ -490,7 +354,6 @@ export default function LoginPage() {
             </div>
           )}
 
-          {/* Success Alert Box */}
           {successMessage && (
             <div className="alert alert-success py-2 px-3 small rounded-3 mb-3 d-flex align-items-center gap-2">
               <i className="bi bi-check-circle-fill flex-shrink-0"></i>
@@ -498,12 +361,8 @@ export default function LoginPage() {
             </div>
           )}
 
-          {/* Login Form */}
           <form onSubmit={handleLogin}>
             <div className="custom-input-group">
-              <div className="custom-input-header">
-                <label>Work Email Address</label>
-              </div>
               <div className="input-icon-box">
                 <input
                   type="email"
@@ -518,9 +377,6 @@ export default function LoginPage() {
             </div>
 
             <div className="custom-input-group">
-              <div className="custom-input-header">
-                <label>Password</label>
-              </div>
               <div className="input-icon-box">
                 <input
                   type={showPassword ? "text" : "password"}
@@ -551,28 +407,10 @@ export default function LoginPage() {
             </div>
 
             <div className="login-options-row">
-              <div className="form-check">
-                <input
-                  className="form-check-input" 
-                  type="checkbox"
-                  id="rememberMeCheckbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                />
-                <label className="form-check-label text-muted small" htmlFor="rememberMeCheckbox">
-                  Remember this device
-                </label>
-              </div>
-
               <button
                 type="button"
                 className="btn-forgot-password-link"
-                onClick={() => {
-                  setForgotEmail(email || "");
-                  setForgotError("");
-                  setForgotSuccess("");
-                  setShowForgotModal(true);
-                }}
+                onClick={openForgotModal}
               >
                 Forgot Password?
               </button>
@@ -586,62 +424,37 @@ export default function LoginPage() {
                 </>
               ) : (
                 <>
-                  <span>Sign In to CRM</span>
+                  <span>Sign In</span>
                   <i className="bi bi-arrow-right"></i>
                 </>
               )}
             </button>
           </form>
-
-          {/* Security Badges & Splash Replay */}
-          <div className="login-footer-security">
-            <div className="security-badges-list">
-              <span className="security-badge-item">
-                <i className="bi bi-shield-lock-fill text-success"></i>
-                <span>256-Bit SSL</span>
-              </span>
-              <span className="security-badge-item">
-                <i className="bi bi-check2-circle text-info"></i>
-                <span>ISO 27001</span>
-              </span>
-              <span className="security-badge-item">
-                <i className="bi bi-cpu-fill text-warning"></i>
-                <span>Live Auth API</span>
-              </span>
-            </div>
-
-            <button
-              type="button"
-              className="btn-replay-splash"
-              onClick={() => {
-                setSplashProgress(0);
-                setShowSplash(true);
-              }}
-            >
-              <i className="bi bi-play-circle-fill"></i>
-              <span>Replay Splash Intro</span>
-            </button>
-          </div>
         </div>
       </div>
 
-      {/* ----------------------------------------------------
-          FORGOT PASSWORD POPUP MODAL
-          ---------------------------------------------------- */}
+      {/* Forgot Password 3-Step Email OTP Popup Modal */}
       {showForgotModal && (
-        <div
-          className="forgot-modal-backdrop"
-          onClick={() => !forgotLoading && setShowForgotModal(false)}
-        >
+        <div className="forgot-modal-backdrop" onClick={closeForgotModal}>
           <div className="forgot-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="forgot-modal-header">
               <div className="forgot-modal-icon-badge">
-                <i className="bi bi-shield-lock-fill"></i>
+                <i
+                  className={`bi ${
+                    forgotStep === "otp"
+                      ? "bi-envelope-check-fill"
+                      : forgotStep === "reset"
+                      ? "bi-key-fill"
+                      : forgotStep === "done"
+                      ? "bi-patch-check-fill"
+                      : "bi-shield-lock-fill"
+                  }`}
+                ></i>
               </div>
               <button
                 type="button"
                 className="forgot-modal-close"
-                onClick={() => !forgotLoading && setShowForgotModal(false)}
+                onClick={closeForgotModal}
                 disabled={forgotLoading}
                 aria-label="Close"
               >
@@ -650,12 +463,75 @@ export default function LoginPage() {
             </div>
 
             <div className="forgot-modal-body">
-              <h3 className="forgot-modal-title">Reset Your Password</h3>
+              <h3 className="forgot-modal-title">
+                {forgotStep === "email" && "Forgot Password"}
+                {forgotStep === "otp" && "Verify Email OTP"}
+                {forgotStep === "reset" && "Create New Password"}
+                {forgotStep === "done" && "Password Updated"}
+              </h3>
               <p className="forgot-modal-desc">
-                Enter your registered work email address. We will send a secure password reset link valid for <strong>4 minutes</strong>.
+                {forgotStep === "email" && (
+                  <>
+                    Enter your registered work email address to receive a <strong>6-digit verification OTP</strong> valid for 5 minutes.
+                  </>
+                )}
+                {forgotStep === "otp" && (
+                  <>
+                    Enter the 6-digit verification code sent to your email address.
+                  </>
+                )}
+                {forgotStep === "reset" && (
+                  <>
+                    Your identity is verified. Choose a strong new password for your CRM account.
+                  </>
+                )}
+                {forgotStep === "done" && (
+                  <>
+                    Your password has been changed securely. You can now sign in with your new credentials.
+                  </>
+                )}
               </p>
 
-              {/* Error Alert Box */}
+              {/* 3-Step Progress Bar */}
+              {forgotStep !== "done" && (
+                <div className="forgot-stepper" aria-label="Password reset steps">
+                  <div
+                    className={`forgot-step-item ${
+                      forgotStep === "email" ? "active" : "completed"
+                    }`}
+                  >
+                    <span className="forgot-step-circle">
+                      {forgotStep === "email" ? "1" : <i className="bi bi-check-lg"></i>}
+                    </span>
+                    <span className="forgot-step-label">Email</span>
+                    <span className="forgot-step-line"></span>
+                  </div>
+                  <div
+                    className={`forgot-step-item ${
+                      forgotStep === "otp"
+                        ? "active"
+                        : forgotStep === "reset"
+                        ? "completed"
+                        : ""
+                    }`}
+                  >
+                    <span className="forgot-step-circle">
+                      {forgotStep === "reset" ? <i className="bi bi-check-lg"></i> : "2"}
+                    </span>
+                    <span className="forgot-step-label">Verify OTP</span>
+                    <span className="forgot-step-line"></span>
+                  </div>
+                  <div
+                    className={`forgot-step-item ${
+                      forgotStep === "reset" ? "active" : ""
+                    }`}
+                  >
+                    <span className="forgot-step-circle">3</span>
+                    <span className="forgot-step-label">Password</span>
+                  </div>
+                </div>
+              )}
+
               {forgotError && (
                 <div className="alert alert-danger py-2 px-3 small rounded-3 mb-3 d-flex align-items-center gap-2">
                   <i className="bi bi-exclamation-circle-fill flex-shrink-0"></i>
@@ -663,31 +539,16 @@ export default function LoginPage() {
                 </div>
               )}
 
-              {/* Success Result View */}
-              {forgotSuccess ? (
-                <div className="forgot-success-box">
-                  <div className="forgot-success-icon">
-                    <i className="bi bi-check-circle-fill"></i>
-                  </div>
-                  <h4 className="forgot-success-title">Email Sent Successfully!</h4>
-                  <p className="forgot-success-text">
-                    A password reset link has been dispatched to <strong>{forgotEmail}</strong>.
-                  </p>
-                  <div className="forgot-success-notice">
-                    <i className="bi bi-clock-history"></i>
-                    <span>Please check your inbox & spam folder. The link will expire in <strong>4 minutes</strong>.</span>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn-login-submit mt-3"
-                    onClick={() => setShowForgotModal(false)}
-                  >
-                    <span>Done / Back to Login</span>
-                    <i className="bi bi-arrow-right"></i>
-                  </button>
+              {forgotInfo && forgotStep !== "done" && !forgotError && (
+                <div className="alert alert-success py-2 px-3 small rounded-3 mb-3 d-flex align-items-center gap-2">
+                  <i className="bi bi-check-circle-fill flex-shrink-0"></i>
+                  <span>{forgotInfo}</span>
                 </div>
-              ) : (
-                <form onSubmit={handleForgotPassword}>
+              )}
+
+              {/* Step 1: Enter Work Email */}
+              {forgotStep === "email" && (
+                <form onSubmit={handleSendOtp}>
                   <div className="custom-input-group mb-3">
                     <div className="custom-input-header">
                       <label>Work Email Address</label>
@@ -711,7 +572,7 @@ export default function LoginPage() {
                     <button
                       type="button"
                       className="btn btn-light flex-grow-1 py-2 fw-semibold border"
-                      onClick={() => setShowForgotModal(false)}
+                      onClick={closeForgotModal}
                       disabled={forgotLoading}
                     >
                       Cancel
@@ -728,17 +589,242 @@ export default function LoginPage() {
                             role="status"
                             aria-hidden="true"
                           ></span>
-                          <span>Sending Link...</span>
+                          <span>Sending OTP...</span>
                         </>
                       ) : (
                         <>
-                          <span>Send Reset Link</span>
+                          <span>Send OTP</span>
                           <i className="bi bi-send-fill"></i>
                         </>
                       )}
                     </button>
                   </div>
                 </form>
+              )}
+
+              {/* Step 2: Enter & Verify 6-Digit Email OTP */}
+              {forgotStep === "otp" && (
+                <form onSubmit={handleVerifyOtp}>
+                  <div className="forgot-email-pill">
+                    <span className="forgot-email-pill-text">
+                      <i className="bi bi-envelope-fill"></i>
+                      <span>{forgotEmail}</span>
+                    </span>
+                    <button
+                      type="button"
+                      className="forgot-link-btn"
+                      disabled={forgotLoading}
+                      onClick={() => {
+                        setForgotStep("email");
+                        setForgotError("");
+                        setForgotInfo("");
+                      }}
+                    >
+                      Change
+                    </button>
+                  </div>
+
+                  <div className="custom-input-group mb-2">
+                    <div className="custom-input-header">
+                      <label>6-Digit Verification Code</label>
+                    </div>
+                  </div>
+
+                  <div className="forgot-otp-grid" onPaste={handleOtpPaste}>
+                    {otpDigits.map((digit, idx) => (
+                      <input
+                        key={idx}
+                        ref={(el) => {
+                          otpRefs.current[idx] = el;
+                        }}
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
+                        maxLength={1}
+                        className={`forgot-otp-input ${digit ? "filled" : ""}`}
+                        value={digit}
+                        onChange={(e) => handleOtpChange(idx, e.target.value)}
+                        onKeyDown={(e) => handleOtpKeyDown(idx, e)}
+                        disabled={forgotLoading}
+                        aria-label={`OTP digit ${idx + 1}`}
+                      />
+                    ))}
+                  </div>
+
+                  <div className="forgot-resend-row">
+                    <span>
+                      {otpCooldown > 0
+                        ? `Resend OTP in ${otpCooldown}s`
+                        : "Didn't receive the code?"}
+                    </span>
+                    <button
+                      type="button"
+                      className="forgot-link-btn"
+                      onClick={requestPasswordOtp}
+                      disabled={forgotLoading || otpCooldown > 0}
+                    >
+                      Resend OTP
+                    </button>
+                  </div>
+
+                  <div className="d-flex gap-2 mt-4">
+                    <button
+                      type="button"
+                      className="btn btn-light flex-grow-1 py-2 fw-semibold border"
+                      onClick={() => {
+                        setForgotStep("email");
+                        setForgotError("");
+                        setForgotInfo("");
+                      }}
+                      disabled={forgotLoading}
+                    >
+                      Back
+                    </button>
+                    <button
+                      type="submit"
+                      className="btn-login-submit flex-grow-1"
+                      disabled={forgotLoading || otpDigits.join("").length !== 6}
+                    >
+                      {forgotLoading ? (
+                        <>
+                          <span
+                            className="spinner-border spinner-border-sm"
+                            role="status"
+                            aria-hidden="true"
+                          ></span>
+                          <span>Verifying...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Verify OTP</span>
+                          <i className="bi bi-shield-check"></i>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {/* Step 3: Enter New Password & Confirm Password */}
+              {forgotStep === "reset" && (
+                <form onSubmit={handleResetPasswordSubmit}>
+                  <div className="forgot-email-pill">
+                    <span className="forgot-email-pill-text">
+                      <i className="bi bi-patch-check-fill"></i>
+                      <span>{forgotEmail}</span>
+                    </span>
+                  </div>
+
+                  <div className="custom-input-group mb-3">
+                    <div className="custom-input-header">
+                      <label>New Password</label>
+                    </div>
+                    <div className="input-icon-box">
+                      <input
+                        type={showNewPassword ? "text" : "password"}
+                        className="form-control"
+                        placeholder="Minimum 6 characters"
+                        required
+                        minLength={6}
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        disabled={forgotLoading}
+                        autoFocus
+                      />
+                      <i className="bi bi-lock input-icon"></i>
+                      <button
+                        type="button"
+                        className="password-toggle-btn"
+                        onClick={() => setShowNewPassword((prev) => !prev)}
+                        tabIndex={-1}
+                        aria-label="Toggle new password visibility"
+                      >
+                        <i className={`bi ${showNewPassword ? "bi-eye-slash-fill" : "bi-eye-fill"}`}></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="custom-input-group mb-3">
+                    <div className="custom-input-header">
+                      <label>Confirm Password</label>
+                    </div>
+                    <div className="input-icon-box">
+                      <input
+                        type={showConfirmPassword ? "text" : "password"}
+                        className="form-control"
+                        placeholder="Re-enter new password"
+                        required
+                        minLength={6}
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        disabled={forgotLoading}
+                      />
+                      <i className="bi bi-lock-fill input-icon"></i>
+                      <button
+                        type="button"
+                        className="password-toggle-btn"
+                        onClick={() => setShowConfirmPassword((prev) => !prev)}
+                        tabIndex={-1}
+                        aria-label="Toggle confirm password visibility"
+                      >
+                        <i className={`bi ${showConfirmPassword ? "bi-eye-slash-fill" : "bi-eye-fill"}`}></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="d-flex gap-2 mt-4">
+                    <button
+                      type="button"
+                      className="btn btn-light flex-grow-1 py-2 fw-semibold border"
+                      onClick={closeForgotModal}
+                      disabled={forgotLoading}
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="btn-login-submit flex-grow-1"
+                      disabled={forgotLoading}
+                    >
+                      {forgotLoading ? (
+                        <>
+                          <span
+                            className="spinner-border spinner-border-sm"
+                            role="status"
+                            aria-hidden="true"
+                          ></span>
+                          <span>Saving...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Save Password</span>
+                          <i className="bi bi-check2-circle"></i>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {/* Step 4: Success Confirmation */}
+              {forgotStep === "done" && (
+                <div className="forgot-success-box">
+                  <div className="forgot-success-icon">
+                    <i className="bi bi-check-circle-fill"></i>
+                  </div>
+                  <h4 className="forgot-success-title">Password Reset Successful!</h4>
+                  <p className="forgot-success-text">
+                    Your password for <strong>{forgotEmail}</strong> has been updated.
+                  </p>
+                  <button
+                    type="button"
+                    className="btn-login-submit mt-2"
+                    onClick={() => setShowForgotModal(false)}
+                  >
+                    <span>Back to Sign In</span>
+                    <i className="bi bi-arrow-right"></i>
+                  </button>
+                </div>
               )}
             </div>
           </div>
@@ -747,5 +833,3 @@ export default function LoginPage() {
     </div>
   );
 }
-
-
