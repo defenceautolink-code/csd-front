@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import axios from "axios";
 import { useToast } from "@/app/components/Toast";
+import BookingKpiCards from "./BookingKpiCards";
 
 export default function ReceptionistDashboard() {
   const { showToast } = useToast();
@@ -235,37 +236,6 @@ export default function ReceptionistDashboard() {
           </Link>
         </div>
 
-        {/* Card 3: TOTAL QUOTATION */}
-        <div className="col">
-          <Link
-            href={`${basePath}/quotation`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
-            title="Click to view quotations"
-          >
-            <div className="d-flex align-items-center justify-content-between mb-2">
-              <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
-              >
-                TOTAL QUOTATION
-              </span>
-              <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#E0E7FF", color: "#4F46E5", fontSize: "0.7rem" }}
-              >
-                Sent
-              </span>
-            </div>
-            <div className="fw-bolder text-dark" style={{ fontSize: "1.9rem", lineHeight: "1" }}>
-              {isLoadingStats ? "..." : (kpis.total_quotation ?? 0)}
-            </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
-              <i className="bi bi-file-earmark-text text-primary"></i> Proposals
-            </div>
-          </Link>
-        </div>
-
         {/* Card 4: BOOKING DONE */}
         <div className="col">
           <Link
@@ -358,6 +328,9 @@ export default function ReceptionistDashboard() {
             </div>
           </Link>
         </div>
+
+        {/* Cards: TODAY'S BOOKINGS & THIS MONTH BOOKINGS */}
+        <BookingKpiCards dealsPath={`${basePath}/deals`} kpis={kpis} isLoadingStats={isLoadingStats} />
       </div>
 
         

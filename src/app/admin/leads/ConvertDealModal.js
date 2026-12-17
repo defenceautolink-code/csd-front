@@ -16,6 +16,7 @@ import {
   extractApiErrorMessage,
 } from "@/utils/followUpOptions";
 import { useToast } from "@/app/components/Toast";
+import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 
 export default function ConvertDealModal({
   isOpen,
@@ -659,25 +660,47 @@ export default function ConvertDealModal({
                 </div>
               </div>
 
-              {(discountNum > 0 || hasAccDiscount) && (
-                <div className="col-12">
-                  <div className="alert alert-warning py-2 px-3 mb-0 border rounded small d-flex flex-wrap align-items-center justify-content-between gap-2">
-                    <div>
-                      <i className="bi bi-shield-exclamation me-1 text-warning-emphasis"></i>
-                      <strong>Total Discount: ₹{formatIndianCurrency(discountNum)}</strong>{" "}
-                      <span className="text-muted">
-                        (Cash: ₹{formatIndianCurrency(cashDiscountNum)} • Accessories: {formatAccessoriesDisplay(accessoriesDiscountRaw)} • Other: ₹{formatIndianCurrency(otherDiscountNum)})
-                      </span>
-                      <div className="text-muted mt-0.5" style={{ fontSize: "11px" }}>
-                        Discount request will be sent to Admin &amp; Sales Manager Dashboard. Deal will become <strong>Booking Done</strong> only after approval.
+              {(discountNum > 0 || hasAccDiscount) && (() => {
+                const actorRole = normalizeRole(getAuthenticatedUser()?.role);
+                const isSuperAdminActor = actorRole === "super_admin" || actorRole === "admin";
+                const isExecActor = actorRole === "sales_executive" || actorRole === "sales" || actorRole === "executive";
+
+                return (
+                  <div className="col-12">
+                    <div
+                      className={`alert ${isSuperAdminActor ? "alert-success" : "alert-warning"} py-2 px-3 mb-0 border rounded small d-flex flex-wrap align-items-center justify-content-between gap-2`}
+                    >
+                      <div>
+                        <i
+                          className={`bi ${isSuperAdminActor ? "bi-check-circle-fill text-success" : "bi-shield-exclamation text-warning-emphasis"} me-1`}
+                        ></i>
+                        <strong>Total Discount: ₹{formatIndianCurrency(discountNum)}</strong>{" "}
+                        <span className="text-muted">
+                          (Cash: ₹{formatIndianCurrency(cashDiscountNum)} • Accessories: {formatAccessoriesDisplay(accessoriesDiscountRaw)} • Other: ₹{formatIndianCurrency(otherDiscountNum)})
+                        </span>
+                        <div className="text-muted mt-0.5" style={{ fontSize: "11px" }}>
+                          {isSuperAdminActor ? (
+                            <>
+                              Direct Admin Approval: Deal will become <strong>Booking Done</strong> immediately without sending any approval request.
+                            </>
+                          ) : isExecActor ? (
+                            <>
+                              Discount request will go to your <strong>Sales Manager</strong> first, then <strong>Admin Dashboard</strong> for final approval. Deal becomes <strong>Booking Done</strong> after approval.
+                            </>
+                          ) : (
+                            <>
+                              Discount request will be sent directly to <strong>Admin Dashboard</strong> for approval. Deal becomes <strong>Booking Done</strong> after approval.
+                            </>
+                          )}
+                        </div>
                       </div>
+                      <span className="fw-bold text-success">
+                        Net Payable: ₹{formatIndianCurrency(netPayable)}
+                      </span>
                     </div>
-                    <span className="fw-bold text-success">
-                      Net Payable: ₹{formatIndianCurrency(netPayable)}
-                    </span>
                   </div>
-                </div>
-              )}
+                );
+              })()}
             </div>
 
             {/* SECTION 2: Vehicle Delivery & Registration Info */}

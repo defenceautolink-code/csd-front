@@ -64,6 +64,19 @@ export default function DealsPage() {
   const [paymentFilter, setPaymentFilter] = useState("All");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
+  const [queryReady, setQueryReady] = useState(false);
+
+  // Hydrate initial date range from dashboard KPI redirect (?start_date=...&end_date=...)
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const sp = new URLSearchParams(window.location.search);
+      const urlStart = sp.get("start_date") || sp.get("from_date") || "";
+      const urlEnd = sp.get("end_date") || sp.get("to_date") || "";
+      if (urlStart) setStartDate(urlStart);
+      if (urlEnd) setEndDate(urlEnd);
+    }
+    setQueryReady(true);
+  }, []);
 
   const [activeActionMenuId, setActiveActionMenuId] = useState(null);
 
@@ -268,13 +281,14 @@ export default function DealsPage() {
 
   // Debounced auto-fetch on search or filter change
   useEffect(() => {
+    if (!queryReady) return;
     fetchMetrics(startDate, endDate);
     const timer = setTimeout(() => {
       fetchDeals(1, searchTerm, stageFilter, startDate, endDate, pagination.per_page);
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [searchTerm, stageFilter, paymentFilter, startDate, endDate]);
+  }, [queryReady, searchTerm, stageFilter, paymentFilter, startDate, endDate]);
 
   // Listener for deal events
   useEffect(() => {
@@ -508,6 +522,7 @@ export default function DealsPage() {
     if (!selectedDealForUpdate) return;
 
     const canEditDiscount =
+      isAdminUser ||
       String(selectedDealForUpdate.discount_approval_status || "").toLowerCase() === "pending";
 
     const cashDisc = Math.max(0, Number(updateForm.cash_discount) || 0);
@@ -549,7 +564,7 @@ export default function DealsPage() {
 
   // Inline Discount Quick Edit Handlers
   const handleStartInlineDiscountEdit = (deal) => {
-    if (String(deal.discount_approval_status || "").toLowerCase() !== "pending") {
+    if (!isAdminUser && String(deal.discount_approval_status || "").toLowerCase() !== "pending") {
       showToast("Discount can only be edited while Pending Approval.", "error");
       return;
     }
@@ -577,15 +592,18 @@ export default function DealsPage() {
 
     setIsSavingInlineDiscount(true);
     try {
-      await dealApi.updateDeal(deal.id, {
+      const updRes = await dealApi.updateDeal(deal.id, {
         cash_discount: cash,
         accessories_discount: accStr,
         other_discount: other,
         discount_amount: totalDisc,
       });
+      const updatedDiscStatus = String(updRes?.data?.discount_approval_status || "").toLowerCase();
       showToast(
         totalDisc > 0 || hasAcc
-          ? "Discount updated and sent for approval!"
+          ? updatedDiscStatus === "approved" || isAdminUser
+            ? "Discount updated and directly approved!"
+            : "Discount updated and sent for approval!"
           : "Discount cleared to ₹0.",
         "success"
       );
@@ -1549,12 +1567,12 @@ export default function DealsPage() {
                                       cursor:
                                         recordView !== "trash" &&
                                           deal.deal_status !== "cancelled" &&
-                                          String(deal.discount_approval_status || "").toLowerCase() === "pending"
+                                          (isAdminUser || String(deal.discount_approval_status || "").toLowerCase() === "pending")
                                           ? "pointer"
                                           : "default",
                                     }}
                                     title={
-                                      String(deal.discount_approval_status || "").toLowerCase() === "pending"
+                                      isAdminUser || String(deal.discount_approval_status || "").toLowerCase() === "pending"
                                         ? "Click to edit discount"
                                         : undefined
                                     }
@@ -1562,7 +1580,7 @@ export default function DealsPage() {
                                       if (
                                         recordView !== "trash" &&
                                         deal.deal_status !== "cancelled" &&
-                                        String(deal.discount_approval_status || "").toLowerCase() === "pending"
+                                        (isAdminUser || String(deal.discount_approval_status || "").toLowerCase() === "pending")
                                       ) {
                                         e.stopPropagation();
                                         handleStartInlineDiscountEdit(deal);
@@ -1585,11 +1603,18 @@ export default function DealsPage() {
                         <td>
                           {(() => {
                             const dStatus = String(deal.discount_approval_status || "none").toLowerCase();
+                            const approvalStage = String(deal.latest_discount_approval?.approval_stage || "").toLowerCase();
                             if (dStatus === "pending") {
+                              const stageLabel =
+                                approvalStage === "manager_pending"
+                                  ? "Pending Manager"
+                                  : approvalStage === "admin_pending"
+                                  ? "Pending Admin"
+                                  : "Pending Approval";
                               return (
                                 <div>
                                   <span className="badge bg-warning text-dark px-2 py-1">
-                                    Pending Approval
+                                    {stageLabel}
                                   </span>
                                   <div className="text-muted mt-1" style={{ fontSize: "10px" }}>
                                     Add Bill locked
@@ -2278,8 +2303,8 @@ export default function DealsPage() {
                     ></textarea>
                   </div>
 
-                  {/* Discount Breakdown Section (3 Fields - Editable ONLY while Pending Approval) */}
-                  {String(selectedDealForUpdate.discount_approval_status || "").toLowerCase() !== "pending" ? (
+                  {/* Discount Breakdown Section (3 Fields - Editable while Pending Approval, or anytime by Super Admin) */}
+                  {!isAdminUser && String(selectedDealForUpdate.discount_approval_status || "").toLowerCase() !== "pending" ? (
                     <div className="col-12">
                       <div className="p-2 px-3 bg-light text-secondary border rounded small fw-semibold">
                         <i className="bi bi-lock-fill me-1"></i>
@@ -2352,7 +2377,9 @@ export default function DealsPage() {
                           );
                         })()}
                         <div className="text-muted mt-1" style={{ fontSize: "11px" }}>
-                          Changing discount sends a fresh approval request to Admin / Sales Manager Dashboard (Add Bill stays hidden until approved or rejected).
+                          {isAdminUser
+                            ? "Direct Admin Approval: Discount changes will be approved immediately with no approval request."
+                            : "Changing discount sends a fresh approval request to Admin / Sales Manager Dashboard (Add Bill stays hidden until approved or rejected)."}
                         </div>
                       </div>
                     </div>

@@ -79,6 +79,22 @@ export default function UsersPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
+  // Sales Managers list for team assignment dropdown
+  const [salesManagers, setSalesManagers] = useState([]);
+
+  const fetchSalesManagers = async () => {
+    try {
+      const res = await api.get("/users", {
+        params: { role: "Sales Manager", status: "Active", all: true },
+      });
+      if (res.data?.status) {
+        setSalesManagers(res.data.data || []);
+      }
+    } catch (e) {
+      console.error("Failed to fetch sales managers:", e);
+    }
+  };
+
   // Form State for Adding User (matches user screenshot)
   const [formData, setFormData] = useState({
     name: "",
@@ -86,6 +102,7 @@ export default function UsersPage() {
     password: "",
     phone: "",
     role: "", // Enum
+    sales_manager_id: "",
     profile_photo: null,
     status: "Active",
   });
@@ -171,6 +188,7 @@ export default function UsersPage() {
   useEffect(() => {
     fetchUsers();
     fetchUserStats();
+    fetchSalesManagers();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentPage, perPage, searchTerm, roleFilter, statusFilter, recordView]);
 
@@ -239,6 +257,10 @@ export default function UsersPage() {
       showToast("Please select a valid user role enum.", "error");
       return;
     }
+    if (formData.role === "Sales Executive" && !formData.sales_manager_id) {
+      showToast("Please select a Sales Manager for this Sales Executive.", "error");
+      return;
+    }
 
     setIsSubmitting(true);
     try {
@@ -251,20 +273,27 @@ export default function UsersPage() {
         data.append("password", formData.password);
         data.append("phone", addPhoneDigits);
         data.append("role", formData.role);
+        if (formData.role === "Sales Executive" && formData.sales_manager_id) {
+          data.append("sales_manager_id", formData.sales_manager_id);
+        }
         data.append("status", formData.status);
         data.append("profile_photo", formData.profile_photo);
 
         response = await api.post("/users", data);
       } else {
         // Direct JSON payload
-        response = await api.post("/users", {
+        const payload = {
           name: formData.name.trim(),
           email: formData.email.trim(),
           password: formData.password,
           phone: addPhoneDigits,
           role: formData.role,
           status: formData.status,
-        });
+        };
+        if (formData.role === "Sales Executive" && formData.sales_manager_id) {
+          payload.sales_manager_id = Number(formData.sales_manager_id);
+        }
+        response = await api.post("/users", payload);
       }
 
       if (response.data && response.data.status) {
@@ -275,11 +304,13 @@ export default function UsersPage() {
           password: "",
           phone: "",
           role: "",
+          sales_manager_id: "",
           profile_photo: null,
           status: "Active",
         });
         setShowAddModal(false);
         fetchUsers(); // Refresh list
+        fetchSalesManagers();
       } else {
         showToast(response.data?.message || "Failed to create user.", "error");
       }
@@ -315,6 +346,10 @@ export default function UsersPage() {
       showToast("Please select a role.", "error");
       return;
     }
+    if (editUser.role === "Sales Executive" && !editUser.sales_manager_id) {
+      showToast("Please select a Sales Manager for this Sales Executive.", "error");
+      return;
+    }
 
     setIsSubmitting(true);
     try {
@@ -327,6 +362,9 @@ export default function UsersPage() {
         data.append("email", editUser.email.trim());
         data.append("phone", editPhoneDigits);
         data.append("role", editUser.role);
+        if (editUser.role === "Sales Executive" && editUser.sales_manager_id) {
+          data.append("sales_manager_id", editUser.sales_manager_id);
+        }
         data.append("status", editUser.status);
         if (editUser.password) {
           data.append("password", editUser.password);
@@ -341,6 +379,9 @@ export default function UsersPage() {
           email: editUser.email.trim(),
           phone: editPhoneDigits,
           role: editUser.role,
+          sales_manager_id: editUser.role === "Sales Executive" && editUser.sales_manager_id
+            ? Number(editUser.sales_manager_id)
+            : null,
           status: editUser.status,
         };
         if (editUser.password) {
@@ -354,6 +395,7 @@ export default function UsersPage() {
         showToast(response.data.message || "User updated successfully!", "success");
         setEditUser(null);
         fetchUsers(); // Refresh list
+        fetchSalesManagers();
       } else {
         showToast(response.data?.message || "Failed to update user.", "error");
       }
@@ -650,6 +692,7 @@ export default function UsersPage() {
                                   email: user.email,
                                   phone: cleanPhone,
                                   role: normalizeRole(user.role) === "receptionist" ? "Backoffice" : (user.role || "Sales Executive"),
+                                  sales_manager_id: user.sales_manager_id ? String(user.sales_manager_id) : "",
                                   status: user.status || "Active",
                                   password: "",
                                   profile_photo: user.profile_photo,
@@ -734,6 +777,27 @@ export default function UsersPage() {
                         >
                           {formatRoleDisplayName(user.role)}
                         </span>
+                        {user.role === "Sales Executive" && (
+                          <div className="mt-1">
+                            {user.sales_manager?.name ? (
+                              <span
+                                className="badge bg-light text-dark border fw-normal"
+                                style={{ fontSize: "10.5px" }}
+                              >
+                                <i className="bi bi-diagram-3 me-1 text-success"></i>
+                                Manager: {user.sales_manager.name}
+                              </span>
+                            ) : (
+                              <span
+                                className="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-semibold"
+                                style={{ fontSize: "10.5px" }}
+                              >
+                                <i className="bi bi-exclamation-triangle me-1"></i>
+                                No Manager Assigned
+                              </span>
+                            )}
+                          </div>
+                        )}
                       </td>
                       <td>
                         {user.status === "Active" ? (
@@ -902,7 +966,14 @@ export default function UsersPage() {
                       className="form-select"
                       required
                       value={formData.role}
-                      onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                      onChange={(e) => {
+                        const nextRole = e.target.value;
+                        setFormData({
+                          ...formData,
+                          role: nextRole,
+                          sales_manager_id: nextRole === "Sales Executive" ? formData.sales_manager_id : "",
+                        });
+                      }}
                     >
                       <option value="">Select Role (Role Enum)</option>
                       {ROLE_OPTIONS.map((role) => (
@@ -912,6 +983,39 @@ export default function UsersPage() {
                       ))}
                     </select>
                   </div>
+
+                  {/* Sales Manager Assignment (Required when Role is Sales Executive) */}
+                  {formData.role === "Sales Executive" && (
+                    <div className="mb-3">
+                      <label className="form-label text-dark fw-bold small">
+                        Assign Sales Manager <span className="text-danger">*</span>
+                      </label>
+                      <select
+                        className="form-select"
+                        required
+                        value={formData.sales_manager_id}
+                        onChange={(e) =>
+                          setFormData({ ...formData, sales_manager_id: e.target.value })
+                        }
+                      >
+                        <option value="">-- Select Sales Manager --</option>
+                        {salesManagers.map((mgr) => (
+                          <option key={mgr.id} value={String(mgr.id)}>
+                            {mgr.name} ({mgr.email})
+                          </option>
+                        ))}
+                      </select>
+                      {salesManagers.length === 0 ? (
+                        <small className="text-danger d-block mt-1" style={{ fontSize: "11.5px" }}>
+                          No active Sales Manager found. Please create a Sales Manager first.
+                        </small>
+                      ) : (
+                        <small className="text-muted d-block mt-1" style={{ fontSize: "11.5px" }}>
+                          This Sales Executive will report to and appear in the selected manager&apos;s team.
+                        </small>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="modal-footer-custom d-flex justify-content-end gap-2 pt-3">
@@ -1049,7 +1153,14 @@ export default function UsersPage() {
                       className="form-select"
                       required
                       value={editUser.role}
-                      onChange={(e) => setEditUser({ ...editUser, role: e.target.value })}
+                      onChange={(e) => {
+                        const nextRole = e.target.value;
+                        setEditUser({
+                          ...editUser,
+                          role: nextRole,
+                          sales_manager_id: nextRole === "Sales Executive" ? (editUser.sales_manager_id || "") : "",
+                        });
+                      }}
                     >
                       {ROLE_OPTIONS.map((role) => (
                         <option key={role} value={role}>
@@ -1058,6 +1169,35 @@ export default function UsersPage() {
                       ))}
                     </select>
                   </div>
+
+                  {/* Sales Manager Assignment (Required when Role is Sales Executive) */}
+                  {editUser.role === "Sales Executive" && (
+                    <div className="mb-3">
+                      <label className="form-label text-dark fw-bold small">
+                        Assign Sales Manager <span className="text-danger">*</span>
+                      </label>
+                      <select
+                        className="form-select"
+                        required
+                        value={editUser.sales_manager_id || ""}
+                        onChange={(e) =>
+                          setEditUser({ ...editUser, sales_manager_id: e.target.value })
+                        }
+                      >
+                        <option value="">-- Select Sales Manager --</option>
+                        {salesManagers
+                          .filter((mgr) => String(mgr.id) !== String(editUser.id))
+                          .map((mgr) => (
+                            <option key={mgr.id} value={String(mgr.id)}>
+                              {mgr.name} ({mgr.email})
+                            </option>
+                          ))}
+                      </select>
+                      <small className="text-muted d-block mt-1" style={{ fontSize: "11.5px" }}>
+                        Sales Executive data and discount approvals will route to this Sales Manager.
+                      </small>
+                    </div>
+                  )}
 
                   {/* Status */}
                   <div className="mb-2">

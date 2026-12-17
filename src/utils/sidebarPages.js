@@ -49,7 +49,6 @@ export function getSidebarPages(currentUser) {
       { title: "Insurance Reminders", path: "/sales-manager/insurance", icon: "bi bi-shield-check", section: "Main Menu", keywords: ["insurance", "renewals", "reminders", "policy"] },
       { title: "Insurance Records", path: "/sales-manager/insurance-records", icon: "bi bi-file-earmark-medical-fill", section: "Main Menu", keywords: ["insurance records", "policies", "policy list"] },
       { title: "Users & Team", path: "/sales-manager/users", icon: "bi bi-people-fill", section: "Main Menu", keywords: ["users", "team", "sales reps", "staff", "employees"] },
-      { title: "Expense Details", path: "/sales-manager/expense-detail", icon: "bi bi-journal-text", section: "Main Menu", keywords: ["expense details", "expenses", "costs", "spending", "vouchers"] },
       // Master Data
       { title: "Brands", path: "/sales-manager/brand", icon: "bi bi-shield-shaded", section: "Master Data", keywords: ["brand", "manufacturer", "oem"] },
       { title: "Models", path: "/sales-manager/model", icon: "bi bi-car-front-fill", section: "Master Data", keywords: ["model", "cars", "vehicles"] },
@@ -70,6 +69,7 @@ export function getSidebarPages(currentUser) {
       { title: "Follow-Ups", path: "/receptionist/follow-up", icon: "bi bi-telephone-outbound-fill", section: "Backoffice", keywords: ["visits", "appointments", "follow up", "schedule"] },
       { title: "Call Recordings", path: "/receptionist/call-recordings", icon: "bi bi-mic-fill", section: "Backoffice", keywords: ["recording", "audio", "upload", "call proof", "voice"] },
       { title: "Send Quotation", path: "/receptionist/quotation", icon: "bi bi-file-earmark-spreadsheet-fill", section: "Backoffice", keywords: ["calculator", "quote", "quotation", "price"] },
+      { title: "Deals & Bookings", path: "/receptionist/deals", icon: "bi bi-trophy-fill", section: "Backoffice", keywords: ["deals", "bookings", "won", "orders", "deliveries", "sales"] },
       { title: "Generate Invoice", path: "/receptionist/invoice", icon: "bi bi-receipt-cutoff", section: "Backoffice", keywords: ["invoice", "generate invoice", "billing", "bill"] },
       { title: "Expense Details", path: "/receptionist/expense-detail", icon: "bi bi-journal-text", section: "Backoffice", keywords: ["expense details", "expenses", "vouchers", "spending"] },
       { title: "Insurance Reminders", path: "/receptionist/insurance", icon: "bi bi-shield-check", section: "Backoffice", keywords: ["insurance", "reminders", "renewals", "policy"] },

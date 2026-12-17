@@ -350,16 +350,6 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   <span>Insurance Records</span>
                 </Link>
               </li>
-              <li className="nav-item">
-                <Link
-                  href="/sales-manager/expense-detail"
-                  className={`nav-link ${isLinkActive("/sales-manager/expense-detail") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-journal-text"></i>
-                  <span>Expense Details</span>
-                </Link>
-              </li>
             </ul>
           </>
         )}
@@ -431,6 +421,18 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   <span>Send Quotation</span>
                 </Link>
               </li>
+              {canNavigate("/receptionist/deals") && (
+                <li className="nav-item">
+                  <Link
+                    href="/receptionist/deals"
+                    className={`nav-link ${isLinkActive("/receptionist/deals") ? "active" : ""}`}
+                    onClick={onCloseMobile}
+                  >
+                    <i className="bi bi-trophy-fill"></i>
+                    <span>Deals &amp; Bookings</span>
+                  </Link>
+                </li>
+              )}
               {canNavigate("/receptionist/invoice") && (
                 <li className="nav-item">
                   <Link

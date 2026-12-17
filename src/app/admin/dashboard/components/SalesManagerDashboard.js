@@ -2,13 +2,17 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import axios from "axios";
 import { useToast } from "@/app/components/Toast";
 import discountApprovalApi from "@/services/discountApprovalApi";
 import { formatAccessoriesDisplay } from "@/utils/followUpOptions";
+import BookingKpiCards from "./BookingKpiCards";
 
 export default function SalesManagerDashboard() {
   const { showToast } = useToast();
+  const pathname = usePathname();
+  const basePath = pathname?.startsWith("/sales-manager") ? "/sales-manager" : "/admin";
   const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 
   // Live Dashboard Statistics (KPIs, Pipeline, Deliveries)
@@ -81,10 +85,13 @@ export default function SalesManagerDashboard() {
     return () => window.removeEventListener("csd_approvals_updated", handleUpdate);
   }, []);
 
-  // Handle Approve
+  // Handle Approve (Level-1 Manager Approve -> Forwards to Super Admin)
   const handleApprove = async (item) => {
     const res = await discountApprovalApi.takeApprovalAction(item.id, "approve");
-    showToast(res?.message || `Approved discount request for ${item.customer_name || "Customer"}! Deal marked Booking Done.`, "success");
+    showToast(
+      res?.message || `Discount approved for ${item.customer_name || "Customer"} and forwarded to Admin!`,
+      "success"
+    );
     setPendingApprovals((prev) => prev.filter((a) => a.id !== item.id));
     fetchDashboardStats();
   };
@@ -122,7 +129,7 @@ export default function SalesManagerDashboard() {
         {/* Card 1: TOTAL LEADS */}
         <div className="col">
           <Link
-            href="/admin/leads?status=all"
+            href={`${basePath}/leads?status=all`}
             className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
             style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
             title="Click to view all leads"
@@ -153,7 +160,7 @@ export default function SalesManagerDashboard() {
         {/* Card: NEW LEADS */}
         <div className="col">
           <Link
-            href={"/admin/leads?status=New"}
+            href={`${basePath}/leads?status=New`}
             className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
             style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
             title="Click to view new leads"
@@ -184,7 +191,7 @@ export default function SalesManagerDashboard() {
         {/* Card 2: TOTAL FOLLOW-UP */}
         <div className="col">
           <Link
-            href="/admin/leads?status=Follow-up"
+            href={`${basePath}/leads?status=Follow-up`}
             className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
             style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
             title="Click to view leads in follow-up"
@@ -212,41 +219,10 @@ export default function SalesManagerDashboard() {
           </Link>
         </div>
 
-        {/* Card 3: TOTAL QUOTATION */}
-        <div className="col">
-          <Link
-            href="/admin/leads?status=Quotation Sent"
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
-            title="Click to view quotation sent leads"
-          >
-            <div className="d-flex align-items-center justify-content-between mb-2">
-              <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
-              >
-                TOTAL QUOTATION
-              </span>
-              <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#E0E7FF", color: "#4F46E5", fontSize: "0.7rem" }}
-              >
-                Sent
-              </span>
-            </div>
-            <div className="fw-bolder text-dark" style={{ fontSize: "1.9rem", lineHeight: "1" }}>
-              {isLoadingStats ? "..." : (kpis.total_quotation ?? kpis.active_quotes ?? 0)}
-            </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
-              <i className="bi bi-file-earmark-text text-primary"></i> Proposals
-            </div>
-          </Link>
-        </div>
-
         {/* Card 4: BOOKING DONE */}
         <div className="col">
           <Link
-            href="/admin/leads?status=Booking Done"
+            href={`${basePath}/leads?status=Booking Done`}
             className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
             style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
             title="Click to view booking done leads"
@@ -277,7 +253,7 @@ export default function SalesManagerDashboard() {
         {/* Card 5: TOTAL DROP */}
         <div className="col">
           <Link
-            href="/admin/leads?status=Drop"
+            href={`${basePath}/leads?status=Drop`}
             className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
             style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
             title="Click to view dropped leads"
@@ -308,7 +284,7 @@ export default function SalesManagerDashboard() {
         {/* Card 6: TOTAL LOST */}
         <div className="col">
           <Link
-            href="/admin/leads?status=Lost"
+            href={`${basePath}/leads?status=Lost`}
             className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
             style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
             title="Click to view lost leads"
@@ -335,6 +311,9 @@ export default function SalesManagerDashboard() {
             </div>
           </Link>
         </div>
+
+        {/* Cards: TODAY'S BOOKINGS & THIS MONTH BOOKINGS */}
+        <BookingKpiCards dealsPath={`${basePath}/deals`} kpis={kpis} isLoadingStats={isLoadingStats} />
       </div>
 
         
@@ -356,7 +335,7 @@ export default function SalesManagerDashboard() {
                 <span>ACTION REQUIRED ({pendingApprovals.length})</span>
               </div>
               <Link
-                href="/admin/leads?status=all"
+                href={`${basePath}/leads?status=all`}
                 className="text-decoration-none text-muted fw-semibold small"
                 style={{ fontSize: "0.8rem" }}
               >
@@ -473,7 +452,7 @@ export default function SalesManagerDashboard() {
                         style={{ backgroundColor: "#0D1527", borderRadius: "10px", fontSize: "0.85rem", border: "none" }}
                         onClick={() => handleApprove(item)}
                       >
-                        Approve
+                        Approve &amp; Send to Admin
                       </button>
                     </div>
                   </div>
@@ -495,7 +474,7 @@ export default function SalesManagerDashboard() {
               <div className="row g-3 text-center">
                 {/* 1: Interested */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href="/admin/follow-up?outcome=Interested" className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Interested`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 text-white fw-bold shadow-sm"
                       style={{
@@ -516,7 +495,7 @@ export default function SalesManagerDashboard() {
 
                 {/* 2: Delivered */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href="/admin/follow-up?outcome=Delivered" className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Delivered`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
                       style={{
@@ -539,7 +518,7 @@ export default function SalesManagerDashboard() {
 
                 {/* 3: Negotiation */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href="/admin/follow-up?outcome=Negotiation" className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Negotiation`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
                       style={{
@@ -562,7 +541,7 @@ export default function SalesManagerDashboard() {
 
                 {/* 4: Not Reachable */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href="/admin/follow-up?outcome=Not Reachable" className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Not Reachable`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
                       style={{
@@ -585,7 +564,7 @@ export default function SalesManagerDashboard() {
 
                 {/* 5: Lost Lead */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href="/admin/follow-up?outcome=Lost" className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Lost`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
                       style={{
@@ -608,7 +587,7 @@ export default function SalesManagerDashboard() {
 
                 {/* 6: Booking Done */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href="/admin/follow-up?outcome=Booking Done" className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Booking Done`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
                       style={{
@@ -642,7 +621,7 @@ export default function SalesManagerDashboard() {
                 ACTIVE REQUIREMENTS
               </span>
               <Link
-                href="/admin/leads?status=all"
+                href={`${basePath}/leads?status=all`}
                 className="text-decoration-none text-muted fw-semibold small"
                 style={{ fontSize: "0.8rem" }}
               >
@@ -773,7 +752,7 @@ export default function SalesManagerDashboard() {
               {/* Action 1: Leads Page */}
               <div className="col-6">
                 <Link
-                  href="/admin/leads"
+                  href={`${basePath}/leads`}
                   className="btn w-100 card border rounded-3 p-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none"
                   style={{ minHeight: "85px" }}
                 >
@@ -787,7 +766,7 @@ export default function SalesManagerDashboard() {
               {/* Action 2: Follow-Up Page */}
               <div className="col-6">
                 <Link
-                  href="/admin/follow-up"
+                  href={`${basePath}/follow-up`}
                   className="btn w-100 card border rounded-3 p-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none"
                   style={{ minHeight: "85px" }}
                 >
@@ -801,7 +780,7 @@ export default function SalesManagerDashboard() {
               {/* Action 3: Quotation Page */}
               <div className="col-6">
                 <Link
-                  href="/admin/quotation"
+                  href={`${basePath}/quotation`}
                   className="btn w-100 card border rounded-3 p-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none"
                   style={{ minHeight: "85px" }}
                 >
@@ -815,7 +794,7 @@ export default function SalesManagerDashboard() {
               {/* Action 4: Deals Page */}
               <div className="col-6">
                 <Link
-                  href="/admin/deals"
+                  href={`${basePath}/deals`}
                   className="btn w-100 card border rounded-3 p-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none"
                   style={{ minHeight: "85px" }}
                 >

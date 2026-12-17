@@ -6,6 +6,7 @@ import axios from "axios";
 import { useToast } from "@/app/components/Toast";
 import discountApprovalApi from "@/services/discountApprovalApi";
 import { hasAccessoriesValue, formatAccessoriesDisplay } from "@/utils/followUpOptions";
+import BookingKpiCards from "./BookingKpiCards";
 
 export default function SuperAdminDashboard({ onAddLead }) {
   const { showToast } = useToast();
@@ -67,6 +68,10 @@ export default function SuperAdminDashboard({ onAddLead }) {
           discount_amount: totalDisc,
           proposed_price: item.proposed_price,
           total_amount: item.total_amount,
+          approval_stage: item.approval_stage || "admin_pending",
+          manager_action_by_name: item.manager_action_by_name || null,
+          manager_action_at: item.manager_action_at || null,
+          requested_by_name: item.requested_by_name || null,
           detail:
             item.detail ||
             `Total Discount: ₹${totalDisc.toLocaleString("en-IN")}${
@@ -324,37 +329,6 @@ export default function SuperAdminDashboard({ onAddLead }) {
           </Link>
         </div>
 
-        {/* Card 3: TOTAL QUOTATION */}
-        <div className="col">
-          <Link
-            href="/admin/leads?status=Quotation Sent"
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
-            title="Click to view quotation sent leads"
-          >
-            <div className="d-flex align-items-center justify-content-between mb-2">
-              <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
-              >
-                TOTAL QUOTATION
-              </span>
-              <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#E0E7FF", color: "#4F46E5", fontSize: "0.7rem" }}
-              >
-                Sent
-              </span>
-            </div>
-            <div className="fw-bolder text-dark" style={{ fontSize: "1.9rem", lineHeight: "1" }}>
-              {isLoadingStats ? "..." : (kpis.total_quotation ?? kpis.active_quotes ?? 0)}
-            </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
-              <i className="bi bi-file-earmark-text text-primary"></i> Proposals
-            </div>
-          </Link>
-        </div>
-
         {/* Card 4: TOTAL BOOKING DONE */}
         <div className="col">
           <Link
@@ -447,6 +421,9 @@ export default function SuperAdminDashboard({ onAddLead }) {
             </div>
           </Link>
         </div>
+
+        {/* Cards: TODAY'S BOOKINGS & THIS MONTH BOOKINGS */}
+        <BookingKpiCards dealsPath="/admin/deals" kpis={kpis} isLoadingStats={isLoadingStats} />
       </div>
 
         
@@ -648,6 +625,17 @@ export default function SuperAdminDashboard({ onAddLead }) {
                       <div>
                         <h6 className="fw-bold text-dark mb-0 fs-6">{app.name}</h6>
                         <div className="text-secondary small mt-1">{app.vehicle}</div>
+                        {app.manager_action_by_name && (
+                          <div className="mt-1">
+                            <span
+                              className="badge fw-semibold px-2 py-1 rounded-pill"
+                              style={{ backgroundColor: "#DCFCE7", color: "#15803D", fontSize: "0.68rem" }}
+                            >
+                              <i className="bi bi-check2-all me-1"></i>
+                              Manager Approved: {app.manager_action_by_name}
+                            </span>
+                          </div>
+                        )}
                       </div>
                       <span
                         className="badge fw-bold px-2 py-1 rounded-1"
@@ -704,7 +692,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
                         }}
                         onClick={() => handleApprovalAction(app.id, "Approve")}
                       >
-                        Approve
+                        Final Approve
                       </button>
                       <button
                         type="button"

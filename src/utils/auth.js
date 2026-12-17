@@ -537,9 +537,9 @@ export function canAccessAdminPath(pathname, customUser = undefined) {
     if (!isAdminRole) return false;
   }
 
-  // Task 8: Expense Details (Add Expense Entry) -> Admin, Sales Manager, Backoffice, Accountant
+  // Task 8: Expense Details (Add Expense Entry) -> Admin, Backoffice, Accountant (removed for Sales Manager)
   if (normalizedPath === "/admin/expense-detail" || normalizedPath.startsWith("/admin/expense-detail/")) {
-    return isAdminRole || isManagerRole || isBackofficeRole || isAccountantRole;
+    return isAdminRole || isBackofficeRole || isAccountantRole;
   }
 
   // Task 9: Insurance Companies, Lead Source, Update Price, Brand, Model, Variant -> only Admin, Backoffice
