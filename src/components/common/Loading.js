@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
+import CustomLoader from "./CustomLoader";
 
 /**
- * Reusable Loading Indicator Component
+ * Reusable Loading Indicator Component (backed by the logo-based CustomLoader)
  *
  * @param {Object} props
  * @param {string} [props.text='Loading data...'] - Loading text message
@@ -17,40 +18,13 @@ export default function Loading({
   overlay = false,
   className = "",
 }) {
-  const spinnerSizeClass =
-    size === "sm"
-      ? "spinner-border-sm"
-      : size === "lg"
-      ? "style={{ width: '3rem', height: '3rem' }}"
-      : "";
-
-  const content = (
-    <div className={`d-flex flex-column align-items-center justify-content-center p-4 ${className}`}>
-      <div
-        className={`spinner-border text-primary mb-2 ${size === "sm" ? "spinner-border-sm" : ""}`}
-        style={size === "lg" ? { width: "2.75rem", height: "2.75rem" } : {}}
-        role="status"
-      >
-        <span className="visually-hidden">Loading...</span>
-      </div>
-      {text && <span className="text-muted small fw-medium">{text}</span>}
-    </div>
-  );
-
   if (overlay) {
-    return (
-      <div
-        className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center rounded-3"
-        style={{
-          background: "rgba(19, 28, 39, 0.75)",
-          backdropFilter: "blur(4px)",
-          zIndex: 10,
-        }}
-      >
-        {content}
-      </div>
-    );
+    return <CustomLoader variant="overlay" tone="dark" size={size} text={text || undefined} className={className} />;
   }
 
-  return content;
+  return (
+    <div className={`d-flex flex-column align-items-center justify-content-center p-4 ${className}`}>
+      <CustomLoader size={size} text={text || undefined} />
+    </div>
+  );
 }

@@ -5,8 +5,11 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useToast } from "./Toast";
 import { canAccessAdminPath, getRoleDashboardPath, clearAuthSession, formatRoleDisplayName, normalizeRole } from "@/utils/auth";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
+  const { run, isPending } = useAsyncAction();
   const pathname = usePathname();
   const { showToast } = useToast();
   const [currentUser, setCurrentUser] = useState(null);
@@ -115,7 +118,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
           <div className="brand-logo-badge">
             <img src="/image/logo.png" alt="Defence Autolink Logo" />
           </div>
-          <div className="brand-text d-flex flex-column" style={{ minWidth: 0 }}>
+          <div className="brand-text d-flex flex-column ad-6d24f2">
             <span className="brand-title text-truncate">Defence Autolink</span>
             <span className="brand-subtitle text-truncate">
               {displayRoleName} Workspace
@@ -966,40 +969,28 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
         <div className="sidebar-user-card">
           <Link
             href="/admin/profile"
-            className="d-flex align-items-center gap-2 text-decoration-none"
-            style={{ minWidth: 0, flex: 1 }}
+            className="d-flex align-items-center gap-2 text-decoration-none ad-75c3f7"
             onClick={onCloseMobile}
             title="View & Manage Profile"
           >
-            <div
-              style={{
-                width: 38,
-                height: 38,
-                borderRadius: "50%",
-                background: getRoleBadgeGradient(),
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontWeight: "bold",
-                fontSize: "1rem",
-                color: "#fff",
-                flexShrink: 0,
-              }}
+            <div className="ad-0ea24a"
+              style={{ background: getRoleBadgeGradient() }}
             >
               {currentUser?.name ? currentUser.name.charAt(0).toUpperCase() : "A"}
             </div>
-            <div className="sidebar-user-info" style={{ minWidth: 0 }}>
+            <div className="sidebar-user-info ad-6d24f2">
               <h6 className="sidebar-user-name text-truncate mb-0">{currentUser?.name || "Alexander Vance"}</h6>
               <p className="sidebar-user-role text-truncate mb-0">{displayRoleName}</p>
             </div>
           </Link>
           <button
+            disabled={isPending("logout")}
             type="button"
             className="btn btn-link text-secondary p-0 border-0"
             title="Sign Out"
-            onClick={handleLogout}
+            onClick={(e) => run("logout", () => handleLogout(e))}
           >
-            <i className="bi bi-box-arrow-right fs-5"></i>
+            {isPending("logout") ? <CustomLoader variant="inline" /> : <i className="bi bi-box-arrow-right fs-5"></i>}
           </button>
         </div>
       </div>

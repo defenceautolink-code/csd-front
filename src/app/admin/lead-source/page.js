@@ -10,8 +10,11 @@ import * as XLSX from "xlsx";
 import { logActivity } from "@/utils/activityLogger";
 import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 export default function LeadSourcePage() {
+  const { run, isPending } = useAsyncAction();
   const { showToast } = useToast();
 
   // API URL
@@ -286,7 +289,7 @@ export default function LeadSourcePage() {
                 onClick={handleExportExcel}
                 disabled={isExporting}
               >
-                <i className={`bi ${isExporting ? "bi-hourglass-split" : "bi-file-earmark-excel"} text-success`}></i>
+                {isExporting ? <CustomLoader variant="inline" className="me-1" /> : <i className={`bi ${isExporting ? "bi-hourglass-split" : "bi-file-earmark-excel"} text-success`}></i>}
                 <span>{isExporting ? "Exporting..." : "Export Excel"}</span>
               </button>
             )}
@@ -330,7 +333,7 @@ export default function LeadSourcePage() {
                 {totalSources} Sources
               </span>
             </div>
-            <div style={{ maxWidth: "260px" }}>
+            <div className="ad-5060f6">
               <input
                 type="text"
                 className="form-control form-control-sm"
@@ -348,8 +351,8 @@ export default function LeadSourcePage() {
             <table className="table table-custom">
               <thead>
                 <tr>
-                  <th style={{ width: "60px" }}>No</th>
-                  <th style={{ width: "90px" }} className="text-center">Actions</th>
+                  <th className="ad-8059a9">No</th>
+                  <th className="text-center ad-64a90d">Actions</th>
                   <th>Source Title</th>
                   <th>Status</th>
                 </tr>
@@ -358,7 +361,7 @@ export default function LeadSourcePage() {
                 {isLoading ? (
                   <tr>
                     <td colSpan="4" className="text-center py-4 text-muted">
-                      <div className="spinner-border spinner-border-sm me-2" role="status"></div>
+                      <CustomLoader variant="inline" className="me-2" />
                       Loading lead sources from API...
                     </td>
                   </tr>
@@ -446,7 +449,7 @@ export default function LeadSourcePage() {
             ------------------------------------------------------------------ */}
         {showAddModal && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "520px" }}>
+            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-diagram-3 text-info"></i> Add Lead Source
@@ -505,7 +508,7 @@ export default function LeadSourcePage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Saving..." : "Save Source"}</span>
                   </button>
                 </div>
@@ -519,7 +522,7 @@ export default function LeadSourcePage() {
             ------------------------------------------------------------------ */}
         {editSource && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "520px" }}>
+            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-pencil-square text-info"></i> Edit Lead Source
@@ -578,7 +581,7 @@ export default function LeadSourcePage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Updating..." : "Save Source"}</span>
                   </button>
                 </div>
@@ -592,7 +595,7 @@ export default function LeadSourcePage() {
             ------------------------------------------------------------------ */}
         {deleteTarget && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "450px" }}>
+            <div className="modal-dialog-custom ad-50ef7c" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger">
                   <i className="bi bi-exclamation-triangle-fill text-danger me-1"></i> Delete Lead Source
@@ -618,7 +621,13 @@ export default function LeadSourcePage() {
                 >
                   Cancel
                 </button>
-                <button type="button" className="btn btn-danger" onClick={handleDeleteSubmit}>
+                <button
+                  type="button"
+                  className="btn btn-danger"
+                  disabled={isPending("deleteSource")}
+                  onClick={(e) => run("deleteSource", () => handleDeleteSubmit(e))}
+                >
+                  {isPending("deleteSource") && <CustomLoader variant="inline" className="me-1" />}
                   Delete Source
                 </button>
               </div>

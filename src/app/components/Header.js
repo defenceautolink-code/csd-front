@@ -6,8 +6,11 @@ import { useRouter } from "next/navigation";
 import { useToast } from "./Toast";
 import { hasPermission, hasRole, clearAuthSession, formatRoleDisplayName } from "@/utils/auth";
 import { getSidebarPages } from "@/utils/sidebarPages";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 export default function Header({ onToggleSidebar, onQuickAddLead }) {
+  const { run, isPending } = useAsyncAction();
   const router = useRouter();
   const { showToast } = useToast();
   const [showProfileMenu, setShowProfileMenu] = useState(false);
@@ -166,8 +169,7 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
             onKeyDown={handleSearchKeyDown}
           />
           <span
-            className="search-shortcut"
-            style={{ cursor: "pointer" }}
+            className="search-shortcut ad-2bd33e"
             title="Press ⌘K or Ctrl+K to search"
             onClick={() => {
               searchInputRef.current?.focus();
@@ -180,32 +182,16 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
           {/* Searchable Sidebar Pages Dropdown */}
           {isSearchOpen && (
             <div
-              className="sidebar-search-results shadow-lg"
-              style={{
-                position: "absolute",
-                top: "calc(100% + 8px)",
-                left: 0,
-                width: "360px",
-                maxWidth: "92vw",
-                maxHeight: "420px",
-                overflowY: "auto",
-                background: "#131C27",
-                border: "1px solid rgba(255, 255, 255, 0.15)",
-                borderRadius: "12px",
-                boxShadow: "0 14px 35px rgba(0, 0, 0, 0.55)",
-                zIndex: 1050,
-                padding: "8px",
-              }}
+              className="sidebar-search-results shadow-lg ad-d0f15b"
             >
               <div
-                className="d-flex align-items-center justify-content-between px-2 py-1 mb-1 border-bottom"
-                style={{ borderColor: "rgba(255, 255, 255, 0.08)" }}
+                className="d-flex align-items-center justify-content-between px-2 py-1 mb-1 border-bottom ad-427377"
               >
-                <span className="text-white small fw-semibold" style={{ color: "#FFFFFF", fontSize: "11px", letterSpacing: "0.5px", textTransform: "uppercase" }}>
+                <span className="text-white small fw-semibold ad-de75ba">
                   Sidebar Pages ({filteredPages.length})
                 </span>
-                <span className="text-white-50" style={{ fontSize: "10px" }}>
-                  Press <kbd style={{ padding: "1px 4px", fontSize: "10px", background: "rgba(255,255,255,0.1)", color: "#FFFFFF", borderRadius: "3px" }}>↵</kbd> to open
+                <span className="text-white-50 ad-b0551a">
+                  Press <kbd className="ad-df7d15">↵</kbd> to open
                 </span>
               </div>
 
@@ -213,7 +199,7 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
                 <div className="text-center py-4 px-3 text-muted">
                   <i className="bi bi-search fs-4 d-block mb-2 opacity-50"></i>
                   <div className="small fw-semibold text-white">No pages found</div>
-                  <div style={{ fontSize: "12px" }}>No sidebar page matches &quot;{searchQuery}&quot;</div>
+                  <div className="ad-5a23e8">No sidebar page matches &quot;{searchQuery}&quot;</div>
                 </div>
               ) : (
                 <div className="d-flex flex-column gap-1">
@@ -222,33 +208,19 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
                     return (
                       <div
                         key={page.path}
-                        className="d-flex align-items-center justify-content-between p-2 rounded-2"
-                        style={{
-                          cursor: "pointer",
-                          backgroundColor: isSelected ? "rgba(220, 233, 162, 0.15)" : "transparent",
-                          border: isSelected ? "1px solid rgba(220, 233, 162, 0.3)" : "1px solid transparent",
-                          transition: "all 0.15s ease",
-                        }}
+                        className={`d-flex align-items-center justify-content-between p-2 rounded-2 ad-ebd145 ${isSelected ? "ad-76343d" : "ad-0c6dcf"}`}
                         onMouseEnter={() => setSelectedIndex(index)}
                         onClick={() => navigateToPage(page)}
                       >
-                        <div className="d-flex align-items-center overflow-hidden" style={{ minWidth: 0 }}>
-                          <div className="d-flex flex-column" style={{ minWidth: 0 }}>
+                        <div className="d-flex align-items-center overflow-hidden ad-6d24f2">
+                          <div className="d-flex flex-column ad-6d24f2">
                             <span
-                              className="text-truncate fw-semibold"
-                              style={{
-                                color: isSelected ? "#FFFFFF" : "#E2E8F0",
-                                fontSize: "13px",
-                              }}
+                              className={`text-truncate fw-semibold ad-b0fd99 ${isSelected ? "ad-c1aac3" : "ad-77f80d"}`}
                             >
                               {page.title}
                             </span>
                             <span
-                              className="text-truncate"
-                              style={{
-                                color: "#94A3B8",
-                                fontSize: "11px",
-                              }}
+                              className="text-truncate ad-7376e9"
                             >
                               {page.section}
                             </span>
@@ -256,23 +228,12 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
                         </div>
                         <div className="d-flex align-items-center gap-1 flex-shrink-0 ms-2">
                           <span
-                            className="badge text-truncate"
-                            style={{
-                              background: "rgba(255, 255, 255, 0.06)",
-                              color: "#94A3B8",
-                              fontSize: "10px",
-                              fontWeight: 400,
-                              maxWidth: "110px",
-                            }}
+                            className="badge text-truncate ad-77cbf0"
                           >
                             {page.path}
                           </span>
                           <i
-                            className="bi bi-arrow-right-short"
-                            style={{
-                              color: isSelected ? "#DCE9A2" : "#64748B",
-                              fontSize: "16px",
-                            }}
+                            className={`bi bi-arrow-right-short ad-724f72 ${isSelected ? "ad-a27972" : "ad-7489ab"}`}
                           ></i>
                         </div>
                       </div>
@@ -308,22 +269,7 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
               setShowProfileMenu(!showProfileMenu);
             }}
           >
-            <div
-              style={{
-                width: 36,
-                height: 36,
-                borderRadius: "50%",
-                background: mounted && currentUser?.role === "Sales Executive"
-                  ? "linear-gradient(135deg, #58632A, #3F4912)"
-                  : "linear-gradient(135deg, #000080, #131C27)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontWeight: "bold",
-                fontSize: "0.95rem",
-                color: "#fff",
-                boxShadow: "0 2px 6px rgba(0,0,0,0.3)"
-              }}
+            <div className={`ad-2fa9bf ${mounted && currentUser?.role === "Sales Executive" ? "ad-280b57" : "ad-a4f376"}`}
             >
               {mounted && currentUser?.name ? currentUser.name.charAt(0).toUpperCase() : "A"}
             </div>
@@ -331,48 +277,40 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
               <span className="header-profile-name text-white fw-bold small">
                 {mounted ? (currentUser?.name || "Admin User") : "Admin User"}
               </span>
-              <span className="header-profile-role" style={{ fontSize: "0.75rem", color: "var(--header-title-color)" }}>
+              <span className="header-profile-role ad-c79486">
                 {mounted ? formatRoleDisplayName(currentUser?.role || "Super Admin") : "Super Admin"}
               </span>
             </div>
-            <i className="bi bi-chevron-down fs-7" style={{ color: "var(--header-title-color)" }}></i>
+            <i className="bi bi-chevron-down fs-7 ad-d12e33"></i>
           </button>
 
           {showProfileMenu && (
             <div
-              className="dropdown-menu dropdown-menu-end shadow-lg p-2 show"
-              style={{
-                position: "absolute",
-                top: "100%",
-                right: 0,
-                minWidth: "220px",
-                background: "var(--card-bg)",
-                border: "1px solid var(--border-color)",
-                borderRadius: "12px",
-                zIndex: 1000,
-                marginTop: "8px",
-              }}
+              className="dropdown-menu dropdown-menu-end shadow-lg p-2 show ad-4593a1"
             >
               <div className="p-2 border-bottom" style={{ borderColor: "var(--border-color) !important" }}>
-                <p className="mb-0 fw-bold" style={{ color: "var(--text-primary)" }}>{currentUser?.name || "Alexander Vance"}</p>
+                <p className="mb-0 fw-bold ad-f44a68">{currentUser?.name || "Alexander Vance"}</p>
                 <span className="text-muted small">{currentUser?.email || "user@carcrm.com"}</span>
               </div>
               <div className="pt-2">
                 <Link
-                  className="dropdown-item py-2 d-flex align-items-center"
+                  className="dropdown-item py-2 d-flex align-items-center ad-f44a68"
                   href="/admin/profile"
                   onClick={() => setShowProfileMenu(false)}
-                  style={{ color: "var(--text-primary)" }}
                 >
                   <i className="bi bi-person me-2 text-primary"></i> My Profile
                 </Link>
-                <hr className="dropdown-divider my-1" style={{ borderColor: "var(--border-color)" }} />
+                <hr className="dropdown-divider my-1 ad-54d1ba" />
                 <a
+                  aria-disabled={isPending("signOut")}
                   className="dropdown-item py-2 d-flex align-items-center text-danger"
                   href="#"
-                  onClick={handleSignOut}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    run("signOut", () => handleSignOut(e));
+                  }}
                 >
-                  <i className="bi bi-box-arrow-right me-2"></i> Sign Out
+                  {isPending("signOut") ? <CustomLoader variant="inline" className="me-2" /> : <i className="bi bi-box-arrow-right me-2"></i>} Sign Out
                 </a>
               </div>
             </div>

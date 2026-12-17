@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import "@/app/visitor.css";
 import VisitorNavbar from "@/components/visitornavbar";
 import FooterSection from "@/components/home/FooterSection";
 import FindCarModal from "@/components/FindCarModal";
@@ -14,11 +13,11 @@ export default function PrivacyPolicyPage() {
     <div className="visitor-page crm-dynamic-page">
       <VisitorNavbar onOpenSearch={() => setIsModalOpen(true)} />
 
-      <main style={{ minHeight: "65vh" }}>
+      <main className="vs-e98478">
         {/* Banner */}
-        <section className="blogs-banner" style={{ padding: "60px 0" }}>
+        <section className="blogs-banner vs-89c1de">
           <div className="container">
-            <h1 className="blogs-banner-title" style={{ fontSize: "2.2rem" }}>
+            <h1 className="blogs-banner-title vs-dbc074">
               Privacy Policy
             </h1>
             <nav className="blogs-breadcrumb" aria-label="breadcrumb">
@@ -31,8 +30,8 @@ export default function PrivacyPolicyPage() {
 
         {/* Privacy Policy Content */}
         <section className="py-5 bg-white">
-          <div className="container" style={{ maxWidth: "900px" }}>
-            <article className="crm-page-article" style={{ fontSize: "15.5px", color: "#2d3748", lineHeight: "1.8" }}>
+          <div className="container vs-c5b4e8">
+            <article className="crm-page-article vs-db2693">
               {/* <p className="text-muted small mb-4">
                 Last Updated: December 2026 &bull; Defence Autolink
               </p> */}

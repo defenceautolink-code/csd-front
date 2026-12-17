@@ -16,6 +16,7 @@ import { logActivity } from "@/utils/activityLogger";
 import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { printElement } from "@/utils/printElement";
 import { getLoggedInUserReceivedBy, extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
 
 // Helper to generate Invoice Number in exact required format: DAL-/YYYY/MM/XXXX
 export const generateInvoiceNumber = () => {
@@ -614,7 +615,7 @@ export default function GenerateInvoicePage() {
 
   return (
     <AdminLayout>
-      <div className="container-fluid px-4 py-4" style={{ backgroundColor: "#F7F7F5", minHeight: "100vh" }}>
+      <div className="print-scope-invoice container-fluid px-4 py-4 ad-685951">
         {/* Page Top Header */}
         <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
@@ -653,11 +654,7 @@ export default function GenerateInvoicePage() {
 
             <button
               type="button"
-              className="btn text-white fw-bold shadow d-flex align-items-center gap-2"
-              style={{
-                backgroundColor: "var(--primary, #58632A)",
-                borderColor: "var(--primary, #58632A)",
-              }}
+              className="btn text-white fw-bold shadow d-flex align-items-center gap-2 ad-259044"
               onClick={handleOpenGenerateModal}
             >
               <i className="bi bi-plus-circle-fill"></i>
@@ -729,11 +726,7 @@ export default function GenerateInvoicePage() {
                 <button
                   type="button"
                   className={`nav-link border-0 py-3 px-4 fw-bold position-relative ${activeTab === "deals" ? "active text-primary" : "text-secondary"
-                    }`}
-                  style={{
-                    backgroundColor: "transparent",
-                    borderBottom: activeTab === "deals" ? "3px solid var(--primary, #58632A)" : "none",
-                  }}
+                    } ad-df3a30 ${activeTab === "deals" ? "ad-30fb32" : "ad-ee5271"}`}
                   onClick={() => setActiveTab("deals")}
                 >
                   <i className="bi bi-people-fill me-2"></i>
@@ -748,11 +741,7 @@ export default function GenerateInvoicePage() {
                 <button
                   type="button"
                   className={`nav-link border-0 py-3 px-4 fw-bold position-relative ${activeTab === "all-invoices" ? "active text-primary" : "text-secondary"
-                    }`}
-                  style={{
-                    backgroundColor: "transparent",
-                    borderBottom: activeTab === "all-invoices" ? "3px solid var(--primary, #58632A)" : "none",
-                  }}
+                    } ad-df3a30 ${activeTab === "all-invoices" ? "ad-30fb32" : "ad-ee5271"}`}
                   onClick={() => setActiveTab("all-invoices")}
                 >
                   <i className="bi bi-journal-text me-2"></i>
@@ -770,10 +759,10 @@ export default function GenerateInvoicePage() {
             <div className="d-flex flex-wrap align-items-center gap-2 justify-content-between">
               <div className="d-flex flex-wrap align-items-center gap-2">
                 {/* Stage Filter */}
-                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
+                <div className="input-group input-group-sm ad-3d6e37">
                   <span className="input-group-text bg-light text-muted px-2" title="Delivery Stage">
                     <i className="bi bi-truck me-1"></i>
-                    <span style={{ fontSize: "11px", fontWeight: "600" }}>Stage</span>
+                    <span className="ad-edd2f5">Stage</span>
                   </span>
                   <select
                     className="form-select form-select-sm"
@@ -792,10 +781,10 @@ export default function GenerateInvoicePage() {
                 </div>
 
                 {/* Payment Status Filter */}
-                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "225px" }}>
+                <div className="input-group input-group-sm ad-4809e2">
                   <span className="input-group-text bg-light text-muted px-2" title="Payment Status">
                     <i className="bi bi-credit-card me-1"></i>
-                    <span style={{ fontSize: "11px", fontWeight: "600" }}>Payment</span>
+                    <span className="ad-edd2f5">Payment</span>
                   </span>
                   <select
                     className="form-select form-select-sm"
@@ -810,10 +799,10 @@ export default function GenerateInvoicePage() {
                 </div>
 
                 {/* Date From */}
-                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "200px" }}>
+                <div className="input-group input-group-sm ad-d5e552">
                   <span className="input-group-text bg-light text-muted px-2">
                     <i className="bi bi-calendar-event me-1"></i>
-                    <span style={{ fontSize: "11px", fontWeight: "600" }}>From</span>
+                    <span className="ad-edd2f5">From</span>
                   </span>
                   <input
                     type="date"
@@ -824,10 +813,10 @@ export default function GenerateInvoicePage() {
                 </div>
 
                 {/* Date To */}
-                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
+                <div className="input-group input-group-sm ad-3d6e37">
                   <span className="input-group-text bg-light text-muted px-2">
                     <i className="bi bi-calendar-event me-1"></i>
-                    <span style={{ fontSize: "11px", fontWeight: "600" }}>To</span>
+                    <span className="ad-edd2f5">To</span>
                   </span>
                   <input
                     type="date"
@@ -858,7 +847,7 @@ export default function GenerateInvoicePage() {
               </div>
 
               {/* Search */}
-              <div style={{ width: "230px" }}>
+              <div className="ad-c28193">
                 <div className="input-group input-group-sm">
                   <span className="input-group-text bg-white border-end-0">
                     <i className="bi bi-search text-muted"></i>
@@ -890,27 +879,27 @@ export default function GenerateInvoicePage() {
               ========================================================================= */}
           {activeTab === "deals" && (
             <>
-              <div className="table-responsive" style={{ minHeight: "320px" }}>
+              <div className="table-responsive ad-59848f">
                 <table className="table align-middle mb-0 table-hover">
                   <thead className="table-light small text-uppercase">
                     <tr>
-                      <th className="px-3 text-center" style={{ width: "50px" }}>No</th>
-                      <th className="text-center" style={{ width: "70px" }}>Actions</th>
-                      <th style={{ width: "120px" }}>Deal No</th>
+                      <th className="px-3 text-center ad-7d5d6b">No</th>
+                      <th className="text-center ad-5ea64b">Actions</th>
+                      <th className="ad-e18faf">Deal No</th>
                       <th>Customer</th>
                       <th>Vehicle & Spec</th>
                       <th>Deal Financials</th>
-                      <th style={{ width: "180px" }}>Payment Status</th>
+                      <th className="ad-2578a1">Payment Status</th>
                       <th>Delivery Stage</th>
                       <th>Delivery Date</th>
-                      <th className="text-center" style={{ width: "120px" }}>Invoices</th>
+                      <th className="text-center ad-e18faf">Invoices</th>
                     </tr>
                   </thead>
-                  <tbody style={{ fontSize: "0.9rem" }}>
+                  <tbody className="ad-86dfc5">
                     {isLoadingDeals ? (
                       <tr>
                         <td colSpan="10" className="text-center py-5 text-muted">
-                          <div className="spinner-border spinner-border-sm me-2" role="status"></div>
+                          <CustomLoader variant="inline" className="me-2" />
                           Loading vehicle deals & invoices...
                         </td>
                       </tr>
@@ -937,8 +926,7 @@ export default function GenerateInvoicePage() {
                               <div className="dropdown position-relative d-inline-block action-menu-container">
                                 <button
                                   type="button"
-                                  className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center"
-                                  style={{ width: "32px", height: "32px", cursor: "pointer" }}
+                                  className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ad-0f55b9"
                                   title="Actions"
                                   onClick={(e) => {
                                     e.preventDefault();
@@ -951,13 +939,7 @@ export default function GenerateInvoicePage() {
 
                                 {activeActionMenuId === rowKey && (
                                   <div
-                                    className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start"
-                                    style={{
-                                      minWidth: "185px",
-                                      zIndex: 1055,
-                                      top: "100%",
-                                      backgroundColor: "#FFFFFF",
-                                    }}
+                                    className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start ad-154026"
                                     onClick={(e) => e.stopPropagation()}
                                   >
                                     {deal.deal_status !== "cancelled" && (
@@ -1018,7 +1000,7 @@ export default function GenerateInvoicePage() {
                                     title="Click to view Lead Details"
                                   >
                                     <span>{deal.customer_name}</span>
-                                    <i className="bi bi-box-arrow-up-right" style={{ fontSize: "0.7rem" }}></i>
+                                    <i className="bi bi-box-arrow-up-right ad-e71033"></i>
                                   </Link>
                                 ) : (
                                   <h6 className="mb-0 text-dark fw-bold">{deal.customer_name}</h6>
@@ -1028,7 +1010,7 @@ export default function GenerateInvoicePage() {
                                   {deal.customer_phone || "-"}
                                 </div>
                                 {deal.customer_city && (
-                                  <div className="small text-secondary" style={{ fontSize: "11px" }}>
+                                  <div className="small text-secondary ad-5f69c7">
                                     <i className="bi bi-geo-alt me-1"></i>{deal.customer_city}
                                   </div>
                                 )}
@@ -1069,7 +1051,7 @@ export default function GenerateInvoicePage() {
                                   ₹{formatIndianCurrency(deal.net_amount || deal.total_amount)}
                                 </div>
                                 {deal.discount_amount > 0 && (
-                                  <div className="small text-success" style={{ fontSize: "11px" }}>
+                                  <div className="small text-success ad-5f69c7">
                                     Incl. ₹{formatIndianCurrency(deal.discount_amount)} disc.
                                   </div>
                                 )}
@@ -1078,16 +1060,16 @@ export default function GenerateInvoicePage() {
 
                             {/* 5. Payment Status & Progress */}
                             <td>
-                              <div style={{ maxWidth: "170px" }}>
+                              <div className="ad-f574cd">
                                 <div className="d-flex justify-content-between align-items-center small mb-1">
-                                  <span className="fw-semibold text-success" style={{ fontSize: "11px" }}>
+                                  <span className="fw-semibold text-success ad-5f69c7">
                                     Paid: ₹{formatIndianCurrency(deal.computedTotalPaid || 0)}
                                   </span>
-                                  <span className="fw-semibold text-danger" style={{ fontSize: "11px" }}>
+                                  <span className="fw-semibold text-danger ad-5f69c7">
                                     Due: ₹{formatIndianCurrency(deal.computedBalanceDue || 0)}
                                   </span>
                                 </div>
-                                <div className="progress" style={{ height: "5px" }}>
+                                <div className="progress ad-aa8329">
                                   <div
                                     className={`progress-bar ${deal.deal_status === "cancelled"
                                         ? "bg-secondary"
@@ -1109,8 +1091,7 @@ export default function GenerateInvoicePage() {
                                         : deal.payment_status === "Fully Paid" || deal.computedBalanceDue === 0
                                           ? "bg-success text-white"
                                           : "bg-warning text-dark"
-                                      } px-2 py-0.5`}
-                                    style={{ fontSize: "10px" }}
+                                      } px-2 py-0.5 ad-b0551a`}
                                   >
                                     {deal.deal_status === "cancelled"
                                       ? "Refunded / Cancelled"
@@ -1118,7 +1099,7 @@ export default function GenerateInvoicePage() {
                                         ? "Fully Paid"
                                         : deal.payment_status || "Partially Paid"}
                                   </span>
-                                  <span className="text-muted" style={{ fontSize: "10px" }}>
+                                  <span className="text-muted ad-b0551a">
                                     {deal.deal_status === "cancelled" ? "0%" : `${pctPaid}%`}
                                   </span>
                                 </div>
@@ -1190,12 +1171,12 @@ export default function GenerateInvoicePage() {
               ========================================================================= */}
           {activeTab === "all-invoices" && (
             <>
-              <div className="table-responsive" style={{ minHeight: "320px" }}>
+              <div className="table-responsive ad-59848f">
                 <table className="table align-middle mb-0 table-hover">
                   <thead className="table-light small text-uppercase">
                     <tr>
-                      <th className="py-3 px-3" style={{ width: "50px" }}>No</th>
-                      <th className="py-3 px-3 text-center" style={{ width: "70px" }}>Action</th>
+                      <th className="py-3 px-3 ad-7d5d6b">No</th>
+                      <th className="py-3 px-3 text-center ad-5ea64b">Action</th>
                       <th className="py-3">Invoice No</th>
                       <th className="py-3">Date & Time</th>
                       <th className="py-3">Deal Number</th>
@@ -1207,7 +1188,7 @@ export default function GenerateInvoicePage() {
                       <th className="py-3 text-center">Status</th>
                     </tr>
                   </thead>
-                  <tbody style={{ fontSize: "0.9rem" }}>
+                  <tbody className="ad-86dfc5">
                     {filteredAllInvoices.length === 0 ? (
                       <tr>
                         <td colSpan="11" className="text-center py-5 text-muted">
@@ -1229,8 +1210,7 @@ export default function GenerateInvoicePage() {
                               <div className="dropdown position-relative d-inline-block action-menu-container">
                                 <button
                                   type="button"
-                                  className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center"
-                                  style={{ width: "32px", height: "32px", cursor: "pointer" }}
+                                  className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ad-0f55b9"
                                   title="Actions"
                                   onClick={(e) => {
                                     e.preventDefault();
@@ -1243,13 +1223,7 @@ export default function GenerateInvoicePage() {
 
                                 {activeActionMenuId === rowKey && (
                                   <div
-                                    className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start"
-                                    style={{
-                                      minWidth: "170px",
-                                      zIndex: 1055,
-                                      top: "100%",
-                                      backgroundColor: "#FFFFFF",
-                                    }}
+                                    className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start ad-dcb0bd"
                                     onClick={(e) => e.stopPropagation()}
                                   >
                                     <button
@@ -1285,14 +1259,7 @@ export default function GenerateInvoicePage() {
                             {/* Invoice No */}
                             <td>
                               <span
-                                className="badge font-monospace px-2.5 py-1.5"
-                                style={{
-                                  background: "#F7F7F5",
-                                  color: "#131C27",
-                                  border: "1px solid #D9DDCC",
-                                  fontWeight: 700,
-                                  fontSize: "0.82rem",
-                                }}
+                                className="badge font-monospace px-2.5 py-1.5 ad-ce5fc3"
                               >
                                 {inv.invoiceNo}
                               </span>
@@ -1320,7 +1287,7 @@ export default function GenerateInvoicePage() {
                                   title="Click to view Lead Details"
                                 >
                                   <span>{inv.customerName}</span>
-                                  <i className="bi bi-box-arrow-up-right" style={{ fontSize: "0.7rem" }}></i>
+                                  <i className="bi bi-box-arrow-up-right ad-e71033"></i>
                                 </Link>
                               ) : (
                                 <div className="fw-bold text-dark">{inv.customerName}</div>
@@ -1330,7 +1297,7 @@ export default function GenerateInvoicePage() {
                                 {inv.mobile}
                               </div>
                               {inv.city && (
-                                <div className="small text-secondary" style={{ fontSize: "11px" }}>
+                                <div className="small text-secondary ad-5f69c7">
                                   <i className="bi bi-geo-alt me-1"></i>{inv.city}
                                 </div>
                               )}
@@ -1370,7 +1337,7 @@ export default function GenerateInvoicePage() {
                                 {inv.paymentMode?.toLowerCase() === "cash" ? "Cash Receipt" : inv.transactionRef}
                               </div>
                               {inv.receivedBy && (
-                                <div className="text-muted" style={{ fontSize: "11px" }}>
+                                <div className="text-muted ad-5f69c7">
                                   Rec: {inv.receivedBy}
                                 </div>
                               )}
@@ -1415,23 +1382,17 @@ export default function GenerateInvoicePage() {
             ===================================================================== */}
         {isGenerateModalOpen && (
           <div
-            className="modal fade show d-block"
+            className="modal fade show d-block ad-35144e"
             tabIndex="-1"
-            style={{ backgroundColor: "rgba(19, 28, 39, 0.65)", zIndex: 1050 }}
           >
             <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
               <form
                 onSubmit={handleSaveInvoice}
-                className="modal-content border-0 shadow-lg"
-                style={{ borderRadius: "14px", overflow: "hidden" }}
+                className="modal-content border-0 shadow-lg ad-92a486"
               >
                 {/* Header */}
                 <div
-                  className="modal-header px-4 py-3"
-                  style={{
-                    backgroundColor: "#131C27",
-                    color: "#DCE9A2",
-                  }}
+                  className="modal-header px-4 py-3 ad-9ce51e"
                 >
                   <div className="d-flex align-items-center gap-2">
                     <i className="bi bi-receipt fs-4 text-warning"></i>
@@ -1439,7 +1400,7 @@ export default function GenerateInvoicePage() {
                       <h5 className="modal-title fw-bold text-white mb-0">
                         Generate Tax Invoice & Record Payment
                       </h5>
-                      <span className="small" style={{ color: "#DCE9A2" }}>
+                      <span className="small ad-a27972">
                         Links directly to Vehicle Deals & Bookings Database
                       </span>
                     </div>
@@ -1498,12 +1459,7 @@ export default function GenerateInvoicePage() {
 
                     {!isDealLocked && isDealDropdownOpen && (
                       <div
-                        className="dropdown-menu show w-100 shadow-lg border rounded-3 p-1 mt-1 position-absolute"
-                        style={{
-                          maxHeight: "260px",
-                          overflowY: "auto",
-                          zIndex: 1100,
-                        }}
+                        className="dropdown-menu show w-100 shadow-lg border rounded-3 p-1 mt-1 position-absolute ad-53d868"
                       >
                         {enrichedDeals
                           .filter((d) => {
@@ -1821,8 +1777,8 @@ export default function GenerateInvoicePage() {
                         <thead className="table-light small">
                           <tr>
                             <th>Description</th>
-                            <th style={{ width: "160px" }}>Amount (₹)</th>
-                            <th style={{ width: "35px" }}></th>
+                            <th className="ad-4ff061">Amount (₹)</th>
+                            <th className="ad-2e3cfb"></th>
                           </tr>
                         </thead>
                         <tbody>
@@ -1877,16 +1833,12 @@ export default function GenerateInvoicePage() {
 
                   <button
                     type="submit"
-                    className="btn text-white px-4 fw-bold shadow d-flex align-items-center gap-2"
-                    style={{
-                      backgroundColor: "var(--primary, #58632A)",
-                      borderColor: "var(--primary, #58632A)",
-                    }}
+                    className="btn text-white px-4 fw-bold shadow d-flex align-items-center gap-2 ad-259044"
                     disabled={isSubmittingInvoice}
                   >
                     {isSubmittingInvoice ? (
                       <>
-                        <span className="spinner-border spinner-border-sm" role="status"></span>
+                        <CustomLoader variant="inline" />
                         <span>Saving to Database...</span>
                       </>
                     ) : (
@@ -1907,29 +1859,18 @@ export default function GenerateInvoicePage() {
             ===================================================================== */}
         {selectedDealForMultiView && (
           <div
-            className="modal fade show d-block"
+            className="modal fade show d-block ad-35144e"
             tabIndex="-1"
-            style={{ backgroundColor: "rgba(19, 28, 39, 0.65)", zIndex: 1050 }}
           >
             <div className="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
-              <div className="modal-content border-0 shadow-lg" style={{ borderRadius: "14px", overflow: "hidden" }}>
+              <div className="modal-content border-0 shadow-lg ad-92a486">
                 {/* Header */}
                 <div
-                  className="modal-header px-4 py-3"
-                  style={{
-                    backgroundColor: "#131C27",
-                    color: "#DCE9A2",
-                  }}
+                  className="modal-header px-4 py-3 ad-9ce51e"
                 >
                   <div className="d-flex align-items-center gap-3">
                     <div
-                      className="rounded-circle d-flex align-items-center justify-content-center"
-                      style={{
-                        width: "42px",
-                        height: "42px",
-                        background: "rgba(220, 233, 162, 0.2)",
-                        color: "#DCE9A2",
-                      }}
+                      className="rounded-circle d-flex align-items-center justify-content-center ad-205d21"
                     >
                       <i className="bi bi-collection-fill fs-5"></i>
                     </div>
@@ -1937,7 +1878,7 @@ export default function GenerateInvoicePage() {
                       <h5 className="modal-title fw-bold text-white mb-0">
                         Deal Ledger & Invoices: {selectedDealForMultiView.deal_number}
                       </h5>
-                      <span className="small" style={{ color: "#DCE9A2" }}>
+                      <span className="small ad-a27972">
                         Customer: {selectedDealForMultiView.customer_name} • {selectedDealForMultiView.model_variant}
                       </span>
                     </div>
@@ -2007,7 +1948,7 @@ export default function GenerateInvoicePage() {
                           <th className="text-end px-3">Action</th>
                         </tr>
                       </thead>
-                      <tbody style={{ fontSize: "0.88rem" }}>
+                      <tbody className="ad-64a455">
                         {(selectedDealForMultiView.invoices || []).map((inv, idx) => (
                           <tr key={inv.id || idx}>
                             <td className="px-3 text-muted fw-bold">{idx + 1}</td>
@@ -2075,11 +2016,7 @@ export default function GenerateInvoicePage() {
                   ) : selectedDealForMultiView.computedBalanceDue > 0 ? (
                     <button
                       type="button"
-                      className="btn text-white fw-bold shadow-sm d-flex align-items-center gap-2"
-                      style={{
-                        backgroundColor: "var(--primary, #58632A)",
-                        borderColor: "var(--primary, #58632A)",
-                      }}
+                      className="btn text-white fw-bold shadow-sm d-flex align-items-center gap-2 ad-259044"
                       onClick={() => {
                         const d = selectedDealForMultiView;
                         setSelectedDealForMultiView(null);
@@ -2106,19 +2043,14 @@ export default function GenerateInvoicePage() {
             ===================================================================== */}
       {selectedInvoiceForSingleView && (
         <div
-          className="modal fade show d-block"
+          className="modal fade show d-block ad-ce311e"
           tabIndex="-1"
-          style={{ backgroundColor: "rgba(19, 28, 39, 0.75)", zIndex: 1060 }}
         >
           <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div className="modal-content border-0 shadow-lg" style={{ borderRadius: "14px", overflow: "hidden" }}>
+            <div className="modal-content border-0 shadow-lg ad-92a486">
               {/* Modal Top Control Bar (Hidden on print) */}
               <div
-                className="modal-header px-4 py-3 no-print d-flex justify-content-between align-items-center gap-3"
-                style={{
-                  backgroundColor: "#131C27",
-                  color: "#DCE9A2",
-                }}
+                className="modal-header px-4 py-3 no-print d-flex justify-content-between align-items-center gap-3 ad-9ce51e"
               >
                 <div className="d-flex align-items-center gap-2">
                   <i className="bi bi-receipt fs-4 text-warning"></i>
@@ -2153,22 +2085,20 @@ export default function GenerateInvoicePage() {
                   <div className="d-flex justify-content-between align-items-start">
                     <div>
                       <div className="d-flex align-items-center gap-2 mb-1">
-                        <img
+                        <img className="ad-172e81"
                           src="/image/logo.png"
                           alt="Defence Autolink"
-                          style={{ height: "60px", objectFit: "contain" }}
                           onError={(e) => {
                             e.target.style.display = "none";
                           }}
                         />
                         <span
-                          className="fs-4 fw-bold"
-                          style={{ color: "#131C27", letterSpacing: "0.5px" }}
+                          className="fs-4 fw-bold ad-069142"
                         >
                           DEFENCE AUTOLINK
                         </span>
                       </div>
-                      <div className="small text-muted" style={{ lineHeight: "1.4" }}>
+                      <div className="small text-muted ad-f1c237">
                         Head Office : D/601, 6th Floor, SG Business Hub, Nr. Gota Flyover, S. G. Highway, Gota, Ahmedabad-380060.<br />
                         Email: defenceautolink@gmail.com
                       </div>
@@ -2176,13 +2106,7 @@ export default function GenerateInvoicePage() {
 
                     <div className="text-end">
                       <span
-                        className="badge text-uppercase px-3 py-1.5 mb-2 d-inline-block"
-                        style={{
-                          backgroundColor: "var(--primary, #58632A)",
-                          color: "#FFFFFF",
-                          fontSize: "0.85rem",
-                          letterSpacing: "0.5px",
-                        }}
+                        className="badge text-uppercase px-3 py-1.5 mb-2 d-inline-block ad-ff4d66"
                       >
                         RECEIPT
                       </span>
@@ -2257,12 +2181,12 @@ export default function GenerateInvoicePage() {
                   <table className="table table-bordered align-middle mb-0">
                     <thead className="table-light small text-uppercase">
                       <tr>
-                        <th style={{ width: "40px" }} className="text-center">#</th>
+                        <th className="text-center ad-5765ea">#</th>
                         <th>Item Description</th>
-                        <th style={{ width: "160px" }} className="text-end">Amount (₹)</th>
+                        <th className="text-end ad-4ff061">Amount (₹)</th>
                       </tr>
                     </thead>
-                    <tbody style={{ fontSize: "0.88rem" }}>
+                    <tbody className="ad-64a455">
                       {(selectedInvoiceForSingleView.items || []).map((it, idx) => (
                         <tr key={idx}>
                           <td className="text-center text-muted">{idx + 1}</td>
@@ -2346,7 +2270,7 @@ export default function GenerateInvoicePage() {
                     <span className="small fw-bold text-dark d-block mb-1">
                       Terms & Conditions:
                     </span>
-                    <ol className="small text-muted ps-3 mb-0" style={{ fontSize: "0.72rem", lineHeight: "1.4" }}>
+                    <ol className="small text-muted ps-3 mb-0 ad-5fd558">
                       <li>This is an official computer-generated receipt for your payment.</li>
                       <li>Token booking amounts are adjusted against final vehicle invoice upon delivery.</li>
                       <li>Vehicle allocation is subject to availability and CSD AFD portal approval.</li>
@@ -2355,19 +2279,12 @@ export default function GenerateInvoicePage() {
 
                   <div className="col-5 text-center">
                     <div
-                      className="mb-1 d-inline-block px-3 py-1 rounded"
-                      style={{
-                        border: "2px dashed #58632A",
-                        color: "#58632A",
-                        fontWeight: 700,
-                        fontSize: "0.75rem",
-                      }}
+                      className="mb-1 d-inline-block px-3 py-1 rounded ad-fa47c5"
                     >
                       DEFENCE AUTOLINK AUTHORIZED
                     </div>
                     <div
-                      className="small fw-semibold text-muted pt-3 border-top mx-auto"
-                      style={{ maxWidth: "280px" }}
+                      className="small fw-semibold text-muted pt-3 border-top mx-auto ad-120462"
                     >
                       This document does not require a physical signature.
                     </div>
@@ -2388,11 +2305,7 @@ export default function GenerateInvoicePage() {
                 <div className="d-flex gap-2">
                   <button
                     type="button"
-                    className="btn btn-primary d-flex align-items-center gap-1 fw-bold"
-                    style={{
-                      backgroundColor: "var(--primary, #58632A)",
-                      borderColor: "var(--primary, #58632A)",
-                    }}
+                    className="btn btn-primary d-flex align-items-center gap-1 fw-bold ad-259044"
                     onClick={handlePrintInvoice}
                   >
                     <i className="bi bi-printer-fill me-1"></i>
@@ -2405,76 +2318,6 @@ export default function GenerateInvoicePage() {
         </div>
       )}
 
-      <style jsx global>{`
-        @media print {
-          @page {
-            size: A4 portrait;
-            margin: 10mm;
-          }
-
-          html,
-          body {
-            height: auto !important;
-            min-height: 0 !important;
-            overflow: visible !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            background: #ffffff !important;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-          }
-
-          /* Collapse sidebar, header, main page wrapper, and underlying modals so no blank trailing pages print */
-          body:has(#printableInvoiceArea) .app-sidebar,
-          body:has(#printableInvoiceArea) .app-header,
-          body:has(#printableInvoiceArea) .container-fluid,
-          body:has(#printableInvoiceArea) .modal:not(:has(#printableInvoiceArea)),
-          body:has(#printableInvoiceArea) .modal-header,
-          body:has(#printableInvoiceArea) .modal-footer,
-          body:has(#printableInvoiceArea) .btn-close,
-          body:has(#printableInvoiceArea) .no-print {
-            display: none !important;
-          }
-
-          body:has(#printableInvoiceArea) .app-main-content {
-            margin-left: 0 !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            min-height: 0 !important;
-            height: auto !important;
-          }
-
-          /* Reset printable modal containers to flow statically on a single sheet */
-          .modal:has(#printableInvoiceArea),
-          .modal:has(#printableInvoiceArea) .modal-dialog,
-          .modal:has(#printableInvoiceArea) .modal-content {
-            position: static !important;
-            display: block !important;
-            overflow: visible !important;
-            max-height: none !important;
-            height: auto !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            background: transparent !important;
-            box-shadow: none !important;
-            border: none !important;
-            margin: 0 !important;
-            padding: 0 !important;
-          }
-
-          #printableInvoiceArea {
-            position: static !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            margin: 0 !important;
-            padding: 12px !important;
-            background: #ffffff !important;
-            box-shadow: none !important;
-            border: none !important;
-            overflow: visible !important;
-          }
-        }
-      `}</style>
     </AdminLayout>
   );
 }

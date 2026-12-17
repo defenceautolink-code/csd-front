@@ -1,0 +1,385 @@
+/* commoncss.css
+ * Global styles shared by the admin panel and the visitor site: palette variables, base reset
+ * and the CustomLoader component.
+ * (Bootstrap overrides, dropdowns and toasts stay in admincss.css at their original position: moving
+ * them ahead of the admin rules would change which rule wins on some elements.)
+ */
+
+/* ==========================================================================
+   CAR CRM ADMIN PANEL - MASTER STYLESHEET
+   Bootstrap 5 Theme Extension & Custom CSS Variable System
+   Consistent Corporate Palette:
+   - Navy: #131C27
+   - Olive Green: #58632A (hover: #3F4912)
+   - Secondary: #000080
+   - Page Bg: #F7F7F5
+   - Cards/Modals: #FFFFFF
+   - Borders: #D9DDCC
+   - Header Title/Text: #DCE9A2
+   - Main Text: #1F2933 | Muted: #6B7280
+   - Accent Orange: #EE6800
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Custom Properties / Color Variables
+   -------------------------------------------------------------------------- */
+:root {
+    /* User Defined Core Palette */
+    --login-bg: #F7F7F5;
+    --login-card-bg: #FFFFFF;
+    --login-sidebar-bg: #131C27;
+
+    --login-primary: #58632A;
+    --login-primary-light: #6B7735;
+    --login-primary-dark: #3F4912;
+
+    --login-secondary: #000080;
+
+    --login-header-bg: #131C27;
+    --login-header-title: #DCE9A2;
+
+    --login-border: #D9DDCC;
+
+    --login-accent-orange: #EE6800;
+
+    --login-text-primary: #000000;
+    --login-text-muted: #4B5563;
+
+    --login-white: #FFFFFF;
+    --login-black: #000000;
+
+    /* Theme Primary & Secondary System */
+    --primary: #58632A;
+    --primary-dark: #3F4912;
+    --primary-light: #6B7735;
+
+    --secondary: #000080;
+    --secondary-dark: #000060;
+    --secondary-light: #1A1A99;
+
+    --accent-orange: #EE6800;
+    --accent-green: #15803D;
+    --accent-blue: #000080;
+
+    --bg-body: #F7F7F5;
+    --bg-sidebar: #131C27;
+    --bg-header: #131C27;
+    --bg-card: #FFFFFF;
+    --bg-card-subtle: #F7F7F5;
+
+    --border-color: #D9DDCC;
+    --border-color-light: #EBEFE3;
+    --border-color-dark: #BCC2AD;
+
+    --text-primary: #000000;
+    --text-secondary: #000000;
+    --text-muted: #6B7280;
+    --text-white: #FFFFFF;
+    --text-dark: #000000;
+
+    --header-title-color: #DCE9A2;
+    --sidebar-text-color: #DCE9A2;
+
+    --danger: #DC2626;
+    --warning: #D97706;
+
+    /* Theme Variable Aliases */
+    --primary-color: var(--primary);
+    --primary-hover: var(--primary-dark);
+    --primary-focus: rgba(88, 99, 42, 0.25);
+    --primary-light-bg: rgba(88, 99, 42, 0.12);
+
+    --secondary-color: var(--secondary);
+    --secondary-hover: var(--secondary-dark);
+    --secondary-light: rgba(0, 0, 128, 0.08);
+
+    --success-color: #15803D;
+    --success-hover: #166534;
+    --success-light: rgba(21, 128, 61, 0.12);
+
+    --danger-color: var(--danger);
+    --danger-hover: #B91C1C;
+    --danger-light: rgba(220, 38, 38, 0.12);
+
+    --warning-color: var(--warning);
+    --warning-hover: #B45309;
+    --warning-light: rgba(217, 119, 6, 0.12);
+
+    --info-color: #2563EB;
+    --info-hover: #1D4ED8;
+    --info-light: rgba(37, 99, 235, 0.12);
+
+    /* Theme Layout Backgrounds */
+    --body-bg: var(--bg-body);
+    --card-bg: var(--bg-card);
+    --sidebar-bg: var(--bg-sidebar);
+    --sidebar-hover: rgba(255, 255, 255, 0.08);
+    --sidebar-active-bg: var(--primary);
+    --sidebar-active-color: #FFFFFF;
+    --header-bg: var(--bg-header);
+    --footer-bg: #FFFFFF;
+    --modal-bg: var(--bg-card);
+    --dropdown-bg: #FFFFFF;
+
+    /* Bootstrap 5 Overrides */
+    --bs-body-bg: #F7F7F5 !important;
+    --bs-body-color: #000000 !important;
+    --bs-card-bg: #FFFFFF !important;
+    --bs-card-color: #000000 !important;
+    --bs-card-border-color: #D9DDCC !important;
+    --bs-border-color: #D9DDCC !important;
+    --bs-tertiary-bg: #F0F0ED !important;
+    --bs-secondary-bg: #FAFAF9 !important;
+    --bs-emphasis-color: #000000 !important;
+    --bs-heading-color: #000000 !important;
+    --bs-primary: #58632A !important;
+    --bs-secondary: #000080 !important;
+
+    /* Typography & Text */
+    --font-family-base: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+    /* Shadows */
+    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-color: rgba(19, 28, 39, 0.08);
+
+    /* Sizing, Radii & Transitions */
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 80px;
+    --header-height: 70px;
+    --footer-height: 56px;
+    --border-radius-xs: 4px;
+    --border-radius-sm: 8px;
+    --border-radius: 12px;
+    --border-radius-lg: 16px;
+    --border-radius-pill: 50rem;
+    --transition-speed: 0.2s;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base & Typography Reset
+   -------------------------------------------------------------------------- */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--body-bg);
+    color: #000000;
+    font-family: var(--font-family-base);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #000000;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    color: #000000;
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color var(--transition-speed) ease;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   CUSTOM LOADER (src/components/common/CustomLoader.js)
+   Logo-based loading indicator shared by the admin panel and the visitor site.
+   Brand: olive #58632A ring with accent-orange #EE6800 sweep around the DA mark.
+   ========================================================================== */
+.csd-loader {
+    --csd-loader-size: 3rem;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    vertical-align: middle;
+}
+
+.csd-loader--xs { --csd-loader-size: 1.25em; }
+.csd-loader--sm { --csd-loader-size: 1.75rem; }
+.csd-loader--md { --csd-loader-size: 3rem; }
+.csd-loader--lg { --csd-loader-size: 4.5rem; }
+
+.csd-loader--stacked {
+    display: flex;
+}
+
+.csd-loader__badge {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: var(--csd-loader-size);
+    height: var(--csd-loader-size);
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(19, 28, 39, 0.08);
+}
+
+.csd-loader__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: max(2px, calc(var(--csd-loader-size) * 0.075)) solid rgba(88, 99, 42, 0.16);
+    border-top-color: #58632A;
+    border-right-color: #EE6800;
+    animation: csdLoaderSpin 0.9s linear infinite;
+}
+
+.csd-loader__mark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 64%;
+    height: 64%;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    animation: csdLoaderPulse 1.6s ease-in-out infinite;
+    user-select: none;
+    pointer-events: none;
+}
+
+.csd-loader__text {
+    color: #4B5563;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-align: center;
+}
+
+/* Inline (buttons, labels): sits on the text baseline and follows the current text color */
+.csd-loader--inline {
+    flex-direction: row;
+    gap: 0;
+    vertical-align: -0.25em;
+    line-height: 1;
+}
+
+.csd-loader--inline .csd-loader__badge {
+    box-shadow: none;
+}
+
+.csd-loader--inline .csd-loader__ring {
+    border-width: max(1.5px, 0.12em);
+    border-color: color-mix(in srgb, currentColor 22%, transparent);
+    border-top-color: currentColor;
+    border-right-color: #EE6800;
+}
+
+.csd-loader--inline .csd-loader__mark {
+    width: 66%;
+    height: 66%;
+}
+
+/* Overlay: covers the nearest positioned parent */
+.csd-loader-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(2px);
+    border-radius: inherit;
+}
+
+/* Page: fixed, full viewport */
+.csd-loader-page {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(247, 247, 245, 0.94);
+}
+
+.csd-loader-backdrop--dark {
+    background: #0d131f;
+}
+
+.csd-loader-backdrop--dark .csd-loader__text {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.csd-loader-overlay.csd-loader-backdrop--dark {
+    background: rgba(19, 28, 39, 0.75);
+}
+
+/* Anti-flicker: stays invisible for a short delay so very fast requests never flash */
+.csd-loader--delay {
+    animation: csdLoaderAppear 0.2s ease-out 0.12s both;
+}
+
+.csd-loader--delay-lg {
+    animation: csdLoaderAppear 0.2s ease-out 0.3s both;
+}
+
+@keyframes csdLoaderSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes csdLoaderPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.85; }
+    50% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+@keyframes csdLoaderAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .csd-loader__ring { animation-duration: 1.8s; }
+    .csd-loader__mark { animation: none; }
+}
+
+/* Buttons that are busy: block repeat clicks even if a handler forgets to disable them */
+.btn[aria-busy="true"],
+button[aria-busy="true"] {
+    pointer-events: none;
+}
+
+@media print {
+    .csd-loader,
+    .csd-loader-overlay,
+    .csd-loader-page {
+        display: none !important;
+    }
+}
+
+/* Loading containers (spinner + caption) fade in after a short delay so fast requests never flash */
+.csd-loading-block {
+    animation: csdLoaderAppear 0.2s ease-out 0.12s both;
+}

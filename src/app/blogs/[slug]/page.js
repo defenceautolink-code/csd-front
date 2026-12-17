@@ -4,10 +4,10 @@ import React, { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import axios from "axios";
-import "@/app/visitor.css";
 import VisitorNavbar from "@/components/visitornavbar";
 import FooterSection from "@/components/home/FooterSection";
 import FindCarModal from "@/components/FindCarModal";
+import CustomLoader from "@/components/common/CustomLoader";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 const BACKEND_BASE_URL = API_BASE_URL.replace(/\/api\/?$/, "");
@@ -75,11 +75,11 @@ export default function SingleBlogPage() {
     <div className="visitor-page single-blog-page">
       <VisitorNavbar onOpenSearch={() => setIsModalOpen(true)} />
 
-      <main style={{ minHeight: "60vh" }}>
+      <main className="vs-67c2f0">
         {/* Banner */}
-        <section className="blogs-banner" style={{ padding: "60px 0" }}>
+        <section className="blogs-banner vs-89c1de">
           <div className="container">
-            <h1 className="blogs-banner-title" style={{ fontSize: "2rem" }}>
+            <h1 className="blogs-banner-title vs-bf0fc9">
               {blog ? blog.title : "Blog Details"}
             </h1>
             <nav className="blogs-breadcrumb" aria-label="breadcrumb">
@@ -94,10 +94,10 @@ export default function SingleBlogPage() {
 
         {/* Content Section */}
         <section className="py-5 bg-white">
-          <div className="container" style={{ maxWidth: "860px" }}>
+          <div className="container vs-fb97f8">
             {isLoading ? (
-              <div className="text-center py-5">
-                <div className="spinner-border text-primary" role="status"></div>
+              <div className="text-center py-5 csd-loading-block">
+                <CustomLoader />
                 <div className="mt-3 text-muted">Loading article details...</div>
               </div>
             ) : error ? (
@@ -127,16 +127,14 @@ export default function SingleBlogPage() {
                     <img
                       src={getFullImageUrl(blog.image)}
                       alt={blog.title}
-                      className="img-fluid rounded-3 shadow-sm"
-                      style={{ maxHeight: "480px", width: "100%", objectFit: "cover" }}
+                      className="img-fluid rounded-3 shadow-sm vs-db0c8a"
                     />
                   </div>
                 )}
 
                 {/* Rich HTML Content from CKEditor */}
                 <div
-                  className="blog-rich-content lh-lg"
-                  style={{ fontSize: "16px", color: "#333" }}
+                  className="blog-rich-content lh-lg vs-5f10eb"
                   dangerouslySetInnerHTML={{ __html: blog.details }}
                 />
 

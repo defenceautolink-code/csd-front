@@ -10,6 +10,7 @@ import Pagination from "@/components/common/Pagination";
 import { logActivity } from "@/utils/activityLogger";
 import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
 
 // Ordered list of all 11 Vehicle Price Master breakdown fields
 const PRICE_FIELDS = [
@@ -443,21 +444,17 @@ export default function UpdatePricePage() {
           const fieldChanged = toNumericAmount(inputVal) !== storedVal;
 
           return (
-            <div className="input-group input-group-sm flex-nowrap" style={{ minWidth: "125px" }}>
+            <div className="input-group input-group-sm flex-nowrap ad-cbc93a">
               <span
-                className="input-group-text bg-light text-muted fw-bold px-2 flex-shrink-0"
-                style={{ borderColor: fieldChanged ? "#eab308" : "#ced4da" }}
+                className={`input-group-text bg-light text-muted fw-bold px-2 flex-shrink-0 ${fieldChanged ? "ad-674dd4" : "ad-fe5215"}`}
               >
                 ₹
               </span>
               <input
                 type="number"
                 className={`form-control font-monospace fw-semibold text-dark ${fieldChanged ? "border-warning bg-warning-subtle text-dark" : ""
-                  }`}
-                style={{
-                  borderColor: fieldChanged ? "#eab308" : "#ced4da",
-                  minWidth: minInputWidth,
-                }}
+                  } ${fieldChanged ? "ad-674dd4" : "ad-fe5215"}`}
+                style={{ minWidth: minInputWidth }}
                 value={inputVal}
                 onChange={(e) => handleFieldChange(variant.id, field.key, e.target.value)}
                 placeholder="0"
@@ -709,11 +706,7 @@ export default function UpdatePricePage() {
             TOP FILTER & SEARCH TOOLBAR (CASCADING BRAND -> MODEL -> SEARCH)
             ========================================================================= */}
               <div
-                className="card border-0 shadow-sm mb-3"
-                style={{
-                  background: "linear-gradient(135deg, rgba(88, 99, 42, 0.05), rgba(19, 28, 39, 0.02))",
-                  border: "1px solid var(--border-color, #D9DDCC)",
-                }}
+                className="card border-0 shadow-sm mb-3 ad-79ca0c"
               >
                 <div className="card-body p-3">
                   <div className="row g-2 align-items-center">
@@ -745,8 +738,7 @@ export default function UpdatePricePage() {
                     {/* Brand Filter */}
                     <div className="col-12 col-sm-6 col-md-3 col-lg-2">
                       <select
-                        className="form-select fw-semibold"
-                        style={{ borderColor: "var(--border-color, #D9DDCC)" }}
+                        className="form-select fw-semibold ad-2e2bf4"
                         value={selectedBrandId}
                         onChange={(e) => handleBrandFilterChange(e.target.value)}
                       >
@@ -762,8 +754,7 @@ export default function UpdatePricePage() {
                     {/* Model Filter (Cascading) */}
                     <div className="col-12 col-sm-6 col-md-3 col-lg-2">
                       <select
-                        className="form-select fw-semibold"
-                        style={{ borderColor: "var(--border-color, #D9DDCC)" }}
+                        className="form-select fw-semibold ad-2e2bf4"
                         value={selectedModelId}
                         onChange={(e) => handleModelFilterChange(e.target.value)}
                         disabled={Boolean(selectedBrandId && filteredModelsForDropdown.length === 0)}
@@ -784,8 +775,7 @@ export default function UpdatePricePage() {
                     {/* Variant Filter (Cascading after Model) */}
                     <div className="col-12 col-sm-6 col-md-3 col-lg-3">
                       <select
-                        className="form-select fw-semibold"
-                        style={{ borderColor: "var(--border-color, #D9DDCC)" }}
+                        className="form-select fw-semibold ad-2e2bf4"
                         value={selectedVariantId}
                         onChange={(e) => setSelectedVariantId(e.target.value)}
                         disabled={Boolean(selectedModelId && filteredVariantsForDropdown.length === 0)}
@@ -835,11 +825,7 @@ export default function UpdatePricePage() {
             ========================================================================= */}
               {selectedIds.length > 0 && (
                 <div
-                  className="alert alert-primary d-flex flex-wrap align-items-center justify-content-between p-2.5 mb-3 rounded-3 shadow-sm border border-primary animate__animated animate__fadeIn"
-                  style={{
-                    background: "linear-gradient(90deg, rgba(88, 99, 42, 0.12), rgba(19, 28, 39, 0.08))",
-                    borderColor: "var(--primary, #58632A)",
-                  }}
+                  className="alert alert-primary d-flex flex-wrap align-items-center justify-content-between p-2.5 mb-3 rounded-3 shadow-sm border border-primary animate__animated animate__fadeIn ad-69004e"
                 >
                   <div className="d-flex align-items-center gap-2">
                     <span className="badge bg-primary fs-6 px-2.5 py-1.5">
@@ -854,8 +840,7 @@ export default function UpdatePricePage() {
                   {/* Bulk Field Selector, Amount Input & Save Button */}
                   <div className="d-flex flex-wrap align-items-center gap-2 mt-2 mt-md-0">
                     <select
-                      className="form-select form-select-sm fw-semibold"
-                      style={{ width: "175px" }}
+                      className="form-select form-select-sm fw-semibold ad-b85123"
                       value={bulkField}
                       onChange={(e) => setBulkField(e.target.value)}
                       title="Select charge field to bulk update"
@@ -867,7 +852,7 @@ export default function UpdatePricePage() {
                       ))}
                     </select>
 
-                    <div className="input-group input-group-sm" style={{ width: "175px" }}>
+                    <div className="input-group input-group-sm ad-b85123">
                       <span className="input-group-text bg-white fw-bold text-muted border-end-0">₹</span>
                       <input
                         type="number"
@@ -903,7 +888,7 @@ export default function UpdatePricePage() {
                     >
                       {savingBulk ? (
                         <>
-                          <span className="spinner-border spinner-border-sm" role="status"></span>
+                          <CustomLoader variant="inline" />
                           <span>Saving...</span>
                         </>
                       ) : (
@@ -947,20 +932,19 @@ export default function UpdatePricePage() {
                         disabled={savingAllChanged || savingBulk}
                       >
                         {savingAllChanged ? (
-                          <span className="spinner-border spinner-border-sm" role="status"></span>
+                          <CustomLoader variant="inline" />
                         ) : (
                           <i className="bi bi-save2-fill"></i>
                         )}
                         <span>Save All Changed ({changedVariantsList.length})</span>
                       </button>
                     )}
-                  <div className="input-group input-group-sm" style={{ width: "auto" }}>
+                  <div className="input-group input-group-sm ad-7078e4">
                     <span className="input-group-text bg-light text-muted fw-semibold">
                       Quick Column
                     </span>
                     <select
-                      className="form-select form-select-sm fw-semibold"
-                      style={{ width: "160px" }}
+                      className="form-select form-select-sm fw-semibold ad-4ff061"
                       value={focusFieldKey}
                       onChange={(e) => setFocusFieldKey(e.target.value)}
                       title="Show one extra charge column inline next to CSD Price"
@@ -989,7 +973,7 @@ export default function UpdatePricePage() {
                     <table className="table table-custom align-middle mb-0">
                       <thead className="table-light">
                         <tr>
-                          <th style={{ width: "40px" }} className="text-center">
+                          <th className="text-center ad-5765ea">
                             <input
                               type="checkbox"
                               className="form-check-input cursor-pointer"
@@ -998,18 +982,18 @@ export default function UpdatePricePage() {
                               title="Select all on this page"
                             />
                           </th>
-                          <th style={{ width: "50px" }}>No</th>
-                          <th style={{ minWidth: "165px" }}>Brand &amp; Model</th>
-                          <th style={{ minWidth: "155px" }}>Variant Name</th>
-                          <th style={{ minWidth: "110px" }} className="text-end">
+                          <th className="ad-7d5d6b">No</th>
+                          <th className="ad-edec54">Brand &amp; Model</th>
+                          <th className="ad-097c2c">Variant Name</th>
+                          <th className="text-end ad-9f9ec9">
                             Prev. CSD
                           </th>
-                          <th style={{ minWidth: "155px" }}>CSD Price (₹)</th>
+                          <th className="ad-097c2c">CSD Price (₹)</th>
                           {activeFocusField && (
-                            <th style={{ minWidth: "155px" }}>{activeFocusField.label} (₹)</th>
+                            <th className="ad-097c2c">{activeFocusField.label} (₹)</th>
                           )}
-                          <th style={{ minWidth: "200px" }}>Other Charges (10)</th>
-                          <th style={{ width: "165px" }} className="text-center">
+                          <th className="ad-432a71">Other Charges (10)</th>
+                          <th className="text-center ad-3ab9ce">
                             Action
                           </th>
                         </tr>
@@ -1019,7 +1003,7 @@ export default function UpdatePricePage() {
                         {loading ? (
                           <tr>
                             <td colSpan={tableColCount} className="text-center py-5 text-muted">
-                              <div className="spinner-border text-primary spinner-border-sm me-2" role="status"></div>
+                              <CustomLoader variant="inline" className="text-primary me-2" />
                               Loading vehicle variants catalog...
                             </td>
                           </tr>
@@ -1054,8 +1038,7 @@ export default function UpdatePricePage() {
                             return (
                               <React.Fragment key={variant.id}>
                                 <tr
-                                  className={isSelected ? "table-active" : hasRowChanged ? "bg-warning-subtle" : ""}
-                                  style={{ transition: "background-color 0.15s ease" }}
+                                  className={`${isSelected ? "table-active" : hasRowChanged ? "bg-warning-subtle" : ""} ad-908d0d`}
                                 >
                                   <td className="text-center">
                                     <input
@@ -1103,7 +1086,7 @@ export default function UpdatePricePage() {
                                       onClick={() => toggleExpandedVariant(variant.id)}
                                       title="Click to edit all 11 price fields"
                                     >
-                                      <div className="text-truncate" style={{ maxWidth: "180px", fontSize: "11px" }}>
+                                      <div className="text-truncate ad-981787">
                                         {nonZeroExtraFields.length === 0 ? (
                                           <span className={isExpanded ? "text-white-50" : "text-muted"}>
                                             All ₹0 • Click to edit
@@ -1146,7 +1129,7 @@ export default function UpdatePricePage() {
                                         title="Save all breakdown prices for this variant"
                                       >
                                         {isSavingThis ? (
-                                          <span className="spinner-border spinner-border-sm" role="status"></span>
+                                          <CustomLoader variant="inline" />
                                         ) : (
                                           <>
                                             <i className="bi bi-save2"></i>
@@ -1188,7 +1171,7 @@ export default function UpdatePricePage() {
                                               onClick={() => handleSaveSingleRow(variant)}
                                               disabled={isSavingThis || savingBulk || savingAllChanged}
                                             >
-                                              <i className="bi bi-check2-circle"></i>
+                                              {isSavingThis ? <CustomLoader variant="inline" /> : <i className="bi bi-check2-circle"></i>}
                                               <span>{isSavingThis ? "Saving..." : "Save Prices"}</span>
                                             </button>
                                             <button

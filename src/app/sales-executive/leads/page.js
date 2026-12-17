@@ -5,6 +5,7 @@ import Link from "next/link";
 import AdminLayout from "@/app/components/AdminLayout";
 import { salesExecutiveApi } from "@/lib/salesExecutiveApi";
 import { useToast } from "@/app/components/Toast";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export default function SalesExecutiveLeadsPage() {
   const { showToast } = useToast();
@@ -186,7 +187,7 @@ export default function SalesExecutiveLeadsPage() {
         {/* KPI Counter Cards */}
         <div className="row g-3 mb-4">
           <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card" style={{ borderLeft: "4px solid var(--primary)" }}>
+            <div className="card stat-card ad-7b78c6">
               <div className="stat-card-header">
                 <span className="stat-card-title">Total Assigned</span>
                 <div className="stat-icon-box primary">
@@ -199,7 +200,7 @@ export default function SalesExecutiveLeadsPage() {
           </div>
 
           <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card" style={{ borderLeft: "4px solid var(--secondary)" }}>
+            <div className="card stat-card ad-01a7de">
               <div className="stat-card-header">
                 <span className="stat-card-title">In Follow-Up</span>
                 <div className="stat-icon-box info">
@@ -212,7 +213,7 @@ export default function SalesExecutiveLeadsPage() {
           </div>
 
           <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card" style={{ borderLeft: "4px solid #DC2626" }}>
+            <div className="card stat-card ad-4b0c67">
               <div className="stat-card-header">
                 <span className="stat-card-title">Hot Priority</span>
                 <div className="stat-icon-box danger">
@@ -225,7 +226,7 @@ export default function SalesExecutiveLeadsPage() {
           </div>
 
           <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card" style={{ borderLeft: "4px solid #15803D" }}>
+            <div className="card stat-card ad-5e9e8e">
               <div className="stat-card-header">
                 <span className="stat-card-title">Deals Won</span>
                 <div className="stat-icon-box success">
@@ -310,10 +311,8 @@ export default function SalesExecutiveLeadsPage() {
 
         {/* Loading State */}
         {isLoading && (
-          <div className="text-center py-5">
-            <div className="spinner-border text-primary" role="status">
-              <span className="visually-hidden">Loading leads...</span>
-            </div>
+          <div className="text-center py-5 csd-loading-block">
+            <CustomLoader label="Loading leads..." />
             <p className="text-secondary mt-2 small">Loading your assigned leads...</p>
           </div>
         )}
@@ -321,23 +320,11 @@ export default function SalesExecutiveLeadsPage() {
         {/* Empty State */}
         {!isLoading && leads.length === 0 && (
           <div className="card p-5 text-center rounded-3 my-4">
-            <div
-              style={{
-                width: 64,
-                height: 64,
-                borderRadius: "50%",
-                background: "rgba(88, 99, 42, 0.12)",
-                color: "var(--primary)",
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "1.8rem",
-                margin: "0 auto 1rem",
-              }}
+            <div className="ad-ba36bc"
             >
               <i className="bi bi-inbox-fill"></i>
             </div>
-            <h4 className="fw-bold" style={{ color: "var(--text-primary)" }}>No leads assigned to you</h4>
+            <h4 className="fw-bold ad-f44a68">No leads assigned to you</h4>
             <p className="text-secondary small mb-3">
               {searchTerm || statusFilter || priorityFilter
                 ? "No leads matched your search/filter criteria. Try resetting the filters."
@@ -387,32 +374,32 @@ export default function SalesExecutiveLeadsPage() {
                               {lead.name}
                             </Link>
                             {lead.is_birthday_today && (
-                              <span className="badge bg-danger-subtle text-danger px-2 py-0" style={{ fontSize: "10px" }}>
+                              <span className="badge bg-danger-subtle text-danger px-2 py-0 ad-b0551a">
                                 🎂 Birthday Today
                               </span>
                             )}
                             {lead.is_anniversary_today && (
-                              <span className="badge bg-primary-subtle text-primary px-2 py-0" style={{ fontSize: "10px" }}>
+                              <span className="badge bg-primary-subtle text-primary px-2 py-0 ad-b0551a">
                                 💐 Anniversary Today
                               </span>
                             )}
                           </div>
                           <div className="text-secondary small mt-1">
                             <i className="bi bi-telephone-fill me-1"></i>
-                            <a href={`tel:${lead.phone}`} className="text-decoration-none" style={{ color: "var(--text-primary)" }}>
+                            <a href={`tel:${lead.phone}`} className="text-decoration-none ad-f44a68">
                               {lead.phone}
                             </a>
                             {lead.email && <span className="ms-2">• {lead.email}</span>}
                           </div>
                           {(lead.city || lead.home_town) && (
-                            <div className="text-muted small" style={{ fontSize: "0.75rem" }}>
+                            <div className="text-muted small ad-86a87b">
                               <i className="bi bi-house-door-fill me-1 text-primary"></i>
                               {lead.city || lead.home_town}
                               {lead.state ? `, ${lead.state}` : ""}
                             </div>
                           )}
                           {lead.posting && (
-                            <div className="text-muted small mt-0.5" style={{ fontSize: "0.75rem" }}>
+                            <div className="text-muted small mt-0.5 ad-86a87b">
                               <i className="bi bi-geo-alt-fill me-1 text-danger"></i>
                               Posting: {lead.posting}
                             </div>
@@ -421,7 +408,7 @@ export default function SalesExecutiveLeadsPage() {
 
                         {/* Vehicle Requirement */}
                         <td className="py-3 px-3">
-                          <div className="fw-bold" style={{ color: "var(--text-primary)" }}>
+                          <div className="fw-bold ad-f44a68">
                             🚗 {lead.model_variant || "Model Not Specified"}
                           </div>
                           <div className="text-muted small">
@@ -458,12 +445,12 @@ export default function SalesExecutiveLeadsPage() {
                                 {lead.latest_follow_up.next_follow_up_date}
                               </div>
                               {lead.latest_follow_up.next_follow_up_time && (
-                                <div className="text-muted" style={{ fontSize: "0.75rem" }}>
+                                <div className="text-muted ad-86a87b">
                                   at {lead.latest_follow_up.next_follow_up_time}
                                 </div>
                               )}
                               {lead.latest_follow_up.notes && (
-                                <div className="text-muted text-truncate" style={{ maxWidth: "160px", fontSize: "0.72rem" }} title={lead.latest_follow_up.notes}>
+                                <div className="text-muted text-truncate ad-b8d103" title={lead.latest_follow_up.notes}>
                                   &quot;{lead.latest_follow_up.notes}&quot;
                                 </div>
                               )}
@@ -539,7 +526,7 @@ export default function SalesExecutiveLeadsPage() {
                     </div>
 
                     {/* Phone & Vehicle */}
-                    <div className="p-2 rounded-2 mb-2" style={{ background: "#F7F7F5", border: "1px solid var(--border-color)" }}>
+                    <div className="p-2 rounded-2 mb-2 ad-3dd980">
                       <div className="d-flex align-items-center justify-content-between">
                         <a
                           href={`tel:${lead.phone}`}
@@ -552,7 +539,7 @@ export default function SalesExecutiveLeadsPage() {
                           {lead.status_name || "New"}
                         </span>
                       </div>
-                      <div className="small fw-semibold mt-1" style={{ color: "var(--text-primary)" }}>
+                      <div className="small fw-semibold mt-1 ad-f44a68">
                         🚗 {lead.model_variant} {lead.brand_name ? `(${lead.brand_name})` : ""}
                       </div>
                     </div>

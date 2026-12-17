@@ -8,6 +8,7 @@ import { useToast } from "@/app/components/Toast";
 import { dealApi, normalizeDeal } from "@/services/dealApi";
 import Pagination from "@/components/common/Pagination";
 import { logActivity } from "@/utils/activityLogger";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export default function PaymentCollectionReportPage() {
   const { showToast } = useToast();
@@ -317,7 +318,7 @@ export default function PaymentCollectionReportPage() {
           </div>
 
           <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card h-100" style={{ borderLeft: "4px solid #dc3545" }}>
+            <div className="card stat-card h-100 ad-95c7ea">
               <div className="stat-card-header">
                 <span className="stat-card-title text-danger">Outstanding Balance</span>
                 <div className="stat-icon-box danger">
@@ -509,7 +510,7 @@ export default function PaymentCollectionReportPage() {
             <table className="table table-custom table-hover align-middle mb-0">
               <thead className="table-light">
                 <tr>
-                  <th style={{ width: "80px" }}>Deal #</th>
+                  <th className="ad-aa2ae1">Deal #</th>
                   <th>Customer Information</th>
                   <th>Vehicle Details</th>
                   <th className="text-end">Total Deal Amount</th>
@@ -524,7 +525,7 @@ export default function PaymentCollectionReportPage() {
                 {loading ? (
                   <tr>
                     <td colSpan="9" className="text-center py-5">
-                      <div className="spinner-border spinner-border-sm text-primary me-2"></div>
+                      <CustomLoader variant="inline" className="text-primary me-2" />
                       Loading collection records...
                     </td>
                   </tr>
@@ -564,7 +565,7 @@ export default function PaymentCollectionReportPage() {
                           <div className="fw-semibold text-dark small">
                             {deal.brand_name || ""} {deal.model_name || "Vehicle"}
                           </div>
-                          <span className="text-muted" style={{ fontSize: "0.75rem" }}>
+                          <span className="text-muted ad-86a87b">
                             {deal.variant_name || "Base Variant"}
                           </span>
                         </td>
@@ -608,7 +609,7 @@ export default function PaymentCollectionReportPage() {
                               <div className="small text-dark fw-semibold">
                                 {lastPayment.payment_mode || "Bank Transfer"} {lastPayment.bank_name ? `• ${lastPayment.bank_name}` : ""}
                               </div>
-                              <span className="text-muted font-monospace" style={{ fontSize: "0.75rem" }}>
+                              <span className="text-muted font-monospace ad-86a87b">
                                 {lastPayment.transaction_reference ? `Ref: ${lastPayment.transaction_reference}` : lastPayment.payment_date || ""}
                               </span>
                             </div>

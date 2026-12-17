@@ -20,6 +20,7 @@ import {
   toTimeInputValue,
   extractApiErrorMessage,
 } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export const renderLeadStatusBadge = (statusName, extraClasses = "") => {
   const s = (statusName || "New").trim();
@@ -27,8 +28,7 @@ export const renderLeadStatusBadge = (statusName, extraClasses = "") => {
   if (sLower === "new") {
     return (
       <span
-        className={`badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold ${extraClasses}`}
-        style={{ fontSize: "12px", padding: "4px 10px" }}
+        className={`badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold ${extraClasses} ad-2faa7f`}
       >
         <i className="bi bi-stars me-1"></i>New
       </span>
@@ -37,8 +37,7 @@ export const renderLeadStatusBadge = (statusName, extraClasses = "") => {
   if (sLower.includes("follow") || sLower.includes("discount")) {
     return (
       <span
-        className={`badge bg-warning-subtle text-dark border border-warning-subtle fw-semibold ${extraClasses}`}
-        style={{ fontSize: "12px", padding: "4px 10px" }}
+        className={`badge bg-warning-subtle text-dark border border-warning-subtle fw-semibold ${extraClasses} ad-2faa7f`}
       >
         <i className="bi bi-telephone-forward me-1"></i>Follow-up
       </span>
@@ -47,8 +46,7 @@ export const renderLeadStatusBadge = (statusName, extraClasses = "") => {
   if (sLower.includes("quotation") || sLower.includes("quote")) {
     return (
       <span
-        className={`badge bg-info-subtle text-dark border border-info-subtle fw-semibold ${extraClasses}`}
-        style={{ fontSize: "12px", padding: "4px 10px" }}
+        className={`badge bg-info-subtle text-dark border border-info-subtle fw-semibold ${extraClasses} ad-2faa7f`}
       >
         <i className="bi bi-file-earmark-spreadsheet me-1"></i>Quotation Sent
       </span>
@@ -57,8 +55,7 @@ export const renderLeadStatusBadge = (statusName, extraClasses = "") => {
   if (sLower.includes("deal") || sLower.includes("booking") || sLower.includes("won")) {
     return (
       <span
-        className={`badge bg-success-subtle text-success border border-success-subtle fw-semibold ${extraClasses}`}
-        style={{ fontSize: "12px", padding: "4px 10px" }}
+        className={`badge bg-success-subtle text-success border border-success-subtle fw-semibold ${extraClasses} ad-2faa7f`}
       >
         <i className="bi bi-trophy-fill me-1"></i>Booking Done
       </span>
@@ -67,8 +64,7 @@ export const renderLeadStatusBadge = (statusName, extraClasses = "") => {
   if (sLower.includes("drop")) {
     return (
       <span
-        className={`badge border fw-semibold ${extraClasses}`}
-        style={{ fontSize: "12px", padding: "4px 10px", backgroundColor: "#FFF7ED", color: "#C2410C", borderColor: "#FED7AA" }}
+        className={`badge border fw-semibold ${extraClasses} ad-ff0a73`}
       >
         <i className="bi bi-slash-circle-fill me-1"></i>Drop
       </span>
@@ -77,8 +73,7 @@ export const renderLeadStatusBadge = (statusName, extraClasses = "") => {
   if (sLower.includes("lost")) {
     return (
       <span
-        className={`badge bg-danger-subtle text-danger border border-danger-subtle fw-semibold ${extraClasses}`}
-        style={{ fontSize: "12px", padding: "4px 10px" }}
+        className={`badge bg-danger-subtle text-danger border border-danger-subtle fw-semibold ${extraClasses} ad-2faa7f`}
       >
         <i className="bi bi-x-circle-fill me-1"></i>Lost
       </span>
@@ -86,8 +81,7 @@ export const renderLeadStatusBadge = (statusName, extraClasses = "") => {
   }
   return (
     <span
-      className={`badge bg-secondary-subtle text-dark border border-secondary fw-semibold ${extraClasses}`}
-      style={{ fontSize: "12px", padding: "4px 10px" }}
+      className={`badge bg-secondary-subtle text-dark border border-secondary fw-semibold ${extraClasses} ad-2faa7f`}
     >
       {s}
     </span>
@@ -696,8 +690,8 @@ export default function LeadDetailPage() {
   if (isLoading) {
     return (
       <AdminLayout>
-        <div className="container-fluid py-5 text-center">
-          <div className="spinner-border text-primary" role="status"></div>
+        <div className="container-fluid py-5 text-center csd-loading-block">
+          <CustomLoader />
           <p className="mt-3 text-muted">Loading complete customer lead 360 profile...</p>
         </div>
       </AdminLayout>
@@ -721,191 +715,7 @@ export default function LeadDetailPage() {
 
   return (
     <AdminLayout>
-      {/* Print Stylesheet for Lead 360 Sheet - Multi-Page Flow */}
-      <style jsx global>{`
-        @media print {
-          @page {
-            size: A4 portrait;
-            margin: 10mm 12mm;
-          }
-
-          /* Reset all parent containers so the page paginates across multiple pages */
-          html,
-          body,
-          #__next,
-          .app-wrapper,
-          .app-main-content,
-          main {
-            width: 100% !important;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
-            overflow: visible !important;
-            overflow-x: visible !important;
-            overflow-y: visible !important;
-            position: static !important;
-            background: #ffffff !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            color: #0f172a !important;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-          }
-
-          /* Hide sidebar, headers, navigation bars, buttons, and popups */
-          .app-sidebar,
-          .app-header,
-          header,
-          nav,
-          aside,
-          .sidebar-backdrop,
-          .no-print,
-          .btn,
-          button,
-          .modal-backdrop,
-          .modal-backdrop-custom,
-          .toast-container {
-            display: none !important;
-          }
-
-          /* Hide modal by default during standard lead profile print */
-          .modal {
-            display: none !important;
-          }
-
-          /* Keep lead-detail-page in standard document flow for natural multi-page pagination */
-          .lead-detail-page {
-            display: block !important;
-            position: static !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            overflow: visible !important;
-            background: #ffffff !important;
-          }
-
-          /* =========================================================================
-             SINGLE INVOICE VOUCHER PRINT MODE
-             When printing the modal invoice receipt, hide the lead page and print ONLY the invoice
-             ========================================================================= */
-          body.print-invoice-mode .lead-detail-page,
-          body:has(#printable-lead-invoice) .lead-detail-page,
-          body.print-invoice-mode .page-header-wrapper,
-          body.print-invoice-mode .app-sidebar,
-          body.print-invoice-mode .app-header,
-          body.print-invoice-mode .modal-header,
-          body.print-invoice-mode .modal-footer,
-          body.print-invoice-mode .btn-close,
-          body.print-invoice-mode .btn,
-          body.print-invoice-mode button,
-          body:has(#printable-lead-invoice) .modal-header,
-          body:has(#printable-lead-invoice) .modal-footer,
-          body:has(#printable-lead-invoice) .btn-close,
-          body:has(#printable-lead-invoice) .btn,
-          body:has(#printable-lead-invoice) button {
-            display: none !important;
-            visibility: hidden !important;
-          }
-
-          body.print-invoice-mode .modal,
-          body:has(#printable-lead-invoice) .modal,
-          body.print-invoice-mode .modal-dialog,
-          body.print-invoice-mode .modal-content,
-          body:has(#printable-lead-invoice) .modal-dialog,
-          body:has(#printable-lead-invoice) .modal-content {
-            position: static !important;
-            display: block !important;
-            max-width: 100% !important;
-            width: 100% !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            box-shadow: none !important;
-            border: none !important;
-            background: transparent !important;
-            overflow: visible !important;
-            max-height: none !important;
-            height: auto !important;
-          }
-
-          body.print-invoice-mode #printable-lead-invoice,
-          body:has(#printable-lead-invoice) #printable-lead-invoice {
-            display: block !important;
-            visibility: visible !important;
-            position: static !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            margin: 0 !important;
-            padding: 16px !important;
-            background: #ffffff !important;
-            box-shadow: none !important;
-            border: 1px solid #cbd5e1 !important;
-            border-radius: 4px !important;
-            color: #0f172a !important;
-            overflow: visible !important;
-          }
-
-          body.print-invoice-mode #printable-lead-invoice *,
-          body:has(#printable-lead-invoice) #printable-lead-invoice * {
-            visibility: visible !important;
-          }
-
-          /* Allow cards to flow naturally without premature clipping */
-          .lead-detail-page .card {
-            border: 1px solid #cbd5e1 !important;
-            box-shadow: none !important;
-            page-break-inside: auto !important;
-            break-inside: auto !important;
-            margin-bottom: 16px !important;
-            background: #ffffff !important;
-          }
-
-          .lead-detail-page .card-header {
-            background: #f8fafc !important;
-            border-bottom: 1px solid #cbd5e1 !important;
-            padding: 10px 14px !important;
-            page-break-after: avoid !important;
-            break-after: avoid !important;
-          }
-
-          .lead-detail-page .card-body {
-            padding: 12px 14px !important;
-          }
-
-          /* Ensure all expanded sections display clearly in print */
-          .lead-detail-page .collapse,
-          .lead-detail-page [class*="collapse"] {
-            display: block !important;
-            height: auto !important;
-            max-height: none !important;
-            overflow: visible !important;
-            visibility: visible !important;
-            opacity: 1 !important;
-          }
-
-          .lead-detail-page a {
-            text-decoration: none !important;
-            color: inherit !important;
-          }
-
-          .lead-detail-page .table {
-            width: 100% !important;
-            border-collapse: collapse !important;
-          }
-
-          .lead-detail-page .table tr {
-            page-break-inside: avoid !important;
-            break-inside: avoid !important;
-          }
-
-          .lead-detail-page .table th,
-          .lead-detail-page .table td {
-            border: 1px solid #e2e8f0 !important;
-            padding: 6px 10px !important;
-          }
-        }
-      `}</style>
-      <div className="lead-detail-page container-fluid px-3 px-md-4 py-3">
+      <div className="print-scope-lead-detail lead-detail-page container-fluid px-3 px-md-4 py-3">
         {/* Top Breadcrumb & Actions Bar */}
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
           <div>
@@ -991,7 +801,7 @@ export default function LeadDetailPage() {
         <div className="row g-3 mb-4">
           {/* Card 1: Customer Profile */}
           <div className="col-lg-6">
-            <div className="card h-100 shadow-sm border-0" style={{ background: "#ffffff" }}>
+            <div className="card h-100 shadow-sm border-0 ad-5e1b22">
               <div className="card-header bg-transparent border-bottom d-flex justify-content-between align-items-center py-3">
                 <h5 className="card-title mb-0 text-dark fw-bold d-flex align-items-center gap-2">
                   <i className="bi bi-person-circle text-primary"></i> Customer Information
@@ -1091,7 +901,7 @@ export default function LeadDetailPage() {
                   </div>
                   <div className="col-sm-6">
                     <span className="text-muted small d-block">Created On</span>
-                    <div className="text-muted mt-1" style={{ fontSize: "13px" }}>
+                    <div className="text-muted mt-1 ad-b0fd99">
                       <i className="bi bi-clock-history me-1 text-primary"></i>
                       {lead.created_at
                         ? new Date(lead.created_at).toLocaleDateString("en-IN", {
@@ -1111,7 +921,7 @@ export default function LeadDetailPage() {
 
           {/* Card 2: Vehicle Requirement & Pipeline Stage */}
           <div className="col-lg-6">
-            <div className="card h-100 shadow-sm border-0" style={{ background: "#ffffff" }}>
+            <div className="card h-100 shadow-sm border-0 ad-5e1b22">
               <div className="card-header bg-transparent border-bottom d-flex justify-content-between align-items-center py-3">
                 <h5 className="card-title mb-0 text-dark fw-bold d-flex align-items-center gap-2">
                   <i className="bi bi-car-front-fill text-primary"></i> Vehicle & Requirements
@@ -1186,22 +996,22 @@ export default function LeadDetailPage() {
                           <span className="text-muted small d-block">Discount Request Status</span>
                           <div className="mt-1 d-flex align-items-center gap-2 flex-wrap">
                             {discStatus === "approved" ? (
-                              <span className="badge bg-success text-white py-1 px-2.5 d-inline-flex align-items-center gap-1.5 fw-semibold" style={{ fontSize: "12px" }}>
+                              <span className="badge bg-success text-white py-1 px-2.5 d-inline-flex align-items-center gap-1.5 fw-semibold ad-5a23e8">
                                 <i className="bi bi-check-circle-fill"></i>
                                 Approved: ₹{effectiveApprovedDisc.toLocaleString("en-IN")}
                               </span>
                             ) : discStatus === "pending" ? (
-                              <span className="badge bg-warning text-dark py-1 px-2.5 d-inline-flex align-items-center gap-1.5 fw-semibold" style={{ fontSize: "12px" }}>
+                              <span className="badge bg-warning text-dark py-1 px-2.5 d-inline-flex align-items-center gap-1.5 fw-semibold ad-5a23e8">
                                 <i className="bi bi-hourglass-split"></i>
                                 Pending (Req: ₹{requestedAmt > 0 ? requestedAmt.toLocaleString("en-IN") : "0"})
                               </span>
                             ) : discStatus === "rejected" ? (
-                              <span className="badge bg-danger text-white py-1 px-2.5 d-inline-flex align-items-center gap-1.5 fw-semibold" style={{ fontSize: "12px" }}>
+                              <span className="badge bg-danger text-white py-1 px-2.5 d-inline-flex align-items-center gap-1.5 fw-semibold ad-5a23e8">
                                 <i className="bi bi-x-circle-fill"></i>
                                 Rejected
                               </span>
                             ) : (
-                              <span className="badge bg-secondary-subtle text-secondary py-1 px-2 border" style={{ fontSize: "11px" }}>
+                              <span className="badge bg-secondary-subtle text-secondary py-1 px-2 border ad-5f69c7">
                                 No Discount Requested
                               </span>
                             )}
@@ -1215,7 +1025,7 @@ export default function LeadDetailPage() {
                             <div className="text-primary fw-bolder fs-6 mt-1 d-flex align-items-center gap-2">
                               <i className="bi bi-calculator-fill text-primary"></i>
                               <span>₹{finalTotalBudget.toLocaleString("en-IN")}</span>
-                              <span className="badge bg-success-subtle text-success border border-success-subtle px-1.5 py-0.5 fw-semibold" style={{ fontSize: "10.5px" }}>
+                              <span className="badge bg-success-subtle text-success border border-success-subtle px-1.5 py-0.5 fw-semibold ad-96a6de">
                                 -₹{effectiveApprovedDisc.toLocaleString("en-IN")} Off
                               </span>
                             </div>
@@ -1235,15 +1045,9 @@ export default function LeadDetailPage() {
         {/* ========================================================================= */}
         <div className="d-flex flex-column gap-3 mb-4">
           {/* 1. Follow-Up History Section */}
-          <div className="card shadow-sm border-0" style={{ borderRadius: "16px", overflow: "hidden", background: "#ffffff" }}>
+          <div className="card shadow-sm border-0 ad-ba2638">
             <div
-              className="d-flex align-items-center justify-content-between px-4 py-3"
-              style={{
-                backgroundColor: "#F1F3ED",
-                borderBottom: openSections.followups ? "1px solid #DFE2D6" : "none",
-                cursor: "pointer",
-                userSelect: "none",
-              }}
+              className={`d-flex align-items-center justify-content-between px-4 py-3 ad-411e30 ${openSections.followups ? "ad-bb6af3" : "ad-ee5271"}`}
               onClick={() => toggleSection("followups")}
             >
               <div className="d-flex align-items-center gap-2">
@@ -1256,8 +1060,7 @@ export default function LeadDetailPage() {
               <div className="d-flex align-items-center gap-2" onClick={(e) => e.stopPropagation()}>
                 <button
                   type="button"
-                  className="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1 py-1 px-2.5"
-                  style={{ fontSize: "0.8rem" }}
+                  className="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1 py-1 px-2.5 ad-d570b3"
                   onClick={handleOpenFollowUpModal}
                 >
                   <i className="bi bi-plus-lg"></i>
@@ -1265,8 +1068,7 @@ export default function LeadDetailPage() {
                 </button>
                 <button
                   type="button"
-                  className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center"
-                  style={{ width: "32px", height: "32px", background: "rgba(0,0,0,0.05)" }}
+                  className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center ad-7d7914"
                   onClick={() => toggleSection("followups")}
                   title={openSections.followups ? "Hide / Collapse" : "Show / Expand"}
                 >
@@ -1279,7 +1081,7 @@ export default function LeadDetailPage() {
               <div className="card-body p-4">
                 {isLoadingFollowUps ? (
                   <div className="text-center py-4 text-muted">
-                    <div className="spinner-border spinner-border-sm me-2"></div>
+                    <CustomLoader variant="inline" className="me-2" />
                     Loading follow-up interactions...
                   </div>
                 ) : pureFollowUps.length === 0 ? (
@@ -1299,11 +1101,7 @@ export default function LeadDetailPage() {
                     {pureFollowUps.map((fu, idx) => (
                       <div
                         key={fu.id || idx}
-                        className="p-3 border rounded-3 bg-light"
-                        style={{
-                          transition: "all 0.15s ease",
-                          borderColor: "#e2e8f0",
-                        }}
+                        className="p-3 border rounded-3 bg-light ad-746981"
                       >
                         <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                           <div className="d-flex align-items-center gap-2">
@@ -1329,8 +1127,7 @@ export default function LeadDetailPage() {
                             {isSuperAdmin && (
                               <button
                                 type="button"
-                                className="btn btn-sm btn-outline-danger border-0 p-1 rounded-circle d-flex align-items-center justify-content-center"
-                                style={{ width: "28px", height: "28px" }}
+                                className="btn btn-sm btn-outline-danger border-0 p-1 rounded-circle d-flex align-items-center justify-content-center ad-f22ccd"
                                 title="Delete this Follow-Up Record"
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -1349,8 +1146,7 @@ export default function LeadDetailPage() {
 
                         {fu.notes && (
                           <p
-                            className="text-dark mb-2 small"
-                            style={{ whiteSpace: "pre-wrap" }}
+                            className="text-dark mb-2 small ad-43748c"
                           >
                             {fu.notes}
                           </p>
@@ -1376,15 +1172,9 @@ export default function LeadDetailPage() {
           </div>
 
           {/* 2. Quotations Sent Section */}
-          <div className="card shadow-sm border-0" style={{ borderRadius: "16px", overflow: "hidden", background: "#ffffff" }}>
+          <div className="card shadow-sm border-0 ad-ba2638">
             <div
-              className="d-flex align-items-center justify-content-between px-4 py-3"
-              style={{
-                backgroundColor: "#F1F3ED",
-                borderBottom: openSections.quotations ? "1px solid #DFE2D6" : "none",
-                cursor: "pointer",
-                userSelect: "none",
-              }}
+              className={`d-flex align-items-center justify-content-between px-4 py-3 ad-411e30 ${openSections.quotations ? "ad-bb6af3" : "ad-ee5271"}`}
               onClick={() => toggleSection("quotations")}
             >
               <div className="d-flex align-items-center gap-2">
@@ -1397,16 +1187,14 @@ export default function LeadDetailPage() {
               <div className="d-flex align-items-center gap-2" onClick={(e) => e.stopPropagation()}>
                 <Link
                   href={`/admin/quotation/create?lead_id=${lead.id}`}
-                  className="btn btn-sm btn-primary d-inline-flex align-items-center gap-1 py-1 px-2.5"
-                  style={{ fontSize: "0.8rem" }}
+                  className="btn btn-sm btn-primary d-inline-flex align-items-center gap-1 py-1 px-2.5 ad-d570b3"
                 >
                   <i className="bi bi-plus-lg"></i>
                   <span>Generate New Quotation</span>
                 </Link>
                 <button
                   type="button"
-                  className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center"
-                  style={{ width: "32px", height: "32px", background: "rgba(0,0,0,0.05)" }}
+                  className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center ad-7d7914"
                   onClick={() => toggleSection("quotations")}
                   title={openSections.quotations ? "Hide / Collapse" : "Show / Expand"}
                 >
@@ -1419,7 +1207,7 @@ export default function LeadDetailPage() {
               <div className="card-body p-4">
                 {isLoadingQuotations ? (
                   <div className="text-center py-4 text-muted">
-                    <div className="spinner-border spinner-border-sm me-2"></div>
+                    <CustomLoader variant="inline" className="me-2" />
                     Loading quotations...
                   </div>
                 ) : quotations.length === 0 ? (
@@ -1438,8 +1226,8 @@ export default function LeadDetailPage() {
                     <table className="table table-hover align-middle mb-0">
                       <thead className="table-light">
                         <tr>
-                          <th style={{ width: "50px" }}>#</th>
-                          <th style={{ width: "95px" }} className="text-center">Actions</th>
+                          <th className="ad-7d5d6b">#</th>
+                          <th className="text-center ad-d9f9b7">Actions</th>
                           <th>Quotation #</th>
                           <th>Date</th>
                           <th>Vehicle / Variant</th>
@@ -1508,15 +1296,9 @@ export default function LeadDetailPage() {
           </div>
 
           {/* 3. Assignment History Section */}
-          <div className="card shadow-sm border-0" style={{ borderRadius: "16px", overflow: "hidden", background: "#ffffff" }}>
+          <div className="card shadow-sm border-0 ad-ba2638">
             <div
-              className="d-flex align-items-center justify-content-between px-4 py-3"
-              style={{
-                backgroundColor: "#F1F3ED",
-                borderBottom: openSections.assignments ? "1px solid #DFE2D6" : "none",
-                cursor: "pointer",
-                userSelect: "none",
-              }}
+              className={`d-flex align-items-center justify-content-between px-4 py-3 ad-411e30 ${openSections.assignments ? "ad-bb6af3" : "ad-ee5271"}`}
               onClick={() => toggleSection("assignments")}
             >
               <div className="d-flex align-items-center gap-2">
@@ -1529,8 +1311,7 @@ export default function LeadDetailPage() {
               <div className="d-flex align-items-center gap-2">
                 <button
                   type="button"
-                  className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center"
-                  style={{ width: "32px", height: "32px", background: "rgba(0,0,0,0.05)" }}
+                  className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center ad-7d7914"
                   onClick={() => toggleSection("assignments")}
                   title={openSections.assignments ? "Hide / Collapse" : "Show / Expand"}
                 >
@@ -1544,7 +1325,7 @@ export default function LeadDetailPage() {
                 <h6 className="text-dark fw-bold mb-3">Executive Re-assignment Timeline</h6>
                 {isLoadingAssignments ? (
                   <div className="text-center py-4 text-muted">
-                    <div className="spinner-border spinner-border-sm me-2"></div>
+                    <CustomLoader variant="inline" className="me-2" />
                     Loading assignment records...
                   </div>
                 ) : assignments.length === 0 ? (
@@ -1584,15 +1365,9 @@ export default function LeadDetailPage() {
 
 
         {/* 4. Insurance Policies & Coverage History Section */}
-        <div className="card shadow-sm border-0" style={{ borderRadius: "16px", overflow: "hidden", background: "#ffffff" }}>
+        <div className="card shadow-sm border-0 ad-ba2638">
           <div
-            className="d-flex align-items-center justify-content-between px-4 py-3"
-            style={{
-              backgroundColor: "#F1F3ED",
-              borderBottom: openSections.insurance ? "1px solid #DFE2D6" : "none",
-              cursor: "pointer",
-              userSelect: "none",
-            }}
+            className={`d-flex align-items-center justify-content-between px-4 py-3 ad-411e30 ${openSections.insurance ? "ad-bb6af3" : "ad-ee5271"}`}
             onClick={() => toggleSection("insurance")}
           >
             <div className="d-flex align-items-center gap-2">
@@ -1601,7 +1376,7 @@ export default function LeadDetailPage() {
                 Insurance Policies & History ({insurances.length})
               </h6>
               {insurances.length > 0 && (
-                <span className="badge bg-success-subtle text-success border border-success-subtle fw-semibold px-2 py-0.5 ms-2" style={{ fontSize: "11px" }}>
+                <span className="badge bg-success-subtle text-success border border-success-subtle fw-semibold px-2 py-0.5 ms-2 ad-5f69c7">
                   Active Coverage
                 </span>
               )}
@@ -1610,8 +1385,7 @@ export default function LeadDetailPage() {
             <div className="d-flex align-items-center gap-2" onClick={(e) => e.stopPropagation()}>
               <button
                 type="button"
-                className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center"
-                style={{ width: "32px", height: "32px", background: "rgba(0,0,0,0.05)" }}
+                className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center ad-7d7914"
                 onClick={() => toggleSection("insurance")}
                 title={openSections.insurance ? "Hide / Collapse" : "Show / Expand"}
               >
@@ -1624,7 +1398,7 @@ export default function LeadDetailPage() {
             <div className="card-body p-4">
               {isLoadingInsurance ? (
                 <div className="text-center py-4 text-muted">
-                  <div className="spinner-border spinner-border-sm me-2"></div>
+                  <CustomLoader variant="inline" className="me-2" />
                   Loading insurance records...
                 </div>
               ) : insurances.length === 0 ? (
@@ -1640,8 +1414,7 @@ export default function LeadDetailPage() {
                   {insurances.map((ins, insIdx) => (
                     <div
                       key={ins.id || insIdx}
-                      className="p-3 border rounded-3 bg-white shadow-xs position-relative"
-                      style={{ borderLeft: "4px solid #10B981" }}
+                      className="p-3 border rounded-3 bg-white shadow-xs position-relative ad-f4291b"
                     >
                       <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-2 border-bottom">
                         <div className="d-flex align-items-center gap-2 flex-wrap">
@@ -1662,8 +1435,7 @@ export default function LeadDetailPage() {
                               : ins.status === "expiring_soon"
                                 ? "bg-warning-subtle text-warning-emphasis border border-warning-subtle"
                                 : "bg-success-subtle text-success border border-success-subtle"
-                              }`}
-                            style={{ fontSize: "11px" }}
+                              } ad-5f69c7`}
                           >
                             <i className={`bi me-1 ${ins.status === "expired" ? "bi-x-circle" : ins.status === "expiring_soon" ? "bi-exclamation-triangle" : "bi-check-circle"}`}></i>
                             {ins.status === "expired" ? "Expired" : ins.status === "expiring_soon" ? "Expiring Soon" : "Active Policy"}
@@ -1739,15 +1511,9 @@ export default function LeadDetailPage() {
         </div>
 
         {/* 5. Deal Ledger & Invoices Section (Task 2 - Matching Screenshot 2) */}
-        <div className="card shadow-sm border-0" style={{ borderRadius: "16px", overflow: "hidden", background: "#ffffff" }}>
+        <div className="card shadow-sm border-0 ad-ba2638">
           <div
-            className="d-flex align-items-center justify-content-between px-4 py-3"
-            style={{
-              backgroundColor: "#F1F3ED",
-              borderBottom: openSections.invoices ? "1px solid #DFE2D6" : "none",
-              cursor: "pointer",
-              userSelect: "none",
-            }}
+            className={`d-flex align-items-center justify-content-between px-4 py-3 ad-411e30 ${openSections.invoices ? "ad-bb6af3" : "ad-ee5271"}`}
             onClick={() => toggleSection("invoices")}
           >
             <div className="d-flex align-items-center gap-2">
@@ -1762,14 +1528,13 @@ export default function LeadDetailPage() {
                       className={`badge ${primaryDeal.deal_status === "cancelled"
                         ? "bg-danger text-white"
                         : "bg-success-subtle text-success border border-success-subtle"
-                        } fw-semibold px-2 py-0.5`}
-                      style={{ fontSize: "11px" }}
+                        } fw-semibold px-2 py-0.5 ad-5f69c7`}
                     >
                       {primaryDeal.deal_status === "cancelled" ? "Cancelled" : "Booking Confirmed"}
                     </span>
                   )}
                 </div>
-                <span className="small text-muted" style={{ fontSize: "12px" }}>
+                <span className="small text-muted ad-5a23e8">
                   Customer: {lead.name} • {primaryDeal?.model_variant || lead.model_variant || "Vehicle"}
                 </span>
               </div>
@@ -1778,24 +1543,21 @@ export default function LeadDetailPage() {
             <div className="d-flex align-items-center gap-2" onClick={(e) => e.stopPropagation()}>
               <Link
                 href="/admin/deals"
-                className="btn btn-sm btn-outline-custom d-inline-flex align-items-center gap-1 py-1 px-2.5"
-                style={{ fontSize: "0.8rem" }}
+                className="btn btn-sm btn-outline-custom d-inline-flex align-items-center gap-1 py-1 px-2.5 ad-d570b3"
               >
                 <i className="bi bi-trophy text-primary"></i>
                 <span>Deals & Bookings</span>
               </Link>
               <Link
                 href="/admin/invoice"
-                className="btn btn-sm btn-outline-custom d-inline-flex align-items-center gap-1 py-1 px-2.5"
-                style={{ fontSize: "0.8rem" }}
+                className="btn btn-sm btn-outline-custom d-inline-flex align-items-center gap-1 py-1 px-2.5 ad-d570b3"
               >
                 <i className="bi bi-receipt text-success"></i>
                 <span>All Invoices</span>
               </Link>
               <button
                 type="button"
-                className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center"
-                style={{ width: "32px", height: "32px", background: "rgba(0,0,0,0.05)" }}
+                className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center ad-7d7914"
                 onClick={() => toggleSection("invoices")}
                 title={openSections.invoices ? "Hide / Collapse" : "Show / Expand"}
               >
@@ -1871,7 +1633,7 @@ export default function LeadDetailPage() {
                             <th className="text-end px-3">Action</th>
                           </tr>
                         </thead>
-                        <tbody style={{ fontSize: "0.88rem" }}>
+                        <tbody className="ad-64a455">
                           {leadInvoices.map((inv, idx) => (
                             <tr key={inv.id || idx}>
                               <td className="px-3 text-muted fw-bold">{idx + 1}</td>
@@ -1930,7 +1692,7 @@ export default function LeadDetailPage() {
         {/* Modal: Log Follow-Up Call */}
         {showFollowUpModal && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "520px" }}>
+            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-telephone-outbound-fill text-success me-2"></i> Log Follow-Up Interaction
@@ -2076,7 +1838,7 @@ export default function LeadDetailPage() {
                     Cancel
                   </button>
                   <button type="submit" className="btn btn-success" disabled={isSubmittingFollowUp}>
-                    {isSubmittingFollowUp ? "Saving..." : "Record Interaction"}
+                    {isSubmittingFollowUp && <CustomLoader variant="inline" className="me-1" />}{isSubmittingFollowUp ? "Saving..." : "Record Interaction"}
                   </button>
                 </div>
               </form>
@@ -2101,7 +1863,7 @@ export default function LeadDetailPage() {
         {/* Modal: Delete Confirmation (Task 5) */}
         {deleteTarget && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "450px" }}>
+            <div className="modal-dialog-custom ad-50ef7c" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center bg-danger text-white">
                 <h5 className="modal-title-custom mb-0 fs-6 fw-bold">
                   <i className="bi bi-exclamation-triangle-fill me-2"></i>
@@ -2142,7 +1904,7 @@ export default function LeadDetailPage() {
                   onClick={handleConfirmDelete}
                   disabled={isDeleting}
                 >
-                  <i className="bi bi-trash3-fill"></i>
+                  {isDeleting ? <CustomLoader variant="inline" /> : <i className="bi bi-trash3-fill"></i>}
                   <span>{isDeleting ? "Deleting..." : "Yes, Delete"}</span>
                 </button>
               </div>
@@ -2156,9 +1918,8 @@ export default function LeadDetailPage() {
             ========================================================================= */}
       {selectedInvoiceForSingleView && (
         <div
-          className="modal fade show d-block"
+          className="modal fade show d-block ad-0862f4"
           tabIndex="-1"
-          style={{ backgroundColor: "rgba(0,0,0,0.65)", zIndex: 1060 }}
           onClick={() => setSelectedInvoiceForSingleView(null)}
         >
           <div
@@ -2166,13 +1927,11 @@ export default function LeadDetailPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div
-              className="modal-content border-0 shadow-lg print-card-content"
-              style={{ borderRadius: "16px", overflow: "hidden", backgroundColor: "#FFFFFF" }}
+              className="modal-content border-0 shadow-lg print-card-content ad-f2a5d9"
             >
               {/* Header */}
               <div
-                className="modal-header px-4 py-3 text-white d-flex align-items-center justify-content-between no-print"
-                style={{ backgroundColor: "#2A3816" }}
+                className="modal-header px-4 py-3 text-white d-flex align-items-center justify-content-between no-print ad-545c17"
               >
                 <div className="d-flex align-items-center gap-2">
                   <i className="bi bi-file-earmark-text fs-5 text-warning"></i>
@@ -2180,7 +1939,7 @@ export default function LeadDetailPage() {
                     <h5 className="modal-title fw-bold text-white mb-0">
                       Invoice Preview: {selectedInvoiceForSingleView.invoiceNo}
                     </h5>
-                    <span className="small" style={{ color: "#DCE9A2" }}>
+                    <span className="small ad-a27972">
                       Deal #{selectedInvoiceForSingleView.dealNumber} • {selectedInvoiceForSingleView.customerName}
                     </span>
                   </div>
@@ -2207,7 +1966,7 @@ export default function LeadDetailPage() {
                 {/* Top Branding */}
                 <div className="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
                   <div>
-                    <h4 className="fw-bold mb-0" style={{ color: "var(--primary, #58632A)" }}>
+                    <h4 className="fw-bold mb-0 ad-73e9c4">
                       DEFENCE AUTOLINK
                     </h4>
                     <div className="small text-muted">
@@ -2286,12 +2045,12 @@ export default function LeadDetailPage() {
                   <table className="table table-bordered align-middle mb-0">
                     <thead className="table-light small text-uppercase">
                       <tr>
-                        <th style={{ width: "40px" }} className="text-center">#</th>
+                        <th className="text-center ad-5765ea">#</th>
                         <th>Item Description</th>
-                        <th style={{ width: "160px" }} className="text-end">Amount (₹)</th>
+                        <th className="text-end ad-4ff061">Amount (₹)</th>
                       </tr>
                     </thead>
-                    <tbody style={{ fontSize: "0.88rem" }}>
+                    <tbody className="ad-64a455">
                       {(selectedInvoiceForSingleView.items || []).map((it, idx) => (
                         <tr key={idx}>
                           <td className="text-center text-muted">{idx + 1}</td>
@@ -2375,7 +2134,7 @@ export default function LeadDetailPage() {
                     <span className="small fw-bold text-dark d-block mb-1">
                       Terms & Conditions:
                     </span>
-                    <ol className="small text-muted ps-3 mb-0" style={{ fontSize: "0.72rem", lineHeight: "1.4" }}>
+                    <ol className="small text-muted ps-3 mb-0 ad-5fd558">
                       <li>This is an official computer-generated receipt for CSD AFD portal documentation.</li>
                       <li>Token booking amounts are adjusted against final vehicle invoice upon delivery.</li>
                       <li>Vehicle allocation is subject to availability and Army CSD AFD portal approval.</li>
@@ -2384,19 +2143,12 @@ export default function LeadDetailPage() {
 
                   <div className="col-5 text-center">
                     <div
-                      className="mb-1 d-inline-block px-3 py-1 rounded"
-                      style={{
-                        border: "2px dashed #58632A",
-                        color: "#58632A",
-                        fontWeight: 700,
-                        fontSize: "0.75rem",
-                      }}
+                      className="mb-1 d-inline-block px-3 py-1 rounded ad-fa47c5"
                     >
                       DEFENCE AUTOLINK AUTHORIZED
                     </div>
                     <div
-                      className="small fw-bold text-dark pt-3 border-top mx-auto"
-                      style={{ maxWidth: "180px" }}
+                      className="small fw-bold text-dark pt-3 border-top mx-auto ad-9cfcc4"
                     >
                       Authorized Signatory
                     </div>
@@ -2416,11 +2168,7 @@ export default function LeadDetailPage() {
 
                 <button
                   type="button"
-                  className="btn btn-primary d-flex align-items-center gap-1 fw-bold"
-                  style={{
-                    backgroundColor: "var(--primary, #58632A)",
-                    borderColor: "var(--primary, #58632A)",
-                  }}
+                  className="btn btn-primary d-flex align-items-center gap-1 fw-bold ad-259044"
                   onClick={() => printElement("printable-lead-invoice", "Tax Invoice / Payment Receipt")}
                 >
                   <i className="bi bi-printer-fill me-1"></i>

@@ -19,6 +19,8 @@ import {
   toTimeInputValue,
   extractApiErrorMessage,
 } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 // Helper to filter brands based on vehicle segment
 const isBrandMatchingSegment = (brand, segment) => {
@@ -58,10 +60,9 @@ export const renderLeadStatusBadge = (statusName) => {
   if (sLower === "new") {
     return (
       <span
-        className="badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold"
-        style={{ fontSize: "11px", padding: "3px 8px" }}
+        className="badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold ad-13c3c0"
       >
-        <i className="bi bi-stars me-1" style={{ fontSize: "9px" }}></i>
+        <i className="bi bi-stars me-1 ad-adf23a"></i>
         New
       </span>
     );
@@ -69,10 +70,9 @@ export const renderLeadStatusBadge = (statusName) => {
   if (sLower.includes("follow") || sLower.includes("discount")) {
     return (
       <span
-        className="badge bg-warning-subtle text-dark border border-warning-subtle fw-semibold"
-        style={{ fontSize: "11px", padding: "3px 8px" }}
+        className="badge bg-warning-subtle text-dark border border-warning-subtle fw-semibold ad-13c3c0"
       >
-        <i className="bi bi-telephone-forward me-1" style={{ fontSize: "9px" }}></i>
+        <i className="bi bi-telephone-forward me-1 ad-adf23a"></i>
         Follow-up
       </span>
     );
@@ -80,10 +80,9 @@ export const renderLeadStatusBadge = (statusName) => {
   if (sLower.includes("quotation") || sLower.includes("quote")) {
     return (
       <span
-        className="badge bg-info-subtle text-dark border border-info-subtle fw-semibold"
-        style={{ fontSize: "11px", padding: "3px 8px" }}
+        className="badge bg-info-subtle text-dark border border-info-subtle fw-semibold ad-13c3c0"
       >
-        <i className="bi bi-file-earmark-spreadsheet me-1" style={{ fontSize: "9px" }}></i>
+        <i className="bi bi-file-earmark-spreadsheet me-1 ad-adf23a"></i>
         Quotation Sent
       </span>
     );
@@ -91,10 +90,9 @@ export const renderLeadStatusBadge = (statusName) => {
   if (sLower.includes("deal") || sLower.includes("booking") || sLower.includes("won")) {
     return (
       <span
-        className="badge bg-success-subtle text-success border border-success-subtle fw-semibold"
-        style={{ fontSize: "11px", padding: "3px 8px" }}
+        className="badge bg-success-subtle text-success border border-success-subtle fw-semibold ad-13c3c0"
       >
-        <i className="bi bi-trophy-fill me-1" style={{ fontSize: "9px" }}></i>
+        <i className="bi bi-trophy-fill me-1 ad-adf23a"></i>
         Booking Done
       </span>
     );
@@ -102,10 +100,9 @@ export const renderLeadStatusBadge = (statusName) => {
   if (sLower.includes("drop")) {
     return (
       <span
-        className="badge border fw-semibold"
-        style={{ fontSize: "11px", padding: "3px 8px", backgroundColor: "#FFF7ED", color: "#C2410C", borderColor: "#FED7AA" }}
+        className="badge border fw-semibold ad-84f3b5"
       >
-        <i className="bi bi-slash-circle-fill me-1" style={{ fontSize: "9px" }}></i>
+        <i className="bi bi-slash-circle-fill me-1 ad-adf23a"></i>
         Drop
       </span>
     );
@@ -113,18 +110,16 @@ export const renderLeadStatusBadge = (statusName) => {
   if (sLower.includes("lost")) {
     return (
       <span
-        className="badge bg-danger-subtle text-danger border border-danger-subtle fw-semibold"
-        style={{ fontSize: "11px", padding: "3px 8px" }}
+        className="badge bg-danger-subtle text-danger border border-danger-subtle fw-semibold ad-13c3c0"
       >
-        <i className="bi bi-x-circle-fill me-1" style={{ fontSize: "9px" }}></i>
+        <i className="bi bi-x-circle-fill me-1 ad-adf23a"></i>
         Lost
       </span>
     );
   }
   return (
     <span
-      className="badge bg-secondary-subtle text-dark border border-secondary fw-semibold"
-      style={{ fontSize: "11px", padding: "3px 8px" }}
+      className="badge bg-secondary-subtle text-dark border border-secondary fw-semibold ad-13c3c0"
     >
       {s}
     </span>
@@ -132,6 +127,7 @@ export const renderLeadStatusBadge = (statusName) => {
 };
 
 export default function LeadsPage() {
+  const { run, isPending } = useAsyncAction();
   const pathname = usePathname();
   const router = useRouter();
   const { showToast } = useToast();
@@ -1720,10 +1716,11 @@ export default function LeadsPage() {
             <div className="d-flex align-items-center gap-2 flex-wrap">
               {recordView === "trash" ? (
                 <button
+                  disabled={isPending("bulkRestore")}
                   className="btn btn-sm btn-success text-white fw-semibold"
-                  onClick={handleBulkRestore}
+                  onClick={(e) => run("bulkRestore", () => handleBulkRestore(e))}
                 >
-                  <i className="bi bi-arrow-counterclockwise me-1"></i>
+                  {isPending("bulkRestore") ? <CustomLoader variant="inline" className="me-1" /> : <i className="bi bi-arrow-counterclockwise me-1"></i>}
                   <span>Restore ({selectedLeadIds.length}) Selected Leads</span>
                 </button>
               ) : (
@@ -1756,8 +1753,7 @@ export default function LeadsPage() {
                     </button>
                     {openStatusDropdown && (
                       <div
-                        className="bulk-dropdown-menu dropdown-menu show"
-                        style={{ position: "absolute", right: 0, top: "calc(100% + 6px)", zIndex: 1060 }}
+                        className="bulk-dropdown-menu dropdown-menu show ad-fab55c"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <h6 className="dropdown-header text-muted px-2 py-1 small fw-bold">Change Status To:</h6>
@@ -1815,8 +1811,7 @@ export default function LeadsPage() {
                     </button>
                     {openPriorityDropdown && (
                       <div
-                        className="bulk-dropdown-menu dropdown-menu show"
-                        style={{ position: "absolute", right: 0, top: "calc(100% + 6px)", zIndex: 1060 }}
+                        className="bulk-dropdown-menu dropdown-menu show ad-fab55c"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <h6 className="dropdown-header text-muted px-2 py-1 small fw-bold">Set Temperature:</h6>
@@ -1901,10 +1896,9 @@ export default function LeadsPage() {
 
             <div className="d-flex flex-wrap align-items-center gap-2">
               <select
-                className="form-select form-select-sm"
+                className="form-select form-select-sm ad-a5cb28"
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value)}
-                style={{ width: "125px" }}
               >
                 <option value="">All Priorities</option>
                 <option value="Hot">🔥 Hot</option>
@@ -1913,10 +1907,9 @@ export default function LeadsPage() {
               </select>
 
               <select
-                className="form-select form-select-sm"
+                className="form-select form-select-sm ad-a5cb28"
                 value={segmentFilter}
                 onChange={(e) => setSegmentFilter(e.target.value)}
-                style={{ width: "125px" }}
               >
                 <option value="">All Segments</option>
                 <option value="4 Wheeler">4 Wheeler</option>
@@ -1924,10 +1917,9 @@ export default function LeadsPage() {
               </select>
 
               <select
-                className="form-select form-select-sm"
+                className="form-select form-select-sm ad-0a3d59"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                style={{ width: "145px" }}
               >
                 <option value="">All Statuses</option>
                 {STATIC_LEAD_STATUSES.map((s) => (
@@ -1938,7 +1930,7 @@ export default function LeadsPage() {
               </select>
 
               {/* Search Bar */}
-              <div className="position-relative" style={{ width: "185px" }}>
+              <div className="position-relative ad-5b00dc">
                 <input
                   type="text"
                   className="form-control form-control-sm pe-4"
@@ -1950,9 +1942,8 @@ export default function LeadsPage() {
                 {searchTerm && (
                   <button
                     type="button"
-                    className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted text-decoration-none"
+                    className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted text-decoration-none ad-642acd"
                     onClick={() => setSearchTerm("")}
-                    style={{ fontSize: "12px", border: "none", background: "transparent" }}
                     title="Clear search"
                   >
                     <i className="bi bi-x-circle-fill"></i>
@@ -1961,10 +1952,10 @@ export default function LeadsPage() {
               </div>
 
               {/* Created Date Filter: From */}
-              <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
+              <div className="input-group input-group-sm ad-3d6e37">
                 <span className="input-group-text bg-light text-muted px-2" title="Filter by Created Date From">
                   <i className="bi bi-calendar-event me-1 text-primary"></i>
-                  <span style={{ fontSize: "11px", fontWeight: "600" }}>From</span>
+                  <span className="ad-edd2f5">From</span>
                 </span>
                 <input
                   type="date"
@@ -1976,10 +1967,10 @@ export default function LeadsPage() {
               </div>
 
               {/* Created Date Filter: To */}
-              <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "175px" }}>
+              <div className="input-group input-group-sm ad-a3ce14">
                 <span className="input-group-text bg-light text-muted px-2" title="Filter by Created Date To">
                   <i className="bi bi-calendar-check me-1 text-primary"></i>
-                  <span style={{ fontSize: "11px", fontWeight: "600" }}>To</span>
+                  <span className="ad-edd2f5">To</span>
                 </span>
                 <input
                   type="date"
@@ -1994,8 +1985,7 @@ export default function LeadsPage() {
               {(startDate || endDate) && (
                 <button
                   type="button"
-                  className="btn btn-sm btn-outline-danger px-2 d-flex align-items-center gap-1"
-                  style={{ fontSize: "0.8rem", height: "31px" }}
+                  className="btn btn-sm btn-outline-danger px-2 d-flex align-items-center gap-1 ad-9e3ac6"
                   onClick={() => {
                     setStartDate("");
                     setEndDate("");
@@ -2009,11 +1999,11 @@ export default function LeadsPage() {
             </div>
           </div>
 
-          <div className="table-responsive" style={{ minHeight: "360px" }}>
+          <div className="table-responsive ad-904c82">
             <table className="table table-custom align-middle">
               <thead>
                 <tr>
-                  <th style={{ width: "42px" }} className="text-center">
+                  <th className="text-center ad-cca0ca">
                     <input
                       type="checkbox"
                       className="form-check-input"
@@ -2026,8 +2016,8 @@ export default function LeadsPage() {
                       aria-label="Select all leads"
                     />
                   </th>
-                  <th style={{ width: "45px" }}>No</th>
-                  <th style={{ width: "70px" }} className="text-center">Actions</th>
+                  <th className="ad-454f15">No</th>
+                  <th className="text-center ad-5ea64b">Actions</th>
                   <th>Customer</th>
                   <th>Vehicle Requirement</th>
                   <th>Priority & Status</th>
@@ -2039,7 +2029,7 @@ export default function LeadsPage() {
                 {isLoading ? (
                   <tr>
                     <td colSpan="8" className="text-center py-4 text-muted">
-                      <div className="spinner-border spinner-border-sm me-2" role="status"></div>
+                      <CustomLoader variant="inline" className="me-2" />
                       Loading leads from API...
                     </td>
                   </tr>
@@ -2072,22 +2062,21 @@ export default function LeadsPage() {
                           {recordView === "trash" ? (
                             <div className="d-flex align-items-center justify-content-center gap-1.5">
                               <button
+                                disabled={isPending(`restoreLead-${lead.id}`)}
                                 type="button"
-                                className="btn btn-sm btn-outline-success fw-semibold d-inline-flex align-items-center gap-1 shadow-xs"
-                                style={{ fontSize: "0.8rem", padding: "4px 9px" }}
+                                className="btn btn-sm btn-outline-success fw-semibold d-inline-flex align-items-center gap-1 shadow-xs ad-70333f"
                                 title="Restore Lead, Follow-Ups & Quotations"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  handleRestoreLead(lead.id);
+                                  run(`restoreLead-${lead.id}`, () => handleRestoreLead(lead.id));
                                 }}
                               >
-                                <i className="bi bi-arrow-counterclockwise"></i>
+                                {isPending(`restoreLead-${lead.id}`) ? <CustomLoader variant="inline" /> : <i className="bi bi-arrow-counterclockwise"></i>}
                                 <span>Restore</span>
                               </button>
                               <button
                                 type="button"
-                                className="btn btn-sm btn-outline-danger fw-semibold d-inline-flex align-items-center gap-1 shadow-xs"
-                                style={{ fontSize: "0.8rem", padding: "4px 9px" }}
+                                className="btn btn-sm btn-outline-danger fw-semibold d-inline-flex align-items-center gap-1 shadow-xs ad-70333f"
                                 title="Permanently Delete Forever"
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -2102,8 +2091,7 @@ export default function LeadsPage() {
                             <div className="dropdown position-relative d-inline-block">
                               <button
                                 type="button"
-                                className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center"
-                                style={{ width: "32px", height: "32px", cursor: "pointer" }}
+                                className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ad-0f55b9"
                                 title="Lead Actions"
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -2115,29 +2103,21 @@ export default function LeadsPage() {
 
                               {activeActionMenuId === lead.id && (
                                 <div
-                                  className="dropdown-menu show shadow-lg border rounded-3 p-1.5 position-absolute start-0 text-start"
-                                  style={{
-                                    minWidth: "205px",
-                                    zIndex: 1050,
-                                    top: index >= Math.max(1, paginatedLeads.length - 4) ? "auto" : "100%",
-                                    bottom: index >= Math.max(1, paginatedLeads.length - 4) ? "calc(100% + 4px)" : "auto",
-                                    backgroundColor: "#FFFFFF",
-                                    boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08)",
-                                  }}
+                                  className="dropdown-menu show shadow-lg border rounded-3 p-1.5 position-absolute start-0 text-start ad-b8f39f"
+                                  style={{ top: index >= Math.max(1, paginatedLeads.length - 4) ? "auto" : "100%", bottom: index >= Math.max(1, paginatedLeads.length - 4) ? "calc(100% + 4px)" : "auto" }}
                                   onClick={(e) => e.stopPropagation()}
                                 >
                                   {/* 1. Log Follow-Up Call (First) */}
                                   {(can("lead.followup") || can("followup.log_call") || !currentUser) && (
                                     <button
                                       type="button"
-                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark"
-                                      style={{ fontSize: "0.85rem" }}
+                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark ad-5682e8"
                                       onClick={() => {
                                         setActiveActionMenuId(null);
                                         handleOpenFollowUpModal(lead);
                                       }}
                                     >
-                                      <i className="bi bi-telephone-plus text-primary text-center" style={{ width: "18px", fontSize: "0.95rem" }}></i>
+                                      <i className="bi bi-telephone-plus text-primary text-center ad-f93072"></i>
                                       <span>Log Follow-Up</span>
                                     </button>
                                   )}
@@ -2146,11 +2126,10 @@ export default function LeadsPage() {
                                   {can("lead.send_quotation") && (
                                     <Link
                                       href={`/admin/quotation/create?lead_id=${lead.id}`}
-                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark text-decoration-none"
-                                      style={{ fontSize: "0.85rem" }}
+                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark text-decoration-none ad-5682e8"
                                       onClick={() => setActiveActionMenuId(null)}
                                     >
-                                      <i className="bi bi-file-earmark-spreadsheet text-info text-center" style={{ width: "18px", fontSize: "0.95rem" }}></i>
+                                      <i className="bi bi-file-earmark-spreadsheet text-info text-center ad-f93072"></i>
                                       <span>Send Quotation</span>
                                     </Link>
                                   )}
@@ -2161,14 +2140,13 @@ export default function LeadsPage() {
                                     convertedLeadIds.includes(lead.id)) && (
                                       <button
                                         type="button"
-                                        className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 fw-semibold text-success"
-                                        style={{ fontSize: "0.85rem" }}
+                                        className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 fw-semibold text-success ad-5682e8"
                                         onClick={() => {
                                           setActiveActionMenuId(null);
                                           setConvertDealTarget(lead);
                                         }}
                                       >
-                                        <i className="bi bi-trophy-fill text-success text-center" style={{ width: "18px", fontSize: "0.95rem" }}></i>
+                                        <i className="bi bi-trophy-fill text-success text-center ad-f93072"></i>
                                         <span>Convert Booking</span>
                                       </button>
                                     )}
@@ -2179,14 +2157,13 @@ export default function LeadsPage() {
                                   {(can("lead.view_assigned") || can("lead.view_all")) && (
                                     <button
                                       type="button"
-                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark"
-                                      style={{ fontSize: "0.85rem" }}
+                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark ad-5682e8"
                                       onClick={() => {
                                         setActiveActionMenuId(null);
                                         handleOpenViewLead(lead);
                                       }}
                                     >
-                                      <i className="bi bi-eye text-secondary text-center" style={{ width: "18px", fontSize: "0.95rem" }}></i>
+                                      <i className="bi bi-eye text-secondary text-center ad-f93072"></i>
                                       <span>View Lead Details</span>
                                     </button>
                                   )}
@@ -2195,8 +2172,7 @@ export default function LeadsPage() {
                                   {can("lead.edit") && (
                                     <button
                                       type="button"
-                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark"
-                                      style={{ fontSize: "0.85rem" }}
+                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark ad-5682e8"
                                       onClick={() => {
                                         setActiveActionMenuId(null);
                                         setEditLead({
@@ -2227,7 +2203,7 @@ export default function LeadsPage() {
                                         if (lead.model_id) fetchEditVariants(lead.model_id);
                                       }}
                                     >
-                                      <i className="bi bi-pencil-square text-warning text-center" style={{ width: "18px", fontSize: "0.95rem" }}></i>
+                                      <i className="bi bi-pencil-square text-warning text-center ad-f93072"></i>
                                       <span>Edit Lead</span>
                                     </button>
                                   )}
@@ -2248,15 +2224,15 @@ export default function LeadsPage() {
                                 title="Click to view complete 360 lead profile"
                               >
                                 <span>{lead.name}</span>
-                                <i className="bi bi-box-arrow-up-right" style={{ fontSize: "0.7rem" }}></i>
+                                <i className="bi bi-box-arrow-up-right ad-e71033"></i>
                               </Link>
                               {lead.is_birthday_today && (
-                                <span className="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-0" style={{ fontSize: "10px" }}>
+                                <span className="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-0 ad-b0551a">
                                   🎂 Birthday Today
                                 </span>
                               )}
                               {lead.is_anniversary_today && (
-                                <span className="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-0" style={{ fontSize: "10px" }}>
+                                <span className="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-0 ad-b0551a">
                                   💐 Anniversary Today
                                 </span>
                               )}
@@ -2273,14 +2249,14 @@ export default function LeadsPage() {
                                 </span>
                               )}
                               {lead.posting && (
-                                <span className="badge bg-light text-dark border px-1.5 py-0.5" style={{ fontSize: "11px" }} title="Posting Location">
+                                <span className="badge bg-light text-dark border px-1.5 py-0.5 ad-5f69c7" title="Posting Location">
                                   <i className="bi bi-geo-alt-fill text-danger me-1"></i>
                                   {lead.posting}
                                 </span>
                               )}
                             </div>
                             {lead.created_at && (
-                              <div className="text-muted small mt-1" style={{ fontSize: "11px" }}>
+                              <div className="text-muted small mt-1 ad-5f69c7">
                                 <i className="bi bi-calendar3 me-1 text-secondary"></i>
                                 Created: {new Date(lead.created_at).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}
                               </div>
@@ -2295,11 +2271,11 @@ export default function LeadsPage() {
                               {lead.model_variant || (lead.variant ? `${lead.model?.name ? lead.model.name + " " : ""}${lead.variant.name}` : lead.model?.name || "General Inquiry")}
                             </div>
                             <div className="d-flex align-items-center gap-1 mt-1 flex-wrap">
-                              <span className="badge bg-secondary-subtle text-black small" style={{ fontSize: "11px" }}>
+                              <span className="badge bg-secondary-subtle text-black small ad-5f69c7">
                                 {lead.brand?.name || lead.brand_name || lead.vehicle_segment}
                               </span>
                               {/* Source Badge inside Vehicle Requirement */}
-                              <span className="badge bg-dark border text-light" style={{ fontSize: "10px" }} title="Lead Source">
+                              <span className="badge bg-dark border text-light ad-b0551a" title="Lead Source">
                                 <i className="bi bi-broadcast me-1 text-warning"></i>
                                 {lead.source?.title || lead.source_name || "Direct"}
                               </span>
@@ -2311,8 +2287,7 @@ export default function LeadsPage() {
                               lead.status?.name === "Discount Pending") && (
                                 <div className="mt-1">
                                   <span
-                                    className="badge bg-warning-subtle text-dark border border-warning-subtle fw-semibold d-inline-flex align-items-center gap-1"
-                                    style={{ fontSize: "10px", padding: "2px 6px" }}
+                                    className="badge bg-warning-subtle text-dark border border-warning-subtle fw-semibold d-inline-flex align-items-center gap-1 ad-519d79"
                                     title="Discount Approval Requested"
                                   >
                                     <i className="bi bi-tag-fill text-warning"></i>
@@ -2333,8 +2308,7 @@ export default function LeadsPage() {
                                 : lead.priority === "Warm"
                                   ? "bg-warning-subtle text-warning border border-warning-subtle"
                                   : "bg-info-subtle text-info border border-info-subtle"
-                                }`}
-                              style={{ fontSize: "11px", padding: "3px 8px" }}
+                                } ad-13c3c0`}
                             >
                               {lead.priority === "Hot" ? "🔥 Hot" : lead.priority === "Warm" ? "☀️ Warm" : "❄️ Cold"}
                             </span>
@@ -2359,8 +2333,7 @@ export default function LeadsPage() {
                             className={`badge ${lead.assigned_by_display && lead.assigned_by_display !== "-"
                               ? "bg-secondary-subtle text-black border border-secondary fw-semibold"
                               : "text-muted"
-                              } small px-2 py-1`}
-                            style={{ fontSize: "11px" }}
+                              } small px-2 py-1 ad-5f69c7`}
                           >
                             {lead.assigned_by_display && lead.assigned_by_display !== "-" ? (
                               <>
@@ -2404,9 +2377,8 @@ export default function LeadsPage() {
         {showAddModal && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom d-flex flex-column"
+              className="modal-dialog-custom d-flex flex-column ad-77323b"
               onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "680px", maxHeight: "90vh", overflow: "hidden" }}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center flex-shrink-0">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
@@ -2419,8 +2391,8 @@ export default function LeadsPage() {
                 ></button>
               </div>
 
-              <form onSubmit={handleAddSubmit} className="d-flex flex-column flex-grow-1 overflow-hidden" style={{ minHeight: 0 }}>
-                <div className="modal-body-custom py-3 flex-grow-1" style={{ overflowY: "auto" }}>
+              <form onSubmit={handleAddSubmit} className="d-flex flex-column flex-grow-1 overflow-hidden ad-ada000">
+                <div className="modal-body-custom py-3 flex-grow-1 ad-5a5c19">
                   {/* SECTION 1: Customer Details */}
                   <h6 className="text-dark fw-bold mb-3 pb-1 border-bottom border-secondary">
                     1. Customer Details
@@ -2547,8 +2519,7 @@ export default function LeadsPage() {
                       Vehicle Segment <span className="text-danger">*</span>
                     </label>
                     <div
-                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box"
-                      style={{ background: "#181A1B", border: "1px solid #33383B" }}
+                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ad-8b0a11 dark-surface"
                     >
                       <div className="form-check mb-0">
                         <input
@@ -2574,7 +2545,7 @@ export default function LeadsPage() {
                             }
                           }}
                         />
-                        <label className="form-check-label small" style={{ color: "#FFFFFF" }} htmlFor="addSeg2W">
+                        <label className="form-check-label small ad-c1aac3" htmlFor="addSeg2W">
                           <i className="bi bi-bicycle text-info me-1"></i> 2 Wheeler (Bike / Scooter)
                         </label>
                       </div>
@@ -2603,7 +2574,7 @@ export default function LeadsPage() {
                             }
                           }}
                         />
-                        <label className="form-check-label small" style={{ color: "#FFFFFF" }} htmlFor="addSeg4W">
+                        <label className="form-check-label small ad-c1aac3" htmlFor="addSeg4W">
                           <i className="bi bi-car-front-fill text-primary me-1"></i> 4 Wheeler (Car / SUV)
                         </label>
                       </div>
@@ -2640,7 +2611,7 @@ export default function LeadsPage() {
 
                     <div className="col-md-4">
                       <label className="form-label text-dark fw-bold small">
-                        Model {isLoadingAddModels && <span className="spinner-border spinner-border-sm ms-1"></span>}
+                        Model {isLoadingAddModels && <CustomLoader variant="inline" className="ms-1" />}
                       </label>
                       <select
                         className="form-select"
@@ -2665,7 +2636,7 @@ export default function LeadsPage() {
 
                     <div className="col-md-4">
                       <label className="form-label text-dark fw-bold small">
-                        Variant {isLoadingAddVariants && <span className="spinner-border spinner-border-sm ms-1"></span>}
+                        Variant {isLoadingAddVariants && <CustomLoader variant="inline" className="ms-1" />}
                       </label>
                       <select
                         className="form-select"
@@ -2715,8 +2686,7 @@ export default function LeadsPage() {
                         Lead Priority / Temperature <span className="text-danger">*</span>
                       </label>
                       <div
-                        className="p-2 rounded-2 d-flex align-items-center gap-3 dark-selection-box"
-                        style={{ background: "#181A1B", border: "1px solid #33383B" }}
+                        className="p-2 rounded-2 d-flex align-items-center gap-3 dark-selection-box ad-8b0a11 dark-surface"
                       >
                         <div className="form-check mb-0">
                           <input
@@ -2728,7 +2698,7 @@ export default function LeadsPage() {
                             checked={formData.priority === "Hot"}
                             onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
                           />
-                          <label className="form-check-label small fw-bold" style={{ color: "#EF4444" }} htmlFor="addPrioHot">
+                          <label className="form-check-label small fw-bold ad-c4e8bb" htmlFor="addPrioHot">
                             🔥 Hot
                           </label>
                         </div>
@@ -2743,7 +2713,7 @@ export default function LeadsPage() {
                             checked={formData.priority === "Warm"}
                             onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
                           />
-                          <label className="form-check-label small fw-bold" style={{ color: "#F59E0B" }} htmlFor="addPrioWarm">
+                          <label className="form-check-label small fw-bold ad-9cac91" htmlFor="addPrioWarm">
                             ☀️ Warm
                           </label>
                         </div>
@@ -2758,7 +2728,7 @@ export default function LeadsPage() {
                             checked={formData.priority === "Cold"}
                             onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
                           />
-                          <label className="form-check-label small fw-bold" style={{ color: "#38BDF8" }} htmlFor="addPrioCold">
+                          <label className="form-check-label small fw-bold ad-06acda" htmlFor="addPrioCold">
                             ❄️ Cold
                           </label>
                         </div>
@@ -2785,17 +2755,16 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-bold small">
                         Variant Price (₹) <span className="text-muted fw-normal">(Auto from Variant)</span>
                       </label>
-                      <div className="input-group" style={{ cursor: "not-allowed" }} title="Auto-filled from selected variant price">
+                      <div className="input-group ad-5397c1" title="Auto-filled from selected variant price">
                         <span className="input-group-text bg-light fw-bold">₹</span>
                         <input
                           type="number"
-                          className="form-control fw-bold"
+                          className="form-control fw-bold ad-889205"
                           placeholder="Select Variant to auto-fill"
                           value={formData.variant_price || ""}
                           disabled
                           readOnly
                           tabIndex={-1}
-                          style={{ backgroundColor: "#f1f5f9", color: "#131C27", pointerEvents: "none", userSelect: "none" }}
                         />
                         <span className="input-group-text bg-light text-muted" title="Locked">
                           <i className="bi bi-lock-fill"></i>
@@ -2879,7 +2848,7 @@ export default function LeadsPage() {
                   </div>
                 </div>
 
-                <div className="modal-footer-custom d-flex justify-content-end gap-2 flex-shrink-0 border-top border-secondary border-opacity-10" style={{ background: "#FFFFFF", padding: "0.85rem 1.5rem" }}>
+                <div className="modal-footer-custom d-flex justify-content-end gap-2 flex-shrink-0 border-top border-secondary border-opacity-10 ad-30664e">
                   <button
                     type="button"
                     className="btn btn-outline-custom"
@@ -2892,7 +2861,7 @@ export default function LeadsPage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Saving..." : "Save Lead"}</span>
                   </button>
                 </div>
@@ -2907,9 +2876,8 @@ export default function LeadsPage() {
         {editLead && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom d-flex flex-column"
+              className="modal-dialog-custom d-flex flex-column ad-77323b"
               onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "680px", maxHeight: "90vh", overflow: "hidden" }}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center flex-shrink-0">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
@@ -2922,8 +2890,8 @@ export default function LeadsPage() {
                 ></button>
               </div>
 
-              <form onSubmit={handleEditSubmit} className="d-flex flex-column flex-grow-1 overflow-hidden" style={{ minHeight: 0 }}>
-                <div className="modal-body-custom py-3 flex-grow-1" style={{ overflowY: "auto" }}>
+              <form onSubmit={handleEditSubmit} className="d-flex flex-column flex-grow-1 overflow-hidden ad-ada000">
+                <div className="modal-body-custom py-3 flex-grow-1 ad-5a5c19">
                   {/* Customer Details */}
                   <h6 className="text-dark fw-bold mb-3 pb-1 border-bottom border-secondary">
                     1. Customer Details
@@ -3048,8 +3016,7 @@ export default function LeadsPage() {
                       Vehicle Segment <span className="text-danger">*</span>
                     </label>
                     <div
-                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box"
-                      style={{ background: "#181A1B", border: "1px solid #33383B" }}
+                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ad-8b0a11 dark-surface"
                     >
                       <div className="form-check mb-0">
                         <input
@@ -3075,7 +3042,7 @@ export default function LeadsPage() {
                             }
                           }}
                         />
-                        <label className="form-check-label small" style={{ color: "#FFFFFF" }} htmlFor="editSeg2W">
+                        <label className="form-check-label small ad-c1aac3" htmlFor="editSeg2W">
                           <i className="bi bi-bicycle text-info me-1"></i> 2 Wheeler (Bike / Scooter)
                         </label>
                       </div>
@@ -3104,7 +3071,7 @@ export default function LeadsPage() {
                             }
                           }}
                         />
-                        <label className="form-check-label small" style={{ color: "#FFFFFF" }} htmlFor="editSeg4W">
+                        <label className="form-check-label small ad-c1aac3" htmlFor="editSeg4W">
                           <i className="bi bi-car-front-fill text-primary me-1"></i> 4 Wheeler (Car / SUV)
                         </label>
                       </div>
@@ -3136,7 +3103,7 @@ export default function LeadsPage() {
 
                     <div className="col-md-4">
                       <label className="form-label text-dark fw-bold small">
-                        Model {isLoadingEditModels && <span className="spinner-border spinner-border-sm ms-1"></span>}
+                        Model {isLoadingEditModels && <CustomLoader variant="inline" className="ms-1" />}
                       </label>
                       <select
                         className="form-select"
@@ -3161,7 +3128,7 @@ export default function LeadsPage() {
 
                     <div className="col-md-4">
                       <label className="form-label text-dark fw-bold small">
-                        Variant {isLoadingEditVariants && <span className="spinner-border spinner-border-sm ms-1"></span>}
+                        Variant {isLoadingEditVariants && <CustomLoader variant="inline" className="ms-1" />}
                       </label>
                       <select
                         className="form-select"
@@ -3235,11 +3202,11 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-bold small">
                         Variant Price (₹) <span className="text-muted fw-normal">(Auto from Variant)</span>
                       </label>
-                      <div className="input-group" style={{ cursor: "not-allowed" }} title="Auto-filled from selected variant price">
+                      <div className="input-group ad-5397c1" title="Auto-filled from selected variant price">
                         <span className="input-group-text bg-light fw-bold">₹</span>
                         <input
                           type="number"
-                          className="form-control fw-bold"
+                          className="form-control fw-bold ad-889205"
                           placeholder="Select Variant to auto-fill"
                           value={
                             editLead.variant_price ||
@@ -3249,7 +3216,6 @@ export default function LeadsPage() {
                           disabled
                           readOnly
                           tabIndex={-1}
-                          style={{ backgroundColor: "#f1f5f9", color: "#131C27", pointerEvents: "none", userSelect: "none" }}
                         />
                         <span className="input-group-text bg-light text-muted" title="Locked">
                           <i className="bi bi-lock-fill"></i>
@@ -3329,7 +3295,7 @@ export default function LeadsPage() {
                   </div>
                 </div>
 
-                <div className="modal-footer-custom d-flex justify-content-end gap-2 flex-shrink-0 border-top border-secondary border-opacity-10" style={{ background: "#FFFFFF", padding: "0.85rem 1.5rem" }}>
+                <div className="modal-footer-custom d-flex justify-content-end gap-2 flex-shrink-0 border-top border-secondary border-opacity-10 ad-30664e">
                   <button
                     type="button"
                     className="btn btn-outline-custom"
@@ -3342,7 +3308,7 @@ export default function LeadsPage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Updating..." : "Save Changes"}</span>
                   </button>
                 </div>
@@ -3356,7 +3322,7 @@ export default function LeadsPage() {
             ------------------------------------------------------------------ */}
         {viewLead && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "560px" }}>
+            <div className="modal-dialog-custom ad-7a80a2" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-person-badge text-info"></i> Customer Lead Profile
@@ -3470,36 +3436,35 @@ export default function LeadsPage() {
 
                   {isLoadingHistory ? (
                     <div className="text-center py-3 text-muted small">
-                      <div className="spinner-border spinner-border-sm me-2" role="status"></div>
+                      <CustomLoader variant="inline" className="me-2" />
                       Loading history...
                     </div>
                   ) : leadAssignmentHistory.length === 0 ? (
-                    <div className="text-muted small py-3 px-3 rounded-2 text-center" style={{ background: "#f8fafc", border: "1px dashed #cbd5e1" }}>
+                    <div className="text-muted small py-3 px-3 rounded-2 text-center ad-1cecac">
                       No reassignment history recorded yet.
                     </div>
                   ) : (
-                    <div className="d-flex flex-column gap-2" style={{ maxHeight: "180px", overflowY: "auto" }}>
+                    <div className="d-flex flex-column gap-2 ad-d071c7">
                       {leadAssignmentHistory.map((hist) => (
                         <div
                           key={hist.id}
-                          className="p-3 rounded-2 shadow-sm"
-                          style={{ background: "#ffffff", border: "1px solid #e2e8f0" }}
+                          className="p-3 rounded-2 shadow-sm ad-7757b6"
                         >
                           <div className="d-flex align-items-center justify-content-between">
-                            <span className="fw-bold small" style={{ color: "#111827" }}>
+                            <span className="fw-bold small ad-91a027">
                               <i className="bi bi-person-check text-primary me-1"></i>
                               {hist.assign_to_name || "Unassigned"}
                             </span>
-                            <span className="text-muted" style={{ fontSize: "11px" }}>
+                            <span className="text-muted ad-5f69c7">
                               {new Date(hist.created_at).toLocaleString()}
                             </span>
                           </div>
-                          <div className="d-flex align-items-center justify-content-between mt-2 pt-1 border-top" style={{ borderColor: "#f1f5f9" }}>
-                            <span className="text-muted" style={{ fontSize: "12px" }}>
-                              By: <strong style={{ color: "#111827" }}>{hist.assign_by_name || "System"}</strong>
+                          <div className="d-flex align-items-center justify-content-between mt-2 pt-1 border-top ad-644594">
+                            <span className="text-muted ad-5a23e8">
+                              By: <strong className="ad-91a027">{hist.assign_by_name || "System"}</strong>
                             </span>
                             {hist.remarks && (
-                              <span className="badge bg-light text-dark border" style={{ fontSize: "11px" }}>
+                              <span className="badge bg-light text-dark border ad-5f69c7">
                                 {hist.remarks}
                               </span>
                             )}
@@ -3523,37 +3488,36 @@ export default function LeadsPage() {
 
                   {isLoadingFollowUps ? (
                     <div className="text-center py-3 text-muted small">
-                      <div className="spinner-border spinner-border-sm me-2" role="status"></div>
+                      <CustomLoader variant="inline" className="me-2" />
                       Loading follow-ups...
                     </div>
                   ) : leadFollowUpHistory.length === 0 ? (
-                    <div className="text-muted small py-3 px-3 rounded-2 text-center" style={{ background: "#f8fafc", border: "1px dashed #cbd5e1" }}>
+                    <div className="text-muted small py-3 px-3 rounded-2 text-center ad-1cecac">
                       No follow-up interaction logged yet for this lead.
                     </div>
                   ) : (
-                    <div className="d-flex flex-column gap-2" style={{ maxHeight: "200px", overflowY: "auto" }}>
+                    <div className="d-flex flex-column gap-2 ad-aacd21">
                       {leadFollowUpHistory.map((fu) => (
                         <div
                           key={fu.id}
-                          className="p-3 rounded-2 shadow-sm"
-                          style={{ background: "#ffffff", border: "1px solid #e2e8f0" }}
+                          className="p-3 rounded-2 shadow-sm ad-7757b6"
                         >
                           <div className="d-flex align-items-center justify-content-between">
-                            <span className="fw-bold small" style={{ color: "#111827" }}>
+                            <span className="fw-bold small ad-91a027">
                               <i className="bi bi-telephone-forward text-success me-1"></i>
                               {fu.type || "Phone Call"}: <span className="badge bg-info-subtle text-info border ms-1">{fu.status || "Follow-up"}</span>
                             </span>
-                            <span className="text-muted" style={{ fontSize: "11px" }}>
+                            <span className="text-muted ad-5f69c7">
                               {fu.follow_up_date} {fu.follow_up_time ? `• ${fu.follow_up_time}` : ""}
                             </span>
                           </div>
                           {fu.notes && (
-                            <div className="small mt-2 p-2 rounded" style={{ fontSize: "12px", background: "#f8fafc", color: "#1e293b", border: "1px solid #f1f5f9" }}>
+                            <div className="small mt-2 p-2 rounded ad-f7d713">
                               {fu.notes}
                             </div>
                           )}
-                          <div className="d-flex align-items-center justify-content-between mt-2 pt-1 border-top text-muted" style={{ fontSize: "11px", borderColor: "#f1f5f9" }}>
-                            <span>Logged by: <strong style={{ color: "#111827" }}>{fu.user_name || fu.user?.name || "Rep"}</strong></span>
+                          <div className="d-flex align-items-center justify-content-between mt-2 pt-1 border-top text-muted ad-6fb357">
+                            <span>Logged by: <strong className="ad-91a027">{fu.user_name || fu.user?.name || "Rep"}</strong></span>
                             {fu.next_follow_up_date && (
                               <span className="text-warning-emphasis fw-semibold">
                                 <i className="bi bi-calendar-event me-1"></i>
@@ -3580,27 +3544,26 @@ export default function LeadsPage() {
 
                   {isLoadingLeadQuotations ? (
                     <div className="text-center py-3 text-muted small">
-                      <div className="spinner-border spinner-border-sm me-2" role="status"></div>
+                      <CustomLoader variant="inline" className="me-2" />
                       Loading quotations...
                     </div>
                   ) : leadQuotationsHistory.length === 0 ? (
-                    <div className="text-muted small py-3 px-3 rounded-2 text-center" style={{ background: "#f8fafc", border: "1px dashed #cbd5e1" }}>
+                    <div className="text-muted small py-3 px-3 rounded-2 text-center ad-1cecac">
                       No quotation generated yet for this lead.
                     </div>
                   ) : (
-                    <div className="d-flex flex-column gap-2" style={{ maxHeight: "180px", overflowY: "auto" }}>
+                    <div className="d-flex flex-column gap-2 ad-d071c7">
                       {leadQuotationsHistory.map((q) => (
                         <div
                           key={q.id}
-                          className="p-3 rounded-2 shadow-sm"
-                          style={{ background: "#ffffff", border: "1px solid #e2e8f0" }}
+                          className="p-3 rounded-2 shadow-sm ad-7757b6"
                         >
                           <div className="d-flex align-items-center justify-content-between">
-                            <span className="fw-bold small" style={{ color: "#111827" }}>
+                            <span className="fw-bold small ad-91a027">
                               <i className="bi bi-file-earmark-text text-info me-1"></i>
                               {q.quotation_number || `#Q-${q.id}`}
                             </span>
-                            <span className="text-success fw-bold" style={{ fontSize: "13px" }}>
+                            <span className="text-success fw-bold ad-b0fd99">
                               ₹{Number(
                                 q.grand_total ||
                                 q.total_amount ||
@@ -3613,8 +3576,8 @@ export default function LeadsPage() {
                               ).toLocaleString("en-IN")}
                             </span>
                           </div>
-                          <div className="d-flex align-items-center justify-content-between mt-2 pt-1 border-top text-muted" style={{ fontSize: "11px", borderColor: "#f1f5f9" }}>
-                            <span>Status: <strong className="text-capitalize" style={{ color: "#111827" }}>{q.status || "Draft"}</strong></span>
+                          <div className="d-flex align-items-center justify-content-between mt-2 pt-1 border-top text-muted ad-6fb357">
+                            <span>Status: <strong className="text-capitalize ad-91a027">{q.status || "Draft"}</strong></span>
                             <span>{q.quotation_date || (q.created_at ? new Date(q.created_at).toLocaleDateString("en-IN") : "-")}</span>
                           </div>
                         </div>
@@ -3673,7 +3636,7 @@ export default function LeadsPage() {
             ------------------------------------------------------------------ */}
         {deleteTarget && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "450px" }}>
+            <div className="modal-dialog-custom ad-50ef7c" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger">
                   <i className="bi bi-exclamation-triangle-fill text-danger me-1"></i> Delete Customer Lead
@@ -3699,7 +3662,13 @@ export default function LeadsPage() {
                 >
                   Cancel
                 </button>
-                <button type="button" className="btn btn-danger" onClick={handleDeleteSubmit}>
+                <button
+                  type="button"
+                  className="btn btn-danger"
+                  disabled={isPending("deleteLead")}
+                  onClick={(e) => run("deleteLead", () => handleDeleteSubmit(e))}
+                >
+                  {isPending("deleteLead") && <CustomLoader variant="inline" className="me-1" />}
                   Delete Lead
                 </button>
               </div>
@@ -3713,9 +3682,8 @@ export default function LeadsPage() {
         {showBulkAssignModal && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom"
+              className="modal-dialog-custom ad-4f514a"
               onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "480px" }}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
@@ -3730,11 +3698,10 @@ export default function LeadsPage() {
 
               <div className="modal-body-custom py-3">
                 <div
-                  className="p-3 mb-3 rounded-2 dark-selection-box"
-                  style={{ background: "#181A1B", border: "1px solid #33383B" }}
+                  className="p-3 mb-3 rounded-2 dark-selection-box ad-8b0a11 dark-surface"
                 >
-                  <span className="small" style={{ color: "#FFFFFF" }}>
-                    Assigning <strong style={{ color: "#FBBF24" }}>{selectedLeadIds.length}</strong> selected customer {selectedLeadIds.length === 1 ? "lead" : "leads"} to sales representative.
+                  <span className="small ad-c1aac3">
+                    Assigning <strong className="ad-5e1dae">{selectedLeadIds.length}</strong> selected customer {selectedLeadIds.length === 1 ? "lead" : "leads"} to sales representative.
                   </span>
                 </div>
 
@@ -3780,7 +3747,7 @@ export default function LeadsPage() {
                   disabled={!bulkAssignUser || isSubmitting}
                   onClick={handleBulkAssignSubmit}
                 >
-                  <i className="bi bi-check2"></i>
+                  {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                   <span>{isSubmitting ? "Assigning..." : `Assign ${selectedLeadIds.length} Leads`}</span>
                 </button>
               </div>
@@ -3794,9 +3761,8 @@ export default function LeadsPage() {
         {showBulkDeleteModal && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom"
+              className="modal-dialog-custom ad-50ef7c"
               onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "450px" }}
             >
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger">
@@ -3829,7 +3795,7 @@ export default function LeadsPage() {
                   disabled={isSubmitting}
                   onClick={handleBulkDeleteSubmit}
                 >
-                  {isSubmitting ? "Deleting..." : `Delete ${selectedLeadIds.length} Leads`}
+                  {isSubmitting && <CustomLoader variant="inline" className="me-1" />}{isSubmitting ? "Deleting..." : `Delete ${selectedLeadIds.length} Leads`}
                 </button>
               </div>
             </div>
@@ -4048,13 +4014,12 @@ export default function LeadsPage() {
                   </button>
                   <button
                     type="submit"
-                    className="btn btn-success d-inline-flex align-items-center gap-1"
-                    style={{ backgroundColor: "#4D5D25", borderColor: "#4D5D25" }}
+                    className="btn btn-success d-inline-flex align-items-center gap-1 ad-96405a"
                     disabled={isSubmittingFollowUp}
                   >
                     {isSubmittingFollowUp ? (
                       <>
-                        <span className="spinner-border spinner-border-sm me-1" role="status"></span>
+                        <CustomLoader variant="inline" className="me-1" />
                         Saving...
                       </>
                     ) : (
@@ -4072,25 +4037,22 @@ export default function LeadsPage() {
         {/* Sweet Alert Confirmation Modal for Permanent Delete */}
         {permanentDeleteTarget && (
           <div
-            className="modal fade show d-block"
-            style={{ backgroundColor: "rgba(15, 23, 42, 0.65)", backdropFilter: "blur(4px)", zIndex: 1080 }}
+            className="modal fade show d-block ad-4e7ff7"
             onClick={() => !isDeletingPermanent && setPermanentDeleteTarget(null)}
           >
             <div
-              className="modal-dialog modal-dialog-centered"
-              style={{ maxWidth: "420px" }}
+              className="modal-dialog modal-dialog-centered ad-ae34c1"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
                 <div className="modal-body p-4 text-center">
                   <div
-                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs"
-                    style={{ width: "64px", height: "64px", background: "#FEE2E2", color: "#DC2626" }}
+                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs ad-4daa3a"
                   >
                     <i className="bi bi-exclamation-triangle-fill fs-2"></i>
                   </div>
                   <h5 className="modal-title fw-bold text-dark mb-2">Delete Permanently?</h5>
-                  <p className="text-muted small mb-0 px-2" style={{ lineHeight: "1.5" }}>
+                  <p className="text-muted small mb-0 px-2 ad-fa996b">
                     Are you sure you want to permanently delete lead <strong>&quot;{permanentDeleteTarget.name}&quot;</strong>? This record will be deleted forever and <strong>cannot be restored</strong>. All associated follow-ups and quotations will also be permanently removed.
                   </p>
                 </div>
@@ -4111,7 +4073,7 @@ export default function LeadsPage() {
                   >
                     {isDeletingPermanent ? (
                       <>
-                        <span className="spinner-border spinner-border-sm me-1" role="status"></span>
+                        <CustomLoader variant="inline" className="me-1" />
                         <span>Deleting...</span>
                       </>
                     ) : (
@@ -4130,18 +4092,16 @@ export default function LeadsPage() {
             DUPLICATE PHONE NUMBER CONFIRMATION POPUP MODAL
             ------------------------------------------------------------------ */}
         {duplicateLeadInfo && (
-          <div className="modal-backdrop-custom" style={{ zIndex: 1090 }}>
+          <div className="modal-backdrop-custom ad-fa90be">
             <div
-              className="modal-dialog-custom bg-white rounded-4 shadow-lg border overflow-hidden"
+              className="modal-dialog-custom bg-white rounded-4 shadow-lg border overflow-hidden ad-7c241f"
               onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "460px", width: "92%" }}
             >
               <div
-                className="modal-header-custom d-flex justify-content-between align-items-center"
-                style={{ backgroundColor: "#131C27", borderBottom: "2px solid #58632A" }}
+                className="modal-header-custom d-flex justify-content-between align-items-center ad-9ab333"
               >
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-6 fw-bold">
-                  <i className="bi bi-exclamation-triangle-fill fs-5" style={{ color: "#DCE9A2" }}></i>
+                  <i className="bi bi-exclamation-triangle-fill fs-5 ad-a27972"></i>
                   <span>{duplicateLeadInfo.in_trash ? "Lead Already Exists in Trash" : "Lead Already Exists"}</span>
                 </h5>
                 <button
@@ -4168,8 +4128,7 @@ export default function LeadsPage() {
                 </p>
 
                 <div
-                  className="rounded-3 p-3 mb-3 border"
-                  style={{ backgroundColor: "#F8FAFC", borderColor: "#E2E8F0" }}
+                  className="rounded-3 p-3 mb-3 border ad-aed3fa"
                 >
                   <div className="row g-2 small">
                     <div className="col-4 text-muted fw-semibold">Name :</div>
@@ -4186,7 +4145,7 @@ export default function LeadsPage() {
                     </div>
 
                     <div className="col-4 text-muted fw-semibold">Assign To :</div>
-                    <div className="col-8 fw-bold" style={{ color: "#3F4912" }}>
+                    <div className="col-8 fw-bold ad-24b46a">
                       {duplicateLeadInfo.assigned_to_name || "Unassigned"}
                     </div>
                   </div>
@@ -4194,23 +4153,13 @@ export default function LeadsPage() {
 
                 {duplicateLeadInfo.in_trash ? (
                   <div
-                    className="text-center fw-semibold py-2 px-3 rounded-3 border small"
-                    style={{
-                      backgroundColor: "#FEF2F2",
-                      borderColor: "#FCA5A5",
-                      color: "#991B1B",
-                    }}
+                    className="text-center fw-semibold py-2 px-3 rounded-3 border small ad-50a38c"
                   >
                     Please restore this lead or permanently delete it from Trash before adding this number again.
                   </div>
                 ) : (
                   <div
-                    className="text-center fw-bold py-2 px-3 rounded-3 border small"
-                    style={{
-                      backgroundColor: "#F4F8E8",
-                      borderColor: "#C5D882",
-                      color: "#3F4912",
-                    }}
+                    className="text-center fw-bold py-2 px-3 rounded-3 border small ad-c43c06"
                   >
                     Do you still want to create this lead?
                   </div>

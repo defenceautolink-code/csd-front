@@ -8,6 +8,8 @@ import Pagination from "@/components/common/Pagination";
 import callRecordingApi from "@/services/callRecordingApi";
 import CallRecordingAudioPlayer from "@/components/call-recordings/CallRecordingAudioPlayer";
 import { getRoleDashboardPath, formatRoleDisplayName } from "@/utils/auth";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 const ALLOWED_EXTENSIONS = [
   "mp3", "wav", "m4a", "aac", "ogg", "oga", "opus",
@@ -91,6 +93,7 @@ const getComplianceBadge = (row) => {
 };
 
 export default function StaffCallRecordingsManager() {
+  const { run, isPending } = useAsyncAction();
   const { showToast } = useToast();
   const fileInputRef = useRef(null);
 
@@ -455,7 +458,7 @@ export default function StaffCallRecordingsManager() {
         {/* Summary KPI Cards */}
         <div className="row g-3 mb-4 row-cols-2 row-cols-md-4">
           <div className="col">
-            <div className="card h-100 border-0 shadow-sm" style={{ borderLeft: "4px solid #2563eb" }}>
+            <div className="card h-100 border-0 shadow-sm ad-16500e">
               <div className="card-body">
                 <div className="text-muted small fw-semibold">Call Follow-Ups Taken</div>
                 <div className="fs-3 fw-bold mt-1 text-primary">{summary.call_follow_ups}</div>
@@ -467,7 +470,7 @@ export default function StaffCallRecordingsManager() {
           </div>
 
           <div className="col">
-            <div className="card h-100 border-0 shadow-sm" style={{ borderLeft: "4px solid #10b981" }}>
+            <div className="card h-100 border-0 shadow-sm ad-b4945c">
               <div className="card-body">
                 <div className="text-muted small fw-semibold">Recordings Uploaded</div>
                 <div className="fs-3 fw-bold mt-1 text-success">{summary.recordings_uploaded}</div>
@@ -501,7 +504,7 @@ export default function StaffCallRecordingsManager() {
           </div>
 
           <div className="col">
-            <div className="card h-100 border-0 shadow-sm" style={{ borderLeft: "4px solid #f59e0b" }}>
+            <div className="card h-100 border-0 shadow-sm ad-a89b4a">
               <div className="card-body">
                 <div className="text-muted small fw-semibold">Manager Verification</div>
                 <div className="fs-5 fw-bold mt-2 d-flex align-items-center gap-2 flex-wrap">
@@ -556,12 +559,7 @@ export default function StaffCallRecordingsManager() {
               }}
               onClick={() => !isUploading && fileInputRef.current?.click()}
               className={`rounded-3 p-4 text-center mb-3 ${isDragging ? "border-primary bg-primary-subtle" : "border-secondary-subtle"
-                }`}
-              style={{
-                border: "2px dashed",
-                cursor: isUploading ? "not-allowed" : "pointer",
-                transition: "all 0.2s ease",
-              }}
+                } ad-967177 ${isUploading ? "ad-5397c1" : "ad-2bd33e"}`}
             >
               <input
                 ref={fileInputRef}
@@ -606,15 +604,14 @@ export default function StaffCallRecordingsManager() {
                   </button>
                 </div>
 
-                <div className="d-flex flex-wrap gap-2 mb-3" style={{ maxHeight: "180px", overflowY: "auto" }}>
+                <div className="d-flex flex-wrap gap-2 mb-3 ad-d071c7">
                   {selectedFiles.map((file, idx) => {
                     const isTooLarge = file.size > MAX_FILE_BYTES;
                     return (
                       <div
                         key={`${file.name}_${idx}`}
                         className={`d-flex align-items-center gap-2 px-2 py-1 rounded border small ${isTooLarge ? "border-danger bg-danger-subtle" : ""
-                          }`}
-                        style={!isTooLarge ? { backgroundColor: "rgba(37, 99, 235, 0.06)" } : undefined}
+                          } ${!isTooLarge ? "ad-982e02" : ""}`}
                       >
                         <i
                           className={`bi ${isTooLarge
@@ -622,12 +619,11 @@ export default function StaffCallRecordingsManager() {
                               : "bi-file-earmark-music-fill text-primary"
                             }`}
                         ></i>
-                        <span className="text-truncate" style={{ maxWidth: "200px" }} title={file.name}>
+                        <span className="text-truncate ad-77f599" title={file.name}>
                           {file.name}
                         </span>
                         <span
-                          className={isTooLarge ? "text-danger fw-semibold" : "text-muted"}
-                          style={{ fontSize: "0.75rem" }}
+                          className={`${isTooLarge ? "text-danger fw-semibold" : "text-muted"} ad-86a87b`}
                         >
                           ({formatBytes(file.size)}{isTooLarge ? ` > ${MAX_FILE_SIZE_MB}MB` : ""})
                         </span>
@@ -669,7 +665,7 @@ export default function StaffCallRecordingsManager() {
                     >
                       {isUploading ? (
                         <>
-                          <span className="spinner-border spinner-border-sm me-2" role="status"></span>
+                          <CustomLoader variant="inline" className="me-2" />
                           Uploading {uploadProgress.completed}/{uploadProgress.total}...
                         </>
                       ) : (
@@ -683,7 +679,7 @@ export default function StaffCallRecordingsManager() {
                 </div>
 
                 {isUploading && (
-                  <div className="progress mt-3" style={{ height: "8px" }}>
+                  <div className="progress mt-3 ad-e84928">
                     <div
                       className="progress-bar progress-bar-striped progress-bar-animated"
                       role="progressbar"
@@ -789,8 +785,8 @@ export default function StaffCallRecordingsManager() {
 
           <div className="card-body p-0">
             {isLoading ? (
-              <div className="text-center py-5">
-                <div className="spinner-border text-primary" role="status"></div>
+              <div className="text-center py-5 csd-loading-block">
+                <CustomLoader />
                 <p className="text-muted small mt-2 mb-0">Loading daily summary...</p>
               </div>
             ) : dailyRows.length === 0 ? (
@@ -805,7 +801,7 @@ export default function StaffCallRecordingsManager() {
                 <table className="table table-hover align-middle mb-0">
                   <thead className="table-light">
                     <tr>
-                      <th className="text-center" style={{ width: "56px" }}>No</th>
+                      <th className="text-center ad-83d88f">No</th>
                       <th>Action</th>
                       <th>Date</th>
                       <th className="text-center">Call Follow-Ups</th>
@@ -892,9 +888,8 @@ export default function StaffCallRecordingsManager() {
       {/* Day Detail Modal: Follow-Ups + Uploaded Recordings side-by-side */}
       {detailModalOpen && (
         <div
-          className="modal fade show d-block"
+          className="modal fade show d-block ad-2456f1"
           tabIndex="-1"
-          style={{ backgroundColor: "rgba(0,0,0,0.6)", zIndex: 1055 }}
         >
           <div className="modal-dialog modal-xl modal-dialog-scrollable">
             <div className="modal-content">
@@ -916,8 +911,8 @@ export default function StaffCallRecordingsManager() {
 
               <div className="modal-body">
                 {detailLoading ? (
-                  <div className="text-center py-5">
-                    <div className="spinner-border text-primary" role="status"></div>
+                  <div className="text-center py-5 csd-loading-block">
+                    <CustomLoader />
                     <p className="text-muted small mt-2 mb-0">Loading day details...</p>
                   </div>
                 ) : (
@@ -935,18 +930,18 @@ export default function StaffCallRecordingsManager() {
                         {dayDetail.follow_ups.length === 0 ? (
                           <p className="text-muted small mb-0">No follow-ups logged on this date.</p>
                         ) : (
-                          <div className="list-group list-group-flush" style={{ maxHeight: "420px", overflowY: "auto" }}>
+                          <div className="list-group list-group-flush ad-d5f5a7">
                             {dayDetail.follow_ups.map((fu) => (
                               <div key={fu.id} className="list-group-item px-0 py-2">
                                 <div className="d-flex justify-content-between align-items-start gap-2">
                                   <div>
                                     <div className="fw-semibold small">{fu.lead?.name || "Unknown Lead"}</div>
-                                    <div className="text-muted" style={{ fontSize: "0.78rem" }}>
+                                    <div className="text-muted ad-909846">
                                       {fu.lead?.phone || "-"} • {fu.type || "Call"}
                                       {fu.follow_up_time ? ` • ${fu.follow_up_time}` : ""}
                                     </div>
                                   </div>
-                                  <span className="badge bg-light text-dark border" style={{ fontSize: "0.7rem" }}>
+                                  <span className="badge bg-light text-dark border ad-e71033">
                                     {fu.status}
                                   </span>
                                 </div>
@@ -973,13 +968,13 @@ export default function StaffCallRecordingsManager() {
                             No recordings uploaded on this date.
                           </div>
                         ) : (
-                          <div className="d-flex flex-column gap-3" style={{ maxHeight: "420px", overflowY: "auto" }}>
+                          <div className="d-flex flex-column gap-3 ad-d5f5a7">
                             {dayDetail.recordings.map((rec) => (
                               <div key={rec.id} className="border rounded-3 p-2 px-3">
                                 <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-2">
                                   <div>
                                     <div className="fw-semibold small">{rec.original_name}</div>
-                                    <div className="text-muted" style={{ fontSize: "0.75rem" }}>
+                                    <div className="text-muted ad-86a87b">
                                       {formatBytes(rec.file_size)}
                                       {rec.phone_number ? ` • ${rec.phone_number}` : ""}
                                     </div>
@@ -1000,12 +995,13 @@ export default function StaffCallRecordingsManager() {
                                   <CallRecordingAudioPlayer recordingId={rec.id} fileName={rec.original_name} />
                                   {rec.review_status !== "verified" && (
                                     <button
+                                      disabled={isPending(`deleteRecording-${rec.id}`)}
                                       type="button"
                                       className="btn btn-sm btn-outline-danger"
-                                      onClick={() => handleDeleteRecording(rec)}
+                                      onClick={() => run(`deleteRecording-${rec.id}`, () => handleDeleteRecording(rec))}
                                       title="Delete recording"
                                     >
-                                      <i className="bi bi-trash me-1"></i>Delete
+                                      {isPending(`deleteRecording-${rec.id}`) ? <CustomLoader variant="inline" className="me-1" /> : <i className="bi bi-trash me-1"></i>}Delete
                                     </button>
                                   )}
                                 </div>
@@ -1036,16 +1032,15 @@ export default function StaffCallRecordingsManager() {
       {/* Sequential Bulk Upload Progress & Summary Popup */}
       {uploadModal.open && (
         <div
-          className="modal fade show d-block"
+          className="modal fade show d-block ad-0862f4"
           tabIndex="-1"
-          style={{ backgroundColor: "rgba(0,0,0,0.65)", zIndex: 1060 }}
         >
           <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div className="modal-content border-0 shadow-lg">
               <div className="modal-header">
                 <div className="d-flex align-items-center gap-2">
                   {!uploadModal.isComplete ? (
-                    <span className="spinner-border spinner-border-sm text-primary" role="status"></span>
+                    <CustomLoader variant="inline" className="text-primary" />
                   ) : uploadModal.oversizedFiles.length > 0 || uploadModal.failedCount > 0 ? (
                     <i className="bi bi-exclamation-triangle-fill text-warning fs-5"></i>
                   ) : (
@@ -1057,7 +1052,7 @@ export default function StaffCallRecordingsManager() {
                         ? "Upload Summary"
                         : `Uploading Recordings (${uploadModal.completedEligible} / ${uploadModal.totalEligible})`}
                     </h5>
-                    <small className="d-block" style={{ color: "#cbd5e1" }}>
+                    <small className="d-block ad-60d97e">
                       {uploadModal.isComplete
                         ? "All eligible files have been processed (1 file at a time)."
                         : `Uploading 1 by 1 — currently: ${uploadModal.currentFileName || "..."}`}
@@ -1089,7 +1084,7 @@ export default function StaffCallRecordingsManager() {
                         %
                       </span>
                     </div>
-                    <div className="progress" style={{ height: "10px" }}>
+                    <div className="progress ad-0df95c">
                       <div
                         className={`progress-bar ${!uploadModal.isComplete
                             ? "progress-bar-striped progress-bar-animated"
@@ -1165,20 +1160,20 @@ export default function StaffCallRecordingsManager() {
                 )}
 
                 {/* Per-File Live Status List */}
-                <div className="list-group" style={{ maxHeight: "300px", overflowY: "auto" }}>
+                <div className="list-group ad-328799">
                   {uploadModal.items.map((item, idx) => (
                     <div
                       key={item.key}
                       className="list-group-item d-flex justify-content-between align-items-center gap-2 py-2"
                     >
                       <div className="d-flex align-items-center gap-2 text-truncate">
-                        <span className="text-muted small fw-semibold" style={{ minWidth: "28px" }}>
+                        <span className="text-muted small fw-semibold ad-fa9863">
                           #{idx + 1}
                         </span>
                         <span className="small fw-medium text-truncate" title={item.name}>
                           {item.name}
                         </span>
-                        <span className="text-muted" style={{ fontSize: "0.75rem" }}>
+                        <span className="text-muted ad-86a87b">
                           ({formatBytes(item.size)})
                         </span>
                       </div>
@@ -1191,7 +1186,7 @@ export default function StaffCallRecordingsManager() {
                         )}
                         {item.status === "uploading" && (
                           <span className="badge bg-primary-subtle text-primary">
-                            <span className="spinner-border spinner-border-sm me-1" style={{ width: "0.7rem", height: "0.7rem" }}></span>
+                            <CustomLoader variant="inline" className="me-1" />
                             Uploading...
                           </span>
                         )}

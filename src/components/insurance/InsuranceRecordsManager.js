@@ -14,6 +14,7 @@ import insuranceCompanyApi from "@/services/insuranceCompanyApi";
 import { formatIndianCurrency } from "@/utils/numberToWords";
 import { logActivity } from "@/utils/activityLogger";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
   const { showToast } = useToast();
@@ -727,11 +728,11 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
         {/* Records Table Card */}
         <div className="card border-0 shadow-sm rounded-3 overflow-hidden">
           <div className="table-responsive">
-            <table className="table table-hover align-middle mb-0" style={{ minWidth: "1050px" }}>
+            <table className="table table-hover align-middle mb-0 ad-24aebd">
               <thead className="table-light">
                 <tr className="small text-uppercase text-muted fw-semibold">
-                  <th style={{ width: "50px" }} className="text-center">No</th>
-                  <th style={{ width: "70px" }} className="text-center">Actions</th>
+                  <th className="text-center ad-7d5d6b">No</th>
+                  <th className="text-center ad-5ea64b">Actions</th>
                   <th>Customer Info</th>
                   <th>Vehicle Details</th>
                   <th>Insurance Details</th>
@@ -745,7 +746,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                 {isLoading ? (
                   <tr>
                     <td colSpan="9" className="text-center py-5">
-                      <div className="spinner-border text-primary spinner-border-sm me-2" role="status"></div>
+                      <CustomLoader variant="inline" className="text-primary me-2" />
                       <span className="text-muted small">Loading insurance table records...</span>
                     </td>
                   </tr>
@@ -779,8 +780,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                           <div className="dropdown position-relative d-inline-block">
                             <button
                               type="button"
-                              className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center"
-                              style={{ width: "32px", height: "32px", cursor: "pointer" }}
+                              className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ad-0f55b9"
                               title="Actions"
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -792,13 +792,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
 
                               {activeActionMenuId === r.id && (
                               <div
-                                className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start"
-                                style={{
-                                  minWidth: "175px",
-                                  zIndex: 1050,
-                                  top: "100%",
-                                  backgroundColor: "#FFFFFF",
-                                }}
+                                className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start ad-29cdfb"
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 {recordView !== "trash" ? (
@@ -894,7 +888,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                               title="Click to view Lead Details"
                             >
                               <span>{r.customer_name || "N/A"}</span>
-                              <i className="bi bi-box-arrow-up-right" style={{ fontSize: "0.7rem" }}></i>
+                              <i className="bi bi-box-arrow-up-right ad-e71033"></i>
                             </Link>
                           ) : (
                             <div className="fw-semibold text-dark">{r.customer_name || "N/A"}</div>
@@ -904,7 +898,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                             <span>{r.customer_phone || r.customer_number || "-"}</span>
                           </div>
                           {r.customer_city && (
-                            <div className="text-muted extra-small" style={{ fontSize: "11px" }}>
+                            <div className="text-muted extra-small ad-5f69c7">
                               <i className="bi bi-geo-alt"></i> {r.customer_city}
                             </div>
                           )}
@@ -935,7 +929,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                             <code>{r.policy_number || "No Policy #"}</code>
                           </div>
                           {r.insurance_type ? (
-                            <span className="badge bg-secondary-subtle text-secondary extra-small mt-1" style={{ fontSize: "10px" }}>
+                            <span className="badge bg-secondary-subtle text-secondary extra-small mt-1 ad-b0551a">
                               {r.insurance_type}
                             </span>
                           ) : null}
@@ -947,7 +941,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                             <i className="bi bi-calendar-event text-muted me-1"></i>
                             {expiryDate ? new Date(expiryDate).toLocaleDateString("en-IN") : "-"}
                           </div>
-                          <div className="text-muted extra-small" style={{ fontSize: "11px" }}>
+                          <div className="text-muted extra-small ad-5f69c7">
                             Start: {startDate ? new Date(startDate).toLocaleDateString("en-IN") : "-"}
                           </div>
                         </td>
@@ -965,7 +959,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                             {r.policy_expiry_date && r.reminder_date ? new Date(r.reminder_date).toLocaleDateString("en-IN") : "-"}
                           </div>
                           {r.policy_expiry_date && r.reminder_days_before ? (
-                            <div className="text-muted extra-small" style={{ fontSize: "10px" }}>
+                            <div className="text-muted extra-small ad-b0551a">
                               {r.reminder_days_before} days before
                             </div>
                           ) : null}
@@ -1004,9 +998,8 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
             =================================================================== */}
         {showEditModal && (
           <div
-            className="modal fade show d-block"
+            className="modal fade show d-block ad-b7a22e"
             tabIndex="-1"
-            style={{ backgroundColor: "rgba(0,0,0,0.55)", zIndex: 1050 }}
           >
             <div className="modal-dialog modal-lg modal-dialog-centered">
               <div className="modal-content shadow border-0 rounded-3">
@@ -1307,7 +1300,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                     >
                       {isSubmitting ? (
                         <>
-                          <span className="spinner-border spinner-border-sm" role="status"></span>
+                          <CustomLoader variant="inline" />
                           Saving...
                         </>
                       ) : (
@@ -1329,9 +1322,8 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
             =================================================================== */}
         {showRenewModal && (
           <div
-            className="modal fade show d-block"
+            className="modal fade show d-block ad-b7a22e"
             tabIndex="-1"
-            style={{ backgroundColor: "rgba(0,0,0,0.55)", zIndex: 1050 }}
           >
             <div className="modal-dialog modal-md modal-dialog-centered">
               <div className="modal-content shadow border-0 rounded-3">
@@ -1487,7 +1479,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                     >
                       {isSubmitting ? (
                         <>
-                          <span className="spinner-border spinner-border-sm" role="status"></span>
+                          <CustomLoader variant="inline" />
                           Renewing...
                         </>
                       ) : (
@@ -1509,9 +1501,8 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
             =================================================================== */}
         {showViewModal && selectedRecord && (
           <div
-            className="modal fade show d-block"
+            className="modal fade show d-block ad-b7a22e"
             tabIndex="-1"
-            style={{ backgroundColor: "rgba(0,0,0,0.55)", zIndex: 1050 }}
           >
             <div className="modal-dialog modal-lg modal-dialog-centered">
               <div className="modal-content shadow border-0 rounded-3">
@@ -1637,16 +1628,16 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                             <i className="bi bi-clock-history text-primary"></i>
                             <span>Previous Policies & Renewal History</span>
                           </div>
-                          <span className="badge bg-primary-subtle text-primary border px-2 py-1" style={{ fontSize: "11px" }}>
+                          <span className="badge bg-primary-subtle text-primary border px-2 py-1 ad-5f69c7">
                             {selectedRecord.renewal_history?.length || 0} Previous Policy Record(s)
                           </span>
                         </div>
 
                         {selectedRecord.renewal_history && selectedRecord.renewal_history.length > 0 ? (
                           <div className="table-responsive border rounded bg-white">
-                            <table className="table table-sm table-hover align-middle mb-0" style={{ fontSize: "12px" }}>
+                            <table className="table table-sm table-hover align-middle mb-0 ad-5a23e8">
                               <thead className="table-light">
-                                <tr className="text-muted text-uppercase" style={{ fontSize: "11px" }}>
+                                <tr className="text-muted text-uppercase ad-5f69c7">
                                   <th>#</th>
                                   <th>Company</th>
                                   <th>Policy Number</th>
@@ -1728,8 +1719,8 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
 
         {/* Move to Trash Confirmation Modal */}
         {trashTarget && (
-          <div className="modal fade show d-block" style={{ backgroundColor: "rgba(0,0,0,0.55)", zIndex: 1060 }} tabIndex="-1">
-            <div className="modal-dialog modal-dialog-centered modal-sm" style={{ maxWidth: "420px" }}>
+          <div className="modal fade show d-block ad-806085" tabIndex="-1">
+            <div className="modal-dialog modal-dialog-centered modal-sm ad-ae34c1">
               <div className="modal-content border-0 shadow-lg rounded-3 overflow-hidden">
                 <div className="modal-header bg-danger text-white py-2.5 px-3">
                   <h6 className="modal-title fw-bold mb-0 d-flex align-items-center gap-2 text-white">
@@ -1753,7 +1744,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                     Cancel
                   </button>
                   <button type="button" className="btn btn-danger btn-sm d-inline-flex align-items-center gap-1" disabled={isProcessingTrash} onClick={handleConfirmMoveToTrash}>
-                    <i className="bi bi-trash"></i>
+                    {isProcessingTrash ? <CustomLoader variant="inline" /> : <i className="bi bi-trash"></i>}
                     <span>{isProcessingTrash ? "Moving..." : "Move to Trash"}</span>
                   </button>
                 </div>
@@ -1764,8 +1755,8 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
 
         {/* Restore Confirmation Modal */}
         {restoreTarget && (
-          <div className="modal fade show d-block" style={{ backgroundColor: "rgba(0,0,0,0.55)", zIndex: 1060 }} tabIndex="-1">
-            <div className="modal-dialog modal-dialog-centered modal-sm" style={{ maxWidth: "420px" }}>
+          <div className="modal fade show d-block ad-806085" tabIndex="-1">
+            <div className="modal-dialog modal-dialog-centered modal-sm ad-ae34c1">
               <div className="modal-content border-0 shadow-lg rounded-3 overflow-hidden">
                 <div className="modal-header bg-success text-white py-2.5 px-3">
                   <h6 className="modal-title fw-bold mb-0 d-flex align-items-center gap-2 text-white">
@@ -1788,7 +1779,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                     Cancel
                   </button>
                   <button type="button" className="btn btn-success btn-sm d-inline-flex align-items-center gap-1" disabled={isProcessingTrash} onClick={handleConfirmRestore}>
-                    <i className="bi bi-check-circle"></i>
+                    {isProcessingTrash ? <CustomLoader variant="inline" /> : <i className="bi bi-check-circle"></i>}
                     <span>{isProcessingTrash ? "Restoring..." : "Yes, Restore"}</span>
                   </button>
                 </div>
@@ -1799,8 +1790,8 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
 
         {/* Permanent Force Delete Confirmation Modal */}
         {forceDeleteTarget && (
-          <div className="modal fade show d-block" style={{ backgroundColor: "rgba(0,0,0,0.55)", zIndex: 1060 }} tabIndex="-1">
-            <div className="modal-dialog modal-dialog-centered modal-sm" style={{ maxWidth: "420px" }}>
+          <div className="modal fade show d-block ad-806085" tabIndex="-1">
+            <div className="modal-dialog modal-dialog-centered modal-sm ad-ae34c1">
               <div className="modal-content border-0 shadow-lg rounded-3 overflow-hidden">
                 <div className="modal-header bg-danger text-white py-2.5 px-3">
                   <h6 className="modal-title fw-bold mb-0 d-flex align-items-center gap-2 text-white">
@@ -1822,7 +1813,7 @@ export default function InsuranceRecordsManager({ userRole = "Super Admin" }) {
                     Cancel
                   </button>
                   <button type="button" className="btn btn-danger btn-sm d-inline-flex align-items-center gap-1" disabled={isProcessingTrash} onClick={handleConfirmForceDelete}>
-                    <i className="bi bi-trash3-fill"></i>
+                    {isProcessingTrash ? <CustomLoader variant="inline" /> : <i className="bi bi-trash3-fill"></i>}
                     <span>{isProcessingTrash ? "Deleting..." : "Delete Forever"}</span>
                   </button>
                 </div>

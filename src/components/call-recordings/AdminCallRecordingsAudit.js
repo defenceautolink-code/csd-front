@@ -8,6 +8,8 @@ import Pagination from "@/components/common/Pagination";
 import callRecordingApi from "@/services/callRecordingApi";
 import CallRecordingAudioPlayer from "@/components/call-recordings/CallRecordingAudioPlayer";
 import { getRoleDashboardPath, getRoleBadgeClass, normalizeRole } from "@/utils/auth";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 const formatDateLocal = (d) => {
   const y = d.getFullYear();
@@ -83,6 +85,7 @@ const getComplianceBadge = (row) => {
 };
 
 export default function AdminCallRecordingsAudit() {
+  const { run, isPending } = useAsyncAction();
   const { showToast } = useToast();
 
   const [currentUser, setCurrentUser] = useState(null);
@@ -370,7 +373,7 @@ export default function AdminCallRecordingsAudit() {
         {/* KPI Cards */}
         <div className="row g-3 mb-4 row-cols-2 row-cols-md-4">
           <div className="col">
-            <div className="card h-100 border-0 shadow-sm" style={{ borderLeft: "4px solid #2563eb" }}>
+            <div className="card h-100 border-0 shadow-sm ad-16500e">
               <div className="card-body">
                 <div className="text-muted small fw-semibold">Call Follow-Ups Logged</div>
                 <div className="fs-3 fw-bold mt-1 text-primary">{kpis.total_call_follow_ups}</div>
@@ -382,7 +385,7 @@ export default function AdminCallRecordingsAudit() {
           </div>
 
           <div className="col">
-            <div className="card h-100 border-0 shadow-sm" style={{ borderLeft: "4px solid #10b981" }}>
+            <div className="card h-100 border-0 shadow-sm ad-b4945c">
               <div className="card-body">
                 <div className="text-muted small fw-semibold">Recordings Uploaded</div>
                 <div className="fs-3 fw-bold mt-1 text-success">{kpis.total_recordings}</div>
@@ -392,7 +395,7 @@ export default function AdminCallRecordingsAudit() {
           </div>
 
           <div className="col">
-            <div className="card h-100 border-0 shadow-sm" style={{ borderLeft: "4px solid #ef4444" }}>
+            <div className="card h-100 border-0 shadow-sm ad-9c469a">
               <div className="card-body">
                 <div className="text-muted small fw-semibold">Missing Recordings</div>
                 <div className={`fs-3 fw-bold mt-1 ${kpis.total_missing > 0 ? "text-danger" : "text-success"}`}>
@@ -406,7 +409,7 @@ export default function AdminCallRecordingsAudit() {
           </div>
 
           <div className="col">
-            <div className="card h-100 border-0 shadow-sm" style={{ borderLeft: "4px solid #f59e0b" }}>
+            <div className="card h-100 border-0 shadow-sm ad-a89b4a">
               <div className="card-body">
                 <div className="text-muted small fw-semibold">Audit Progress</div>
                 <div className="mt-2 d-flex flex-wrap gap-1">
@@ -614,8 +617,8 @@ export default function AdminCallRecordingsAudit() {
           <div className="card border-0 shadow-sm">
             <div className="card-body p-0">
               {isLoadingSummary ? (
-                <div className="text-center py-5">
-                  <div className="spinner-border text-primary" role="status"></div>
+                <div className="text-center py-5 csd-loading-block">
+                  <CustomLoader />
                   <p className="text-muted small mt-2 mb-0">Loading staff audit summary...</p>
                 </div>
               ) : summaryRows.length === 0 ? (
@@ -627,7 +630,7 @@ export default function AdminCallRecordingsAudit() {
                   <table className="table table-hover align-middle mb-0">
                     <thead className="table-light">
                       <tr>
-                        <th className="text-center" style={{ width: "56px" }}>No</th>
+                        <th className="text-center ad-83d88f">No</th>
                         <th>Action</th>
                         <th>Date</th>
                         <th>Staff Member</th>
@@ -729,8 +732,8 @@ export default function AdminCallRecordingsAudit() {
           <div className="card border-0 shadow-sm">
             <div className="card-body p-0">
               {isLoadingRecordings ? (
-                <div className="text-center py-5">
-                  <div className="spinner-border text-primary" role="status"></div>
+                <div className="text-center py-5 csd-loading-block">
+                  <CustomLoader />
                   <p className="text-muted small mt-2 mb-0">Loading uploaded recordings...</p>
                 </div>
               ) : recordings.length === 0 ? (
@@ -742,7 +745,7 @@ export default function AdminCallRecordingsAudit() {
                   <table className="table table-hover align-middle mb-0">
                     <thead className="table-light">
                       <tr>
-                        <th className="text-center" style={{ width: "56px" }}>No</th>
+                        <th className="text-center ad-83d88f">No</th>
                         <th>Staff</th>
                         <th>Recording File</th>
                         <th>Date</th>
@@ -759,12 +762,12 @@ export default function AdminCallRecordingsAudit() {
                           </td>
                           <td>
                             <div className="fw-semibold">{rec.user?.name || "Unknown"}</div>
-                            <span className={`badge ${getRoleBadgeClass(rec.user?.role)}`} style={{ fontSize: "0.7rem" }}>
+                            <span className={`badge ${getRoleBadgeClass(rec.user?.role)} ad-e71033`}>
                               {rec.user?.role || "-"}
                             </span>
                           </td>
                           <td>
-                            <div className="fw-semibold text-truncate" style={{ maxWidth: "220px" }} title={rec.original_name}>
+                            <div className="fw-semibold text-truncate ad-6a9521" title={rec.original_name}>
                               {rec.original_name}
                             </div>
                             <div className="small text-muted">
@@ -772,7 +775,7 @@ export default function AdminCallRecordingsAudit() {
                               {rec.phone_number ? ` • ${rec.phone_number}` : ""}
                             </div>
                             {rec.notes && (
-                              <div className="small text-muted text-truncate" style={{ maxWidth: "220px" }} title={rec.notes}>
+                              <div className="small text-muted text-truncate ad-6a9521" title={rec.notes}>
                                 Note: {rec.notes}
                               </div>
                             )}
@@ -793,10 +796,10 @@ export default function AdminCallRecordingsAudit() {
                                 type="button"
                                 className="btn btn-outline-success"
                                 title="Verify Recording"
-                                onClick={() => handleQuickReview(rec, "verified")}
-                                disabled={rec.review_status === "verified"}
+                                onClick={() => run(`review-${rec.id}`, () => handleQuickReview(rec, "verified"))}
+                                disabled={isPending(`review-${rec.id}`) || rec.review_status === "verified"}
                               >
-                                <i className="bi bi-check-lg"></i>
+                                {isPending(`review-${rec.id}`) ? <CustomLoader variant="inline" /> : <i className="bi bi-check-lg"></i>}
                               </button>
                               <button
                                 type="button"
@@ -838,9 +841,8 @@ export default function AdminCallRecordingsAudit() {
       {/* Staff Detail Modal: Follow-Ups vs Uploaded Recordings */}
       {detailModalOpen && (
         <div
-          className="modal fade show d-block"
+          className="modal fade show d-block ad-2456f1"
           tabIndex="-1"
-          style={{ backgroundColor: "rgba(0,0,0,0.6)", zIndex: 1055 }}
         >
           <div className="modal-dialog modal-xl modal-dialog-scrollable">
             <div className="modal-content">
@@ -869,8 +871,8 @@ export default function AdminCallRecordingsAudit() {
 
               <div className="modal-body">
                 {detailLoading ? (
-                  <div className="text-center py-5">
-                    <div className="spinner-border text-primary" role="status"></div>
+                  <div className="text-center py-5 csd-loading-block">
+                    <CustomLoader />
                     <p className="text-muted small mt-2 mb-0">Loading follow-ups and recordings...</p>
                   </div>
                 ) : (
@@ -888,17 +890,17 @@ export default function AdminCallRecordingsAudit() {
                         {staffDetail.follow_ups.length === 0 ? (
                           <p className="text-muted small mb-0">No follow-ups logged in this period.</p>
                         ) : (
-                          <div className="list-group list-group-flush" style={{ maxHeight: "420px", overflowY: "auto" }}>
+                          <div className="list-group list-group-flush ad-d5f5a7">
                             {staffDetail.follow_ups.map((fu) => (
                               <div key={fu.id} className="list-group-item px-0 py-2">
                                 <div className="d-flex justify-content-between align-items-start">
                                   <div>
                                     <div className="fw-semibold small">{fu.lead?.name || "Unknown Lead"}</div>
-                                    <div className="text-muted" style={{ fontSize: "0.78rem" }}>
+                                    <div className="text-muted ad-909846">
                                       {fu.lead?.phone || "-"} • {fu.type || "Call"} • {fu.follow_up_date}
                                     </div>
                                   </div>
-                                  <span className="badge bg-light text-dark border" style={{ fontSize: "0.7rem" }}>
+                                  <span className="badge bg-light text-dark border ad-e71033">
                                     {fu.status}
                                   </span>
                                 </div>
@@ -925,13 +927,13 @@ export default function AdminCallRecordingsAudit() {
                             No recordings uploaded in this period.
                           </div>
                         ) : (
-                          <div className="d-flex flex-column gap-3" style={{ maxHeight: "420px", overflowY: "auto" }}>
+                          <div className="d-flex flex-column gap-3 ad-d5f5a7">
                             {staffDetail.recordings.map((rec) => (
                               <div key={rec.id} className="border rounded-3 p-2 px-3">
                                 <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-2">
                                   <div>
                                     <div className="fw-semibold small">{rec.original_name}</div>
-                                    <div className="text-muted" style={{ fontSize: "0.75rem" }}>
+                                    <div className="text-muted ad-86a87b">
                                       {rec.recording_date} • {formatBytes(rec.file_size)}
                                       {rec.phone_number ? ` • ${rec.phone_number}` : ""}
                                     </div>
@@ -952,10 +954,10 @@ export default function AdminCallRecordingsAudit() {
                                     <button
                                       type="button"
                                       className="btn btn-outline-success"
-                                      onClick={() => handleQuickReview(rec, "verified")}
-                                      disabled={rec.review_status === "verified"}
+                                      onClick={() => run(`review-${rec.id}`, () => handleQuickReview(rec, "verified"))}
+                                      disabled={isPending(`review-${rec.id}`) || rec.review_status === "verified"}
                                     >
-                                      <i className="bi bi-check-lg me-1"></i>Verify
+                                      {isPending(`review-${rec.id}`) ? <CustomLoader variant="inline" className="me-1" /> : <i className="bi bi-check-lg me-1"></i>}Verify
                                     </button>
                                     <button
                                       type="button"
@@ -996,9 +998,8 @@ export default function AdminCallRecordingsAudit() {
       {/* Flag / Remark Modal */}
       {reviewTarget && (
         <div
-          className="modal fade show d-block"
+          className="modal fade show d-block ad-822548"
           tabIndex="-1"
-          style={{ backgroundColor: "rgba(0,0,0,0.65)", zIndex: 1065 }}
         >
           <div className="modal-dialog modal-dialog-centered">
             <form className="modal-content" onSubmit={submitReviewModal}>
@@ -1034,7 +1035,7 @@ export default function AdminCallRecordingsAudit() {
                   Cancel
                 </button>
                 <button type="submit" className="btn btn-danger" disabled={isSubmittingReview}>
-                  {isSubmittingReview ? "Saving..." : "Flag Recording"}
+                  {isSubmittingReview && <CustomLoader variant="inline" className="me-1" />}{isSubmittingReview ? "Saving..." : "Flag Recording"}
                 </button>
               </div>
             </form>
@@ -1045,9 +1046,8 @@ export default function AdminCallRecordingsAudit() {
       {/* Delete Recordings Older Than 1 Month Confirmation Modal */}
       {cleanupModalOpen && (
         <div
-          className="modal fade show d-block"
+          className="modal fade show d-block ad-cf08ed"
           tabIndex="-1"
-          style={{ backgroundColor: "rgba(0,0,0,0.65)", zIndex: 1070 }}
         >
           <div className="modal-dialog modal-dialog-centered">
             <div className="modal-content border-0 shadow-lg">
@@ -1057,7 +1057,7 @@ export default function AdminCallRecordingsAudit() {
                     <i className="bi bi-exclamation-triangle-fill text-warning me-2"></i>
                     Delete Recordings Older Than 1 Month
                   </h5>
-                  <small className="d-block" style={{ color: "#cbd5e1" }}>
+                  <small className="d-block ad-60d97e">
                     Permanent cleanup of old audio files &amp; database records
                   </small>
                 </div>
@@ -1073,8 +1073,8 @@ export default function AdminCallRecordingsAudit() {
 
               <div className="modal-body">
                 {cleanupLoadingPreview ? (
-                  <div className="text-center py-4">
-                    <div className="spinner-border text-danger" role="status"></div>
+                  <div className="text-center py-4 csd-loading-block">
+                    <CustomLoader />
                     <p className="text-muted small mt-2 mb-0">
                       Checking recordings older than 1 month...
                     </p>
@@ -1130,7 +1130,7 @@ export default function AdminCallRecordingsAudit() {
                 >
                   {cleanupDeleting ? (
                     <>
-                      <span className="spinner-border spinner-border-sm me-2" role="status"></span>
+                      <CustomLoader variant="inline" className="me-2" />
                       Deleting...
                     </>
                   ) : (

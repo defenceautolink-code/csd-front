@@ -70,7 +70,7 @@ export default function Select({
 
       {error && <div className="invalid-feedback d-block small mt-1">{error}</div>}
       {!error && helperText && (
-        <small className="text-muted d-block mt-1" style={{ fontSize: "0.75rem" }}>
+        <small className="text-muted d-block mt-1 ad-86a87b">
           {helperText}
         </small>
       )}

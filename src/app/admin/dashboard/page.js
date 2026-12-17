@@ -12,6 +12,7 @@ import SalesManagerDashboard from "./components/SalesManagerDashboard";
 import SalesExecutiveDashboard from "./components/SalesExecutiveDashboard";
 import ReceptionistDashboard from "./components/ReceptionistDashboard";
 import AccountantDashboard from "./components/AccountantDashboard";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export default function DashboardPage() {
   const { showToast } = useToast();
@@ -194,7 +195,7 @@ export default function DashboardPage() {
           <div className="modal-backdrop-custom">
             <div className="modal-dialog-custom modal-lg" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
-                <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold" style={{ color: "#FFFFFF" }}>
+                <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold ad-c1aac3">
                   <i className="bi bi-person-plus-fill text-primary"></i> Add New Lead & Inquiry
                 </h5>
                 <button
@@ -330,7 +331,7 @@ export default function DashboardPage() {
                   <button type="submit" className="btn btn-primary" disabled={isSubmittingLead}>
                     {isSubmittingLead ? (
                       <>
-                        <span className="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                        <CustomLoader variant="inline" className="me-1" />
                         Creating Lead...
                       </>
                     ) : (

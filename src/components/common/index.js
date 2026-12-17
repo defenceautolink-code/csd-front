@@ -14,5 +14,6 @@ export { default as Search } from "./Search";
 export { default as Filter } from "./Filter";
 export { default as Modal } from "./Modal";
 export { default as Loading } from "./Loading";
+export { default as CustomLoader } from "./CustomLoader";
 export { default as EmptyState } from "./EmptyState";
 export { default as ErrorState } from "./ErrorState";

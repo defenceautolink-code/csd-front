@@ -8,6 +8,7 @@ import { useToast } from "@/app/components/Toast";
 import { hasPermission, normalizeRole } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
 
 // Helper to filter brands based on vehicle segment
 const isBrandMatchingSegment = (brand, segment) => {
@@ -387,12 +388,11 @@ export default function ModelPage() {
                 {filteredModels.length} Models
               </span>
             </div>
-            <div className="d-flex flex-wrap gap-2" style={{ maxWidth: "550px" }}>
+            <div className="d-flex flex-wrap gap-2 ad-d7184d">
               <select
-                className="form-select form-select-sm"
+                className="form-select form-select-sm ad-249544"
                 value={segmentFilter}
                 onChange={(e) => setSegmentFilter(e.target.value)}
-                style={{ width: "140px" }}
               >
                 <option value="">All Segments</option>
                 <option value="4 Wheeler">4 Wheeler</option>
@@ -400,10 +400,9 @@ export default function ModelPage() {
               </select>
 
               <select
-                className="form-select form-select-sm"
+                className="form-select form-select-sm ad-4ff061"
                 value={brandFilter}
                 onChange={(e) => setBrandFilter(e.target.value)}
-                style={{ width: "160px" }}
               >
                 <option value="">All Brands</option>
                 {brands.map((b) => (
@@ -415,11 +414,10 @@ export default function ModelPage() {
 
               <input
                 type="text"
-                className="form-control form-control-sm"
+                className="form-control form-control-sm ad-2578a1"
                 placeholder="Search model name..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                style={{ width: "180px" }}
               />
             </div>
           </div>
@@ -428,8 +426,8 @@ export default function ModelPage() {
             <table className="table table-custom">
               <thead>
                 <tr>
-                  <th style={{ width: "60px" }}>No</th>
-                  <th style={{ width: "90px" }} className="text-center">Actions</th>
+                  <th className="ad-8059a9">No</th>
+                  <th className="text-center ad-64a90d">Actions</th>
                   <th>Model Name</th>
                   <th>Brand</th>
                   <th>Segment</th>
@@ -440,7 +438,7 @@ export default function ModelPage() {
                 {isLoading ? (
                   <tr>
                     <td colSpan="6" className="text-center py-4 text-muted">
-                      <div className="spinner-border spinner-border-sm me-2" role="status"></div>
+                      <CustomLoader variant="inline" className="me-2" />
                       Loading vehicle models from API...
                     </td>
                   </tr>
@@ -549,7 +547,7 @@ export default function ModelPage() {
             ------------------------------------------------------------------ */}
         {showAddModal && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "520px" }}>
+            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-car-front-fill text-info"></i> Add Model
@@ -569,8 +567,7 @@ export default function ModelPage() {
                       Vehicle Segment <span className="text-danger">*</span>
                     </label>
                     <div
-                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box"
-                      style={{ background: "#181A1B", border: "1px solid #33383B" }}
+                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ad-8b0a11 dark-surface"
                     >
                       <div className="form-check mb-0">
                         <input
@@ -694,7 +691,7 @@ export default function ModelPage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Saving..." : "Save Model"}</span>
                   </button>
                 </div>
@@ -708,7 +705,7 @@ export default function ModelPage() {
             ------------------------------------------------------------------ */}
         {editModel && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "520px" }}>
+            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-pencil-square text-info"></i> Edit Model
@@ -728,8 +725,7 @@ export default function ModelPage() {
                       Vehicle Segment <span className="text-danger">*</span>
                     </label>
                     <div
-                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box"
-                      style={{ background: "#181A1B", border: "1px solid #33383B" }}
+                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ad-8b0a11 dark-surface"
                     >
                       <div className="form-check mb-0">
                         <input
@@ -850,7 +846,7 @@ export default function ModelPage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Updating..." : "Save Model"}</span>
                   </button>
                 </div>
@@ -864,7 +860,7 @@ export default function ModelPage() {
             ------------------------------------------------------------------ */}
         {deleteTarget && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "460px" }}>
+            <div className="modal-dialog-custom ad-af6edb" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger d-flex align-items-center gap-2">
                   <i className="bi bi-exclamation-triangle-fill text-danger"></i> Delete Model
@@ -878,11 +874,11 @@ export default function ModelPage() {
 
               <div className="modal-body-custom">
                 {deleteError ? (
-                  <div className="alert alert-danger d-flex align-items-start gap-3 mb-0 py-3 px-3 border-0 rounded-3 shadow-sm" style={{ backgroundColor: "#FEF2F2", color: "#991B1B" }}>
+                  <div className="alert alert-danger d-flex align-items-start gap-3 mb-0 py-3 px-3 border-0 rounded-3 shadow-sm ad-015630">
                     <i className="bi bi-shield-slash-fill text-danger fs-4 mt-0 flex-shrink-0"></i>
                     <div>
                       <div className="fw-bolder mb-1 fs-6">Deletion Restricted</div>
-                      <div className="small" style={{ lineHeight: "1.45" }}>{deleteError}</div>
+                      <div className="small ad-bedd66">{deleteError}</div>
                     </div>
                   </div>
                 ) : (
@@ -909,7 +905,7 @@ export default function ModelPage() {
                   >
                     {isDeleting ? (
                       <>
-                        <span className="spinner-border spinner-border-sm me-1" role="status"></span>
+                        <CustomLoader variant="inline" className="me-1" />
                         <span>Checking...</span>
                       </>
                     ) : (

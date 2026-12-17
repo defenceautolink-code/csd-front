@@ -10,6 +10,7 @@ import { dealApi } from "@/services/dealApi";
 import api from "@/lib/axios";
 import Pagination from "@/components/common/Pagination";
 import { logActivity } from "@/utils/activityLogger";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export default function SalesRegisterReportPage() {
   const { showToast } = useToast();
@@ -505,7 +506,7 @@ export default function SalesRegisterReportPage() {
             <table className="table table-custom table-hover align-middle mb-0">
               <thead className="table-light">
                 <tr>
-                  <th style={{ width: "80px" }}>Deal #</th>
+                  <th className="ad-aa2ae1">Deal #</th>
                   <th>Delivery / Booking Date</th>
                   <th>Customer Information</th>
                   <th>Defence Rank & Force</th>
@@ -520,7 +521,7 @@ export default function SalesRegisterReportPage() {
                 {loading ? (
                   <tr>
                     <td colSpan="9" className="text-center py-5">
-                      <div className="spinner-border spinner-border-sm text-primary me-2"></div>
+                      <CustomLoader variant="inline" className="text-primary me-2" />
                       Loading sales register records...
                     </td>
                   </tr>
@@ -545,7 +546,7 @@ export default function SalesRegisterReportPage() {
                           <div className="small fw-semibold text-dark">
                             {deal.delivery_date || deal.booking_date || "-"}
                           </div>
-                          <span className="text-muted" style={{ fontSize: "0.75rem" }}>
+                          <span className="text-muted ad-86a87b">
                             {isDelivered ? "Delivered" : "Booked"}
                           </span>
                         </td>
@@ -570,7 +571,7 @@ export default function SalesRegisterReportPage() {
                           <div className="fw-bold text-dark small">
                             {deal.brand_name || ""} {deal.model_name || "Vehicle"}
                           </div>
-                          <span className="text-muted" style={{ fontSize: "0.75rem" }}>
+                          <span className="text-muted ad-86a87b">
                             {deal.variant_name || "Base"}
                           </span>
                         </td>

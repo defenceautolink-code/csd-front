@@ -23,7 +23,7 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div id="appToastContainer" style={{ position: "fixed", top: "20px", right: "20px", zIndex: 9999, display: "flex", flexDirection: "column", gap: "10px" }}>
+      <div className="ad-6a8e98" id="appToastContainer">
         {toasts.map((toast) => {
           const typeClass =
             toast.type === "success"
@@ -48,9 +48,8 @@ export function ToastProvider({ children }) {
           return (
             <div
               key={toast.id}
-              className={`toast custom-crm-toast ${typeClass} show align-items-center shadow-lg border-0`}
+              className={`toast custom-crm-toast ${typeClass} show align-items-center shadow-lg border-0 ad-c31d58`}
               role="alert"
-              style={{ display: "block", minWidth: "300px" }}
             >
               <div className="d-flex align-items-center justify-content-between">
                 <div className="toast-body d-flex align-items-center gap-3">

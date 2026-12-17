@@ -7,8 +7,11 @@ import axios from "axios";
 import { useToast } from "@/app/components/Toast";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 import BookingKpiCards from "./BookingKpiCards";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 export default function SalesExecutiveDashboard({ onAddLead }) {
+  const { run, isPending } = useAsyncAction();
   const { showToast } = useToast();
   const pathname = usePathname();
   const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
@@ -202,8 +205,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
       <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
         <div>
           <h1
-            className="fw-bolder mb-1 text-dark"
-            style={{ fontSize: "1.75rem", letterSpacing: "-0.5px" }}
+            className="fw-bolder mb-1 text-dark ad-d11fb8"
           >
             {getGreeting()}, {userName}
           </h1>
@@ -213,13 +215,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
         {/* Dynamic Date Pill */}
         <div>
           <span
-            className="badge fw-semibold px-3 py-2 border text-dark"
-            style={{
-              backgroundColor: "#F3F4F6",
-              borderColor: "#E5E7EB",
-              borderRadius: "20px",
-              fontSize: "0.82rem",
-            }}
+            className="badge fw-semibold px-3 py-2 border text-dark ad-012d35"
           >
             {dateDisplay}
           </span>
@@ -234,28 +230,25 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=all`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view all your assigned leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL LEADS
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#DCFCE7", color: "#16A34A", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-53f871"
               >
                 {kpis.lead_growth || "↑ 0%"}
               </span>
             </div>
-            <div className="fw-bolder text-dark" style={{ fontSize: "1.9rem", lineHeight: "1" }}>
+            <div className="fw-bolder text-dark ad-f403a4">
               {isLoadingStats ? "..." : (kpis.total_leads ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-funnel text-primary"></i> All Inquiries
             </div>
           </Link>
@@ -265,28 +258,25 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=New`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view new leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 NEW LEADS
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#EFF6FF", color: "#2563EB", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-75bdab"
               >
                 New
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#2563EB" }}>
+            <div className="fw-bolder ad-78a15b">
               {isLoadingStats ? "..." : (kpis.new_leads ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-person-plus text-primary"></i> Fresh Inquiries
             </div>
           </Link>
@@ -296,28 +286,25 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href={`${basePath}/follow-up`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view follow-up hub"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL FOLLOW-UP
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#FEF3C7", color: "#D97706", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-5ec570"
               >
                 Active
               </span>
             </div>
-            <div className="fw-bolder text-dark" style={{ fontSize: "1.9rem", lineHeight: "1" }}>
+            <div className="fw-bolder text-dark ad-f403a4">
               {isLoadingStats ? "..." : (kpis.total_follow_up ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-telephone text-warning"></i> Call Pipeline
             </div>
           </Link>
@@ -327,28 +314,25 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=Booking Done`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view booking done leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 BOOKING DONE
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#DCFCE7", color: "#16A34A", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-53f871"
               >
                 Done
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#16A34A" }}>
+            <div className="fw-bolder ad-44b660">
               {isLoadingStats ? "..." : (kpis.total_deal_booking ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-trophy text-success"></i> Booked
             </div>
           </Link>
@@ -358,28 +342,25 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=Drop`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view dropped leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL DROP
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#FFF7ED", color: "#C2410C", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-50fad7"
               >
                 Drop
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#C2410C" }}>
+            <div className="fw-bolder ad-9df923">
               {isLoadingStats ? "..." : (kpis.total_drop ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-slash-circle text-warning"></i> Dropped
             </div>
           </Link>
@@ -389,28 +370,25 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=Lost`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view lost leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL LOST
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#FEE2E2", color: "#DC2626", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-a812cc"
               >
                 Lost
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#DC2626" }}>
+            <div className="fw-bolder ad-c268c3">
               {isLoadingStats ? "..." : (kpis.total_lost ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-x-circle text-danger"></i> Closed
             </div>
           </Link>
@@ -432,15 +410,13 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
           <div className="mb-4">
             <div className="d-flex align-items-center justify-content-between mb-3">
               <div
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.8px" }}
+                className="text-muted fw-bold text-uppercase small ad-35cee9"
               >
                 TODAY&apos;S FOLLOW-UPS
               </div>
               {todayFollowups.length > 0 && (
                 <span
-                  className="badge fw-semibold rounded-pill px-2 py-1"
-                  style={{ backgroundColor: "#FEE2E2", color: "#DC2626", fontSize: "0.72rem" }}
+                  className="badge fw-semibold rounded-pill px-2 py-1 ad-fb183a"
                 >
                   {todayFollowups.length} Due Today
                 </span>
@@ -449,15 +425,14 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
 
             {isLoadingStats ? (
               <div className="card border rounded-4 p-4 bg-white shadow-sm text-center text-muted">
-                <div className="spinner-border spinner-border-sm text-secondary me-2" role="status"></div>
+                <CustomLoader variant="inline" className="text-secondary me-2" />
                 Loading today&apos;s follow-up schedule...
               </div>
             ) : todayFollowups.length === 0 ? (
               <div className="card border rounded-4 p-4 bg-white shadow-sm text-center">
                 <div className="d-flex flex-column align-items-center justify-content-center py-3">
                   <div
-                    className="rounded-circle d-flex align-items-center justify-content-center mb-2"
-                    style={{ width: "48px", height: "48px", backgroundColor: "#F4F8E8", color: "#4D5D25" }}
+                    className="rounded-circle d-flex align-items-center justify-content-center mb-2 ad-c56840"
                   >
                     <i className="bi bi-calendar-check fs-4"></i>
                   </div>
@@ -482,19 +457,14 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                     </div>
                     {/* Time Badge */}
                     <span
-                      className="badge fw-bold px-2 py-1 rounded-2"
-                      style={{
-                        backgroundColor: "#FEE2E2",
-                        color: "#DC2626",
-                        fontSize: "0.75rem",
-                      }}
+                      className="badge fw-bold px-2 py-1 rounded-2 ad-ac6453"
                     >
                       {lead.time || "Today"}
                     </span>
                   </div>
 
                   {/* Last Contact / Status info */}
-                  <div className="d-flex align-items-center gap-1 text-muted small mt-2 mb-3" style={{ fontSize: "0.78rem" }}>
+                  <div className="d-flex align-items-center gap-1 text-muted small mt-2 mb-3 ad-909846">
                     <i className="bi bi-clock-history"></i>
                     <span>{lead.notes ? `Note: ${lead.notes}` : `Last contact: ${lead.lastContact || "Recently"}`}</span>
                   </div>
@@ -503,14 +473,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                   <div className="d-flex gap-2">
                     <button
                       type="button"
-                      className="btn flex-fill d-inline-flex align-items-center justify-content-center gap-2 py-2 fw-semibold shadow-sm"
-                      style={{
-                        backgroundColor: "#4D5D25",
-                        color: "#ffffff",
-                        borderRadius: "10px",
-                        fontSize: "0.88rem",
-                        border: "none",
-                      }}
+                      className="btn flex-fill d-inline-flex align-items-center justify-content-center gap-2 py-2 fw-semibold shadow-sm ad-93228f"
                       onClick={() => handleOpenCallModal(lead)}
                     >
                       <i className="bi bi-telephone-fill"></i>
@@ -519,13 +482,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
 
                     <button
                       type="button"
-                      className="btn flex-fill d-inline-flex align-items-center justify-content-center gap-2 py-2 fw-semibold shadow-sm bg-white"
-                      style={{
-                        borderColor: "#4D5D25",
-                        color: "#4D5D25",
-                        borderRadius: "10px",
-                        fontSize: "0.88rem",
-                      }}
+                      className="btn flex-fill d-inline-flex align-items-center justify-content-center gap-2 py-2 fw-semibold shadow-sm bg-white ad-2c1eea"
                       onClick={() => handleWhatsApp(lead)}
                     >
                       <i className="bi bi-whatsapp"></i>
@@ -555,18 +512,11 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href={`${basePath}/follow-up?outcome=Interested`} className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 text-white fw-bold shadow-sm"
-                    style={{
-                      width: "54px",
-                      height: "54px",
-                      backgroundColor: "#4D5D25",
-                      borderRadius: "14px",
-                      fontSize: "1.15rem",
-                    }}
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 text-white fw-bold shadow-sm ad-47b9d8"
                   >
                     {isLoadingStats ? "..." : (pipeline.interested ?? 0)}
                   </div>
-                  <span className="fw-bold small text-dark d-block text-truncate" style={{ fontSize: "0.8rem" }} title="Interested / Call Back">
+                  <span className="fw-bold small text-dark d-block text-truncate ad-d570b3" title="Interested / Call Back">
                     Interested
                   </span>
                 </Link>
@@ -576,20 +526,11 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href={`${basePath}/follow-up?outcome=Delivered`} className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
-                    style={{
-                      width: "54px",
-                      height: "54px",
-                      backgroundColor: "#F3F4F6",
-                      borderColor: "#E5E7EB",
-                      color: "#1E293B",
-                      borderRadius: "14px",
-                      fontSize: "1.15rem",
-                    }}
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-51e572"
                   >
                     {isLoadingStats ? "..." : (pipeline.quotation_requested ?? 0)}
                   </div>
-                  <span className="fw-bold small text-secondary d-block text-truncate" style={{ fontSize: "0.8rem" }} title="Delivered">
+                  <span className="fw-bold small text-secondary d-block text-truncate ad-d570b3" title="Delivered">
                     Delivered
                   </span>
                 </Link>
@@ -599,20 +540,11 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href={`${basePath}/follow-up?outcome=Negotiation`} className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
-                    style={{
-                      width: "54px",
-                      height: "54px",
-                      backgroundColor: "#F3F4F6",
-                      borderColor: "#E5E7EB",
-                      color: "#1E293B",
-                      borderRadius: "14px",
-                      fontSize: "1.15rem",
-                    }}
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-51e572"
                   >
                     {isLoadingStats ? "..." : (pipeline.negotiation ?? 0)}
                   </div>
-                  <span className="fw-bold small text-secondary d-block text-truncate" style={{ fontSize: "0.8rem" }} title="Negotiation / Price Discussion">
+                  <span className="fw-bold small text-secondary d-block text-truncate ad-d570b3" title="Negotiation / Price Discussion">
                     Negotiation
                   </span>
                 </Link>
@@ -622,20 +554,11 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href={`${basePath}/follow-up?outcome=Not Reachable`} className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
-                    style={{
-                      width: "54px",
-                      height: "54px",
-                      backgroundColor: "#FEF3C7",
-                      borderColor: "#FDE68A",
-                      color: "#D97706",
-                      borderRadius: "14px",
-                      fontSize: "1.15rem",
-                    }}
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-100ca8"
                   >
                     {isLoadingStats ? "..." : (pipeline.not_reachable ?? 0)}
                   </div>
-                  <span className="fw-bold small text-secondary d-block text-truncate" style={{ fontSize: "0.8rem" }} title="Not Reachable / Busy">
+                  <span className="fw-bold small text-secondary d-block text-truncate ad-d570b3" title="Not Reachable / Busy">
                     Not Reachable
                   </span>
                 </Link>
@@ -645,20 +568,11 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href={`${basePath}/follow-up?outcome=Lost`} className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
-                    style={{
-                      width: "54px",
-                      height: "54px",
-                      backgroundColor: "#FEE2E2",
-                      borderColor: "#FECACA",
-                      color: "#DC2626",
-                      borderRadius: "14px",
-                      fontSize: "1.15rem",
-                    }}
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-4c1280"
                   >
                     {isLoadingStats ? "..." : (pipeline.lost ?? 0)}
                   </div>
-                  <span className="fw-bold small text-danger d-block text-truncate" style={{ fontSize: "0.8rem" }} title="Lost to Competitor / Lost of Lead">
+                  <span className="fw-bold small text-danger d-block text-truncate ad-d570b3" title="Lost to Competitor / Lost of Lead">
                     Lost Lead
                   </span>
                 </Link>
@@ -668,20 +582,11 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href={`${basePath}/follow-up?outcome=Booking Done`} className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
-                    style={{
-                      width: "54px",
-                      height: "54px",
-                      backgroundColor: "#DCFCE7",
-                      borderColor: "#BBF7D0",
-                      color: "#16A34A",
-                      borderRadius: "14px",
-                      fontSize: "1.15rem",
-                    }}
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-507ff9"
                   >
                     {isLoadingStats ? "..." : (pipeline.deal_won ?? 0)}
                   </div>
-                  <span className="fw-bold small d-block text-truncate" style={{ fontSize: "0.8rem", color: "#16A34A" }} title="Booking Done">
+                  <span className="fw-bold small d-block text-truncate ad-027c0e" title="Booking Done">
                     Booking Done
                   </span>
                 </Link>
@@ -693,15 +598,13 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
           <div className="mb-4">
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.8px" }}
+                className="text-muted fw-bold text-uppercase small ad-35cee9"
               >
                 FOLLOW-UPS
               </span>
               <Link
                 href={`${basePath}/follow-up`}
-                className="text-decoration-none text-muted fw-semibold small d-inline-flex align-items-center gap-1"
-                style={{ fontSize: "0.78rem" }}
+                className="text-decoration-none text-muted fw-semibold small d-inline-flex align-items-center gap-1 ad-909846"
               >
                 <span>View All</span>
                 <i className="bi bi-chevron-right fs-8"></i>
@@ -725,15 +628,15 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                   >
                     <div>
                       <h6 className="fw-bold text-dark mb-0 small">{fu.name}</h6>
-                      <span className="text-secondary small" style={{ fontSize: "0.78rem" }}>
+                      <span className="text-secondary small ad-909846">
                         {fu.model}
                       </span>
                     </div>
                     <div className="d-flex align-items-center gap-2">
-                      <span className={`badge ${fu.badgeClass || "bg-secondary-subtle text-secondary"} rounded-1 px-2 py-1 fw-bold`} style={{ fontSize: "0.7rem" }}>
+                      <span className={`badge ${fu.badgeClass || "bg-secondary-subtle text-secondary"} rounded-1 px-2 py-1 fw-bold ad-e71033`}>
                         {fu.status}
                       </span>
-                      <span className="text-muted small" style={{ fontSize: "0.72rem" }}>
+                      <span className="text-muted small ad-dde278">
                         {fu.time}
                       </span>
                     </div>
@@ -749,8 +652,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
           {/* SECTION: QUICK ACTIONS (Lead, Follow-Up, Quotation, Deal - Direct Page Redirection) */}
           <div className="mb-4">
             <div
-              className="text-muted fw-bold text-uppercase small mb-2"
-              style={{ fontSize: "0.72rem", letterSpacing: "0.8px" }}
+              className="text-muted fw-bold text-uppercase small mb-2 ad-35cee9"
             >
               QUICK ACTIONS
             </div>
@@ -759,11 +661,10 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
               <div className="col-3 col-sm-3 col-md-3">
                 <Link
                   href={`${basePath}/leads`}
-                  className="btn w-100 h-100 card border rounded-4 p-2 p-sm-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none"
-                  style={{ minHeight: "88px" }}
+                  className="btn w-100 h-100 card border rounded-4 p-2 p-sm-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none ad-da49ac"
                 >
                   <i className="bi bi-funnel fs-4 text-dark"></i>
-                  <span className="fw-bold text-dark text-uppercase small" style={{ fontSize: "0.68rem", letterSpacing: "0.5px" }}>
+                  <span className="fw-bold text-dark text-uppercase small ad-bea425">
                     LEAD
                   </span>
                 </Link>
@@ -773,11 +674,10 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
               <div className="col-3 col-sm-3 col-md-3">
                 <Link
                   href={`${basePath}/follow-up`}
-                  className="btn w-100 h-100 card border rounded-4 p-2 p-sm-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none"
-                  style={{ minHeight: "88px" }}
+                  className="btn w-100 h-100 card border rounded-4 p-2 p-sm-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none ad-da49ac"
                 >
                   <i className="bi bi-telephone-outbound fs-4 text-dark"></i>
-                  <span className="fw-bold text-dark text-uppercase small" style={{ fontSize: "0.68rem", letterSpacing: "0.5px" }}>
+                  <span className="fw-bold text-dark text-uppercase small ad-bea425">
                     FOLLOW-UP
                   </span>
                 </Link>
@@ -787,11 +687,10 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
               <div className="col-3 col-sm-3 col-md-3">
                 <Link
                   href={`${basePath}/quotation`}
-                  className="btn w-100 h-100 card border rounded-4 p-2 p-sm-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none"
-                  style={{ minHeight: "88px" }}
+                  className="btn w-100 h-100 card border rounded-4 p-2 p-sm-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none ad-da49ac"
                 >
                   <i className="bi bi-file-earmark-text fs-4 text-dark"></i>
-                  <span className="fw-bold text-dark text-uppercase small" style={{ fontSize: "0.68rem", letterSpacing: "0.5px" }}>
+                  <span className="fw-bold text-dark text-uppercase small ad-bea425">
                     QUOTATION
                   </span>
                 </Link>
@@ -801,11 +700,10 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
               <div className="col-3 col-sm-3 col-md-3">
                 <Link
                   href={`${basePath}/deals`}
-                  className="btn w-100 h-100 card border rounded-4 p-2 p-sm-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none"
-                  style={{ minHeight: "88px" }}
+                  className="btn w-100 h-100 card border rounded-4 p-2 p-sm-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none ad-da49ac"
                 >
                   <i className="bi bi-trophy fs-4 text-dark"></i>
-                  <span className="fw-bold text-dark text-uppercase small" style={{ fontSize: "0.68rem", letterSpacing: "0.5px" }}>
+                  <span className="fw-bold text-dark text-uppercase small ad-bea425">
                     DEAL
                   </span>
                 </Link>
@@ -817,15 +715,13 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
           <div className="mb-4">
             <div className="d-flex align-items-center justify-content-between mb-2">
               <div
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.8px" }}
+                className="text-muted fw-bold text-uppercase small ad-35cee9"
               >
                 RECENT QUOTATIONS
               </div>
               <Link
                 href={`${basePath}/quotation`}
-                className="text-decoration-none text-muted fw-semibold small d-inline-flex align-items-center gap-1"
-                style={{ fontSize: "0.78rem" }}
+                className="text-decoration-none text-muted fw-semibold small d-inline-flex align-items-center gap-1 ad-909846"
               >
                 <span>View All</span>
                 <i className="bi bi-chevron-right fs-8"></i>
@@ -849,23 +745,22 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                   >
                     <div className="d-flex align-items-center gap-3">
                       <div
-                        className="d-flex align-items-center justify-content-center rounded-3"
-                        style={{ width: "40px", height: "40px", backgroundColor: "#F1F5F9", color: "#334155" }}
+                        className="d-flex align-items-center justify-content-center rounded-3 ad-930206"
                       >
                         <i className="bi bi-file-earmark-text fs-5"></i>
                       </div>
                       <div>
                         <h6 className="fw-bold text-dark mb-0 small">{q.name}</h6>
-                        <span className="text-secondary small" style={{ fontSize: "0.78rem" }}>
+                        <span className="text-secondary small ad-909846">
                           {q.model}
                         </span>
                       </div>
                     </div>
                     <div className="text-end">
-                      <div className="fw-bold text-dark small" style={{ fontSize: "0.78rem" }}>
+                      <div className="fw-bold text-dark small ad-909846">
                         {q.amount}
                       </div>
-                      <span className="text-muted small" style={{ fontSize: "0.72rem" }}>
+                      <span className="text-muted small ad-dde278">
                         {q.time}
                       </span>
                     </div>
@@ -879,15 +774,13 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
           <div className="mb-4">
             <div className="d-flex align-items-center justify-content-between mb-2">
               <div
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.8px" }}
+                className="text-muted fw-bold text-uppercase small ad-35cee9"
               >
                 RECENT BOOKINGS
               </div>
               <Link
                 href={`${basePath}/deals`}
-                className="text-decoration-none text-muted fw-semibold small d-inline-flex align-items-center gap-1"
-                style={{ fontSize: "0.78rem" }}
+                className="text-decoration-none text-muted fw-semibold small d-inline-flex align-items-center gap-1 ad-909846"
               >
                 <span>View All</span>
                 <i className="bi bi-chevron-right fs-8"></i>
@@ -907,29 +800,27 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                 {recentBookings.map((b, idx) => (
                   <div
                     key={b.id || idx}
-                    className="card border rounded-4 p-3 bg-white shadow-sm d-flex flex-row align-items-center justify-content-between position-relative overflow-hidden"
-                    style={{ borderLeft: "4px solid #4D5D25" }}
+                    className="card border rounded-4 p-3 bg-white shadow-sm d-flex flex-row align-items-center justify-content-between position-relative overflow-hidden ad-e6df8e"
                   >
                     <div className="d-flex align-items-center gap-3">
                       <div
-                        className="d-flex align-items-center justify-content-center rounded-circle"
-                        style={{ width: "38px", height: "38px", backgroundColor: "#ECFDF5", color: "#16A34A" }}
+                        className="d-flex align-items-center justify-content-center rounded-circle ad-8497b0"
                       >
                         <i className="bi bi-patch-check-fill fs-5"></i>
                       </div>
                       <div>
                         <h6 className="fw-bold text-dark mb-0 small">{b.name}</h6>
-                        <span className="text-secondary small" style={{ fontSize: "0.78rem" }}>
+                        <span className="text-secondary small ad-909846">
                           {b.model}
                         </span>
                       </div>
                     </div>
                     <div className="text-end">
-                      <span className="badge bg-success-subtle text-success fw-bold" style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}>
+                      <span className="badge bg-success-subtle text-success fw-bold ad-e9db27">
                         {b.status}
                       </span>
                       {b.amount && (
-                        <div className="text-muted small mt-1" style={{ fontSize: "0.72rem" }}>
+                        <div className="text-muted small mt-1 ad-dde278">
                           {b.amount}
                         </div>
                       )}
@@ -949,7 +840,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
       {showCallModal && selectedCallLead && (
         <div className="modal-backdrop-custom">
           <div className="modal-dialog-custom modal-md" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header-custom" style={{ backgroundColor: "#4D5D25", color: "#fff" }}>
+            <div className="modal-header-custom ad-a2da07">
               <h5 className="modal-title-custom text-white mb-0 fs-6">
                 <i className="bi bi-telephone-outbound-fill me-2"></i>
                 Call Interaction: {selectedCallLead.name}
@@ -961,9 +852,9 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
               ></button>
             </div>
 
-            <form onSubmit={handleSaveCallNote}>
+            <form onSubmit={(e) => { e.preventDefault(); run("saveCallNote", () => handleSaveCallNote(e)); }}>
               <div className="modal-body-custom">
-                <div className="p-3 rounded-3 mb-3" style={{ background: "#F8F9FA", border: "1px solid #E5E7EB" }}>
+                <div className="p-3 rounded-3 mb-3 ad-4b2f93">
                   <div className="fw-bold text-dark">{selectedCallLead.name}</div>
                   <div className="text-muted small">
                     {selectedCallLead.phone} • {selectedCallLead.model}
@@ -1009,10 +900,11 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                   Cancel
                 </button>
                 <button
+                  disabled={isPending("saveCallNote")}
                   type="submit"
-                  className="btn text-white px-4 fw-semibold"
-                  style={{ backgroundColor: "#4D5D25" }}
+                  className="btn text-white px-4 fw-semibold ad-5f01a2"
                 >
+                {isPending("saveCallNote") && <CustomLoader variant="inline" className="me-1" />}
                   Save Call Log
                 </button>
               </div>
@@ -1025,7 +917,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
       {showAddCustomerModal && (
         <div className="modal-backdrop-custom">
           <div className="modal-dialog-custom modal-md" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header-custom" style={{ backgroundColor: "#4D5D25", color: "#fff" }}>
+            <div className="modal-header-custom ad-a2da07">
               <h5 className="modal-title-custom text-white mb-0 fs-6">
                 <i className="bi bi-person-plus-fill me-2"></i> Add New Customer
               </h5>
@@ -1111,8 +1003,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                 </button>
                 <button
                   type="submit"
-                  className="btn text-white px-4 fw-semibold"
-                  style={{ backgroundColor: "#4D5D25" }}
+                  className="btn text-white px-4 fw-semibold ad-5f01a2"
                 >
                   Create Customer
                 </button>
@@ -1126,7 +1017,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
       {showInternalAddLead && (
         <div className="modal-backdrop-custom">
           <div className="modal-dialog-custom modal-md" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header-custom" style={{ backgroundColor: "#4D5D25", color: "#fff" }}>
+            <div className="modal-header-custom ad-a2da07">
               <h5 className="modal-title-custom text-white mb-0 fs-6">
                 <i className="bi bi-plus-circle-fill me-2"></i> Add New Lead
               </h5>
@@ -1171,8 +1062,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                 </button>
                 <button
                   type="submit"
-                  className="btn text-white px-4 fw-semibold"
-                  style={{ backgroundColor: "#4D5D25" }}
+                  className="btn text-white px-4 fw-semibold ad-5f01a2"
                 >
                   Save Lead
                 </button>

@@ -9,8 +9,11 @@ import expenseApi from "@/services/expenseApi";
 import { logActivity } from "@/utils/activityLogger";
 import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { extractApiErrorMessage, getLoggedInUserReceivedBy } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 export default function ExpenseDetailPage() {
+  const { run, isPending } = useAsyncAction();
   const { showToast } = useToast();
 
   // State Management
@@ -642,8 +645,7 @@ export default function ExpenseDetailPage() {
 
                 {/* Category Dropdown Filter */}
                 <select
-                  className="form-select form-select-sm"
-                  style={{ width: "160px" }}
+                  className="form-select form-select-sm ad-4ff061"
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value)}
                 >
@@ -656,10 +658,10 @@ export default function ExpenseDetailPage() {
                 </select>
 
                 {/* Date Filter: From */}
-                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
+                <div className="input-group input-group-sm ad-3d6e37">
                   <span className="input-group-text bg-light text-muted px-2" title="From Date">
                     <i className="bi bi-calendar-event me-1"></i>
-                    <span style={{ fontSize: "11px", fontWeight: "600" }}>From</span>
+                    <span className="ad-edd2f5">From</span>
                   </span>
                   <input
                     type="date"
@@ -671,10 +673,10 @@ export default function ExpenseDetailPage() {
                 </div>
 
                 {/* Date Filter: To */}
-                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "175px" }}>
+                <div className="input-group input-group-sm ad-a3ce14">
                   <span className="input-group-text bg-light text-muted px-2" title="To Date">
                     <i className="bi bi-calendar-check me-1"></i>
-                    <span style={{ fontSize: "11px", fontWeight: "600" }}>To</span>
+                    <span className="ad-edd2f5">To</span>
                   </span>
                   <input
                     type="date"
@@ -689,8 +691,7 @@ export default function ExpenseDetailPage() {
                 {(startDate || endDate) && (
                   <button
                     type="button"
-                    className="btn btn-sm btn-outline-secondary px-2 d-flex align-items-center gap-1"
-                    style={{ fontSize: "0.8rem", height: "31px" }}
+                    className="btn btn-sm btn-outline-secondary px-2 d-flex align-items-center gap-1 ad-9e3ac6"
                     onClick={() => {
                       setStartDate("");
                       setEndDate("");
@@ -703,7 +704,7 @@ export default function ExpenseDetailPage() {
                 )}
 
                 {/* Search Bar */}
-                <div style={{ width: "200px" }}>
+                <div className="ad-968e43">
                   <div className="input-group input-group-sm">
                     <span className="input-group-text bg-light border-end-0">
                       <i className="bi bi-search text-muted"></i>
@@ -730,25 +731,25 @@ export default function ExpenseDetailPage() {
             </div>
           </div>
 
-          <div className="table-responsive" style={{ minHeight: "220px" }}>
-            <table className="table table-custom mb-0" style={{ width: "100%" }}>
+          <div className="table-responsive ad-6f7a15">
+            <table className="table table-custom mb-0 ad-979cb9">
               <thead>
                 <tr>
-                  <th style={{ width: "45px" }}>No</th>
-                  <th style={{ width: "65px" }} className="text-center">Actions</th>
-                  <th style={{ width: "135px" }}>Invoice & Date</th>
+                  <th className="ad-454f15">No</th>
+                  <th className="text-center ad-ec2806">Actions</th>
+                  <th className="ad-dd14b6">Invoice & Date</th>
                   <th>Expense Title</th>
-                  <th style={{ minWidth: "160px" }}>Party Name</th>
-                  <th style={{ width: "105px" }}>Amount</th>
-                  <th style={{ width: "125px" }}>Payment Type</th>
-                  <th style={{ width: "115px" }}>Paid By</th>
+                  <th className="ad-6483dd">Party Name</th>
+                  <th className="ad-4ad4ca">Amount</th>
+                  <th className="ad-a5cb28">Payment Type</th>
+                  <th className="ad-c236e2">Paid By</th>
                 </tr>
               </thead>
               <tbody>
                 {isLoading ? (
                   <tr>
                     <td colSpan="8" className="text-center py-4 text-muted">
-                      <div className="spinner-border spinner-border-sm me-2" role="status"></div>
+                      <CustomLoader variant="inline" className="me-2" />
                       Loading expenses...
                     </td>
                   </tr>
@@ -781,8 +782,7 @@ export default function ExpenseDetailPage() {
                         <div className="dropdown position-relative d-inline-block action-menu-container">
                           <button
                             type="button"
-                            className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center"
-                            style={{ width: "30px", height: "30px", cursor: "pointer" }}
+                            className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ad-234cf4"
                             title="Actions"
                             onClick={(e) => {
                               e.stopPropagation();
@@ -796,14 +796,7 @@ export default function ExpenseDetailPage() {
 
                           {activeActionMenuId === item.id && (
                             <div
-                              className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute text-start"
-                              style={{
-                                minWidth: "165px",
-                                zIndex: 1060,
-                                top: "100%",
-                                left: 0,
-                                backgroundColor: "#FFFFFF",
-                              }}
+                              className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute text-start ad-77a990"
                               onClick={(e) => e.stopPropagation()}
                             >
                               <button
@@ -847,9 +840,9 @@ export default function ExpenseDetailPage() {
                       </td>
 
                       {/* Invoice No & Date */}
-                      <td style={{ whiteSpace: "nowrap" }}>
+                      <td className="ad-ba76ca">
                         <div className="d-flex flex-column">
-                          <span className="fw-bold text-dark font-monospace" style={{ fontSize: "0.84rem" }}>
+                          <span className="fw-bold text-dark font-monospace ad-330710">
                             {item.invoice_no}
                           </span>
                           <span className="text-muted small">
@@ -866,7 +859,7 @@ export default function ExpenseDetailPage() {
                       </td>
 
                       {/* Expense Title */}
-                      <td style={{ whiteSpace: "normal", maxWidth: "180px" }}>
+                      <td className="ad-cb0824">
                         <span className="badge bg-light text-dark border px-2 py-1 fw-semibold text-wrap text-start">
                           <i className="bi bi-tag text-primary me-1"></i>
                           {item.title}
@@ -874,19 +867,19 @@ export default function ExpenseDetailPage() {
                       </td>
 
                       {/* Party Name - Auto wraps long text to prevent horizontal overflow */}
-                      <td style={{ whiteSpace: "normal", maxWidth: "220px", wordBreak: "break-word" }}>
+                      <td className="ad-0d3142">
                         <span className="fw-bold text-dark small">{item.party_name}</span>
                       </td>
 
                       {/* Amount */}
-                      <td style={{ whiteSpace: "nowrap" }}>
+                      <td className="ad-ba76ca">
                         <span className="fw-bold text-dark fs-6">
                           ₹{Number(item.amount).toLocaleString("en-IN")}
                         </span>
                       </td>
 
                       {/* Payment Type */}
-                      <td style={{ whiteSpace: "nowrap" }}>
+                      <td className="ad-ba76ca">
                         {item.payment_type === "Online" ? (
                           <div>
                             <span className="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
@@ -894,8 +887,7 @@ export default function ExpenseDetailPage() {
                             </span>
                             {item.reference_no && (
                               <div
-                                className="small text-muted font-monospace mt-0.5 text-truncate"
-                                style={{ maxWidth: "120px" }}
+                                className="small text-muted font-monospace mt-0.5 text-truncate ad-ef6357"
                                 title={`Ref: ${item.reference_no}`}
                               >
                                 Ref: {item.reference_no}
@@ -910,10 +902,10 @@ export default function ExpenseDetailPage() {
                       </td>
 
                       {/* Paid By */}
-                      <td style={{ whiteSpace: "nowrap" }}>
+                      <td className="ad-ba76ca">
                         <div className="d-flex align-items-center gap-1">
                           <i className="bi bi-person-circle text-muted"></i>
-                          <span className="small text-dark fw-semibold text-truncate" style={{ maxWidth: "105px" }} title={item.pay_by}>
+                          <span className="small text-dark fw-semibold text-truncate ad-f0dacc" title={item.pay_by}>
                             {item.pay_by}
                           </span>
                         </div>
@@ -951,9 +943,8 @@ export default function ExpenseDetailPage() {
         {showAddModal && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom"
+              className="modal-dialog-custom ad-e1f572"
               onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "620px" }}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
@@ -1193,7 +1184,7 @@ export default function ExpenseDetailPage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Saving..." : "Save Expense"}</span>
                   </button>
                 </div>
@@ -1208,9 +1199,8 @@ export default function ExpenseDetailPage() {
         {editItem && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom"
+              className="modal-dialog-custom ad-e1f572"
               onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "620px" }}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
@@ -1438,7 +1428,7 @@ export default function ExpenseDetailPage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Updating..." : "Update Expense"}</span>
                   </button>
                 </div>
@@ -1453,9 +1443,8 @@ export default function ExpenseDetailPage() {
         {viewItem && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom"
+              className="modal-dialog-custom ad-4decc7"
               onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "520px" }}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
@@ -1562,9 +1551,8 @@ export default function ExpenseDetailPage() {
         {deleteTarget && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom"
+              className="modal-dialog-custom ad-63f124"
               onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "440px" }}
             >
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger d-flex align-items-center gap-2">
@@ -1603,10 +1591,12 @@ export default function ExpenseDetailPage() {
                   Cancel
                 </button>
                 <button
+                  disabled={isPending("deleteEntry")}
                   type="button"
                   className="btn btn-danger"
-                  onClick={handleDeleteConfirm}
+                  onClick={(e) => run("deleteEntry", () => handleDeleteConfirm(e))}
                 >
+                {isPending("deleteEntry") && <CustomLoader variant="inline" className="me-1" />}
                   Delete Entry
                 </button>
               </div>

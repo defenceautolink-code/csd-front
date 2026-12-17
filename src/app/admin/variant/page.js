@@ -8,6 +8,7 @@ import { useToast } from "@/app/components/Toast";
 import { hasPermission, normalizeRole } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export default function VariantPage() {
   const { showToast } = useToast();
@@ -380,15 +381,14 @@ export default function VariantPage() {
                 {filteredVariants.length} Variants
               </span>
             </div>
-            <div className="d-flex flex-wrap gap-2" style={{ maxWidth: "550px" }}>
+            <div className="d-flex flex-wrap gap-2 ad-d7184d">
               <select
-                className="form-select form-select-sm"
+                className="form-select form-select-sm ad-4ff061"
                 value={brandFilter}
                 onChange={(e) => {
                   setBrandFilter(e.target.value);
                   setModelFilter(""); // reset model filter on brand change
                 }}
-                style={{ width: "160px" }}
               >
                 <option value="">All Brands</option>
                 {brands.map((b) => (
@@ -399,10 +399,9 @@ export default function VariantPage() {
               </select>
 
               <select
-                className="form-select form-select-sm"
+                className="form-select form-select-sm ad-4ff061"
                 value={modelFilter}
                 onChange={(e) => setModelFilter(e.target.value)}
-                style={{ width: "160px" }}
               >
                 <option value="">All Models</option>
                 {(brandFilter
@@ -417,11 +416,10 @@ export default function VariantPage() {
 
               <input
                 type="text"
-                className="form-control form-control-sm"
+                className="form-control form-control-sm ad-2578a1"
                 placeholder="Search variant..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                style={{ width: "180px" }}
               />
             </div>
           </div>
@@ -430,8 +428,8 @@ export default function VariantPage() {
             <table className="table table-custom">
               <thead>
                 <tr>
-                  <th style={{ width: "60px" }}>No</th>
-                  <th style={{ width: "90px" }} className="text-center">Actions</th>
+                  <th className="ad-8059a9">No</th>
+                  <th className="text-center ad-64a90d">Actions</th>
                   <th>Variant Name</th>
                   <th>Model</th>
                   <th>Brand</th>
@@ -443,7 +441,7 @@ export default function VariantPage() {
                 {isLoading ? (
                   <tr>
                     <td colSpan="7" className="text-center py-4 text-muted">
-                      <div className="spinner-border spinner-border-sm me-2" role="status"></div>
+                      <CustomLoader variant="inline" className="me-2" />
                       Loading vehicle variants from API...
                     </td>
                   </tr>
@@ -543,7 +541,7 @@ export default function VariantPage() {
             ------------------------------------------------------------------ */}
         {showAddModal && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "520px" }}>
+            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-tag-fill text-info"></i> Add Vehicle Variant
@@ -627,13 +625,7 @@ export default function VariantPage() {
                     </label>
                     <div className="input-group">
                       <span
-                        className="input-group-text"
-                        style={{
-                          background: "#181A1B",
-                          borderColor: "#33383B",
-                          color: "#A3E635",
-                          fontWeight: "bold",
-                        }}
+                        className="input-group-text ad-40aae8 dark-surface"
                       >
                         ₹
                       </span>
@@ -677,7 +669,7 @@ export default function VariantPage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Saving..." : "Save Variant"}</span>
                   </button>
                 </div>
@@ -691,7 +683,7 @@ export default function VariantPage() {
             ------------------------------------------------------------------ */}
         {editVariant && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "520px" }}>
+            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-pencil-square text-info"></i> Edit Vehicle Variant
@@ -775,13 +767,7 @@ export default function VariantPage() {
                     </label>
                     <div className="input-group">
                       <span
-                        className="input-group-text"
-                        style={{
-                          background: "#181A1B",
-                          borderColor: "#33383B",
-                          color: "#A3E635",
-                          fontWeight: "bold",
-                        }}
+                        className="input-group-text ad-40aae8 dark-surface"
                       >
                         ₹
                       </span>
@@ -825,7 +811,7 @@ export default function VariantPage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Updating..." : "Save Variant"}</span>
                   </button>
                 </div>
@@ -839,7 +825,7 @@ export default function VariantPage() {
             ------------------------------------------------------------------ */}
         {deleteTarget && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "460px" }}>
+            <div className="modal-dialog-custom ad-af6edb" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger d-flex align-items-center gap-2">
                   <i className="bi bi-exclamation-triangle-fill text-danger"></i> Delete Variant
@@ -853,11 +839,11 @@ export default function VariantPage() {
 
               <div className="modal-body-custom">
                 {deleteError ? (
-                  <div className="alert alert-danger d-flex align-items-start gap-3 mb-0 py-3 px-3 border-0 rounded-3 shadow-sm" style={{ backgroundColor: "#FEF2F2", color: "#991B1B" }}>
+                  <div className="alert alert-danger d-flex align-items-start gap-3 mb-0 py-3 px-3 border-0 rounded-3 shadow-sm ad-015630">
                     <i className="bi bi-shield-slash-fill text-danger fs-4 mt-0 flex-shrink-0"></i>
                     <div>
                       <div className="fw-bolder mb-1 fs-6">Deletion Restricted</div>
-                      <div className="small" style={{ lineHeight: "1.45" }}>{deleteError}</div>
+                      <div className="small ad-bedd66">{deleteError}</div>
                     </div>
                   </div>
                 ) : (
@@ -884,7 +870,7 @@ export default function VariantPage() {
                   >
                     {isDeleting ? (
                       <>
-                        <span className="spinner-border spinner-border-sm me-1" role="status"></span>
+                        <CustomLoader variant="inline" className="me-1" />
                         <span>Checking...</span>
                       </>
                     ) : (

@@ -8,6 +8,7 @@ import { useToast } from "@/app/components/Toast";
 import discountApprovalApi from "@/services/discountApprovalApi";
 import { formatAccessoriesDisplay } from "@/utils/followUpOptions";
 import BookingKpiCards from "./BookingKpiCards";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export default function SalesManagerDashboard() {
   const { showToast } = useToast();
@@ -115,8 +116,7 @@ export default function SalesManagerDashboard() {
           ---------------------------------------------------- */}
       <div className="mb-3">
         <span
-          className="text-muted fw-bold text-uppercase small"
-          style={{ fontSize: "0.76rem", letterSpacing: "0.8px" }}
+          className="text-muted fw-bold text-uppercase small ad-0a4bb9"
         >
           PERFORMANCE OVERVIEW
         </span>
@@ -130,28 +130,25 @@ export default function SalesManagerDashboard() {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=all`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view all leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL LEADS
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#DCFCE7", color: "#16A34A", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-53f871"
               >
                 {kpis.lead_growth || "↑ 0%"}
               </span>
             </div>
-            <div className="fw-bolder text-dark" style={{ fontSize: "1.9rem", lineHeight: "1" }}>
+            <div className="fw-bolder text-dark ad-f403a4">
               {isLoadingStats ? "..." : (kpis.total_leads ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-funnel text-primary"></i> All Inquiries
             </div>
           </Link>
@@ -161,28 +158,25 @@ export default function SalesManagerDashboard() {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=New`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view new leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 NEW LEADS
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#EFF6FF", color: "#2563EB", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-75bdab"
               >
                 New
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#2563EB" }}>
+            <div className="fw-bolder ad-78a15b">
               {isLoadingStats ? "..." : (kpis.new_leads ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-person-plus text-primary"></i> Fresh Inquiries
             </div>
           </Link>
@@ -192,28 +186,25 @@ export default function SalesManagerDashboard() {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=Follow-up`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view leads in follow-up"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL FOLLOW-UP
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#FEF3C7", color: "#D97706", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-5ec570"
               >
                 Active
               </span>
             </div>
-            <div className="fw-bolder text-dark" style={{ fontSize: "1.9rem", lineHeight: "1" }}>
+            <div className="fw-bolder text-dark ad-f403a4">
               {isLoadingStats ? "..." : (kpis.total_follow_up ?? kpis.in_follow_up ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-telephone text-warning"></i> Call Pipeline
             </div>
           </Link>
@@ -223,28 +214,25 @@ export default function SalesManagerDashboard() {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=Booking Done`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view booking done leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 BOOKING DONE
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#DCFCE7", color: "#16A34A", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-53f871"
               >
                 Done
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#16A34A" }}>
+            <div className="fw-bolder ad-44b660">
               {isLoadingStats ? "..." : (kpis.total_deal_booking ?? kpis.confirmed ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-trophy text-success"></i> Booked
             </div>
           </Link>
@@ -254,28 +242,25 @@ export default function SalesManagerDashboard() {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=Drop`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view dropped leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL DROP
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#FFF7ED", color: "#C2410C", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-50fad7"
               >
                 Drop
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#C2410C" }}>
+            <div className="fw-bolder ad-9df923">
               {isLoadingStats ? "..." : (kpis.total_drop ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-slash-circle text-warning"></i> Dropped
             </div>
           </Link>
@@ -285,28 +270,25 @@ export default function SalesManagerDashboard() {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=Lost`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view lost leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL LOST
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#FEE2E2", color: "#DC2626", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-a812cc"
               >
                 Lost
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#DC2626" }}>
+            <div className="fw-bolder ad-c268c3">
               {isLoadingStats ? "..." : (kpis.total_lost ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-x-circle text-danger"></i> Closed
             </div>
           </Link>
@@ -328,16 +310,14 @@ export default function SalesManagerDashboard() {
           <div className="mb-4">
             <div className="d-flex align-items-center justify-content-between mb-2">
               <div
-                className="d-flex align-items-center gap-1 fw-bold text-uppercase small"
-                style={{ color: "#DC2626", fontSize: "0.75rem", letterSpacing: "0.8px" }}
+                className="d-flex align-items-center gap-1 fw-bold text-uppercase small ad-3f90fb"
               >
                 <i className="bi bi-exclamation-triangle"></i>
                 <span>ACTION REQUIRED ({pendingApprovals.length})</span>
               </div>
               <Link
                 href={`${basePath}/leads?status=all`}
-                className="text-decoration-none text-muted fw-semibold small"
-                style={{ fontSize: "0.8rem" }}
+                className="text-decoration-none text-muted fw-semibold small ad-d570b3"
               >
                 View Leads
               </Link>
@@ -353,8 +333,7 @@ export default function SalesManagerDashboard() {
                 {pendingApprovals.map((item) => (
                   <div
                     key={item.id}
-                    className="card rounded-4 p-3 bg-white shadow-sm"
-                    style={{ border: "1.5px solid #FCA5A5" }}
+                    className="card rounded-4 p-3 bg-white shadow-sm ad-fc4bda"
                   >
                     {/* Header Row */}
                     <div className="d-flex align-items-start justify-content-between mb-1">
@@ -367,15 +346,14 @@ export default function SalesManagerDashboard() {
                         </div>
                       </div>
                       <span
-                        className="badge fw-bold px-2 py-1 rounded-1"
-                        style={{ backgroundColor: "#FEE2E2", color: "#DC2626", fontSize: "0.7rem", letterSpacing: "0.5px" }}
+                        className="badge fw-bold px-2 py-1 rounded-1 ad-bfcdfa"
                       >
                         {item.deal_number ? `DEAL ${item.deal_number}` : "DISCOUNT REQ"}
                       </span>
                     </div>
 
                     {/* Subtitle / Rep Meta */}
-                    <div className="d-flex align-items-center justify-content-between text-muted small mb-2" style={{ fontSize: "0.78rem" }}>
+                    <div className="d-flex align-items-center justify-content-between text-muted small mb-2 ad-909846">
                       <span>Rep: {item.requested_by_name || "Sales Executive"}</span>
                       <span>
                         {item.created_at
@@ -386,26 +364,25 @@ export default function SalesManagerDashboard() {
 
                     {/* 3-Discount Breakdown Box (Cash, Accessories, Other) & Net Deal Price */}
                     <div
-                      className="rounded-3 p-2 px-3 mb-2"
-                      style={{ backgroundColor: "#F9FAFB", border: "1px solid #F3F4F6" }}
+                      className="rounded-3 p-2 px-3 mb-2 ad-5c267a"
                     >
                       <div className="row g-2 text-center mb-1">
                         <div className="col-4">
-                          <span className="text-muted d-block" style={{ fontSize: "0.7rem" }}>Cash Disc.</span>
+                          <span className="text-muted d-block ad-e71033">Cash Disc.</span>
                           <span className="fw-bold text-dark small">₹{Number(item.cash_discount || 0).toLocaleString("en-IN")}</span>
                         </div>
                         <div className="col-4 border-start border-end">
-                          <span className="text-muted d-block" style={{ fontSize: "0.7rem" }}>Accessories Disc.</span>
+                          <span className="text-muted d-block ad-e71033">Accessories Disc.</span>
                           <span className="fw-bold text-dark small">{formatAccessoriesDisplay(item.accessories_discount)}</span>
                         </div>
                         <div className="col-4">
-                          <span className="text-muted d-block" style={{ fontSize: "0.7rem" }}>Other Disc.</span>
+                          <span className="text-muted d-block ad-e71033">Other Disc.</span>
                           <span className="fw-bold text-dark small">₹{Number(item.other_discount || 0).toLocaleString("en-IN")}</span>
                         </div>
                       </div>
                       <div className="d-flex align-items-center justify-content-between pt-2 mt-1 border-top text-center">
                         <div className={item.proposed_price ? "" : "w-100 text-center"}>
-                          <span className="text-muted d-block small" style={{ fontSize: "0.72rem" }}>
+                          <span className="text-muted d-block small ad-dde278">
                             Total Discount
                           </span>
                           <span className="fw-bold text-danger fs-6">
@@ -414,9 +391,9 @@ export default function SalesManagerDashboard() {
                         </div>
                         {item.proposed_price !== null && item.proposed_price !== undefined && (
                           <>
-                            <div style={{ borderLeft: "1px solid #E5E7EB", height: "24px" }}></div>
+                            <div className="ad-70f5d6"></div>
                             <div>
-                              <span className="text-muted d-block small" style={{ fontSize: "0.72rem" }}>
+                              <span className="text-muted d-block small ad-dde278">
                                 Net Deal Price
                               </span>
                               <span className="fw-bolder text-success fs-6">
@@ -430,7 +407,7 @@ export default function SalesManagerDashboard() {
 
                     {/* Reason / Notes */}
                     {item.reason && (
-                      <div className="p-2 mb-3 rounded-2 bg-light text-muted small" style={{ fontSize: "0.78rem" }}>
+                      <div className="p-2 mb-3 rounded-2 bg-light text-muted small ad-909846">
                         <i className="bi bi-chat-left-quote me-1 text-primary"></i>
                         <strong>Reason:</strong> {item.reason}
                       </div>
@@ -440,16 +417,14 @@ export default function SalesManagerDashboard() {
                     <div className="d-flex gap-2">
                       <button
                         type="button"
-                        className="btn flex-fill bg-white border py-2 fw-semibold shadow-sm"
-                        style={{ borderColor: "#E5E7EB", color: "#DC2626", borderRadius: "10px", fontSize: "0.85rem" }}
+                        className="btn flex-fill bg-white border py-2 fw-semibold shadow-sm ad-76bcca"
                         onClick={() => handleReject(item)}
                       >
                         Reject
                       </button>
                       <button
                         type="button"
-                        className="btn flex-fill text-white py-2 fw-semibold shadow-sm"
-                        style={{ backgroundColor: "#0D1527", borderRadius: "10px", fontSize: "0.85rem", border: "none" }}
+                        className="btn flex-fill text-white py-2 fw-semibold shadow-sm ad-eca8ad"
                         onClick={() => handleApprove(item)}
                       >
                         Approve &amp; Send to Admin
@@ -464,8 +439,7 @@ export default function SalesManagerDashboard() {
           {/* SECTION: SALES PIPELINE (Matching Admin Pipeline Outcome Stages) */}
           <div className="mb-4">
             <span
-              className="text-muted fw-bold text-uppercase small d-block mb-2"
-              style={{ fontSize: "0.74rem", letterSpacing: "0.8px" }}
+              className="text-muted fw-bold text-uppercase small d-block mb-2 ad-8f7fb6"
             >
               SALES PIPELINE
             </span>
@@ -476,18 +450,11 @@ export default function SalesManagerDashboard() {
                 <div className="col-4 col-sm-4 col-md-2">
                   <Link href={`${basePath}/follow-up?outcome=Interested`} className="text-decoration-none text-dark d-block">
                     <div
-                      className="d-flex align-items-center justify-content-center mx-auto mb-2 text-white fw-bold shadow-sm"
-                      style={{
-                        width: "56px",
-                        height: "56px",
-                        backgroundColor: "#0D1527",
-                        borderRadius: "14px",
-                        fontSize: "1.15rem",
-                      }}
+                      className="d-flex align-items-center justify-content-center mx-auto mb-2 text-white fw-bold shadow-sm ad-602c3e"
                     >
                       {isLoadingStats ? "..." : (pipeline.interested ?? 0)}
                     </div>
-                    <span className="fw-bold small text-dark d-block text-truncate" style={{ fontSize: "0.8rem" }}>
+                    <span className="fw-bold small text-dark d-block text-truncate ad-d570b3">
                       Interested
                     </span>
                   </Link>
@@ -497,20 +464,11 @@ export default function SalesManagerDashboard() {
                 <div className="col-4 col-sm-4 col-md-2">
                   <Link href={`${basePath}/follow-up?outcome=Delivered`} className="text-decoration-none text-dark d-block">
                     <div
-                      className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
-                      style={{
-                        width: "56px",
-                        height: "56px",
-                        backgroundColor: "#F3F4F6",
-                        borderColor: "#E5E7EB",
-                        color: "#1E293B",
-                        borderRadius: "14px",
-                        fontSize: "1.15rem",
-                      }}
+                      className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-525ae0"
                     >
                       {isLoadingStats ? "..." : (pipeline.quotation_requested ?? 0)}
                     </div>
-                    <span className="fw-bold small text-secondary d-block text-truncate" style={{ fontSize: "0.8rem" }}>
+                    <span className="fw-bold small text-secondary d-block text-truncate ad-d570b3">
                       Delivered
                     </span>
                   </Link>
@@ -520,20 +478,11 @@ export default function SalesManagerDashboard() {
                 <div className="col-4 col-sm-4 col-md-2">
                   <Link href={`${basePath}/follow-up?outcome=Negotiation`} className="text-decoration-none text-dark d-block">
                     <div
-                      className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
-                      style={{
-                        width: "56px",
-                        height: "56px",
-                        backgroundColor: "#F3F4F6",
-                        borderColor: "#E5E7EB",
-                        color: "#1E293B",
-                        borderRadius: "14px",
-                        fontSize: "1.15rem",
-                      }}
+                      className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-525ae0"
                     >
                       {isLoadingStats ? "..." : (pipeline.negotiation ?? 0)}
                     </div>
-                    <span className="fw-bold small text-secondary d-block text-truncate" style={{ fontSize: "0.8rem" }}>
+                    <span className="fw-bold small text-secondary d-block text-truncate ad-d570b3">
                       Negotiation
                     </span>
                   </Link>
@@ -543,20 +492,11 @@ export default function SalesManagerDashboard() {
                 <div className="col-4 col-sm-4 col-md-2">
                   <Link href={`${basePath}/follow-up?outcome=Not Reachable`} className="text-decoration-none text-dark d-block">
                     <div
-                      className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
-                      style={{
-                        width: "56px",
-                        height: "56px",
-                        backgroundColor: "#FEF3C7",
-                        borderColor: "#FDE68A",
-                        color: "#D97706",
-                        borderRadius: "14px",
-                        fontSize: "1.15rem",
-                      }}
+                      className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-f0951d"
                     >
                       {isLoadingStats ? "..." : (pipeline.not_reachable ?? 0)}
                     </div>
-                    <span className="fw-bold small text-secondary d-block text-truncate" style={{ fontSize: "0.8rem" }}>
+                    <span className="fw-bold small text-secondary d-block text-truncate ad-d570b3">
                       Not Reachable
                     </span>
                   </Link>
@@ -566,20 +506,11 @@ export default function SalesManagerDashboard() {
                 <div className="col-4 col-sm-4 col-md-2">
                   <Link href={`${basePath}/follow-up?outcome=Lost`} className="text-decoration-none text-dark d-block">
                     <div
-                      className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
-                      style={{
-                        width: "56px",
-                        height: "56px",
-                        backgroundColor: "#FEE2E2",
-                        borderColor: "#FECACA",
-                        color: "#DC2626",
-                        borderRadius: "14px",
-                        fontSize: "1.15rem",
-                      }}
+                      className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-05d078"
                     >
                       {isLoadingStats ? "..." : (pipeline.lost ?? 0)}
                     </div>
-                    <span className="fw-bold small text-danger d-block text-truncate" style={{ fontSize: "0.8rem" }}>
+                    <span className="fw-bold small text-danger d-block text-truncate ad-d570b3">
                       Lost Lead
                     </span>
                   </Link>
@@ -589,20 +520,11 @@ export default function SalesManagerDashboard() {
                 <div className="col-4 col-sm-4 col-md-2">
                   <Link href={`${basePath}/follow-up?outcome=Booking Done`} className="text-decoration-none text-dark d-block">
                     <div
-                      className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
-                      style={{
-                        width: "56px",
-                        height: "56px",
-                        backgroundColor: "#DCFCE7",
-                        borderColor: "#BBF7D0",
-                        color: "#16A34A",
-                        borderRadius: "14px",
-                        fontSize: "1.15rem",
-                      }}
+                      className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-6ef1d9"
                     >
                       {isLoadingStats ? "..." : (pipeline.deal_won ?? 0)}
                     </div>
-                    <span className="fw-bold small d-block text-truncate" style={{ fontSize: "0.8rem", color: "#16A34A" }}>
+                    <span className="fw-bold small d-block text-truncate ad-027c0e">
                       Booking Done
                     </span>
                   </Link>
@@ -615,15 +537,13 @@ export default function SalesManagerDashboard() {
           <div className="mb-4">
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.74rem", letterSpacing: "0.8px" }}
+                className="text-muted fw-bold text-uppercase small ad-8f7fb6"
               >
                 ACTIVE REQUIREMENTS
               </span>
               <Link
                 href={`${basePath}/leads?status=all`}
-                className="text-decoration-none text-muted fw-semibold small"
-                style={{ fontSize: "0.8rem" }}
+                className="text-decoration-none text-muted fw-semibold small ad-d570b3"
               >
                 View All
               </Link>
@@ -631,7 +551,7 @@ export default function SalesManagerDashboard() {
 
             {isLoadingLeads ? (
               <div className="card border rounded-4 p-4 text-center text-muted bg-white">
-                <div className="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                <CustomLoader variant="inline" className="text-primary me-2" />
                 Loading latest requirements...
               </div>
             ) : recentLeads.length === 0 ? (
@@ -643,12 +563,11 @@ export default function SalesManagerDashboard() {
                 {recentLeads.map((lead) => (
                   <div key={lead.id} className="card border rounded-4 p-3 bg-white shadow-sm">
                     <div className="d-flex align-items-center justify-content-between mb-1">
-                      <span className="text-muted small" style={{ fontSize: "0.75rem" }}>
+                      <span className="text-muted small ad-86a87b">
                         REQ-{lead.id}
                       </span>
                       <span
-                        className="badge fw-semibold px-2 py-1 rounded-1"
-                        style={{ backgroundColor: "#F1F5F9", color: "#475569", fontSize: "0.7rem", letterSpacing: "0.5px" }}
+                        className="badge fw-semibold px-2 py-1 rounded-1 ad-180224"
                       >
                         {lead.status_name ? lead.status_name.toUpperCase() : "NEW LEAD"}
                       </span>
@@ -656,18 +575,18 @@ export default function SalesManagerDashboard() {
 
                     <h6 className="fw-bold text-dark mb-1 fs-6">{lead.name}</h6>
 
-                    <div className="d-flex align-items-center gap-2 text-secondary small mb-1" style={{ fontSize: "0.8rem" }}>
+                    <div className="d-flex align-items-center gap-2 text-secondary small mb-1 ad-d570b3">
                       <i className="bi bi-car-front"></i>
                       <span>{lead.model_variant || lead.model_name || lead.brand_name || "General Inquiry"}</span>
                     </div>
 
-                    <div className="d-flex align-items-center gap-2 text-secondary small mb-2" style={{ fontSize: "0.8rem" }}>
+                    <div className="d-flex align-items-center gap-2 text-secondary small mb-2 ad-d570b3">
                       <i className="bi bi-geo-alt"></i>
                       <span>{lead.city || lead.state || "Location Pending"}</span>
                       {lead.phone && <span className="text-muted ms-1">• {lead.phone}</span>}
                     </div>
 
-                    <div className="d-flex align-items-center justify-content-between text-muted small pt-2 border-top" style={{ borderColor: "#F1F5F9", fontSize: "0.76rem" }}>
+                    <div className="d-flex align-items-center justify-content-between text-muted small pt-2 border-top ad-0b0b86">
                       <span>Rep: {lead.assigned_user_name || lead.assigned_to_display || "Sales Representative"}</span>
                       <span>
                         {lead.created_at
@@ -687,8 +606,7 @@ export default function SalesManagerDashboard() {
           {/* SECTION: UPCOMING DELIVERIES (Dynamic Delivery Data as done in Admin) */}
           <div className="mb-4">
             <span
-              className="text-muted fw-bold text-uppercase small d-block mb-2"
-              style={{ fontSize: "0.74rem", letterSpacing: "0.8px" }}
+              className="text-muted fw-bold text-uppercase small d-block mb-2 ad-8f7fb6"
             >
               UPCOMING DELIVERIES
             </span>
@@ -696,7 +614,7 @@ export default function SalesManagerDashboard() {
             <div className="card border rounded-4 p-3 bg-white shadow-sm">
               {isLoadingStats ? (
                 <div className="text-center py-3 text-muted small">
-                  <div className="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                  <CustomLoader variant="inline" className="text-primary me-2" />
                   Loading deliveries...
                 </div>
               ) : upcomingDeliveries.length === 0 ? (
@@ -709,29 +627,24 @@ export default function SalesManagerDashboard() {
                     <div className="py-2 d-flex align-items-center justify-content-between">
                       <div>
                         <h6 className="fw-bold text-dark mb-0 fs-6">{item.customer_name}</h6>
-                        <div className="d-flex align-items-center gap-2 text-secondary small mt-1" style={{ fontSize: "0.8rem" }}>
+                        <div className="d-flex align-items-center gap-2 text-secondary small mt-1 ad-d570b3">
                           <i className="bi bi-car-front"></i>
                           <span>{item.vehicle || item.detail || "Vehicle"}</span>
                         </div>
-                        <div className="d-flex align-items-center gap-2 text-muted small mt-1" style={{ fontSize: "0.78rem" }}>
+                        <div className="d-flex align-items-center gap-2 text-muted small mt-1 ad-909846">
                           <i className="bi bi-calendar-event"></i>
                           <span>{item.delivery_time || item.detail || "Scheduled Delivery"}</span>
                         </div>
                       </div>
                       <span
-                        className="badge fw-bold px-2 py-1 rounded-1"
-                        style={{
-                          backgroundColor: item.badge_bg || "#ECFDF5",
-                          color: item.badge_color || "#16A34A",
-                          fontSize: "0.7rem",
-                          letterSpacing: "0.5px",
-                        }}
+                        className="badge fw-bold px-2 py-1 rounded-1 ad-e2ad54"
+                        style={{ backgroundColor: item.badge_bg || "#ECFDF5", color: item.badge_color || "#16A34A" }}
                       >
                         {item.status_label || "READY"}
                       </span>
                     </div>
                     {idx < upcomingDeliveries.length - 1 && (
-                      <hr className="my-2" style={{ borderColor: "#F1F5F9" }} />
+                      <hr className="my-2 ad-6d4f6d" />
                     )}
                   </React.Fragment>
                 ))
@@ -742,8 +655,7 @@ export default function SalesManagerDashboard() {
           {/* SECTION: QUICK ACTIONS (Leads, Follow-Up, Quotation, Deals) */}
           <div className="mb-4">
             <span
-              className="text-muted fw-bold text-uppercase small d-block mb-2"
-              style={{ fontSize: "0.74rem", letterSpacing: "0.8px" }}
+              className="text-muted fw-bold text-uppercase small d-block mb-2 ad-8f7fb6"
             >
               QUICK ACTIONS
             </span>
@@ -753,11 +665,10 @@ export default function SalesManagerDashboard() {
               <div className="col-6">
                 <Link
                   href={`${basePath}/leads`}
-                  className="btn w-100 card border rounded-3 p-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none"
-                  style={{ minHeight: "85px" }}
+                  className="btn w-100 card border rounded-3 p-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none ad-f51b0d"
                 >
                   <i className="bi bi-person-lines-fill fs-5 text-dark"></i>
-                  <span className="fw-semibold text-dark small" style={{ fontSize: "0.78rem" }}>
+                  <span className="fw-semibold text-dark small ad-909846">
                     Leads Pipeline
                   </span>
                 </Link>
@@ -767,11 +678,10 @@ export default function SalesManagerDashboard() {
               <div className="col-6">
                 <Link
                   href={`${basePath}/follow-up`}
-                  className="btn w-100 card border rounded-3 p-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none"
-                  style={{ minHeight: "85px" }}
+                  className="btn w-100 card border rounded-3 p-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none ad-f51b0d"
                 >
                   <i className="bi bi-telephone-outbound fs-5 text-dark"></i>
-                  <span className="fw-semibold text-dark small" style={{ fontSize: "0.78rem" }}>
+                  <span className="fw-semibold text-dark small ad-909846">
                     Follow-Ups
                   </span>
                 </Link>
@@ -781,11 +691,10 @@ export default function SalesManagerDashboard() {
               <div className="col-6">
                 <Link
                   href={`${basePath}/quotation`}
-                  className="btn w-100 card border rounded-3 p-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none"
-                  style={{ minHeight: "85px" }}
+                  className="btn w-100 card border rounded-3 p-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none ad-f51b0d"
                 >
                   <i className="bi bi-file-earmark-text fs-5 text-dark"></i>
-                  <span className="fw-semibold text-dark small" style={{ fontSize: "0.78rem" }}>
+                  <span className="fw-semibold text-dark small ad-909846">
                     Quotations
                   </span>
                 </Link>
@@ -795,11 +704,10 @@ export default function SalesManagerDashboard() {
               <div className="col-6">
                 <Link
                   href={`${basePath}/deals`}
-                  className="btn w-100 card border rounded-3 p-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none"
-                  style={{ minHeight: "85px" }}
+                  className="btn w-100 card border rounded-3 p-3 bg-white shadow-sm text-center d-flex flex-column align-items-center justify-content-center gap-2 text-decoration-none ad-f51b0d"
                 >
                   <i className="bi bi-trophy fs-5 text-dark"></i>
-                  <span className="fw-semibold text-dark small" style={{ fontSize: "0.78rem" }}>
+                  <span className="fw-semibold text-dark small ad-909846">
                     Deals & Bookings
                   </span>
                 </Link>

@@ -8,8 +8,11 @@ import { quotationApi } from "@/lib/quotationApi";
 import api from "@/lib/axios";
 import { useToast } from "@/app/components/Toast";
 import ConvertDealModal from "@/app/admin/leads/ConvertDealModal";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 export default function QuotationDetailsPage() {
+  const { run, isPending } = useAsyncAction();
   const params = useParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -209,7 +212,7 @@ export default function QuotationDetailsPage() {
       case "print":
       case "printed":
         return (
-          <span className="badge text-white fs-6 px-3 py-1" style={{ backgroundColor: "#6366f1" }}>
+          <span className="badge text-white fs-6 px-3 py-1 ad-454edb">
             <i className="bi bi-printer-fill me-1"></i>Print
           </span>
         );
@@ -257,8 +260,8 @@ export default function QuotationDetailsPage() {
   if (isLoading) {
     return (
       <AdminLayout>
-        <div className="page-body text-center py-5">
-          <div className="spinner-border text-primary" role="status"></div>
+        <div className="page-body text-center py-5 csd-loading-block">
+          <CustomLoader />
           <p className="text-secondary mt-2 small">Loading Quotation sheet...</p>
         </div>
       </AdminLayout>
@@ -374,118 +377,8 @@ export default function QuotationDetailsPage() {
 
   return (
     <AdminLayout>
-      {/* =========================================================================
-          PRINT-ONLY STYLESHEET: Clean Single-Page A4 Dealership Grid Sheet
-          ========================================================================= */}
-      <style jsx global>{`
-        @media print {
-          @page {
-            size: A4 portrait;
-            margin: 4mm 8mm;
-          }
-          html, body {
-            width: 100% !important;
-            height: auto !important;
-            overflow: visible !important;
-            background: #ffffff !important;
-            margin: 0 !important;
-            padding: 0 !important;
-          }
-          body * {
-            visibility: hidden !important;
-          }
-          .app-sidebar,
-          .app-header,
-          .page-header-wrapper,
-          aside,
-          header,
-          nav,
-          .no-print,
-          .modal,
-          .modal-backdrop-custom {
-            display: none !important;
-          }
-          .app-main-content,
-          .page-body,
-          .container-fluid,
-          .row {
-            margin: 0 !important;
-            padding: 0 !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            display: block !important;
-          }
-          #printableQuoteCard,
-          #printableQuoteCard * {
-            visibility: visible !important;
-          }
-          #printableQuoteCard {
-            position: relative !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            min-height: auto !important;
-            margin: 0 !important;
-            padding: 6px 12px !important;
-            background: #ffffff !important;
-            box-shadow: none !important;
-            border: none !important;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-            page-break-after: avoid !important;
-            page-break-inside: avoid !important;
-            break-inside: avoid !important;
-          }
-          #printableQuoteCard .quotation-print-header {
-            margin-bottom: 6px !important;
-            padding-bottom: 4px !important;
-          }
-          #printableQuoteCard .quotation-print-header img {
-            height: 62px !important;
-          }
-          #printableQuoteCard .quotation-print-office {
-            margin-top: 4px !important;
-            font-size: 0.72rem !important;
-            line-height: 1.3 !important;
-          }
-          #printableQuoteCard .quotation-print-meta {
-            margin-top: 6px !important;
-            margin-bottom: 6px !important;
-          }
-          #printableQuoteCard .quotation-grid-table th {
-            padding: 6px 10px !important;
-            font-size: 0.8rem !important;
-          }
-          #printableQuoteCard .quotation-grid-table td {
-            padding: 4.5px 10px !important;
-            font-size: 0.8rem !important;
-          }
-          #printableQuoteCard .quotation-print-terms {
-            margin-top: 8px !important;
-            padding: 6px 10px !important;
-            font-size: 0.72rem !important;
-            line-height: 1.32 !important;
-          }
-          #printableQuoteCard .quotation-print-exec {
-            margin-top: 8px !important;
-            padding-top: 6px !important;
-            font-size: 0.76rem !important;
-          }
-          #printableQuoteCard .quotation-print-branches {
-            margin-top: 6px !important;
-            padding-top: 5px !important;
-            font-size: 0.71rem !important;
-            line-height: 1.32 !important;
-          }
-        }
-        :global(.quotation-grid-table),
-        :global(.quotation-grid-table > :not(caption) > * > *) {
-          --bs-table-bg: transparent !important;
-          --bs-table-accent-bg: transparent !important;
-          background-color: transparent !important;
-        }
-      `}</style>
 
-      <div className="page-body pb-5">
+      <div className="print-scope-quotation-view page-body pb-5">
         {/* Navigation Breadcrumbs & Header Actions */}
         <div className="page-header-wrapper mb-4 no-print">
           <div>
@@ -518,28 +411,35 @@ export default function QuotationDetailsPage() {
               String(quotation?.lead?.status_name || quotation?.lead?.status?.name || "").toLowerCase().includes("booking")
             ) && (
               <button
+                disabled={isPending("convertDeal")}
                 type="button"
                 className="btn btn-success d-flex align-items-center gap-1 shadow-sm"
-                onClick={handleOpenConvertDeal}
+                onClick={(e) => run("convertDeal", () => handleOpenConvertDeal(e))}
                 title="Convert this Quotation to Booking Done"
               >
-                <i className="bi bi-trophy-fill me-1"></i>
+                {isPending("convertDeal") ? <CustomLoader variant="inline" className="me-1" /> : <i className="bi bi-trophy-fill me-1"></i>}
                 <span>Convert Booking</span>
               </button>
             )}
 
-            <button type="button" className="btn btn-outline-custom" onClick={handlePrint}>
-              <i className="bi bi-printer-fill me-1"></i>
+            <button
+              type="button"
+              className="btn btn-outline-custom"
+              disabled={isPending("print")}
+              onClick={(e) => run("print", () => handlePrint(e))}
+            >
+              {isPending("print") ? <CustomLoader variant="inline" className="me-1" /> : <i className="bi bi-printer-fill me-1"></i>}
               <span>Print</span>
             </button>
 
             <button
+              disabled={isPending("deleteQuotation")}
               type="button"
               className="btn btn-outline-danger d-flex align-items-center gap-1"
-              onClick={handleDelete}
+              onClick={(e) => run("deleteQuotation", () => handleDelete(e))}
               title="Delete Quotation"
             >
-              <i className="bi bi-trash3-fill"></i>
+              {isPending("deleteQuotation") ? <CustomLoader variant="inline" /> : <i className="bi bi-trash3-fill"></i>}
               <span>Delete</span>
             </button>
 
@@ -551,7 +451,7 @@ export default function QuotationDetailsPage() {
             >
               {isSendingEmail ? (
                 <>
-                  <span className="spinner-border spinner-border-sm" role="status"></span>
+                  <CustomLoader variant="inline" />
                   <span>Sending Quotation PDF...</span>
                 </>
               ) : (
@@ -567,55 +467,38 @@ export default function QuotationDetailsPage() {
         {/* ===================================================================
             OFFICIAL DEALERSHIP QUOTATION GRID SHEET (EXACT SS 2 MATCH)
             =================================================================== */}
-        <div className="card shadow-sm border-0 mx-auto" style={{ maxWidth: "850px" }}>
+        <div className="card shadow-sm border-0 mx-auto ad-1ab544">
           <div
-            className="card-body p-4 bg-white text-dark rounded-3 position-relative overflow-hidden"
+            className="card-body p-4 bg-white text-dark rounded-3 position-relative overflow-hidden ad-eb859e"
             id="printableQuoteCard"
-            style={{ minHeight: "680px" }}
           >
             {/* Background Logo Watermark (SS 1 DA emblem spanning table + delivery notice) */}
-            <img
+            <img className="ad-a4a441"
               src="/image/da-mark.png"
               alt=""
               aria-hidden="true"
-              style={{
-                position: "absolute",
-                top: "43%",
-                left: "50%",
-                transform: "translate(-50%, -50%)",
-                width: "520px",
-                maxWidth: "84%",
-                opacity: 0.14,
-                mixBlendMode: "multiply",
-                pointerEvents: "none",
-                userSelect: "none",
-                zIndex: 2,
-              }}
             />
 
-            <div style={{ position: "relative", zIndex: 1 }}>
+            <div className="ad-10c09c">
               {/* Official Letterhead Header (SS 1 Top Format) */}
               <div
-                className="mb-3 pb-2 quotation-print-header"
-                style={{ borderBottom: "1.5px solid #475569" }}
+                className="mb-3 pb-2 quotation-print-header ad-a59eee"
               >
                 <div className="d-flex align-items-center justify-content-between gap-3">
                   {/* Left: DA Emblem */}
-                  <div className="d-flex align-items-center" style={{ width: "34%" }}>
-                    <img
+                  <div className="d-flex align-items-center ad-23aba1">
+                    <img className="ad-4aa99c"
                       src="/image/da-mark.png"
                       alt="Defence Autolink Logo"
-                      style={{ height: "86px", width: "auto", maxWidth: "100%", objectFit: "contain" }}
                     />
                   </div>
 
                   {/* Right: Wordmark */}
-                  <div className="text-end" style={{ width: "66%" }}>
+                  <div className="text-end ad-c174d1">
                     <div className="d-flex flex-column align-items-end">
-                      <img
+                      <img className="ad-43b88c"
                         src="/image/da-wordmark.png"
                         alt="Defence Autolink - CSD Multi Brand Car Dealer"
-                        style={{ height: "78px", width: "auto", maxWidth: "100%", objectFit: "contain" }}
                       />
                     </div>
                   </div>
@@ -623,8 +506,7 @@ export default function QuotationDetailsPage() {
 
                 {/* Head Office & E-mail centered */}
                 <div
-                  className="text-center mt-2 quotation-print-office"
-                  style={{ fontSize: "0.78rem", color: "#0f172a", lineHeight: "1.45" }}
+                  className="text-center mt-2 quotation-print-office ad-4e6352"
                 >
                   <div>
                     <strong>Head Office :</strong> D/601, 6th Floor, SG Business Hub, Nr. Gota Flyover, S. G. Highway, Gota, Ahmedabad-380060.
@@ -637,7 +519,7 @@ export default function QuotationDetailsPage() {
 
               {/* Client + Mobile (Left), QUOTATION Badge (Center) & Date (Right) */}
               <div className="d-flex align-items-start justify-content-between mb-3 mt-3 gap-2 quotation-print-meta">
-                <div className="fw-bold text-start" style={{ width: "38%", fontSize: "0.86rem", color: "#0f172a", lineHeight: "1.45" }}>
+                <div className="fw-bold text-start ad-d97fce">
                   {clientName && (
                     <div>
                       CLIENT: <span className="text-primary text-uppercase">{clientName.toUpperCase()}</span>
@@ -650,22 +532,15 @@ export default function QuotationDetailsPage() {
                   )}
                 </div>
 
-                <div className="text-center" style={{ width: "24%" }}>
+                <div className="text-center ad-be9e05">
                   <span
-                    className="px-4 py-1 d-inline-block"
-                    style={{
-                      border: "2px solid #0f172a",
-                      color: "#b91c1c",
-                      fontWeight: 700,
-                      fontSize: "0.95rem",
-                      letterSpacing: "1px",
-                    }}
+                    className="px-4 py-1 d-inline-block ad-db7181"
                   >
                     QUOTATION
                   </span>
                 </div>
 
-                <div className="fw-bold text-end" style={{ width: "38%", fontSize: "0.92rem", color: "#0f172a" }}>
+                <div className="fw-bold text-end ad-c0246d">
                   DATE : {displayDate}
                 </div>
               </div>
@@ -673,40 +548,15 @@ export default function QuotationDetailsPage() {
             {/* Dealership Spreadsheet Grid Table */}
             <div className="table-responsive">
               <table
-                className="table mb-0 quotation-grid-table"
-                style={{
-                  "--bs-table-bg": "transparent",
-                  "--bs-table-accent-bg": "transparent",
-                  backgroundColor: "transparent",
-                  border: "2px solid #334155",
-                  fontSize: "0.86rem",
-                  fontWeight: 600,
-                }}
+                className="table mb-0 quotation-grid-table ad-46faf6"
               >
                 <thead>
-                  <tr style={{ background: "rgba(148, 163, 184, 0.9)", color: "#0f172a" }}>
-                    <th
-                      style={{
-                        width: "55%",
-                        border: "1px solid #334155",
-                        padding: "10px 12px",
-                        fontWeight: "800",
-                        textTransform: "uppercase",
-                        backgroundColor: "rgba(148, 163, 184, 0.9)",
-                      }}
+                  <tr className="ad-f75d93">
+                    <th className="ad-4c57f6"
                     >
                       CAR: {carName}
                     </th>
-                    <th
-                      style={{
-                        width: "45%",
-                        border: "1px solid #334155",
-                        padding: "10px 12px",
-                        textAlign: "center",
-                        fontWeight: "800",
-                        textTransform: "uppercase",
-                        backgroundColor: "rgba(148, 163, 184, 0.9)",
-                      }}
+                    <th className="ad-c33d41"
                     >
                       MODEL: {modelSpec}
                     </th>
@@ -715,8 +565,8 @@ export default function QuotationDetailsPage() {
                 <tbody>
                   {/* CSD PRICE */}
                   <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>CSD PRICE</td>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center", fontWeight: "700" }}>
+                    <td className="ad-14fca8">CSD PRICE</td>
+                    <td className="ad-9971cc">
                       {csdPrice}
                     </td>
                   </tr>
@@ -724,8 +574,8 @@ export default function QuotationDetailsPage() {
                   {/* SELECTED RTO / CRTM ROW */}
                   {rtoRows.map((row) => (
                     <tr key={row.label}>
-                      <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>{row.label}</td>
-                      <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
+                      <td className="ad-14fca8">{row.label}</td>
+                      <td className="ad-a8731a">
                         {row.value}
                       </td>
                     </tr>
@@ -733,87 +583,77 @@ export default function QuotationDetailsPage() {
 
                   {/* INSURANCE */}
                   <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>INSURANCE</td>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
+                    <td className="ad-14fca8">INSURANCE</td>
+                    <td className="ad-a8731a">
                       {insurance}
                     </td>
                   </tr>
 
                   {/* ACCESSORIES */}
                   <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>ACCESSORIES</td>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center", fontWeight: "700" }}>
+                    <td className="ad-14fca8">ACCESSORIES</td>
+                    <td className="ad-9971cc">
                       {accessories}
                     </td>
                   </tr>
 
                   {/* AMC */}
                   <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>AMC</td>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
+                    <td className="ad-14fca8">AMC</td>
+                    <td className="ad-a8731a">
                       {amc}
                     </td>
                   </tr>
 
                   {/* MS REWARDS */}
                   <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>MS REWARDS</td>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
+                    <td className="ad-14fca8">MS REWARDS</td>
+                    <td className="ad-a8731a">
                       {msReward}
                     </td>
                   </tr>
 
                   {/* SERVICE CHARGE */}
                   <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>SERVICE CHARGE</td>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
+                    <td className="ad-14fca8">SERVICE CHARGE</td>
+                    <td className="ad-a8731a">
                       {serviceCharge}
                     </td>
                   </tr>
 
                   {/* MODEL DIFFERENCE */}
                   <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>MODEL DIFFERENCE</td>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
+                    <td className="ad-14fca8">MODEL DIFFERENCE</td>
+                    <td className="ad-a8731a">
                       {modelDifference}
                     </td>
                   </tr>
 
                   {/* TRANSPORTATION */}
                   <tr>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px" }}>TRANSPORTATION</td>
-                    <td style={{ border: "1px solid #334155", padding: "8px 12px", textAlign: "center" }}>
+                    <td className="ad-14fca8">TRANSPORTATION</td>
+                    <td className="ad-a8731a">
                       {transportation}
                     </td>
                   </tr>
 
                   {/* ON ROAD TOTAL */}
-                  <tr style={{ background: "rgba(254, 243, 199, 0.78)" }}>
-                    <td style={{ border: "1px solid #334155", padding: "10px 12px", fontWeight: "800", color: "#92400e", backgroundColor: "rgba(254, 243, 199, 0.78)" }}>
+                  <tr className="ad-ae253f">
+                    <td className="ad-ce600e">
                       ON ROAD
                     </td>
-                    <td style={{ border: "1px solid #334155", padding: "10px 12px", textAlign: "center", fontWeight: "800", color: "#b91c1c", fontSize: "1.05rem", backgroundColor: "rgba(254, 243, 199, 0.78)" }}>
+                    <td className="ad-c1bd1a">
                       ₹ {grandTotal.toLocaleString("en-IN")}/-
                     </td>
                   </tr>
 
                   {/* Price applicable at delivery highlight row */}
-                  <tr style={{ background: "rgba(255, 247, 237, 0.78)" }}>
-                    <td
+                  <tr className="ad-a88a6f">
+                    <td className="ad-972339"
                       colSpan={2}
-                      style={{
-                        border: "1px solid #334155",
-                        padding: "7px 12px",
-                        textAlign: "center",
-                        fontWeight: "800",
-                        color: "#b91c1c",
-                        fontSize: "0.95rem",
-                        letterSpacing: "0.3px",
-                        backgroundColor: "rgba(255, 247, 237, 0.78)",
-                      }}
                     >
                       <div>Price applicable at the time of delivery</div>
-                      <div style={{ fontSize: "0.86rem", fontWeight: "700", color: "#991b1b", marginTop: "3px" }}>
+                      <div className="ad-072588">
                         Note : This Quotation is not valid for Bank Loan Purpose
                       </div>
                     </td>
@@ -823,8 +663,8 @@ export default function QuotationDetailsPage() {
             </div>
 
             {/* Terms & Conditions */}
-            <div className="mt-3 p-3 border rounded-2 quotation-print-terms" style={{ backgroundColor: "transparent", fontSize: "0.76rem", lineHeight: "1.5" }}>
-              <div className="fw-bold text-dark mb-1" style={{ fontSize: "0.82rem" }}>Terms &amp; Conditions:</div>
+            <div className="mt-3 p-3 border rounded-2 quotation-print-terms ad-ce253f">
+              <div className="fw-bold text-dark mb-1 ad-923a34">Terms &amp; Conditions:</div>
               <ol className="mb-0 ps-3 text-dark">
                 <li>Insurance &amp; Registration charge may change at the time of delivery in case price change of car.</li>
                 <li>Bank loan Quotation and Availability Certificate only issue after booking of car.</li>
@@ -832,12 +672,12 @@ export default function QuotationDetailsPage() {
                 <li>No interest will be paid on the deposit amount.</li>
                 <li>Price will be applicable at the time of delivery.</li>
                 <li>Subject to Ahmedabad Jurisdiction only.</li>
-                <li className="fw-semibold" style={{ color: "#dc2626" }}>Municipal tax will be extra if applicable in your city.</li>
+                <li className="fw-semibold ad-ba6c82">Municipal tax will be extra if applicable in your city.</li>
               </ol>
             </div>
 
             {/* Dealership Executive & Signature Footer */}
-            <div className="mt-4 pt-3 border-top d-flex justify-content-between align-items-end quotation-print-exec" style={{ fontSize: "0.8rem" }}>
+            <div className="mt-4 pt-3 border-top d-flex justify-content-between align-items-end quotation-print-exec ad-d570b3">
               <div>
                 <div className="fw-bold text-dark">
                   Executive: <span className="text-primary">{executiveName}</span>
@@ -847,7 +687,7 @@ export default function QuotationDetailsPage() {
 
               <div className="text-end">
                 <div className="fw-bold text-dark">For DEFENCE AUTOLINK</div>
-                <div className="text-muted" style={{ fontSize: "0.72rem" }}>
+                <div className="text-muted ad-dde278">
                   This document does not require a physical signature.
                 </div>
               </div>
@@ -855,18 +695,12 @@ export default function QuotationDetailsPage() {
 
             {/* Official Letterhead Branches & Social Footer (SS 1 Bottom Format) */}
             <div
-              className="mt-3 pt-2 text-center quotation-print-branches"
-              style={{
-                borderTop: "1.5px solid #475569",
-                fontSize: "0.76rem",
-                lineHeight: "1.55",
-                color: "#0f172a",
-              }}
+              className="mt-3 pt-2 text-center quotation-print-branches ad-406359"
             >
-              <div className="fw-bold" style={{ color: "#991b1b" }}>
+              <div className="fw-bold ad-54de4e">
                 : Branches :
               </div>
-              <div className="fw-semibold" style={{ letterSpacing: "0.3px" }}>
+              <div className="fw-semibold ad-4beda1">
                 AHMEDABAD | GANDHINAGAR | DHRANGADHRA | VADODARA | BHAVNAGAR
               </div>
               <div className="d-flex justify-content-center align-items-center gap-3 mt-1 flex-wrap fw-semibold">

@@ -7,8 +7,11 @@ import { useToast } from "@/app/components/Toast";
 import discountApprovalApi from "@/services/discountApprovalApi";
 import { hasAccessoriesValue, formatAccessoriesDisplay } from "@/utils/followUpOptions";
 import BookingKpiCards from "./BookingKpiCards";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 export default function SuperAdminDashboard({ onAddLead }) {
+  const { run, isPending } = useAsyncAction();
   const { showToast } = useToast();
   const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 
@@ -138,8 +141,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
       <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
         <div>
           <h1
-            className="fw-bolder mb-1 text-dark"
-            style={{ fontSize: "1.85rem", letterSpacing: "-0.5px" }}
+            className="fw-bolder mb-1 text-dark ad-a2218d"
           >
             Business Overview
           </h1>
@@ -149,13 +151,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
         {/* Dynamic Date Pill */}
         <div>
           <span
-            className="badge fw-semibold px-3 py-2 border text-dark"
-            style={{
-              backgroundColor: "#F3F4F6",
-              borderColor: "#E5E7EB",
-              borderRadius: "20px",
-              fontSize: "0.82rem",
-            }}
+            className="badge fw-semibold px-3 py-2 border text-dark ad-012d35"
           >
             {currentDateDisplay}
           </span>
@@ -165,19 +161,11 @@ export default function SuperAdminDashboard({ onAddLead }) {
       {/* ----------------------------------------------------
           2. QUICK ACTION BUTTONS ROW (Direct Page Navigation)
           ---------------------------------------------------- */}
-      <div className="d-flex align-items-center gap-2 overflow-auto pb-2 mb-4" style={{ whiteSpace: "nowrap" }}>
+      <div className="d-flex align-items-center gap-2 overflow-auto pb-2 mb-4 ad-ba76ca">
         {/* Lead (Solid Navy Button) - Redirects to Leads Page */}
         <Link
           href="/admin/leads"
-          className="btn text-white d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold shadow-sm text-decoration-none"
-          style={{
-            backgroundColor: "#0D1554",
-            borderRadius: "14px",
-            minWidth: "105px",
-            height: "44px",
-            fontSize: "0.86rem",
-            border: "none",
-          }}
+          className="btn text-white d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold shadow-sm text-decoration-none ad-e2e01a"
         >
           <i className="bi bi-funnel fs-6"></i>
           <span>Lead</span>
@@ -186,14 +174,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
         {/* Quote - Redirects to Quotation Page */}
         <Link
           href="/admin/quotation"
-          className="btn bg-white border d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold text-dark shadow-sm text-decoration-none"
-          style={{
-            borderColor: "#E5E7EB",
-            borderRadius: "14px",
-            minWidth: "105px",
-            height: "44px",
-            fontSize: "0.86rem",
-          }}
+          className="btn bg-white border d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold text-dark shadow-sm text-decoration-none ad-7144da"
         >
           <i className="bi bi-file-earmark-text text-secondary fs-6"></i>
           <span>Quote</span>
@@ -202,14 +183,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
         {/* Follow-Ups Hub - Redirects to Follow-Up Page */}
         <Link
           href="/admin/follow-up"
-          className="btn bg-white border d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold text-dark shadow-sm text-decoration-none"
-          style={{
-            borderColor: "#E5E7EB",
-            borderRadius: "14px",
-            minWidth: "125px",
-            height: "44px",
-            fontSize: "0.86rem",
-          }}
+          className="btn bg-white border d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold text-dark shadow-sm text-decoration-none ad-13f7b7"
         >
           <i className="bi bi-telephone-outbound text-secondary fs-6"></i>
           <span>Follow-Ups</span>
@@ -218,14 +192,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
         {/* Booking & Deals - Redirects to Booking & Deals Page */}
         <Link
           href="/admin/deals"
-          className="btn bg-white border d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold text-dark shadow-sm text-decoration-none"
-          style={{
-            borderColor: "#E5E7EB",
-            borderRadius: "14px",
-            minWidth: "115px",
-            height: "44px",
-            fontSize: "0.86rem",
-          }}
+          className="btn bg-white border d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold text-dark shadow-sm text-decoration-none ad-e90de6"
         >
           <i className="bi bi-car-front text-secondary fs-6"></i>
           <span>Bookings</span>
@@ -240,28 +207,25 @@ export default function SuperAdminDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href="/admin/leads?status=all"
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view all leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL LEADS
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#DCFCE7", color: "#16A34A", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-53f871"
               >
                 {kpis.lead_growth || "↑ 0%"}
               </span>
             </div>
-            <div className="fw-bolder text-dark" style={{ fontSize: "1.9rem", lineHeight: "1" }}>
+            <div className="fw-bolder text-dark ad-f403a4">
               {isLoadingStats ? "..." : (kpis.total_leads ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-funnel text-primary"></i> All Inquiries
             </div>
           </Link>
@@ -271,28 +235,25 @@ export default function SuperAdminDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href={"/admin/leads?status=New"}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view new leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 NEW LEADS
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#EFF6FF", color: "#2563EB", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-75bdab"
               >
                 New
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#2563EB" }}>
+            <div className="fw-bolder ad-78a15b">
               {isLoadingStats ? "..." : (kpis.new_leads ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-person-plus text-primary"></i> Fresh Inquiries
             </div>
           </Link>
@@ -302,28 +263,25 @@ export default function SuperAdminDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href="/admin/leads?status=Follow-up"
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view leads in follow-up"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL FOLLOW-UP
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#FEF3C7", color: "#D97706", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-5ec570"
               >
                 Active
               </span>
             </div>
-            <div className="fw-bolder text-dark" style={{ fontSize: "1.9rem", lineHeight: "1" }}>
+            <div className="fw-bolder text-dark ad-f403a4">
               {isLoadingStats ? "..." : (kpis.total_follow_up ?? kpis.in_follow_up ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-telephone text-warning"></i> Call Pipeline
             </div>
           </Link>
@@ -333,28 +291,25 @@ export default function SuperAdminDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href="/admin/leads?status=Booking Done"
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view booking done leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 BOOKING DONE
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#DCFCE7", color: "#16A34A", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-53f871"
               >
                 Done
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#16A34A" }}>
+            <div className="fw-bolder ad-44b660">
               {isLoadingStats ? "..." : (kpis.total_deal_booking ?? kpis.confirmed ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-trophy text-success"></i> Booked
             </div>
           </Link>
@@ -364,28 +319,25 @@ export default function SuperAdminDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href="/admin/leads?status=Drop"
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view dropped leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL DROP
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#FFF7ED", color: "#C2410C", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-50fad7"
               >
                 Drop
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#C2410C" }}>
+            <div className="fw-bolder ad-9df923">
               {isLoadingStats ? "..." : (kpis.total_drop ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-slash-circle text-warning"></i> Dropped
             </div>
           </Link>
@@ -395,28 +347,25 @@ export default function SuperAdminDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href="/admin/leads?status=Lost"
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view lost leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL LOST
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#FEE2E2", color: "#DC2626", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-a812cc"
               >
                 Lost
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#DC2626" }}>
+            <div className="fw-bolder ad-c268c3">
               {isLoadingStats ? "..." : (kpis.total_lost ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-x-circle text-danger"></i> Closed
             </div>
           </Link>
@@ -452,18 +401,11 @@ export default function SuperAdminDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href="/admin/follow-up?outcome=Interested" className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 text-white fw-bold shadow-sm"
-                    style={{
-                      width: "54px",
-                      height: "54px",
-                      backgroundColor: "#0D1554",
-                      borderRadius: "14px",
-                      fontSize: "1.15rem",
-                    }}
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 text-white fw-bold shadow-sm ad-1958e0"
                   >
                     {isLoadingStats ? "..." : (pipeline.interested ?? 0)}
                   </div>
-                  <span className="fw-bold small text-dark d-block text-truncate" style={{ fontSize: "0.8rem" }} title="Interested / Call Back">
+                  <span className="fw-bold small text-dark d-block text-truncate ad-d570b3" title="Interested / Call Back">
                     Interested
                   </span>
                 </Link>
@@ -473,20 +415,11 @@ export default function SuperAdminDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href="/admin/follow-up?outcome=Delivered" className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
-                    style={{
-                      width: "54px",
-                      height: "54px",
-                      backgroundColor: "#F3F4F6",
-                      borderColor: "#E5E7EB",
-                      color: "#1E293B",
-                      borderRadius: "14px",
-                      fontSize: "1.15rem",
-                    }}
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-51e572"
                   >
                     {isLoadingStats ? "..." : (pipeline.quotation_requested ?? 0)}
                   </div>
-                  <span className="fw-bold small text-secondary d-block text-truncate" style={{ fontSize: "0.8rem" }} title="Delivered">
+                  <span className="fw-bold small text-secondary d-block text-truncate ad-d570b3" title="Delivered">
                     Delivered
                   </span>
                 </Link>
@@ -496,20 +429,11 @@ export default function SuperAdminDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href="/admin/follow-up?outcome=Negotiation" className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
-                    style={{
-                      width: "54px",
-                      height: "54px",
-                      backgroundColor: "#F3F4F6",
-                      borderColor: "#E5E7EB",
-                      color: "#1E293B",
-                      borderRadius: "14px",
-                      fontSize: "1.15rem",
-                    }}
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-51e572"
                   >
                     {isLoadingStats ? "..." : (pipeline.negotiation ?? 0)}
                   </div>
-                  <span className="fw-bold small text-secondary d-block text-truncate" style={{ fontSize: "0.8rem" }} title="Negotiation / Price Discussion">
+                  <span className="fw-bold small text-secondary d-block text-truncate ad-d570b3" title="Negotiation / Price Discussion">
                     Negotiation
                   </span>
                 </Link>
@@ -519,20 +443,11 @@ export default function SuperAdminDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href="/admin/follow-up?outcome=Not Reachable" className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
-                    style={{
-                      width: "54px",
-                      height: "54px",
-                      backgroundColor: "#FEF3C7",
-                      borderColor: "#FDE68A",
-                      color: "#D97706",
-                      borderRadius: "14px",
-                      fontSize: "1.15rem",
-                    }}
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-100ca8"
                   >
                     {isLoadingStats ? "..." : (pipeline.not_reachable ?? 0)}
                   </div>
-                  <span className="fw-bold small text-secondary d-block text-truncate" style={{ fontSize: "0.8rem" }} title="Not Reachable / Busy">
+                  <span className="fw-bold small text-secondary d-block text-truncate ad-d570b3" title="Not Reachable / Busy">
                     Not Reachable
                   </span>
                 </Link>
@@ -542,20 +457,11 @@ export default function SuperAdminDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href="/admin/follow-up?outcome=Lost" className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
-                    style={{
-                      width: "54px",
-                      height: "54px",
-                      backgroundColor: "#FEE2E2",
-                      borderColor: "#FECACA",
-                      color: "#DC2626",
-                      borderRadius: "14px",
-                      fontSize: "1.15rem",
-                    }}
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-4c1280"
                   >
                     {isLoadingStats ? "..." : (pipeline.lost ?? 0)}
                   </div>
-                  <span className="fw-bold small text-danger d-block text-truncate" style={{ fontSize: "0.8rem" }} title="Lost to Competitor / Lost of Lead">
+                  <span className="fw-bold small text-danger d-block text-truncate ad-d570b3" title="Lost to Competitor / Lost of Lead">
                     Lost Lead
                   </span>
                 </Link>
@@ -565,20 +471,11 @@ export default function SuperAdminDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href="/admin/follow-up?outcome=Booking Done" className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm"
-                    style={{
-                      width: "54px",
-                      height: "54px",
-                      backgroundColor: "#DCFCE7",
-                      borderColor: "#BBF7D0",
-                      color: "#16A34A",
-                      borderRadius: "14px",
-                      fontSize: "1.15rem",
-                    }}
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-507ff9"
                   >
                     {isLoadingStats ? "..." : (pipeline.deal_won ?? 0)}
                   </div>
-                  <span className="fw-bold small d-block text-truncate" style={{ fontSize: "0.8rem", color: "#16A34A" }} title="Booking Done">
+                  <span className="fw-bold small d-block text-truncate ad-027c0e" title="Booking Done">
                     Booking Done
                   </span>
                 </Link>
@@ -595,8 +492,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
               </div>
               {approvals.length > 0 && (
                 <span
-                  className="badge fw-bold px-2 py-1 rounded-2"
-                  style={{ backgroundColor: "#FEE2E2", color: "#DC2626", fontSize: "0.75rem" }}
+                  className="badge fw-bold px-2 py-1 rounded-2 ad-ac6453"
                 >
                   {approvals.length} Action Req
                 </span>
@@ -605,7 +501,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
 
             {isLoadingApprovals ? (
               <div className="card border rounded-4 p-4 text-center text-muted bg-white">
-                <div className="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                <CustomLoader variant="inline" className="text-primary me-2" />
                 <span>Loading pending approval requests...</span>
               </div>
             ) : approvals.length === 0 ? (
@@ -628,8 +524,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
                         {app.manager_action_by_name && (
                           <div className="mt-1">
                             <span
-                              className="badge fw-semibold px-2 py-1 rounded-pill"
-                              style={{ backgroundColor: "#DCFCE7", color: "#15803D", fontSize: "0.68rem" }}
+                              className="badge fw-semibold px-2 py-1 rounded-pill ad-a49ce0"
                             >
                               <i className="bi bi-check2-all me-1"></i>
                               Manager Approved: {app.manager_action_by_name}
@@ -638,32 +533,27 @@ export default function SuperAdminDashboard({ onAddLead }) {
                         )}
                       </div>
                       <span
-                        className="badge fw-bold px-2 py-1 rounded-1"
-                        style={{
-                          backgroundColor: app.badgeBg,
-                          color: app.badgeColor,
-                          fontSize: "0.72rem",
-                          letterSpacing: "0.5px",
-                        }}
+                        className="badge fw-bold px-2 py-1 rounded-1 ad-e9db27"
+                        style={{ backgroundColor: app.badgeBg, color: app.badgeColor }}
                       >
                         {app.badge}
                       </span>
                     </div>
 
-                    <div className="text-secondary small mb-3" style={{ fontSize: "0.82rem" }}>
+                    <div className="text-secondary small mb-3 ad-923a34">
                       {(app.cash_discount > 0 || hasAccessoriesValue(app.accessories_discount) || app.other_discount > 0) ? (
-                        <div className="rounded-3 p-2 mt-1" style={{ backgroundColor: "#F9FAFB", border: "1px solid #F3F4F6" }}>
+                        <div className="rounded-3 p-2 mt-1 ad-5c267a">
                           <div className="row g-2 text-center mb-1">
                             <div className="col-4">
-                              <span className="text-muted d-block" style={{ fontSize: "0.68rem" }}>Cash Disc.</span>
+                              <span className="text-muted d-block ad-023769">Cash Disc.</span>
                               <span className="fw-bold text-dark">₹{Number(app.cash_discount || 0).toLocaleString("en-IN")}</span>
                             </div>
                             <div className="col-4 border-start border-end">
-                              <span className="text-muted d-block" style={{ fontSize: "0.68rem" }}>Accessories Disc.</span>
+                              <span className="text-muted d-block ad-023769">Accessories Disc.</span>
                               <span className="fw-bold text-dark">{formatAccessoriesDisplay(app.accessories_discount)}</span>
                             </div>
                             <div className="col-4">
-                              <span className="text-muted d-block" style={{ fontSize: "0.68rem" }}>Other Disc.</span>
+                              <span className="text-muted d-block ad-023769">Other Disc.</span>
                               <span className="fw-bold text-dark">₹{Number(app.other_discount || 0).toLocaleString("en-IN")}</span>
                             </div>
                           </div>
@@ -682,29 +572,21 @@ export default function SuperAdminDashboard({ onAddLead }) {
                     {/* Action Buttons: Approve & Reject */}
                     <div className="d-flex gap-2">
                       <button
+                        disabled={isPending(`approve-${app.id}`) || isPending(`reject-${app.id}`)}
                         type="button"
-                        className="btn flex-fill text-white py-2 fw-semibold shadow-sm"
-                        style={{
-                          backgroundColor: "#0D1554",
-                          borderRadius: "10px",
-                          fontSize: "0.88rem",
-                          border: "none",
-                        }}
-                        onClick={() => handleApprovalAction(app.id, "Approve")}
+                        className="btn flex-fill text-white py-2 fw-semibold shadow-sm ad-a11626"
+                        onClick={() => run(`approve-${app.id}`, () => handleApprovalAction(app.id, "Approve"))}
                       >
+                      {isPending(`approve-${app.id}`) && <CustomLoader variant="inline" className="me-1" />}
                         Final Approve
                       </button>
                       <button
+                        disabled={isPending(`reject-${app.id}`) || isPending(`approve-${app.id}`)}
                         type="button"
-                        className="btn flex-fill bg-white border py-2 fw-semibold shadow-sm"
-                        style={{
-                          borderColor: "#E5E7EB",
-                          color: "#DC2626",
-                          borderRadius: "10px",
-                          fontSize: "0.88rem",
-                        }}
-                        onClick={() => handleApprovalAction(app.id, "Reject")}
+                        className="btn flex-fill bg-white border py-2 fw-semibold shadow-sm ad-31daee"
+                        onClick={() => run(`reject-${app.id}`, () => handleApprovalAction(app.id, "Reject"))}
                       >
+                      {isPending(`reject-${app.id}`) && <CustomLoader variant="inline" className="me-1" />}
                         Reject
                       </button>
                     </div>
@@ -727,7 +609,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
             <div className="d-flex flex-column">
               {isLoadingStats ? (
                 <div className="text-center py-3 text-muted small">
-                  <div className="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                  <CustomLoader variant="inline" className="text-primary me-2" />
                   Loading deliveries...
                 </div>
               ) : upcomingDeliveries.length === 0 ? (
@@ -740,23 +622,19 @@ export default function SuperAdminDashboard({ onAddLead }) {
                     <div className="py-2 d-flex align-items-center justify-content-between">
                       <div>
                         <h6 className="fw-bold text-dark mb-0 small">{item.customer_name}</h6>
-                        <span className="text-secondary small" style={{ fontSize: "0.78rem" }}>
+                        <span className="text-secondary small ad-909846">
                           {item.detail} {item.vehicle ? `• ${item.vehicle}` : ""}
                         </span>
                       </div>
                       <span
-                        className="badge fw-bold px-2 py-1 rounded-2"
-                        style={{
-                          backgroundColor: item.badge_bg || "#DCFCE7",
-                          color: item.badge_color || "#16A34A",
-                          fontSize: "0.72rem",
-                        }}
+                        className="badge fw-bold px-2 py-1 rounded-2 ad-dde278"
+                        style={{ backgroundColor: item.badge_bg || "#DCFCE7", color: item.badge_color || "#16A34A" }}
                       >
                         {item.status_label || "Scheduled"}
                       </span>
                     </div>
                     {idx < upcomingDeliveries.length - 1 && (
-                      <hr className="my-2" style={{ borderColor: "#F1F5F9" }} />
+                      <hr className="my-2 ad-6d4f6d" />
                     )}
                   </React.Fragment>
                 ))
@@ -775,7 +653,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
             <div className="position-relative ps-3">
               {isLoadingStats ? (
                 <div className="text-muted small py-2">
-                  <div className="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                  <CustomLoader variant="inline" className="text-primary me-2" />
                   Loading activity...
                 </div>
               ) : recentActivities.length === 0 ? (
@@ -785,32 +663,19 @@ export default function SuperAdminDashboard({ onAddLead }) {
                   <div key={act.id || idx} className={`position-relative ${idx < recentActivities.length - 1 ? "mb-4" : ""}`}>
                     {/* Circle Bullet */}
                     <span
-                      className="position-absolute rounded-circle"
-                      style={{
-                        width: "10px",
-                        height: "10px",
-                        backgroundColor: act.dot_color || "#2563EB",
-                        left: "-18px",
-                        top: "4px",
-                      }}
+                      className="position-absolute rounded-circle ad-972689"
+                      style={{ backgroundColor: act.dot_color || "#2563EB" }}
                     ></span>
 
                     {/* Connecting Line */}
                     {idx < recentActivities.length - 1 && (
                       <div
-                        className="position-absolute"
-                        style={{
-                          width: "2px",
-                          backgroundColor: "#E2E8F0",
-                          left: "-14px",
-                          top: "16px",
-                          bottom: "-16px",
-                        }}
+                        className="position-absolute ad-954843"
                       ></div>
                     )}
 
                     <div className="fw-semibold text-dark small">{act.text}</div>
-                    <span className="text-muted" style={{ fontSize: "0.74rem" }}>
+                    <span className="text-muted ad-62c8d3">
                       {act.time_ago}
                     </span>
                   </div>

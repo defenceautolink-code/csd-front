@@ -6,6 +6,7 @@ import axios from "axios";
 import * as XLSX from "xlsx";
 import leadApi from "@/services/leadApi";
 import { logActivity } from "@/utils/activityLogger";
+import CustomLoader from "@/components/common/CustomLoader";
 
 /**
  * EXACT Target Fields matching the Lead Table & "Add Customer Lead" form:
@@ -921,9 +922,8 @@ export default function LeadImportModal({
   return (
     <div className="modal-backdrop-custom">
       <div
-        className="modal-dialog-custom modal-xl"
+        className="modal-dialog-custom modal-xl ad-5ca32d"
         onClick={(e) => e.stopPropagation()}
-        style={{ maxWidth: "1000px", maxHeight: "92vh", display: "flex", flexDirection: "column" }}
       >
         {/* Header */}
         <div className="modal-header-custom d-flex justify-content-between align-items-center">
@@ -932,7 +932,7 @@ export default function LeadImportModal({
               <i className="bi bi-file-earmark-spreadsheet-fill text-success fs-5"></i>
               <span>Smart Excel Lead Import & Field Mapping</span>
             </h5>
-            <small className="text-secondary opacity-75" style={{ fontSize: "12px" }}>
+            <small className="text-secondary opacity-75 ad-5a23e8">
               Map your Excel columns directly to the Lead form fields
             </small>
           </div>
@@ -946,15 +946,13 @@ export default function LeadImportModal({
 
         {/* Wizard Steps */}
         <div
-          className="px-4 py-2 border-bottom d-flex align-items-center justify-content-between bg-light"
-          style={{ fontSize: "13px" }}
+          className="px-4 py-2 border-bottom d-flex align-items-center justify-content-between bg-light ad-b0fd99"
         >
           <div className="d-flex align-items-center gap-3">
             <span
               className={`badge rounded-pill d-flex align-items-center gap-1 ${
                 currentStep === 1 ? "bg-primary text-white" : "bg-success text-white"
-              }`}
-              style={{ cursor: file ? "pointer" : "default" }}
+              } ${file ? "ad-2bd33e" : "ad-66470d"}`}
               onClick={() => file && !isProcessing && setCurrentStep(1)}
             >
               <i className="bi bi-1-circle"></i> 1. Upload Excel File
@@ -967,8 +965,7 @@ export default function LeadImportModal({
                   : currentStep > 2
                   ? "bg-success text-white"
                   : "bg-secondary text-light"
-              }`}
-              style={{ cursor: excelHeaders.length > 0 ? "pointer" : "default" }}
+              } ${excelHeaders.length > 0 ? "ad-2bd33e" : "ad-66470d"}`}
               onClick={() => excelHeaders.length > 0 && !isProcessing && setCurrentStep(2)}
             >
               <i className="bi bi-2-circle"></i> 2. Map Lead Form Fields ({excelHeaders.length} Columns Found)
@@ -977,8 +974,7 @@ export default function LeadImportModal({
             <span
               className={`badge rounded-pill d-flex align-items-center gap-1 ${
                 currentStep === 3 ? "bg-primary text-white" : "bg-secondary text-light"
-              }`}
-              style={{ cursor: canProceedToPreview ? "pointer" : "default" }}
+              } ${canProceedToPreview ? "ad-2bd33e" : "ad-66470d"}`}
               onClick={() => canProceedToPreview && !isProcessing && setCurrentStep(3)}
             >
               <i className="bi bi-3-circle"></i> 3. Preview & Confirm ({rawRows.length} Leads)
@@ -987,8 +983,7 @@ export default function LeadImportModal({
 
           <button
             type="button"
-            className="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1"
-            style={{ fontSize: "11px", padding: "3px 8px" }}
+            className="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1 ad-13c3c0"
             onClick={handleDownloadSample}
           >
             <i className="bi bi-download"></i>
@@ -997,13 +992,12 @@ export default function LeadImportModal({
         </div>
 
         {/* Modal Body */}
-        <div className="modal-body-custom p-3" style={{ overflowY: "auto", flex: "1 1 auto" }}>
+        <div className="modal-body-custom p-3 ad-43f1a8">
           {/* ================= STEP 1: FILE UPLOAD ================= */}
           {currentStep === 1 && (
             <div className="py-3">
               <div
-                className="p-5 border border-2 border-dashed rounded-3 text-center mb-3 bg-light"
-                style={{ cursor: "pointer", transition: "all 0.2s ease" }}
+                className="p-5 border border-2 border-dashed rounded-3 text-center mb-3 bg-light ad-be76c7"
                 onClick={() => fileInputRef.current?.click()}
               >
                 <i className="bi bi-cloud-arrow-up-fill text-primary display-4 mb-3 d-block"></i>
@@ -1037,8 +1031,7 @@ export default function LeadImportModal({
                   <div className="d-flex align-items-center justify-content-between">
                     <div className="d-flex align-items-center gap-3">
                       <div
-                        className="rounded-circle bg-success text-white d-flex align-items-center justify-content-center"
-                        style={{ width: "42px", height: "42px" }}
+                        className="rounded-circle bg-success text-white d-flex align-items-center justify-content-center ad-29ff18"
                       >
                         <i className="bi bi-file-earmark-excel fs-4"></i>
                       </div>
@@ -1085,8 +1078,7 @@ export default function LeadImportModal({
           {currentStep === 2 && (
             <div>
               <div
-                className="alert alert-info py-2 px-3 small d-flex align-items-center justify-content-between mb-3"
-                style={{ backgroundColor: "rgba(13, 110, 253, 0.08)", borderColor: "rgba(13, 110, 253, 0.2)" }}
+                className="alert alert-info py-2 px-3 small d-flex align-items-center justify-content-between mb-3 ad-f28ad9"
               >
                 <div>
                   <i className="bi bi-check2-circle me-1 text-success fw-bold"></i>
@@ -1101,21 +1093,20 @@ export default function LeadImportModal({
               {FIELD_GROUPS.map((group, gIdx) => (
                 <div key={gIdx} className="card mb-3 border shadow-sm">
                   <div
-                    className="card-header py-2 px-3 d-flex align-items-center gap-2 fw-bold text-dark"
-                    style={{ backgroundColor: "#F7F7F5", borderBottom: "1px solid #EBEFE3", fontSize: "14px" }}
+                    className="card-header py-2 px-3 d-flex align-items-center gap-2 fw-bold text-dark ad-d87542"
                   >
                     <i className={`bi ${group.icon} text-primary`}></i>
                     <span>{group.groupTitle}</span>
                   </div>
 
                   <div className="table-responsive">
-                    <table className="table table-hover table-bordered align-middle mb-0" style={{ fontSize: "13px" }}>
+                    <table className="table table-hover table-bordered align-middle mb-0 ad-b0fd99">
                       <thead className="table-light">
                         <tr>
-                          <th style={{ width: "30%" }}>Database Field (Target)</th>
-                          <th style={{ width: "36%" }}>Excel Column (Dropdown)</th>
-                          <th style={{ width: "24%" }}>Sample Value (Row 1)</th>
-                          <th style={{ width: "10%" }} className="text-center">Status</th>
+                          <th className="ad-e3fad1">Database Field (Target)</th>
+                          <th className="ad-ceb066">Excel Column (Dropdown)</th>
+                          <th className="ad-be9e05">Sample Value (Row 1)</th>
+                          <th className="text-center ad-618dfe">Status</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -1131,16 +1122,16 @@ export default function LeadImportModal({
                                 <div className="fw-semibold text-dark d-flex align-items-center gap-1">
                                   {sys.label}
                                   {sys.required ? (
-                                    <span className="badge bg-danger ms-1" style={{ fontSize: "10px" }}>
+                                    <span className="badge bg-danger ms-1 ad-b0551a">
                                       Required *
                                     </span>
                                   ) : (
-                                    <span className="badge bg-secondary-subtle text-secondary ms-1" style={{ fontSize: "10px" }}>
+                                    <span className="badge bg-secondary-subtle text-secondary ms-1 ad-b0551a">
                                       Optional
                                     </span>
                                   )}
                                 </div>
-                                <div className="text-muted" style={{ fontSize: "11px" }}>
+                                <div className="text-muted ad-5f69c7">
                                   {sys.placeholder}
                                 </div>
                               </td>
@@ -1165,8 +1156,7 @@ export default function LeadImportModal({
                               <td>
                                 {isMapped ? (
                                   <div
-                                    className="text-truncate px-2 py-1 bg-light rounded border small"
-                                    style={{ maxWidth: "220px" }}
+                                    className="text-truncate px-2 py-1 bg-light rounded border small ad-6a9521"
                                     title={sampleVal || "(empty in row 1)"}
                                   >
                                     {sampleVal || <span className="text-muted fst-italic">(empty)</span>}
@@ -1264,14 +1254,14 @@ export default function LeadImportModal({
                 <div className="card p-3 mb-3 bg-light border border-primary">
                   <div className="d-flex justify-content-between align-items-center mb-1 small fw-bold">
                     <span>
-                      <i className="bi bi-arrow-repeat spinner-border spinner-border-sm me-1 text-primary"></i>
+                      <CustomLoader variant="inline" className="bi bi-arrow-repeat me-1 text-primary" />
                       Importing leads into system database...
                     </span>
                     <span className="text-primary">
                       {progress.current} / {progress.total} ({progress.percent}%)
                     </span>
                   </div>
-                  <div className="progress" style={{ height: "8px" }}>
+                  <div className="progress ad-e84928">
                     <div
                       className="progress-bar progress-bar-striped progress-bar-animated bg-primary"
                       role="progressbar"
@@ -1283,7 +1273,7 @@ export default function LeadImportModal({
 
               {/* Preview Table */}
               <div className="table-responsive border rounded-3 mb-3 bg-white">
-                <table className="table table-sm table-striped table-hover align-middle mb-0" style={{ fontSize: "12px" }}>
+                <table className="table table-sm table-striped table-hover align-middle mb-0 ad-5a23e8">
                   <thead className="table-light">
                     <tr>
                       <th>#</th>
@@ -1404,7 +1394,7 @@ export default function LeadImportModal({
               >
                 {isProcessing ? (
                   <>
-                    <span className="spinner-border spinner-border-sm me-1" role="status"></span>
+                    <CustomLoader variant="inline" className="me-1" />
                     Importing...
                   </>
                 ) : (

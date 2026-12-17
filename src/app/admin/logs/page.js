@@ -6,6 +6,7 @@ import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import Pagination from "@/components/common/Pagination";
 import axios from "@/lib/axios";
+import CustomLoader from "@/components/common/CustomLoader";
 
 /**
  * Reusable Searchable Dropdown Component
@@ -68,13 +69,7 @@ function SearchableSelect({
       <button
         type="button"
         className={`form-select form-select-sm text-start d-flex align-items-center justify-content-between text-truncate ${isOpen ? "border-primary shadow-sm" : ""
-          }`}
-        style={{
-          cursor: "pointer",
-          backgroundColor: "#fff",
-          fontSize: "12.5px",
-          paddingRight: "28px",
-        }}
+          } ad-c1f2e0`}
         onClick={() => setIsOpen((prev) => !prev)}
         title={selectedOption ? selectedOption.label : placeholder}
       >
@@ -87,19 +82,8 @@ function SearchableSelect({
       {/* Dropdown Menu */}
       {isOpen && (
         <div
-          className="dropdown-menu show shadow-lg border p-2"
-          style={{
-            position: "absolute",
-            top: "100%",
-            left: 0,
-            zIndex: 1050,
-            minWidth: width === "100%" ? "100%" : Math.max(parseInt(width, 10) || 200, 240) + "px",
-            maxHeight: "320px",
-            display: "flex",
-            flexDirection: "column",
-            marginTop: "4px",
-            borderRadius: "8px",
-          }}
+          className="dropdown-menu show shadow-lg border p-2 ad-3877dc"
+          style={{ minWidth: width === "100%" ? "100%" : Math.max(parseInt(width, 10) || 200, 240) + "px" }}
         >
           {/* Search Input */}
           <div className="p-1 mb-2">
@@ -133,7 +117,7 @@ function SearchableSelect({
           </div>
 
           {/* Options List */}
-          <div className="overflow-auto flex-grow-1" style={{ maxHeight: "230px" }}>
+          <div className="overflow-auto flex-grow-1 ad-f319ce">
             {filteredOptions.length === 0 ? (
               <div className="text-muted small text-center py-3">No matching results</div>
             ) : (
@@ -144,17 +128,15 @@ function SearchableSelect({
                     key={opt.value}
                     type="button"
                     className={`dropdown-item text-wrap rounded py-1 px-2 d-flex flex-column mb-1 ${isSelected ? "active bg-primary text-white" : ""
-                      }`}
+                      } ad-c280e9`}
                     onClick={() => handleSelect(opt.value)}
-                    style={{ fontSize: "12.5px" }}
                   >
                     <div className="d-flex align-items-center justify-content-between w-100">
                       <span className="fw-medium text-truncate">{opt.label}</span>
                       {opt.badge && (
                         <span
                           className={`badge ${isSelected ? "bg-white text-primary" : "bg-light text-muted border"
-                            } ms-1 small`}
-                          style={{ fontSize: "10px" }}
+                            } ms-1 small ad-b0551a`}
                         >
                           {opt.badge}
                         </span>
@@ -162,8 +144,7 @@ function SearchableSelect({
                     </div>
                     {opt.sublabel && (
                       <span
-                        className={`small text-truncate ${isSelected ? "text-white-50" : "text-muted"}`}
-                        style={{ fontSize: "11px" }}
+                        className={`small text-truncate ${isSelected ? "text-white-50" : "text-muted"} ad-5f69c7`}
                       >
                         {opt.sublabel}
                       </span>
@@ -367,14 +348,7 @@ export default function ActivityLogsPage() {
       case "post":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center"
-            style={{
-              backgroundColor: "#e8f5e9",
-              color: "#2e7d32",
-              border: "1px solid #c8e6c9",
-              fontSize: "11px",
-              borderRadius: "5px",
-            }}
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-ce234f"
           >
             <i className="bi bi-plus-circle me-1"></i>ADD
           </span>
@@ -385,14 +359,7 @@ export default function ActivityLogsPage() {
       case "patch":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center"
-            style={{
-              backgroundColor: "#fffde7",
-              color: "#b45309",
-              border: "1px solid #fde68a",
-              fontSize: "11px",
-              borderRadius: "5px",
-            }}
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-4a99a9"
           >
             <i className="bi bi-pencil-square me-1"></i>EDIT
           </span>
@@ -401,14 +368,7 @@ export default function ActivityLogsPage() {
       case "soft_delete":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center"
-            style={{
-              backgroundColor: "#fff8e1",
-              color: "#b45309",
-              border: "1px solid #fcd34d",
-              fontSize: "11px",
-              borderRadius: "5px",
-            }}
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-bb711a"
           >
             <i className="bi bi-trash me-1"></i>TRASH
           </span>
@@ -416,14 +376,7 @@ export default function ActivityLogsPage() {
       case "restore":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center"
-            style={{
-              backgroundColor: "#f0fdf4",
-              color: "#16a34a",
-              border: "1px solid #bbf7d0",
-              fontSize: "11px",
-              borderRadius: "5px",
-            }}
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-8b4421"
           >
             <i className="bi bi-arrow-counterclockwise me-1"></i>RESTORE
           </span>
@@ -431,14 +384,7 @@ export default function ActivityLogsPage() {
       case "delete":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center"
-            style={{
-              backgroundColor: "#fef2f2",
-              color: "#dc2626",
-              border: "1px solid #fecaca",
-              fontSize: "11px",
-              borderRadius: "5px",
-            }}
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-404944"
           >
             <i className="bi bi-trash3 me-1"></i>DELETE
           </span>
@@ -447,14 +393,7 @@ export default function ActivityLogsPage() {
       case "email":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center"
-            style={{
-              backgroundColor: "#eff6ff",
-              color: "#2563eb",
-              border: "1px solid #bfdbfe",
-              fontSize: "11px",
-              borderRadius: "5px",
-            }}
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-8e0604"
           >
             <i className="bi bi-send-fill me-1"></i>SEND
           </span>
@@ -463,14 +402,7 @@ export default function ActivityLogsPage() {
       case "printed":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center"
-            style={{
-              backgroundColor: "#f3f4f6",
-              color: "#4b5563",
-              border: "1px solid #e5e7eb",
-              fontSize: "11px",
-              borderRadius: "5px",
-            }}
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-84b1a4"
           >
             <i className="bi bi-printer-fill me-1"></i>PRINT
           </span>
@@ -478,14 +410,7 @@ export default function ActivityLogsPage() {
       case "login":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center"
-            style={{
-              backgroundColor: "#eff6ff",
-              color: "#2563eb",
-              border: "1px solid #bfdbfe",
-              fontSize: "11px",
-              borderRadius: "5px",
-            }}
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-8e0604"
           >
             <i className="bi bi-box-arrow-in-right me-1"></i>LOGIN
           </span>
@@ -493,14 +418,7 @@ export default function ActivityLogsPage() {
       case "logout":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center"
-            style={{
-              backgroundColor: "#f3f4f6",
-              color: "#4b5563",
-              border: "1px solid #e5e7eb",
-              fontSize: "11px",
-              borderRadius: "5px",
-            }}
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-84b1a4"
           >
             <i className="bi bi-box-arrow-right me-1"></i>LOGOUT
           </span>
@@ -508,14 +426,7 @@ export default function ActivityLogsPage() {
       case "export":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center"
-            style={{
-              backgroundColor: "#ecfeff",
-              color: "#0891b2",
-              border: "1px solid #a5f3fc",
-              fontSize: "11px",
-              borderRadius: "5px",
-            }}
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-cbcac9"
           >
             <i className="bi bi-file-earmark-arrow-down me-1"></i>EXPORT
           </span>
@@ -523,8 +434,7 @@ export default function ActivityLogsPage() {
       default:
         return (
           <span
-            className="badge bg-light text-dark border px-2 py-1 fw-semibold"
-            style={{ fontSize: "11px", borderRadius: "5px" }}
+            className="badge bg-light text-dark border px-2 py-1 fw-semibold ad-b5cf88"
           >
             {action ? action.toUpperCase() : "ACTION"}
           </span>
@@ -637,7 +547,7 @@ export default function ActivityLogsPage() {
               onClick={handleExport}
               disabled={isExporting || pagination.total === 0}
             >
-              <i className="bi bi-file-earmark-arrow-down"></i>
+              {isExporting ? <CustomLoader variant="inline" className="me-1" /> : <i className="bi bi-file-earmark-arrow-down"></i>}
               <span>{isExporting ? "Exporting..." : "Export Excel"}</span>
             </button>
             <button
@@ -652,121 +562,57 @@ export default function ActivityLogsPage() {
 
         {/* Action Color Guide Note */}
         <div
-          className="card shadow-sm"
-          style={{
-            backgroundColor: "#ffffff",
-            borderRadius: "10px",
-            border: "1px solid #e5e7eb",
-            marginTop: "18px",
-            marginBottom: "22px",
-            padding: "12px 16px",
-          }}
+          className="card shadow-sm ad-d11d6f"
         >
           <div className="d-flex flex-wrap align-items-center gap-2">
-            <span className="text-dark small fw-bold d-flex align-items-center gap-1.5 me-1" style={{ fontSize: "12px" }}>
+            <span className="text-dark small fw-bold d-flex align-items-center gap-1.5 me-1 ad-5a23e8">
               <i className="bi bi-info-circle-fill text-primary"></i>
               <span>Action Color Guide:</span>
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center"
-              style={{
-                backgroundColor: "#e8f5e9",
-                color: "#2e7d32",
-                border: "1px solid #c8e6c9",
-                fontSize: "11.5px",
-                borderRadius: "6px",
-              }}
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-5b3d9c"
               title="Record Created / Added"
             >
               <i className="bi bi-plus-circle me-1"></i>Green: ADD (Create)
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center"
-              style={{
-                backgroundColor: "#fffde7",
-                color: "#b45309",
-                border: "1px solid #fde68a",
-                fontSize: "11.5px",
-                borderRadius: "6px",
-              }}
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-3a221e"
               title="Record Edited / Updated"
             >
               <i className="bi bi-pencil-square me-1"></i>Yellow: EDIT (Update)
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center"
-              style={{
-                backgroundColor: "#fff8e1",
-                color: "#b45309",
-                border: "1px solid #fcd34d",
-                fontSize: "11.5px",
-                borderRadius: "6px",
-              }}
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-a2a899"
               title="Record moved to Trash"
             >
               <i className="bi bi-trash me-1"></i>Amber: TRASH (Archive)
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center"
-              style={{
-                backgroundColor: "#f0fdf4",
-                color: "#16a34a",
-                border: "1px solid #bbf7d0",
-                fontSize: "11.5px",
-                borderRadius: "6px",
-              }}
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-ad5bec"
               title="Record Restored"
             >
               <i className="bi bi-arrow-counterclockwise me-1"></i>Light Green: RESTORE
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center"
-              style={{
-                backgroundColor: "#fef2f2",
-                color: "#dc2626",
-                border: "1px solid #fecaca",
-                fontSize: "11.5px",
-                borderRadius: "6px",
-              }}
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-89fe40"
               title="Record Permanently Deleted"
             >
               <i className="bi bi-trash3 me-1"></i>Red: DELETE
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center"
-              style={{
-                backgroundColor: "#eff6ff",
-                color: "#2563eb",
-                border: "1px solid #bfdbfe",
-                fontSize: "11.5px",
-                borderRadius: "6px",
-              }}
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-483cd6"
               title="Quotation / Email Sent or Login"
             >
               <i className="bi bi-send-fill me-1"></i>Blue: SEND / LOGIN
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center"
-              style={{
-                backgroundColor: "#ecfeff",
-                color: "#0891b2",
-                border: "1px solid #a5f3fc",
-                fontSize: "11.5px",
-                borderRadius: "6px",
-              }}
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-ba75e4"
               title="Data Exported"
             >
               <i className="bi bi-file-earmark-arrow-down me-1"></i>Cyan: EXPORT
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center"
-              style={{
-                backgroundColor: "#f3f4f6",
-                color: "#4b5563",
-                border: "1px solid #e5e7eb",
-                fontSize: "11.5px",
-                borderRadius: "6px",
-              }}
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-eeb3ea"
               title="Logout or Print"
             >
               <i className="bi bi-box-arrow-right me-1"></i>Gray: LOGOUT / PRINT
@@ -832,40 +678,37 @@ export default function ActivityLogsPage() {
               {/* 4. Start Date */}
               <input
                 type="date"
-                className="form-control form-control-sm"
+                className="form-control form-control-sm ad-45f2b7"
                 value={startDate}
                 onChange={(e) => {
                   setStartDate(e.target.value);
                   setCurrentPage(1);
                 }}
                 title="Start Date"
-                style={{ width: "130px" }}
               />
 
               {/* 5. End Date */}
               <input
                 type="date"
-                className="form-control form-control-sm"
+                className="form-control form-control-sm ad-45f2b7"
                 value={endDate}
                 onChange={(e) => {
                   setEndDate(e.target.value);
                   setCurrentPage(1);
                 }}
                 title="End Date"
-                style={{ width: "130px" }}
               />
 
               {/* 6. Search Box */}
               <input
                 type="text"
-                className="form-control form-control-sm"
+                className="form-control form-control-sm ad-cac04b"
                 placeholder="Search detail, IP..."
                 value={searchTerm}
                 onChange={(e) => {
                   setSearchTerm(e.target.value);
                   setCurrentPage(1);
                 }}
-                style={{ width: "150px" }}
               />
 
               {/* Reset Filters Button */}
@@ -882,24 +725,24 @@ export default function ActivityLogsPage() {
           </div>
 
           {/* Table: No, User (ID, Name, Mobile), Module, Action, Detail, IP Address, Time (IST) */}
-          <div className="table-responsive" style={{ overflowX: "auto" }}>
-            <table className="table table-custom mb-0" style={{ width: "100%" }}>
+          <div className="table-responsive ad-acf8a3">
+            <table className="table table-custom mb-0 ad-979cb9">
               <thead>
                 <tr>
-                  <th style={{ width: "45px", textAlign: "center", padding: "0.75rem 0.5rem" }}>No</th>
-                  <th style={{ width: "190px", padding: "0.75rem 0.75rem" }}>User</th>
-                  <th style={{ width: "130px", padding: "0.75rem 0.75rem" }}>Module</th>
-                  <th style={{ width: "95px", textAlign: "center", padding: "0.75rem 0.5rem" }}>Action</th>
-                  <th style={{ minWidth: "160px", padding: "0.75rem 0.75rem" }}>Detail</th>
-                  <th style={{ width: "120px", textAlign: "center", padding: "0.75rem 0.5rem" }}>IP Address</th>
-                  <th style={{ width: "185px", minWidth: "185px", padding: "0.75rem 1rem", textAlign: "left" }}>Date & Time (IST)</th>
+                  <th className="ad-c91bd1">No</th>
+                  <th className="ad-beee5f">User</th>
+                  <th className="ad-7da005">Module</th>
+                  <th className="ad-f9be71">Action</th>
+                  <th className="ad-70207c">Detail</th>
+                  <th className="ad-a05150">IP Address</th>
+                  <th className="ad-fbbcdb">Date & Time (IST)</th>
                 </tr>
               </thead>
               <tbody>
                 {isLoading ? (
                   <tr>
                     <td colSpan="7" className="text-center py-4 text-muted">
-                      <div className="spinner-border spinner-border-sm me-2" role="status"></div>
+                      <CustomLoader variant="inline" className="me-2" />
                       Loading activity logs...
                     </td>
                   </tr>
@@ -913,31 +756,30 @@ export default function ActivityLogsPage() {
                   logs.map((log, index) => (
                     <tr key={log.id}>
                       {/* No / Index */}
-                      <td style={{ textAlign: "center", padding: "0.75rem 0.5rem" }}>
+                      <td className="ad-5c1c74">
                         <span className="text-muted small">
                           {(currentPage - 1) * perPage + index + 1}
                         </span>
                       </td>
 
                       {/* User: Name, ID, Mobile */}
-                      <td style={{ padding: "0.75rem 0.75rem" }}>
+                      <td className="ad-8ea31c">
                         {log.user ? (
                           <div className="d-flex align-items-center gap-2">
                             <div
-                              className="rounded-circle bg-primary-subtle text-primary fw-bold d-flex align-items-center justify-content-center flex-shrink-0"
-                              style={{ width: "30px", height: "30px", fontSize: "12px" }}
+                              className="rounded-circle bg-primary-subtle text-primary fw-bold d-flex align-items-center justify-content-center flex-shrink-0 ad-0841ba"
                             >
                               {log.user.name?.charAt(0).toUpperCase() || "U"}
                             </div>
-                            <div className="d-flex flex-column text-truncate" style={{ maxWidth: "150px" }}>
-                              <div className="fw-semibold text-dark lh-sm text-truncate" style={{ fontSize: "12.5px" }}>
+                            <div className="d-flex flex-column text-truncate ad-e87efb">
+                              <div className="fw-semibold text-dark lh-sm text-truncate ad-c280e9">
                                 {log.user.name}{" "}
-                                <span className="badge bg-light text-muted border ms-1 small" style={{ fontSize: "10px" }}>
+                                <span className="badge bg-light text-muted border ms-1 small ad-b0551a">
                                   #{log.user.id}
                                 </span>
                               </div>
-                              <div className="text-muted d-flex align-items-center gap-1 mt-0.5 small" style={{ fontSize: "11px" }}>
-                                <i className="bi bi-telephone text-secondary" style={{ fontSize: "10px" }}></i>
+                              <div className="text-muted d-flex align-items-center gap-1 mt-0.5 small ad-5f69c7">
+                                <i className="bi bi-telephone text-secondary ad-b0551a"></i>
                                 <span>{log.user.phone || log.user_phone || "No Mobile"}</span>
                               </div>
                             </div>
@@ -945,7 +787,7 @@ export default function ActivityLogsPage() {
                         ) : log.user_id ? (
                           <div>
                             <span className="fw-medium text-dark small">User #{log.user_id}</span>
-                            <div className="text-muted small" style={{ fontSize: "11px" }}>
+                            <div className="text-muted small ad-5f69c7">
                               {log.user_phone && log.user_phone !== "-" ? `📞 ${log.user_phone}` : "Deleted User"}
                             </div>
                           </div>
@@ -957,36 +799,36 @@ export default function ActivityLogsPage() {
                       </td>
 
                       {/* Module */}
-                      <td style={{ padding: "0.75rem 0.75rem" }}>
-                        <span className="badge bg-light text-dark border px-2 py-1 fw-medium" style={{ fontSize: "11.5px" }}>
+                      <td className="ad-8ea31c">
+                        <span className="badge bg-light text-dark border px-2 py-1 fw-medium ad-1dcd18">
                           <i className="bi bi-folder2 me-1 text-primary"></i>
                           {log.module}
                         </span>
                       </td>
 
                       {/* Action */}
-                      <td style={{ textAlign: "center", padding: "0.75rem 0.5rem" }}>
+                      <td className="ad-5c1c74">
                         {getActionBadge(log.action)}
                       </td>
 
                       {/* Detail */}
-                      <td style={{ padding: "0.75rem 0.75rem", whiteSpace: "normal", wordBreak: "break-word" }}>
-                        <span className="text-dark fw-medium" style={{ fontSize: "12.5px" }}>
+                      <td className="ad-59d1ff">
+                        <span className="text-dark fw-medium ad-c280e9">
                           {log.detail || "-"}
                         </span>
                       </td>
 
                       {/* IP Address (IPv4) */}
-                      <td style={{ textAlign: "center", padding: "0.75rem 0.5rem" }}>
-                        <span className="badge bg-light text-secondary border font-monospace px-2 py-1" style={{ fontSize: "11px" }}>
+                      <td className="ad-5c1c74">
+                        <span className="badge bg-light text-secondary border font-monospace px-2 py-1 ad-5f69c7">
                           <i className="bi bi-hdd-network me-1 text-muted"></i>
                           {log.ip_address || "127.0.0.1"}
                         </span>
                       </td>
 
                       {/* Date & Time (IST) */}
-                      <td style={{ width: "185px", minWidth: "185px", padding: "0.75rem 1rem", whiteSpace: "nowrap" }}>
-                        <div className="d-flex align-items-center gap-1.5 text-secondary" style={{ fontSize: "12px" }}>
+                      <td className="ad-89416e">
+                        <div className="d-flex align-items-center gap-1.5 text-secondary ad-5a23e8">
                           <i className="bi bi-clock me-1 text-primary"></i>
                           <span>{formatISTDateTime(log.raw_time, log.created_at)}</span>
                         </div>
@@ -1020,39 +862,24 @@ export default function ActivityLogsPage() {
       {/* Delete 2 Months Old Confirmation Modal */}
       {showDeleteModal && (
         <div
-          className="modal fade show d-block"
+          className="modal fade show d-block ad-e11a30"
           tabIndex="-1"
-          style={{ backgroundColor: "rgba(0, 0, 0, 0.5)", zIndex: 1060 }}
           role="dialog"
           aria-modal="true"
         >
-          <div className="modal-dialog modal-dialog-centered" style={{ maxWidth: "460px" }}>
-            <div className="modal-content shadow-lg border-0" style={{ borderRadius: "12px" }}>
+          <div className="modal-dialog modal-dialog-centered ad-af6edb">
+            <div className="modal-content shadow-lg border-0 ad-389b8e">
               <div
-                className="modal-header d-flex justify-content-between align-items-center px-3 py-3"
-                style={{
-                  backgroundColor: "#131C27",
-                  borderTopLeftRadius: "12px",
-                  borderTopRightRadius: "12px",
-                  borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
-                }}
+                className="modal-header d-flex justify-content-between align-items-center px-3 py-3 ad-408c22"
               >
                 <div className="d-flex align-items-center gap-2">
                   <div
-                    className="rounded-circle d-flex align-items-center justify-content-center"
-                    style={{
-                      width: "34px",
-                      height: "34px",
-                      fontSize: "15px",
-                      backgroundColor: "rgba(220, 38, 38, 0.2)",
-                      color: "#ef4444",
-                    }}
+                    className="rounded-circle d-flex align-items-center justify-content-center ad-ce96c1"
                   >
                     <i className="bi bi-exclamation-triangle-fill"></i>
                   </div>
                   <h5
-                    className="mb-0 fw-bold"
-                    style={{ color: "#ffffff", fontSize: "15px" }}
+                    className="mb-0 fw-bold ad-25021c"
                   >
                     Delete Old Activity Logs?
                   </h5>
@@ -1072,14 +899,13 @@ export default function ActivityLogsPage() {
                 </p>
 
                 <div
-                  className="p-3 rounded-3 border mb-2.5"
-                  style={{ backgroundColor: "#fef2f2", borderColor: "#fecaca" }}
+                  className="p-3 rounded-3 border mb-2.5 ad-5c2a98"
                 >
                   <div className="d-flex align-items-center gap-2 text-danger fw-semibold small mb-1">
                     <i className="bi bi-calendar-x-fill"></i>
                     <span>Cut-off Date: {getTwoMonthCutoffDate()}</span>
                   </div>
-                  <p className="small text-muted mb-0" style={{ fontSize: "12px", lineHeight: "1.4" }}>
+                  <p className="small text-muted mb-0 ad-3c520f">
                     All activity log records created <strong>before {getTwoMonthCutoffDate()}</strong> will be permanently deleted. Data from the last 2 months will remain safe and intact.
                   </p>
                 </div>
@@ -1107,7 +933,7 @@ export default function ActivityLogsPage() {
                 >
                   {isDeleting ? (
                     <>
-                      <span className="spinner-border spinner-border-sm" role="status"></span>
+                      <CustomLoader variant="inline" />
                       <span>Deleting...</span>
                     </>
                   ) : (

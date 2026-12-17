@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import callRecordingApi from "@/services/callRecordingApi";
+import CustomLoader from "@/components/common/CustomLoader";
 
 // Module-level reference so only one recording can play at a time across the entire page/modal.
 let activeAudioEl = null;
@@ -99,7 +100,7 @@ export default function CallRecordingAudioPlayer({ recordingId, fileName = "Reco
       >
         {isLoading ? (
           <>
-            <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            <CustomLoader variant="inline" />
             <span>Loading...</span>
           </>
         ) : (
@@ -114,7 +115,7 @@ export default function CallRecordingAudioPlayer({ recordingId, fileName = "Reco
 
   return (
     <div className="d-flex align-items-center gap-2 flex-wrap">
-      <audio
+      <audio className="ad-805cd7"
         ref={audioRef}
         controls
         autoPlay
@@ -135,14 +136,12 @@ export default function CallRecordingAudioPlayer({ recordingId, fileName = "Reco
             activeAudioEl = null;
           }
         }}
-        style={{ height: "32px", maxWidth: "240px" }}
       />
       <button
         type="button"
-        className="btn btn-sm btn-outline-secondary px-2 py-0"
+        className="btn btn-sm btn-outline-secondary px-2 py-0 ad-3a7da7"
         onClick={cycleSpeed}
         title="Change playback speed"
-        style={{ fontSize: "0.75rem", height: "28px" }}
       >
         {playbackRate}x
       </button>

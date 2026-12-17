@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import axios from "axios";
 import { useToast } from "@/app/components/Toast";
 import BookingKpiCards from "./BookingKpiCards";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export default function ReceptionistDashboard() {
   const { showToast } = useToast();
@@ -129,8 +130,7 @@ export default function ReceptionistDashboard() {
           ---------------------------------------------------- */}
       <div className="mb-4">
         <h1
-          className="fw-bolder mb-1 text-dark"
-          style={{ fontSize: "1.85rem", letterSpacing: "-0.5px" }}
+          className="fw-bolder mb-1 text-dark ad-a2218d"
         >
           Backoffice Desk
         </h1>
@@ -147,28 +147,25 @@ export default function ReceptionistDashboard() {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=all`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view all leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL LEADS
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#DCFCE7", color: "#16A34A", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-53f871"
               >
                 {kpis.lead_growth || "↑ 0%"}
               </span>
             </div>
-            <div className="fw-bolder text-dark" style={{ fontSize: "1.9rem", lineHeight: "1" }}>
+            <div className="fw-bolder text-dark ad-f403a4">
               {isLoadingStats ? "..." : (kpis.total_leads ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-funnel text-primary"></i> All Inquiries
             </div>
           </Link>
@@ -178,28 +175,25 @@ export default function ReceptionistDashboard() {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=New`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view new leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 NEW LEADS
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#EFF6FF", color: "#2563EB", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-75bdab"
               >
                 New
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#2563EB" }}>
+            <div className="fw-bolder ad-78a15b">
               {isLoadingStats ? "..." : (kpis.new_leads ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-person-plus text-primary"></i> Fresh Inquiries
             </div>
           </Link>
@@ -209,28 +203,25 @@ export default function ReceptionistDashboard() {
         <div className="col">
           <Link
             href={`${basePath}/follow-up`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view follow-up hub"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL FOLLOW-UP
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#FEF3C7", color: "#D97706", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-5ec570"
               >
                 Active
               </span>
             </div>
-            <div className="fw-bolder text-dark" style={{ fontSize: "1.9rem", lineHeight: "1" }}>
+            <div className="fw-bolder text-dark ad-f403a4">
               {isLoadingStats ? "..." : (kpis.total_follow_up ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-telephone text-warning"></i> Call Pipeline
             </div>
           </Link>
@@ -240,28 +231,25 @@ export default function ReceptionistDashboard() {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=Booking Done`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view booking done leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 BOOKING DONE
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#DCFCE7", color: "#16A34A", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-53f871"
               >
                 Done
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#16A34A" }}>
+            <div className="fw-bolder ad-44b660">
               {isLoadingStats ? "..." : (kpis.total_deal_booking ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-trophy text-success"></i> Booked
             </div>
           </Link>
@@ -271,28 +259,25 @@ export default function ReceptionistDashboard() {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=Drop`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view dropped leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL DROP
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#FFF7ED", color: "#C2410C", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-50fad7"
               >
                 Drop
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#C2410C" }}>
+            <div className="fw-bolder ad-9df923">
               {isLoadingStats ? "..." : (kpis.total_drop ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-slash-circle text-warning"></i> Dropped
             </div>
           </Link>
@@ -302,28 +287,25 @@ export default function ReceptionistDashboard() {
         <div className="col">
           <Link
             href={`${basePath}/leads?status=Lost`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-            style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
             title="Click to view lost leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small"
-                style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+                className="text-muted fw-bold text-uppercase small ad-e9db27"
               >
                 TOTAL LOST
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill"
-                style={{ backgroundColor: "#FEE2E2", color: "#DC2626", fontSize: "0.7rem" }}
+                className="badge fw-bold px-2 py-1 rounded-pill ad-a812cc"
               >
                 Lost
               </span>
             </div>
-            <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#DC2626" }}>
+            <div className="fw-bolder ad-c268c3">
               {isLoadingStats ? "..." : (kpis.total_lost ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
               <i className="bi bi-x-circle text-danger"></i> Closed
             </div>
           </Link>
@@ -343,8 +325,7 @@ export default function ReceptionistDashboard() {
         <div className="col-12 col-lg-7 col-xl-8">
           {/* SECTION: UNASSIGNED LEADS (Action Required - Real Database Leads) */}
           <div
-            className="card border rounded-4 p-3 bg-white shadow-sm mb-4 position-relative overflow-hidden"
-            style={{ borderLeft: "5px solid #DC2626" }}
+            className="card border rounded-4 p-3 bg-white shadow-sm mb-4 position-relative overflow-hidden ad-e358ca"
           >
             <div className="d-flex align-items-center justify-content-between mb-3">
               <div className="d-flex align-items-center gap-2">
@@ -353,15 +334,13 @@ export default function ReceptionistDashboard() {
               </div>
               {unassignedLeads.length > 0 ? (
                 <span
-                  className="badge fw-bold px-2 py-1 rounded-2"
-                  style={{ backgroundColor: "#FEE2E2", color: "#DC2626", fontSize: "0.75rem" }}
+                  className="badge fw-bold px-2 py-1 rounded-2 ad-ac6453"
                 >
                   {unassignedLeads.length} Action Required
                 </span>
               ) : (
                 <span
-                  className="badge fw-bold px-2 py-1 rounded-2"
-                  style={{ backgroundColor: "#DCFCE7", color: "#16A34A", fontSize: "0.75rem" }}
+                  className="badge fw-bold px-2 py-1 rounded-2 ad-e23dda"
                 >
                   All Assigned
                 </span>
@@ -373,13 +352,12 @@ export default function ReceptionistDashboard() {
             ) : unassignedLeads.length === 0 ? (
               <div className="text-center py-4">
                 <div
-                  className="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"
-                  style={{ width: "42px", height: "42px", backgroundColor: "#ECFDF5", color: "#16A34A" }}
+                  className="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2 ad-95f386"
                 >
                   <i className="bi bi-check2-circle fs-4"></i>
                 </div>
                 <div className="fw-bold text-dark small mb-1">No unassigned leads</div>
-                <div className="text-muted small" style={{ fontSize: "0.78rem" }}>
+                <div className="text-muted small ad-909846">
                   All incoming leads have been assigned to sales executives.
                 </div>
               </div>
@@ -388,29 +366,21 @@ export default function ReceptionistDashboard() {
                 {unassignedLeads.slice(0, 3).map((lead) => (
                   <div
                     key={lead.id}
-                    className="p-3 rounded-3 border bg-white shadow-sm"
-                    style={{ borderColor: "#E5E7EB" }}
+                    className="p-3 rounded-3 border bg-white shadow-sm ad-b48aab"
                   >
                     <div className="d-flex flex-wrap align-items-center justify-content-between gap-2">
                       <div className="d-flex align-items-center gap-3">
                         <div
-                          className="d-flex align-items-center justify-content-center rounded-3 fw-bold text-secondary"
-                          style={{
-                            width: "46px",
-                            height: "46px",
-                            backgroundColor: "#F1F5F9",
-                            fontSize: "0.95rem",
-                            flexShrink: 0,
-                          }}
+                          className="d-flex align-items-center justify-content-center rounded-3 fw-bold text-secondary ad-4b5129"
                         >
                           {lead.initials}
                         </div>
                         <div>
                           <h6 className="fw-bold text-dark mb-0 small">{lead.name}</h6>
-                          <span className="text-secondary small" style={{ fontSize: "0.78rem" }}>
+                          <span className="text-secondary small ad-909846">
                             {lead.vehicle} • {lead.source}
                           </span>
-                          <div className="text-muted" style={{ fontSize: "0.72rem" }}>
+                          <div className="text-muted ad-dde278">
                             Created {lead.time} {lead.phone ? `• ${lead.phone}` : ""}
                           </div>
                         </div>
@@ -418,13 +388,7 @@ export default function ReceptionistDashboard() {
 
                       <button
                         type="button"
-                        className="btn bg-white border px-3 py-2 fw-semibold shadow-sm text-center"
-                        style={{
-                          borderColor: "#E5E7EB",
-                          color: "#4D5D25",
-                          borderRadius: "8px",
-                          fontSize: "0.84rem",
-                        }}
+                        className="btn bg-white border px-3 py-2 fw-semibold shadow-sm text-center ad-161c94"
                         onClick={() => handleOpenAssignModal(lead)}
                       >
                         <i className="bi bi-person-check me-1"></i> Assign Lead
@@ -450,19 +414,19 @@ export default function ReceptionistDashboard() {
 
             {/* Inquiries Table / List */}
             <div className="table-responsive">
-              <table className="table table-borderless align-middle mb-0" style={{ minWidth: "540px" }}>
+              <table className="table table-borderless align-middle mb-0 ad-c83cab">
                 <thead>
-                  <tr style={{ borderBottom: "1px solid #F1F5F9", fontSize: "0.75rem" }}>
-                    <th className="text-secondary fw-semibold text-uppercase ps-3 pb-2" style={{ width: "30%" }}>
+                  <tr className="ad-1979d7">
+                    <th className="text-secondary fw-semibold text-uppercase ps-3 pb-2 ad-e3fad1">
                       Contact
                     </th>
-                    <th className="text-secondary fw-semibold text-uppercase px-2 pb-2" style={{ width: "30%" }}>
+                    <th className="text-secondary fw-semibold text-uppercase px-2 pb-2 ad-e3fad1">
                       Vehicle Interest
                     </th>
-                    <th className="text-secondary fw-semibold text-uppercase px-2 pb-2" style={{ width: "22%" }}>
+                    <th className="text-secondary fw-semibold text-uppercase px-2 pb-2 ad-c2c6dc">
                       Source
                     </th>
-                    <th className="text-secondary fw-semibold text-uppercase text-end pe-3 pb-2" style={{ width: "18%" }}>
+                    <th className="text-secondary fw-semibold text-uppercase text-end pe-3 pb-2 ad-bab089">
                       Status
                     </th>
                   </tr>
@@ -482,23 +446,20 @@ export default function ReceptionistDashboard() {
                     </tr>
                   ) : (
                     inquiries.map((inq, idx) => (
-                      <tr
+                      <tr className={`${idx < inquiries.length - 1 ? "ad-671e1f" : "ad-ee5271"}`}
                         key={inq.id || idx}
-                        style={{
-                          borderBottom: idx < inquiries.length - 1 ? "1px solid #F8FAFC" : "none",
-                        }}
                       >
                         {/* Contact */}
                         <td className="ps-3 py-3">
                           <div className="fw-bold text-dark small">{inq.contact}</div>
-                          <div className="text-muted" style={{ fontSize: "0.74rem" }}>
+                          <div className="text-muted ad-62c8d3">
                             {inq.time}
                           </div>
                         </td>
 
                         {/* Vehicle Interest */}
                         <td className="px-2 py-3">
-                          <div className="small text-dark fw-medium" style={{ fontSize: "0.82rem" }}>
+                          <div className="small text-dark fw-medium ad-923a34">
                             {inq.vehicle}
                           </div>
                         </td>
@@ -507,21 +468,15 @@ export default function ReceptionistDashboard() {
                         <td className="px-2 py-3">
                           <div className="d-flex align-items-center gap-2 small text-secondary">
                             <i className={`bi ${inq.sourceIcon} fs-6`}></i>
-                            <span style={{ fontSize: "0.82rem" }}>{inq.source}</span>
+                            <span className="ad-923a34">{inq.source}</span>
                           </div>
                         </td>
 
                         {/* Status Badge */}
                         <td className="pe-3 py-3 text-end">
                           <span
-                            className="badge fw-bold px-2 py-1 rounded-1"
-                            style={{
-                              backgroundColor: inq.statusBadge?.bg || "#F4F8E8",
-                              color: inq.statusBadge?.color || "#4D5D25",
-                              border: `1px solid ${inq.statusBadge?.border || "#E2E8F0"}`,
-                              fontSize: "0.7rem",
-                              letterSpacing: "0.5px",
-                            }}
+                            className="badge fw-bold px-2 py-1 rounded-1 ad-e2ad54"
+                            style={{ backgroundColor: inq.statusBadge?.bg || "#F4F8E8", color: inq.statusBadge?.color || "#4D5D25", border: `1px solid ${inq.statusBadge?.border || "#E2E8F0"}` }}
                           >
                             {inq.status}
                           </span>
@@ -534,11 +489,10 @@ export default function ReceptionistDashboard() {
             </div>
 
             {/* View All Inquiries Footer Link */}
-            <div className="text-center pt-3 border-top mt-2" style={{ borderColor: "#F1F5F9" }}>
+            <div className="text-center pt-3 border-top mt-2 ad-6d4f6d">
               <Link
                 href={`${basePath}/leads`}
-                className="fw-bold text-decoration-none small"
-                style={{ color: "#4D5D25", fontSize: "0.84rem" }}
+                className="fw-bold text-decoration-none small ad-54fd75"
               >
                 View All Inquiries
               </Link>
@@ -554,8 +508,7 @@ export default function ReceptionistDashboard() {
               <h5 className="fw-bold text-dark mb-0 fs-6">Today&apos;s Follow-ups</h5>
               {todayFollowups.length > 0 && (
                 <span
-                  className="badge fw-semibold rounded-pill px-2 py-1"
-                  style={{ backgroundColor: "#FEE2E2", color: "#DC2626", fontSize: "0.72rem" }}
+                  className="badge fw-semibold rounded-pill px-2 py-1 ad-fb183a"
                 >
                   {todayFollowups.length} Due Today
                 </span>
@@ -567,13 +520,12 @@ export default function ReceptionistDashboard() {
             ) : todayFollowups.length === 0 ? (
               <div className="text-center py-4">
                 <div
-                  className="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2"
-                  style={{ width: "42px", height: "42px", backgroundColor: "#F4F8E8", color: "#4D5D25" }}
+                  className="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-2 ad-d27d76"
                 >
                   <i className="bi bi-calendar-check fs-5"></i>
                 </div>
                 <div className="fw-semibold text-dark small mb-1">No follow-ups due today</div>
-                <div className="text-muted small" style={{ fontSize: "0.76rem" }}>
+                <div className="text-muted small ad-c140ad">
                   All scheduled follow-ups for today are clear.
                 </div>
               </div>
@@ -583,8 +535,7 @@ export default function ReceptionistDashboard() {
                   <div key={item.id || idx} className="d-flex align-items-start gap-3">
                     {/* Left Time */}
                     <div
-                      className="fw-bold text-secondary text-end pt-1"
-                      style={{ minWidth: "48px", fontSize: "0.82rem" }}
+                      className="fw-bold text-secondary text-end pt-1 ad-e24a86"
                     >
                       {item.time}
                     </div>
@@ -593,29 +544,13 @@ export default function ReceptionistDashboard() {
                     <div className="pt-1">
                       {item.type === "done" ? (
                         <div
-                          className="d-flex align-items-center justify-content-center rounded-circle border"
-                          style={{
-                            width: "22px",
-                            height: "22px",
-                            borderColor: "#E2E8F0",
-                            backgroundColor: "#F8FAFC",
-                            color: "#94A3B8",
-                            fontSize: "0.75rem",
-                          }}
+                          className="d-flex align-items-center justify-content-center rounded-circle border ad-2bdabf"
                         >
                           <i className="bi bi-check"></i>
                         </div>
                       ) : (
                         <div
-                          className="d-flex align-items-center justify-content-center rounded-circle border"
-                          style={{
-                            width: "22px",
-                            height: "22px",
-                            borderColor: "#4D5D25",
-                            backgroundColor: "#fff",
-                            color: "#4D5D25",
-                            fontSize: "0.65rem",
-                          }}
+                          className="d-flex align-items-center justify-content-center rounded-circle border ad-1d69b0"
                         >
                           <i className="bi bi-record-fill"></i>
                         </div>
@@ -624,12 +559,7 @@ export default function ReceptionistDashboard() {
 
                     {/* Right Followup Card Content */}
                     <div
-                      className="flex-fill p-3 rounded-3"
-                      style={{
-                        backgroundColor: item.type === "active" ? "#FFFFFF" : "#F8FAFC",
-                        border: item.type === "active" ? "1px solid #E2E8F0" : "1px solid transparent",
-                        boxShadow: item.type === "active" ? "0 2px 6px rgba(0,0,0,0.03)" : "none",
-                      }}
+                      className={`flex-fill p-3 rounded-3 ${item.type === "active" ? "ad-084863" : "ad-d54f12"}`}
                     >
                       <h6
                         className={`mb-0 small ${
@@ -638,7 +568,7 @@ export default function ReceptionistDashboard() {
                       >
                         {item.name}
                       </h6>
-                      <div className="text-secondary small mt-1" style={{ fontSize: "0.78rem" }}>
+                      <div className="text-secondary small mt-1 ad-909846">
                         {item.vehicle} {item.note ? `• ${item.note}` : ""}
                       </div>
                     </div>
@@ -656,7 +586,7 @@ export default function ReceptionistDashboard() {
       {showAssignModal && selectedLeadToAssign && (
         <div className="modal-backdrop-custom">
           <div className="modal-dialog-custom modal-md" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header-custom" style={{ backgroundColor: "#4D5D25", color: "#fff" }}>
+            <div className="modal-header-custom ad-a2da07">
               <h5 className="modal-title-custom text-white mb-0 fs-6">
                 <i className="bi bi-person-check-fill me-2"></i> Assign Lead to Sales Executive
               </h5>
@@ -672,7 +602,7 @@ export default function ReceptionistDashboard() {
 
             <form onSubmit={handleConfirmAssign}>
               <div className="modal-body-custom">
-                <div className="p-3 rounded-3 mb-3" style={{ background: "#F8F9FA", border: "1px solid #E5E7EB" }}>
+                <div className="p-3 rounded-3 mb-3 ad-4b2f93">
                   <div className="fw-bold text-dark">{selectedLeadToAssign.name}</div>
                   <div className="text-secondary small">
                     {selectedLeadToAssign.vehicle} • {selectedLeadToAssign.source}
@@ -727,11 +657,10 @@ export default function ReceptionistDashboard() {
                 </button>
                 <button
                   type="submit"
-                  className="btn text-white px-4 fw-semibold"
-                  style={{ backgroundColor: "#4D5D25" }}
+                  className="btn text-white px-4 fw-semibold ad-5f01a2"
                   disabled={isSubmittingAssign || !selectedExecutiveId}
                 >
-                  {isSubmittingAssign ? "Assigning..." : "Confirm Assignment"}
+                  {isSubmittingAssign && <CustomLoader variant="inline" className="me-1" />}{isSubmittingAssign ? "Assigning..." : "Confirm Assignment"}
                 </button>
               </div>
             </form>

@@ -175,12 +175,12 @@ export default function CKEditorComponent({
   };
 
   return (
-    <div className="ckeditor-root-wrapper" style={{ margin: 0, padding: 0 }}>
+    <div className="ckeditor-root-wrapper ad-b55d25">
       {/* 
         Source DOM element for CKEditor 5.
         Has 0 height/margin so it never leaves an empty gap above the editor.
       */}
-      <div ref={containerRef} style={{ margin: 0, padding: 0 }} />
+      <div className="ad-b55d25" ref={containerRef} />
 
       {/* Fallback Editor if CDN failed to load */}
       {loadFailed && !isEditorReady && (
@@ -246,35 +246,14 @@ export default function CKEditorComponent({
           </div>
           <textarea
             id="ckeditor-fallback-textarea"
-            className="form-control border-0 shadow-none font-monospace"
+            className="form-control border-0 shadow-none font-monospace ad-5b331a"
             rows="8"
             placeholder={placeholder}
             value={value || ""}
             onChange={(e) => onChangeRef.current && onChangeRef.current(e.target.value)}
-            style={{ resize: "vertical", fontSize: "14px" }}
           />
         </div>
       )}
-
-      <style jsx global>{`
-        .ckeditor-root-wrapper .ck.ck-editor {
-          margin-top: 4px;
-        }
-        .ckeditor-root-wrapper .ck-editor__editable_inline {
-          min-height: 180px;
-          max-height: 420px;
-          overflow-y: auto;
-          font-family: inherit;
-          font-size: 14px;
-        }
-        .ckeditor-root-wrapper .ck.ck-editor__main > .ck-editor__editable:not(.ck-focused) {
-          border-color: #dee2e6;
-        }
-        .ckeditor-root-wrapper .ck.ck-editor__main > .ck-editor__editable.ck-focused {
-          border-color: #58632a;
-          box-shadow: 0 0 0 0.2rem rgba(88, 99, 42, 0.15);
-        }
-      `}</style>
     </div>
   );
 }

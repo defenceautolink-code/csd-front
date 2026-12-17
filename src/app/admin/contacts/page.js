@@ -7,6 +7,7 @@ import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import { getAuthenticatedUser, getRoleDashboardPath } from "@/utils/auth";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 
@@ -197,7 +198,7 @@ export default function AdminContactsPage() {
               </div>
 
               <div className="d-flex align-items-center gap-2 ms-auto">
-                <div className="position-relative" style={{ width: "280px" }}>
+                <div className="position-relative ad-b620b1">
                   <input
                     type="text"
                     className="form-control form-control-sm pe-4"
@@ -211,9 +212,8 @@ export default function AdminContactsPage() {
                   {searchTerm && (
                     <button
                       type="button"
-                      className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted"
+                      className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted ad-58ae73"
                       onClick={() => setSearchTerm("")}
-                      style={{ fontSize: "12px", border: "none" }}
                     >
                       <i className="bi bi-x-circle-fill"></i>
                     </button>
@@ -234,24 +234,24 @@ export default function AdminContactsPage() {
           </div>
 
           {/* Table */}
-          <div className="table-responsive" style={{ minHeight: "360px" }}>
-            <table className="table table-custom align-middle mb-0" style={{ width: "100%" }}>
+          <div className="table-responsive ad-904c82">
+            <table className="table table-custom align-middle mb-0 ad-979cb9">
               <thead className="table-light">
                 <tr>
-                  <th style={{ width: "50px" }} className="text-center">NO.</th>
-                  <th style={{ width: "160px" }}>DATE &amp; TIME</th>
-                  <th style={{ minWidth: "180px" }}>CUSTOMER NAME</th>
-                  <th style={{ minWidth: "200px" }}>CONTACT INFO</th>
-                  <th style={{ minWidth: "160px" }}>SUBJECT</th>
-                  <th style={{ minWidth: "250px" }}>MESSAGE PREVIEW</th>
-                  <th style={{ width: "120px" }} className="text-center">ACTION</th>
+                  <th className="text-center ad-7d5d6b">NO.</th>
+                  <th className="ad-4ff061">DATE &amp; TIME</th>
+                  <th className="ad-73b318">CUSTOMER NAME</th>
+                  <th className="ad-432a71">CONTACT INFO</th>
+                  <th className="ad-6483dd">SUBJECT</th>
+                  <th className="ad-9412e7">MESSAGE PREVIEW</th>
+                  <th className="text-center ad-e18faf">ACTION</th>
                 </tr>
               </thead>
               <tbody>
                 {isLoading ? (
                   <tr>
-                    <td colSpan="7" className="text-center py-5">
-                      <div className="spinner-border text-primary" role="status"></div>
+                    <td colSpan="7" className="text-center py-5 csd-loading-block">
+                      <CustomLoader />
                       <div className="mt-2 text-muted small">Loading contact inquiries...</div>
                     </td>
                   </tr>
@@ -281,7 +281,7 @@ export default function AdminContactsPage() {
                               year: "numeric",
                             })}
                           </div>
-                          <div className="extra-small text-muted" style={{ fontSize: "11px" }}>
+                          <div className="extra-small text-muted ad-5f69c7">
                             {new Date(item.created_at).toLocaleTimeString([], {
                               hour: "2-digit",
                               minute: "2-digit",
@@ -304,15 +304,14 @@ export default function AdminContactsPage() {
                               href={`tel:${item.phone}`}
                               className="text-decoration-none small text-dark d-flex align-items-center gap-1"
                             >
-                              <i className="bi bi-telephone text-primary" style={{ fontSize: "11px" }}></i>
+                              <i className="bi bi-telephone text-primary ad-5f69c7"></i>
                               <span>{item.phone}</span>
                             </a>
                           </div>
                           <div>
                             <a
                               href={`mailto:${item.email}`}
-                              className="text-decoration-none text-muted small d-flex align-items-center gap-1 text-truncate"
-                              style={{ maxWidth: "200px", fontSize: "11px" }}
+                              className="text-decoration-none text-muted small d-flex align-items-center gap-1 text-truncate ad-dded11"
                             >
                               <i className="bi bi-envelope text-secondary"></i>
                               <span>{item.email}</span>
@@ -322,7 +321,7 @@ export default function AdminContactsPage() {
 
                         {/* 5. Subject */}
                         <td className="small">
-                          <span className="badge bg-light text-dark border text-truncate" style={{ maxWidth: "160px" }}>
+                          <span className="badge bg-light text-dark border text-truncate ad-472382">
                             {item.subject || "General Inquiry"}
                           </span>
                         </td>
@@ -330,8 +329,7 @@ export default function AdminContactsPage() {
                         {/* 6. Message Preview */}
                         <td>
                           <div
-                            className="text-muted small text-truncate"
-                            style={{ maxWidth: "280px", cursor: "pointer" }}
+                            className="text-muted small text-truncate ad-8f2994"
                             onClick={() => handleOpenView(item)}
                             title="Click to view full message"
                           >
@@ -392,9 +390,8 @@ export default function AdminContactsPage() {
             =================================================================== */}
         {selectedInquiry && (
           <div
-            className="modal fade show d-block"
+            className="modal fade show d-block ad-bf3e1e"
             tabIndex="-1"
-            style={{ backgroundColor: "rgba(0,0,0,0.5)", zIndex: 1055 }}
           >
             <div className="modal-dialog modal-dialog-centered modal-lg">
               <div className="modal-content shadow-lg border-0 rounded-3">
@@ -452,8 +449,7 @@ export default function AdminContactsPage() {
                   <div className="mb-3">
                     <label className="fw-semibold small text-muted mb-1">Message Content:</label>
                     <div
-                      className="p-3 bg-white border rounded-3 text-dark"
-                      style={{ minHeight: "120px", whiteSpace: "pre-wrap", lineHeight: "1.6" }}
+                      className="p-3 bg-white border rounded-3 text-dark ad-71a3cd"
                     >
                       {selectedInquiry.message}
                     </div>
@@ -500,9 +496,8 @@ export default function AdminContactsPage() {
         {/* Delete Confirmation */}
         {deletingInquiry && (
           <div
-            className="modal fade show d-block"
+            className="modal fade show d-block ad-307820"
             tabIndex="-1"
-            style={{ backgroundColor: "rgba(0,0,0,0.5)", zIndex: 1060 }}
           >
             <div className="modal-dialog modal-dialog-centered">
               <div className="modal-content border-0 shadow-lg rounded-3">
@@ -540,7 +535,7 @@ export default function AdminContactsPage() {
                     onClick={handleDeleteConfirm}
                     disabled={isDeleting}
                   >
-                    {isDeleting ? "Deleting..." : "Yes, Delete Message"}
+                    {isDeleting && <CustomLoader variant="inline" className="me-1" />}{isDeleting ? "Deleting..." : "Yes, Delete Message"}
                   </button>
                 </div>
               </div>

@@ -14,6 +14,7 @@ import {
   setClientAuthCache,
 } from "@/utils/auth";
 import api from "@/lib/axios";
+import CustomLoader from "@/components/common/CustomLoader";
 
 function AdminLayoutInner({ children }) {
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
@@ -155,29 +156,7 @@ function AdminLayoutInner({ children }) {
   // Block rendering of admin layout and children completely until verified
   if (!isAuthorized) {
     return (
-      <div
-        style={{
-          minHeight: "100vh",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: "#0d131f",
-          color: "#94a3b8",
-          gap: "14px",
-        }}
-      >
-        <div
-          className="spinner-border text-primary"
-          role="status"
-          style={{ width: "2.4rem", height: "2.4rem", borderWidth: "0.22em" }}
-        >
-          <span className="visually-hidden">Authenticating...</span>
-        </div>
-        <div style={{ fontSize: "0.85rem", letterSpacing: "0.5px" }}>
-          Authenticating session...
-        </div>
-      </div>
+      <CustomLoader variant="page" tone="dark" delay={0} text="Authenticating session..." />
     );
   }
 
@@ -212,7 +191,7 @@ function AdminLayoutInner({ children }) {
         <div className="modal-backdrop-custom">
           <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header-custom">
-              <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold" style={{ color: "#FFFFFF" }}>
+              <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold ad-c1aac3">
                 <i className="bi bi-person-plus-fill text-primary"></i> Quick Add New Lead
               </h5>
               <button

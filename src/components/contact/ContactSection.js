@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import axios from "axios";
+import CustomLoader from "@/components/common/CustomLoader";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 
@@ -317,7 +318,7 @@ export default function ContactSection() {
                     className="contact-submit-btn"
                     disabled={submitting}
                   >
-                    {submitting ? "Sending..." : "Send Message"}
+                    {submitting && <CustomLoader variant="inline" className="me-1" />}{submitting ? "Sending..." : "Send Message"}
                   </button>
                 </div>
               </div>

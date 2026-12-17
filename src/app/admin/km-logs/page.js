@@ -10,6 +10,8 @@ import api from "@/lib/axios";
 import { userApi } from "@/services/userApi";
 import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 const LEGACY_STORAGE_KEY = "csd_km_travel_logs";
 
@@ -20,6 +22,7 @@ const formatINR = (val) =>
   });
 
 export default function KmLogsPage() {
+  const { run, isPending } = useAsyncAction();
   const { showToast } = useToast();
   const pathname = usePathname();
   const [currentUser, setCurrentUser] = useState(null);
@@ -336,20 +339,19 @@ export default function KmLogsPage() {
 
         {/* Admin Per-KM Rate Configuration Card */}
         {isAdmin && (
-          <div className="card border-0 shadow-sm mb-3" style={{ borderRadius: "12px" }}>
+          <div className="card border-0 shadow-sm mb-3 ad-389b8e">
             <div className="card-body py-3 px-3">
               <form onSubmit={handleSaveRate} className="row g-2 align-items-end">
                 <div className="col-md-5 col-lg-6">
                   <div className="d-flex align-items-center gap-2">
                     <div
-                      className="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0"
-                      style={{ width: "36px", height: "36px" }}
+                      className="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0 ad-c52848"
                     >
                       <i className="bi bi-currency-rupee fs-5"></i>
                     </div>
                     <div>
                       <div className="fw-bold text-dark small">Per-KM Travel Rate (₹ / KM)</div>
-                      <div className="text-muted" style={{ fontSize: "12px" }}>
+                      <div className="text-muted ad-5a23e8">
                         Applies automatically to new KM entries. Older saved records retain their original locked rate.
                       </div>
                     </div>
@@ -379,7 +381,7 @@ export default function KmLogsPage() {
                     className="btn btn-sm btn-primary w-100 fw-semibold"
                     disabled={isSavingRate}
                   >
-                    {isSavingRate ? "Updating..." : "Save Per-KM Price"}
+                    {isSavingRate && <CustomLoader variant="inline" className="me-1" />}{isSavingRate ? "Updating..." : "Save Per-KM Price"}
                   </button>
                 </div>
               </form>
@@ -388,7 +390,7 @@ export default function KmLogsPage() {
         )}
 
         {/* Filters Card */}
-        <div className="card border-0 shadow-sm mb-4" style={{ borderRadius: "12px" }}>
+        <div className="card border-0 shadow-sm mb-4 ad-389b8e">
           <div className="card-body p-3">
             <div className="row g-2 align-items-end">
               <div className={canFilterByUser ? "col-md-5" : "col-lg-3 col-md-4"}>
@@ -508,27 +510,27 @@ export default function KmLogsPage() {
         </div>
 
         {/* Table Card */}
-        <div className="table-card card border-0 shadow-sm" style={{ borderRadius: "12px", overflow: "hidden" }}>
+        <div className="table-card card border-0 shadow-sm ad-cc72b0">
           <div className="table-responsive">
             {isExecutive ? (
               <table className="table table-hover align-middle mb-0">
                 <thead className="table-light text-uppercase small">
                   <tr>
-                    <th style={{ width: "55px" }} className="text-center">#</th>
-                    <th style={{ width: "120px" }}>Date</th>
-                    <th style={{ width: "125px" }} className="text-end">Distance (KM)</th>
-                    <th style={{ width: "120px" }} className="text-end">Rate (₹/KM)</th>
-                    <th style={{ width: "130px" }} className="text-end">Amount (₹)</th>
+                    <th className="text-center ad-8b09fe">#</th>
+                    <th className="ad-e18faf">Date</th>
+                    <th className="text-end ad-a5cb28">Distance (KM)</th>
+                    <th className="text-end ad-e18faf">Rate (₹/KM)</th>
+                    <th className="text-end ad-45f2b7">Amount (₹)</th>
                     <th>Remark</th>
-                    <th style={{ width: "150px" }} className="text-center">Status</th>
-                    <th style={{ width: "110px" }} className="text-center">Actions</th>
+                    <th className="text-center ad-cac04b">Status</th>
+                    <th className="text-center ad-63facf">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {loading ? (
                     <tr>
                       <td colSpan={8} className="text-center py-5">
-                        <div className="spinner-border spinner-border-sm text-primary me-2"></div>
+                        <CustomLoader variant="inline" className="text-primary me-2" />
                         Loading KM logs...
                       </td>
                     </tr>
@@ -565,7 +567,7 @@ export default function KmLogsPage() {
                                   <i className="bi bi-check-circle-fill me-1"></i>Paid
                                 </span>
                                 {item.payment && (
-                                  <div className="text-muted mt-1" style={{ fontSize: "11px" }}>
+                                  <div className="text-muted mt-1 ad-5f69c7">
                                     {item.payment.payment_type}
                                     {item.payment.payment_date ? ` • ${item.payment.payment_date}` : ""}
                                   </div>
@@ -591,12 +593,13 @@ export default function KmLogsPage() {
                                   <i className="bi bi-pencil-square"></i>
                                 </button>
                                 <button
+                                  disabled={isPending(`delete-${item.id}`)}
                                   type="button"
                                   className="btn btn-sm btn-outline-danger"
-                                  onClick={() => handleDelete(item)}
+                                  onClick={() => run(`delete-${item.id}`, () => handleDelete(item))}
                                   title="Delete Entry"
                                 >
-                                  <i className="bi bi-trash3"></i>
+                                  {isPending(`delete-${item.id}`) ? <CustomLoader variant="inline" /> : <i className="bi bi-trash3"></i>}
                                 </button>
                               </div>
                             )}
@@ -611,21 +614,21 @@ export default function KmLogsPage() {
               <table className="table table-hover align-middle mb-0">
                 <thead className="table-light text-uppercase small">
                   <tr>
-                    <th style={{ width: "55px" }} className="text-center">#</th>
+                    <th className="text-center ad-8b09fe">#</th>
                     <th>Sales Executive</th>
-                    <th style={{ width: "110px" }} className="text-center">Entries</th>
-                    <th style={{ width: "130px" }} className="text-end">Total KM</th>
-                    <th style={{ width: "140px" }} className="text-end">Paid (₹)</th>
-                    <th style={{ width: "160px" }} className="text-end">Unpaid Payable (₹)</th>
-                    <th style={{ width: "120px" }} className="text-center">Status</th>
-                    <th style={{ width: "140px" }} className="text-center">Action</th>
+                    <th className="text-center ad-63facf">Entries</th>
+                    <th className="text-end ad-45f2b7">Total KM</th>
+                    <th className="text-end ad-249544">Paid (₹)</th>
+                    <th className="text-end ad-4ff061">Unpaid Payable (₹)</th>
+                    <th className="text-center ad-e18faf">Status</th>
+                    <th className="text-center ad-249544">Action</th>
                   </tr>
                 </thead>
                 <tbody>
                   {loading ? (
                     <tr>
                       <td colSpan={8} className="text-center py-5">
-                        <div className="spinner-border spinner-border-sm text-primary me-2"></div>
+                        <CustomLoader variant="inline" className="text-primary me-2" />
                         Loading KM travel summary...
                       </td>
                     </tr>
@@ -645,7 +648,7 @@ export default function KmLogsPage() {
                         <td>
                           <div className="fw-bold text-dark">{exec.user_name}</div>
                           {exec.latest_date && (
-                            <div className="text-muted" style={{ fontSize: "11px" }}>
+                            <div className="text-muted ad-5f69c7">
                               Latest entry: {exec.latest_date}
                             </div>
                           )}
@@ -664,7 +667,7 @@ export default function KmLogsPage() {
                         <td className="text-end fw-bold text-danger">
                           <div>₹{formatINR(exec.unpaid_amount)}</div>
                           {Number(exec.unpaid_km || 0) > 0 && (
-                            <div className="text-muted fw-normal" style={{ fontSize: "11px" }}>
+                            <div className="text-muted fw-normal ad-5f69c7">
                               ({Number(exec.unpaid_km).toFixed(1)} km unpaid)
                             </div>
                           )}
@@ -722,12 +725,11 @@ export default function KmLogsPage() {
       {/* Add / Edit KM Entry Modal (Sales Executive) */}
       {showModal && (
         <div
-          className="modal fade show d-block"
+          className="modal fade show d-block ad-7cc9fd"
           tabIndex="-1"
-          style={{ backgroundColor: "rgba(19, 28, 39, 0.65)", zIndex: 1065 }}
         >
           <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content border-0 shadow-lg" style={{ borderRadius: "14px" }}>
+            <div className="modal-content border-0 shadow-lg ad-d0aae5">
               <div className="modal-header border-bottom px-4 py-3">
                 <h5 className="modal-title fw-bold text-white mb-0">
                   <i className="bi bi-speedometer2 me-2 text-warning"></i>
@@ -808,7 +810,7 @@ export default function KmLogsPage() {
                     Cancel
                   </button>
                   <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
-                    {isSubmitting
+                    {isSubmitting && <CustomLoader variant="inline" className="me-1" />}{isSubmitting
                       ? "Saving..."
                       : editingItem
                       ? "Update KM Entry"

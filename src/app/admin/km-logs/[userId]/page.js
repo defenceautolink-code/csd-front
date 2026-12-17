@@ -9,6 +9,8 @@ import Pagination from "@/components/common/Pagination";
 import api from "@/lib/axios";
 import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 const formatINR = (val) =>
   Number(val || 0).toLocaleString("en-IN", {
@@ -17,6 +19,7 @@ const formatINR = (val) =>
   });
 
 export default function ExecutiveKmLogsDetailPage() {
+  const { run, isPending } = useAsyncAction();
   const { showToast } = useToast();
   const params = useParams();
   const pathname = usePathname();
@@ -304,7 +307,7 @@ export default function ExecutiveKmLogsDetailPage() {
         </div>
 
         {/* Filters Card */}
-        <div className="card border-0 shadow-sm mb-3" style={{ borderRadius: "12px" }}>
+        <div className="card border-0 shadow-sm mb-3 ad-389b8e">
           <div className="card-body p-3">
             <div className="row g-2 align-items-end">
               <div className="col-md-4">
@@ -367,7 +370,7 @@ export default function ExecutiveKmLogsDetailPage() {
 
         {/* Admin Payment Box */}
         {isAdmin && Number(summary.unpaid_count || 0) > 0 && (
-          <div className="card border-0 shadow-sm mb-3" style={{ borderRadius: "12px" }}>
+          <div className="card border-0 shadow-sm mb-3 ad-389b8e">
             <div className="card-body p-3">
               <form onSubmit={handleCompletePayment}>
                 <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 border-bottom pb-2">
@@ -487,7 +490,7 @@ export default function ExecutiveKmLogsDetailPage() {
                       className="btn btn-sm btn-success w-100 fw-semibold"
                       disabled={isPaying || payCount === 0}
                     >
-                      {isPaying ? "Processing..." : "Mark as Paid"}
+                      {isPaying && <CustomLoader variant="inline" className="me-1" />}{isPaying ? "Processing..." : "Mark as Paid"}
                     </button>
                   </div>
                 </div>
@@ -497,13 +500,13 @@ export default function ExecutiveKmLogsDetailPage() {
         )}
 
         {/* Server-Paginated Records Table */}
-        <div className="table-card card border-0 shadow-sm" style={{ borderRadius: "12px", overflow: "hidden" }}>
+        <div className="table-card card border-0 shadow-sm ad-cc72b0">
           <div className="table-responsive">
             <table className="table table-hover align-middle mb-0">
               <thead className="table-light small text-uppercase">
                 <tr>
                   {isAdmin && (
-                    <th style={{ width: "45px" }} className="text-center">
+                    <th className="text-center ad-454f15">
                       <input
                         type="checkbox"
                         className="form-check-input"
@@ -517,21 +520,21 @@ export default function ExecutiveKmLogsDetailPage() {
                       />
                     </th>
                   )}
-                  <th style={{ width: "55px" }} className="text-center">#</th>
-                  <th style={{ width: "120px" }}>Date</th>
-                  <th style={{ width: "110px" }} className="text-end">KM</th>
-                  <th style={{ width: "110px" }} className="text-end">Rate (₹)</th>
-                  <th style={{ width: "120px" }} className="text-end">Amount (₹)</th>
+                  <th className="text-center ad-8b09fe">#</th>
+                  <th className="ad-e18faf">Date</th>
+                  <th className="text-end ad-63facf">KM</th>
+                  <th className="text-end ad-63facf">Rate (₹)</th>
+                  <th className="text-end ad-e18faf">Amount (₹)</th>
                   <th>Remark</th>
-                  <th style={{ width: "180px" }} className="text-center">Status / Payment</th>
-                  {isAdmin && <th style={{ width: "100px" }} className="text-center">Actions</th>}
+                  <th className="text-center ad-2578a1">Status / Payment</th>
+                  {isAdmin && <th className="text-center ad-f8442b">Actions</th>}
                 </tr>
               </thead>
               <tbody>
                 {loading ? (
                   <tr>
                     <td colSpan={isAdmin ? 9 : 7} className="text-center py-5">
-                      <div className="spinner-border spinner-border-sm text-primary me-2"></div>
+                      <CustomLoader variant="inline" className="text-primary me-2" />
                       Loading KM travel records...
                     </td>
                   </tr>
@@ -576,7 +579,7 @@ export default function ExecutiveKmLogsDetailPage() {
                                 <i className="bi bi-check-circle-fill me-1"></i>Paid
                               </span>
                               {item.payment && (
-                                <div className="text-muted mt-1" style={{ fontSize: "11px" }}>
+                                <div className="text-muted mt-1 ad-5f69c7">
                                   {item.payment.payment_type}
                                   {item.payment.payment_date
                                     ? ` • ${item.payment.payment_date}`
@@ -608,12 +611,13 @@ export default function ExecutiveKmLogsDetailPage() {
                                   <i className="bi bi-pencil-square"></i>
                                 </button>
                                 <button
+                                  disabled={isPending(`delete-${item.id}`)}
                                   type="button"
                                   className="btn btn-sm btn-outline-danger"
-                                  onClick={() => handleDelete(item)}
+                                  onClick={() => run(`delete-${item.id}`, () => handleDelete(item))}
                                   title="Delete Entry"
                                 >
-                                  <i className="bi bi-trash3"></i>
+                                  {isPending(`delete-${item.id}`) ? <CustomLoader variant="inline" /> : <i className="bi bi-trash3"></i>}
                                 </button>
                               </div>
                             )}
@@ -648,12 +652,11 @@ export default function ExecutiveKmLogsDetailPage() {
       {/* Edit Unpaid KM Entry Modal (Admin) */}
       {editingItem && (
         <div
-          className="modal fade show d-block"
+          className="modal fade show d-block ad-7cc9fd"
           tabIndex="-1"
-          style={{ backgroundColor: "rgba(19, 28, 39, 0.65)", zIndex: 1065 }}
         >
           <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content border-0 shadow-lg" style={{ borderRadius: "14px" }}>
+            <div className="modal-content border-0 shadow-lg ad-d0aae5">
               <div className="modal-header border-bottom px-4 py-3">
                 <h5 className="modal-title fw-bold text-white mb-0">
                   <i className="bi bi-speedometer2 me-2 text-warning"></i>
@@ -715,7 +718,7 @@ export default function ExecutiveKmLogsDetailPage() {
                     Cancel
                   </button>
                   <button type="submit" className="btn btn-primary" disabled={isUpdating}>
-                    {isUpdating ? "Saving..." : "Update KM Entry"}
+                    {isUpdating && <CustomLoader variant="inline" className="me-1" />}{isUpdating ? "Saving..." : "Update KM Entry"}
                   </button>
                 </div>
               </form>

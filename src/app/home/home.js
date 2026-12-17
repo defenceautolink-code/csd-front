@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import "@/app/visitor.css";
 import VisitorNavbar from "@/components/visitornavbar";
 import HeroSection from "@/components/home/HeroSection";
 import EligibilitySection from "@/components/home/EligibilitySection";

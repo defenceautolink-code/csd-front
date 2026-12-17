@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import axios from "axios";
+import CustomLoader from "@/components/common/CustomLoader";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 const BACKEND_BASE_URL = API_BASE_URL.replace(/\/api\/?$/, "");
@@ -81,8 +82,8 @@ export default function BlogsSection() {
       <section className="blogs-content-sec">
         <div className="container">
           {isLoading ? (
-            <div className="text-center py-5">
-              <div className="spinner-border text-primary" role="status"></div>
+            <div className="text-center py-5 csd-loading-block">
+              <CustomLoader />
               <div className="mt-3 text-muted">Loading published articles...</div>
             </div>
           ) : blogs.length === 0 ? (
@@ -118,7 +119,7 @@ export default function BlogsSection() {
                       <div className="blog-card-body">
                         {/* Publish Date Badge */}
                         {blog.publish_date && (
-                          <div className="text-primary fw-semibold small mb-1 d-flex align-items-center gap-1" style={{ fontSize: "12px" }}>
+                          <div className="text-primary fw-semibold small mb-1 d-flex align-items-center gap-1 vs-ed42af">
                             <i className="bi bi-calendar3"></i>
                             <span>{blog.publish_date}</span>
                           </div>

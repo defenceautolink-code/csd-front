@@ -12,6 +12,7 @@ import insuranceApi, {
 import { dealApi } from "@/services/dealApi";
 import Pagination from "@/components/common/Pagination";
 import { logActivity } from "@/utils/activityLogger";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export default function InsuranceRenewalsReportPage() {
   const { showToast } = useToast();
@@ -318,7 +319,7 @@ export default function InsuranceRenewalsReportPage() {
           </div>
 
           <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card h-100" style={{ borderLeft: "4px solid #dc3545" }}>
+            <div className="card stat-card h-100 ad-95c7ea">
               <div className="stat-card-header">
                 <span className="stat-card-title text-danger">Due in Next 15 Days</span>
                 <div className="stat-icon-box danger">
@@ -512,7 +513,7 @@ export default function InsuranceRenewalsReportPage() {
             <table className="table table-custom table-hover align-middle mb-0">
               <thead className="table-light">
                 <tr>
-                  <th style={{ width: "80px" }}>Policy #</th>
+                  <th className="ad-aa2ae1">Policy #</th>
                   <th>Customer Information</th>
                   <th>Vehicle Model & Reg. No.</th>
                   <th>Delivery Date</th>
@@ -527,7 +528,7 @@ export default function InsuranceRenewalsReportPage() {
                 {loading ? (
                   <tr>
                     <td colSpan="9" className="text-center py-5">
-                      <div className="spinner-border spinner-border-sm text-primary me-2"></div>
+                      <CustomLoader variant="inline" className="text-primary me-2" />
                       Loading policy renewal records...
                     </td>
                   </tr>
@@ -564,7 +565,7 @@ export default function InsuranceRenewalsReportPage() {
                           <div className="fw-semibold text-dark small">
                             {policy.vehicle_model || "Vehicle"}
                           </div>
-                          <span className="font-monospace text-muted" style={{ fontSize: "0.75rem" }}>
+                          <span className="font-monospace text-muted ad-86a87b">
                             {policy.vehicle_reg_no || "Registration N/A"}
                           </span>
                         </td>

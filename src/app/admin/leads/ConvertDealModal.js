@@ -17,6 +17,7 @@ import {
 } from "@/utils/followUpOptions";
 import { useToast } from "@/app/components/Toast";
 import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export default function ConvertDealModal({
   isOpen,
@@ -376,26 +377,14 @@ export default function ConvertDealModal({
   };
 
   return (
-    <div className="modal-backdrop-custom" style={{ zIndex: 1060 }}>
+    <div className="modal-backdrop-custom ad-500c33">
       <div
-        className="modal-dialog-custom"
+        className="modal-dialog-custom ad-1ab252"
         onClick={(e) => e.stopPropagation()}
-        style={{ maxWidth: "780px" }}
       >
         <div className="modal-header-custom d-flex justify-content-between align-items-center">
           <div className="d-flex align-items-center gap-2">
-            <div
-              style={{
-                width: 36,
-                height: 36,
-                borderRadius: "50%",
-                background: "linear-gradient(135deg, #15803D, #166534)",
-                color: "#fff",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "18px",
-              }}
+            <div className="ad-ca53f8"
             >
               <i className="bi bi-trophy-fill"></i>
             </div>
@@ -417,7 +406,7 @@ export default function ConvertDealModal({
         </div>
 
         <form onSubmit={handleSubmit}>
-          <div className="modal-body-custom py-3" style={{ maxHeight: "78vh", overflowY: "auto" }}>
+          <div className="modal-body-custom py-3 ad-610b2d">
             {/* Customer & Vehicle Header Banner */}
             <div className="p-3 mb-3 bg-light rounded border d-flex flex-wrap justify-content-between align-items-center gap-2">
               <div>
@@ -454,7 +443,7 @@ export default function ConvertDealModal({
             {/* QUOTATION SELECTION CARDS  */}
             {isLoadingQuotes ? (
               <div className="p-3 mb-3 bg-white rounded border text-center small text-muted">
-                <div className="spinner-border spinner-border-sm me-2 text-primary" role="status"></div>
+                <CustomLoader variant="inline" className="me-2 text-primary" />
                 Checking generated quotations for {lead.name}...
               </div>
             ) : leadQuotations.length > 0 ? (
@@ -468,15 +457,14 @@ export default function ConvertDealModal({
                         <span className="text-danger">*</span>
                       </span>
                     </label>
-                    <span className="text-muted d-block" style={{ fontSize: "11px" }}>
+                    <span className="text-muted d-block ad-5f69c7">
                       Choose which car quotation this customer is finalizing for booking:
                     </span>
                   </div>
                   {formData.quotation_id && (
                     <button
                       type="button"
-                      className="btn btn-outline-secondary btn-sm py-0 px-2 fw-semibold"
-                      style={{ fontSize: "11px" }}
+                      className="btn btn-outline-secondary btn-sm py-0 px-2 fw-semibold ad-5f69c7"
                       onClick={() => handleSelectQuotation(null)}
                     >
                       <i className="bi bi-x me-1"></i>Clear
@@ -495,8 +483,7 @@ export default function ConvertDealModal({
                           className={`p-3 rounded-3 border transition-all h-100 d-flex flex-column justify-content-between position-relative ${isSelected
                               ? "border-primary bg-primary bg-opacity-10 shadow-sm"
                               : "border-secondary border-opacity-25 bg-white hover-shadow"
-                            }`}
-                          style={{ cursor: "pointer" }}
+                            } ad-2bd33e`}
                           onClick={() => handleSelectQuotation(quote)}
                         >
                           <div>
@@ -514,23 +501,18 @@ export default function ConvertDealModal({
                                 </span>
                               </div>
                               {isSelected ? (
-                                <span className="badge bg-primary text-white" style={{ fontSize: "10px" }}>
+                                <span className="badge bg-primary text-white ad-b0551a">
                                   SELECTED
                                 </span>
                               ) : (
-                                <span className="badge bg-secondary-subtle text-muted" style={{ fontSize: "10px" }}>
+                                <span className="badge bg-secondary-subtle text-muted ad-b0551a">
                                   {quote.status || "Quotation"}
                                 </span>
                               )}
                             </div>
 
                             <div
-                              className="text-dark small fw-bold mb-2"
-                              style={{
-                                lineHeight: "1.4",
-                                wordBreak: "break-word",
-                                whiteSpace: "normal",
-                              }}
+                              className="text-dark small fw-bold mb-2 ad-96f4f9"
                               title={quote.subject || quote.model_name || "Vehicle Quotation"}
                             >
                               <i className="bi bi-car-front text-secondary me-1"></i>
@@ -539,7 +521,7 @@ export default function ConvertDealModal({
                           </div>
 
                           <div className="d-flex align-items-center justify-content-between mt-2 pt-2 border-top border-secondary border-opacity-10">
-                            <span className="text-muted" style={{ fontSize: "11px" }}>
+                            <span className="text-muted ad-5f69c7">
                               <i className="bi bi-calendar3 me-1"></i>
                               {quote.quotation_date || "Date"}
                             </span>
@@ -603,7 +585,7 @@ export default function ConvertDealModal({
                     <div className="text-dark fw-bold">
                       Formatted: ₹{formatIndianCurrency(totalNum)}
                     </div>
-                    <div className="text-success fw-semibold fst-italic" style={{ fontSize: "11px" }}>
+                    <div className="text-success fw-semibold fst-italic ad-5f69c7">
                       ✍️ In Words: {numberToWords(totalNum)}
                     </div>
                   </div>
@@ -678,7 +660,7 @@ export default function ConvertDealModal({
                         <span className="text-muted">
                           (Cash: ₹{formatIndianCurrency(cashDiscountNum)} • Accessories: {formatAccessoriesDisplay(accessoriesDiscountRaw)} • Other: ₹{formatIndianCurrency(otherDiscountNum)})
                         </span>
-                        <div className="text-muted mt-0.5" style={{ fontSize: "11px" }}>
+                        <div className="text-muted mt-0.5 ad-5f69c7">
                           {isSuperAdminActor ? (
                             <>
                               Direct Admin Approval: Deal will become <strong>Booking Done</strong> immediately without sending any approval request.
@@ -792,7 +774,7 @@ export default function ConvertDealModal({
                       <div className="text-dark fw-bold">
                         Formatted: ₹{formatIndianCurrency(initialPayNum)}
                       </div>
-                      <div className="text-success fw-semibold fst-italic" style={{ fontSize: "11px" }}>
+                      <div className="text-success fw-semibold fst-italic ad-5f69c7">
                         ✍️ In Words: {numberToWords(initialPayNum)}
                       </div>
                     </div>
@@ -990,7 +972,7 @@ export default function ConvertDealModal({
                 className="btn btn-success d-inline-flex align-items-center gap-2 px-3"
                 disabled={isSubmitting}
               >
-                <i className="bi bi-check-circle-fill"></i>
+                {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check-circle-fill"></i>}
                 <span>{isSubmitting ? "Converting..." : "Confirm & Convert Booking"}</span>
               </button>
             </div>
@@ -1004,25 +986,15 @@ export default function ConvertDealModal({
           =================================================================== */}
       {showInsurancePopup && (
         <div
-          className="modal fade show d-block"
+          className="modal fade show d-block ad-c897be"
           tabIndex="-1"
-          style={{ backgroundColor: "rgba(0, 0, 0, 0.7)", zIndex: 1075 }}
           onClick={(e) => e.stopPropagation()}
         >
           <div className="modal-dialog modal-lg modal-dialog-centered">
             <div className="modal-content shadow-lg border-0 rounded-3">
               <div className="modal-header bg-success text-white py-3 px-4">
                 <div className="d-flex align-items-center gap-2">
-                  <div
-                    style={{
-                      width: 34,
-                      height: 34,
-                      borderRadius: "50%",
-                      backgroundColor: "rgba(255,255,255,0.2)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
+                  <div className="ad-64e147"
                   >
                     <i className="bi bi-shield-fill-check fs-5"></i>
                   </div>
@@ -1047,7 +1019,7 @@ export default function ConvertDealModal({
                   executeConvertDeal(true);
                 }}
               >
-                <div className="modal-body p-4" style={{ maxHeight: "72vh", overflowY: "auto" }}>
+                <div className="modal-body p-4 ad-cf3bdc">
                   {/* Summary context */}
                   <div className="p-3 bg-light rounded-3 mb-3 border d-flex justify-content-between align-items-center flex-wrap gap-2">
                     <div>
@@ -1067,7 +1039,7 @@ export default function ConvertDealModal({
                     {/* Insurance Company */}
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-bold small mb-1">
-                        Insurance Company <span className="text-muted fw-normal" style={{ fontSize: "11px" }}>(Optional)</span>
+                        Insurance Company <span className="text-muted fw-normal ad-5f69c7">(Optional)</span>
                       </label>
                       <select
                         className="form-select form-select-sm"
@@ -1086,7 +1058,7 @@ export default function ConvertDealModal({
                     {/* Policy Number */}
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-bold small mb-1">
-                        Policy Number <span className="text-muted fw-normal" style={{ fontSize: "11px" }}>(Optional)</span>
+                        Policy Number <span className="text-muted fw-normal ad-5f69c7">(Optional)</span>
                       </label>
                       <input
                         type="text"
@@ -1100,7 +1072,7 @@ export default function ConvertDealModal({
                     {/* Insurance Type */}
                     <div className="col-md-4">
                       <label className="form-label text-dark fw-bold small mb-1">
-                        Insurance Type <span className="text-muted fw-normal" style={{ fontSize: "11px" }}>(Optional)</span>
+                        Insurance Type <span className="text-muted fw-normal ad-5f69c7">(Optional)</span>
                       </label>
                       <select
                         className="form-select form-select-sm"
@@ -1118,7 +1090,7 @@ export default function ConvertDealModal({
                     {/* Premium Amount */}
                     <div className="col-md-4">
                       <label className="form-label text-dark fw-bold small mb-1">
-                        Premium Amount (₹) <span className="text-muted fw-normal" style={{ fontSize: "11px" }}>(Optional)</span>
+                        Premium Amount (₹) <span className="text-muted fw-normal ad-5f69c7">(Optional)</span>
                       </label>
                       <div className="input-group input-group-sm">
                         <span className="input-group-text bg-light">₹</span>
@@ -1138,7 +1110,7 @@ export default function ConvertDealModal({
                     <div className="col-md-4">
                       <label className="form-label text-dark fw-bold small mb-1 d-flex justify-content-between align-items-center">
                         <span>Vehicle Number</span>
-                        <span className="text-muted extra-small" style={{ fontSize: "10px" }}>(Optional)</span>
+                        <span className="text-muted extra-small ad-b0551a">(Optional)</span>
                       </label>
                       <input
                         type="text"
@@ -1152,7 +1124,7 @@ export default function ConvertDealModal({
                     {/* Policy Start Date */}
                     <div className="col-md-4">
                       <label className="form-label text-dark fw-bold small mb-1">
-                        Policy Start Date <span className="text-muted fw-normal" style={{ fontSize: "11px" }}>(Optional)</span>
+                        Policy Start Date <span className="text-muted fw-normal ad-5f69c7">(Optional)</span>
                       </label>
                       <input
                         type="date"
@@ -1179,7 +1151,7 @@ export default function ConvertDealModal({
                     {/* Policy Expiry Date */}
                     <div className="col-md-4">
                       <label className="form-label text-dark fw-bold small mb-1">
-                        Policy Expiry Date (1 Year) <span className="text-muted fw-normal" style={{ fontSize: "11px" }}>(Optional)</span>
+                        Policy Expiry Date (1 Year) <span className="text-muted fw-normal ad-5f69c7">(Optional)</span>
                       </label>
                       <input
                         type="date"
@@ -1206,7 +1178,7 @@ export default function ConvertDealModal({
                     {/* Reminder Days Before */}
                     <div className="col-md-4">
                       <label className="form-label text-dark fw-bold small mb-1">
-                        Reminder Days Before <span className="text-muted fw-normal" style={{ fontSize: "11px" }}>(Optional)</span>
+                        Reminder Days Before <span className="text-muted fw-normal ad-5f69c7">(Optional)</span>
                       </label>
                       <select
                         className="form-select form-select-sm"
@@ -1226,7 +1198,7 @@ export default function ConvertDealModal({
                       <div className="p-2 rounded bg-light border d-flex align-items-center gap-2">
                         <i className="bi bi-bell-fill text-warning fs-5"></i>
                         <div>
-                          <div className="small text-muted" style={{ fontSize: "11px" }}>First Renewal Reminder Date:</div>
+                          <div className="small text-muted ad-5f69c7">First Renewal Reminder Date:</div>
                           <div className="fw-bold text-dark small">
                             {insuranceDetails.reminder_date || "Auto calculated from expiry date (optional)"}
                           </div>
@@ -1237,7 +1209,7 @@ export default function ConvertDealModal({
                     {/* Additional Notes */}
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-bold small mb-1">
-                        Insurance Notes <span className="text-muted fw-normal" style={{ fontSize: "11px" }}>(Optional)</span>
+                        Insurance Notes <span className="text-muted fw-normal ad-5f69c7">(Optional)</span>
                       </label>
                       <input
                         type="text"
@@ -1266,7 +1238,7 @@ export default function ConvertDealModal({
                   >
                     {isSubmitting ? (
                       <>
-                        <span className="spinner-border spinner-border-sm" role="status"></span>
+                        <CustomLoader variant="inline" />
                         Saving Both...
                       </>
                     ) : (

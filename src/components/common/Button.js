@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import CustomLoader from "./CustomLoader";
 
 /**
  * Reusable Button Component
@@ -99,16 +100,11 @@ export default function Button({
       className={btnClasses}
       onClick={onClick}
       disabled={disabled || loading}
+      aria-busy={loading || undefined}
       title={title}
       {...rest}
     >
-      {loading && (
-        <span
-          className="spinner-border spinner-border-sm"
-          role="status"
-          aria-hidden="true"
-        ></span>
-      )}
+      {loading && <CustomLoader variant="inline" />}
 
       {!loading && icon && iconPosition === "left" && (
         <i className={`bi ${icon}`}></i>

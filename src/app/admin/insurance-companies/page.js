@@ -6,6 +6,7 @@ import { useToast } from "@/app/components/Toast";
 import Pagination from "@/components/common/Pagination";
 import api from "@/lib/axios";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
 
 const DEFAULT_COMPANIES = [];
 
@@ -243,11 +244,10 @@ export default function InsuranceCompanyMasterPage() {
         {/* Stats Row */}
         <div className="row g-3 mb-4">
           <div className="col-sm-6 col-lg-4">
-            <div className="card shadow-sm border-0 h-100" style={{ background: "#ffffff", borderRadius: "12px" }}>
+            <div className="card shadow-sm border-0 h-100 ad-f568a9">
               <div className="card-body d-flex align-items-center gap-3">
                 <div
-                  className="rounded-3 d-flex align-items-center justify-content-center text-primary"
-                  style={{ width: "48px", height: "48px", background: "rgba(13, 110, 253, 0.1)" }}
+                  className="rounded-3 d-flex align-items-center justify-content-center text-primary ad-3e06fd"
                 >
                   <i className="bi bi-shield-shaded fs-4"></i>
                 </div>
@@ -259,11 +259,10 @@ export default function InsuranceCompanyMasterPage() {
             </div>
           </div>
           <div className="col-sm-6 col-lg-4">
-            <div className="card shadow-sm border-0 h-100" style={{ background: "#ffffff", borderRadius: "12px" }}>
+            <div className="card shadow-sm border-0 h-100 ad-f568a9">
               <div className="card-body d-flex align-items-center gap-3">
                 <div
-                  className="rounded-3 d-flex align-items-center justify-content-center text-success"
-                  style={{ width: "48px", height: "48px", background: "rgba(25, 135, 84, 0.1)" }}
+                  className="rounded-3 d-flex align-items-center justify-content-center text-success ad-cb3ed8"
                 >
                   <i className="bi bi-check-circle-fill fs-4"></i>
                 </div>
@@ -275,11 +274,10 @@ export default function InsuranceCompanyMasterPage() {
             </div>
           </div>
           <div className="col-sm-6 col-lg-4">
-            <div className="card shadow-sm border-0 h-100" style={{ background: "#ffffff", borderRadius: "12px" }}>
+            <div className="card shadow-sm border-0 h-100 ad-f568a9">
               <div className="card-body d-flex align-items-center gap-3">
                 <div
-                  className="rounded-3 d-flex align-items-center justify-content-center text-secondary"
-                  style={{ width: "48px", height: "48px", background: "rgba(108, 117, 125, 0.1)" }}
+                  className="rounded-3 d-flex align-items-center justify-content-center text-secondary ad-96d27d"
                 >
                   <i className="bi bi-pause-circle fs-4"></i>
                 </div>
@@ -293,7 +291,7 @@ export default function InsuranceCompanyMasterPage() {
         </div>
 
         {/* Filters & Search Card */}
-        <div className="card border-0 shadow-sm mb-4" style={{ borderRadius: "12px", background: "#ffffff" }}>
+        <div className="card border-0 shadow-sm mb-4 ad-d7c780">
           <div className="card-body p-3">
             <div className="row g-2 align-items-center">
               <div className="col-md-6 col-lg-4">
@@ -355,22 +353,22 @@ export default function InsuranceCompanyMasterPage() {
         </div>
 
         {/* Main Data Table Card */}
-        <div className="card border-0 shadow-sm" style={{ borderRadius: "12px", background: "#ffffff", overflow: "hidden" }}>
+        <div className="card border-0 shadow-sm ad-f7f3ae">
           <div className="table-responsive">
             <table className="table table-hover align-middle mb-0">
               <thead className="table-light border-bottom">
                 <tr>
-                  <th style={{ width: "60px" }} className="text-center">#</th>
+                  <th className="text-center ad-8059a9">#</th>
                   <th>Company Name</th>
-                  <th style={{ width: "140px" }} className="text-center">Status</th>
-                  <th style={{ width: "110px" }} className="text-center">Actions</th>
+                  <th className="text-center ad-249544">Status</th>
+                  <th className="text-center ad-63facf">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {isLoading ? (
                   <tr>
                     <td colSpan="4" className="text-center py-5 text-muted">
-                      <div className="spinner-border spinner-border-sm me-2"></div>
+                      <CustomLoader variant="inline" className="me-2" />
                       Loading insurance companies...
                     </td>
                   </tr>
@@ -447,9 +445,9 @@ export default function InsuranceCompanyMasterPage() {
 
         {/* Modal: Add Insurance Company */}
         {showAddModal && (
-          <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "520px" }}>
-              <div className="modal-header-custom d-flex justify-content-between align-items-center">
+          <div className="modal-backdrop-custom ins-co-scope">
+            <div className="modal-dialog-custom ad-4decc7 ins-co-scope" onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header-custom d-flex justify-content-between align-items-center ins-co-scope">
                 <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold d-flex align-items-center gap-2">
                   <i className="bi bi-building-add"></i>
                   Add Insurance Company
@@ -490,11 +488,11 @@ export default function InsuranceCompanyMasterPage() {
                   </div>
                 </div>
                 <div className="modal-footer-custom d-flex justify-content-between p-3 border-top">
-                  <button type="button" className="btn btn-outline-custom" onClick={() => setShowAddModal(false)}>
+                  <button type="button" className="btn btn-outline-custom ins-co-scope" onClick={() => setShowAddModal(false)}>
                     Cancel
                   </button>
                   <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
-                    {isSubmitting ? "Saving..." : "Save Company"}
+                    {isSubmitting && <CustomLoader variant="inline" className="me-1" />}{isSubmitting ? "Saving..." : "Save Company"}
                   </button>
                 </div>
               </form>
@@ -504,9 +502,9 @@ export default function InsuranceCompanyMasterPage() {
 
         {/* Modal: Edit Insurance Company */}
         {editCompany && (
-          <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "520px" }}>
-              <div className="modal-header-custom d-flex justify-content-between align-items-center">
+          <div className="modal-backdrop-custom ins-co-scope">
+            <div className="modal-dialog-custom ad-4decc7 ins-co-scope" onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header-custom d-flex justify-content-between align-items-center ins-co-scope">
                 <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold d-flex align-items-center gap-2">
                   <i className="bi bi-pencil-square"></i>
                   Edit Insurance Company
@@ -546,11 +544,11 @@ export default function InsuranceCompanyMasterPage() {
                   </div>
                 </div>
                 <div className="modal-footer-custom d-flex justify-content-between p-3 border-top">
-                  <button type="button" className="btn btn-outline-custom" onClick={() => setEditCompany(null)}>
+                  <button type="button" className="btn btn-outline-custom ins-co-scope" onClick={() => setEditCompany(null)}>
                     Cancel
                   </button>
                   <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
-                    {isSubmitting ? "Updating..." : "Update Company"}
+                    {isSubmitting && <CustomLoader variant="inline" className="me-1" />}{isSubmitting ? "Updating..." : "Update Company"}
                   </button>
                 </div>
               </form>
@@ -560,9 +558,9 @@ export default function InsuranceCompanyMasterPage() {
 
         {/* Modal: Delete Confirmation */}
         {deleteTarget && (
-          <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "420px" }}>
-              <div className="modal-header-custom d-flex justify-content-between align-items-center bg-danger text-white">
+          <div className="modal-backdrop-custom ins-co-scope">
+            <div className="modal-dialog-custom ad-ae34c1 ins-co-scope" onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header-custom d-flex justify-content-between align-items-center bg-danger text-white ins-co-scope">
                 <h5 className="modal-title-custom mb-0 fs-6 fw-bold">
                   <i className="bi bi-trash3-fill me-2"></i>
                   Delete Insurance Company
@@ -600,7 +598,7 @@ export default function InsuranceCompanyMasterPage() {
                   onClick={handleDeleteConfirm}
                   disabled={isSubmitting}
                 >
-                  <i className="bi bi-trash3-fill"></i>
+                  {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-trash3-fill"></i>}
                   <span>{isSubmitting ? "Deleting..." : "Yes, Delete"}</span>
                 </button>
               </div>
@@ -609,52 +607,6 @@ export default function InsuranceCompanyMasterPage() {
         )}
       </div>
 
-      <style jsx>{`
-        .modal-backdrop-custom {
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100vw;
-          height: 100vh;
-          background-color: rgba(15, 23, 42, 0.65);
-          backdrop-filter: blur(4px);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          z-index: 1060;
-          padding: 1rem;
-        }
-        .modal-dialog-custom {
-          background: #ffffff;
-          border-radius: 12px;
-          overflow: hidden;
-          width: 100%;
-          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-          animation: modalSlideIn 0.2s ease-out;
-        }
-        .modal-header-custom {
-          background: #3f4912;
-          padding: 1rem 1.25rem;
-        }
-        .btn-outline-custom {
-          border: 1px solid #cbd5e1;
-          color: #475569;
-          background: #ffffff;
-        }
-        .btn-outline-custom:hover {
-          background: #f1f5f9;
-        }
-        @keyframes modalSlideIn {
-          from {
-            transform: translateY(-20px);
-            opacity: 0;
-          }
-          to {
-            transform: translateY(0);
-            opacity: 1;
-          }
-        }
-      `}</style>
     </AdminLayout>
   );
 }

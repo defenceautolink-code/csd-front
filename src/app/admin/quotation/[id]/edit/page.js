@@ -7,6 +7,7 @@ import AdminLayout from "@/app/components/AdminLayout";
 import { quotationApi } from "@/lib/quotationApi";
 import { useToast } from "@/app/components/Toast";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export default function QuotationEditPage() {
   const params = useParams();
@@ -235,8 +236,8 @@ export default function QuotationEditPage() {
   if (isLoading) {
     return (
       <AdminLayout>
-        <div className="page-body text-center py-5">
-          <div className="spinner-border text-primary" role="status"></div>
+        <div className="page-body text-center py-5 csd-loading-block">
+          <CustomLoader />
           <p className="text-secondary mt-2 small">Loading quotation for edit...</p>
         </div>
       </AdminLayout>
@@ -279,7 +280,7 @@ export default function QuotationEditPage() {
                 ---------------------------------------------------- */}
             <div className="col-xl-4 col-lg-5">
               {/* Customer Information Card */}
-              <div className="card mb-4" style={{ borderTop: "3px solid #3b82f6" }}>
+              <div className="card mb-4 ad-9ebdb1">
                 <div className="card-header">
                   <h5 className="card-title mb-0 d-flex align-items-center gap-2">
                     <i className="bi bi-person-badge-fill text-primary"></i>
@@ -458,13 +459,13 @@ export default function QuotationEditPage() {
                     <table className="table table-custom align-middle mb-0">
                       <thead className="border-bottom border-secondary border-opacity-25 text-secondary small text-uppercase">
                         <tr>
-                          <th style={{ width: "35%" }} className="py-3 px-3">Item Particulars</th>
-                          <th style={{ width: "10%" }} className="py-3 px-2 text-center">Qty</th>
-                          <th style={{ width: "18%" }} className="py-3 px-2 text-end">Unit Price (₹)</th>
-                          <th style={{ width: "13%" }} className="py-3 px-2 text-end">Discount (₹)</th>
-                          <th style={{ width: "10%" }} className="py-3 px-2 text-center">Tax %</th>
-                          <th style={{ width: "14%" }} className="py-3 px-3 text-end">Total (₹)</th>
-                          <th style={{ width: "5%" }} className="py-3 px-2 text-center"></th>
+                          <th className="py-3 px-3 ad-36a17f">Item Particulars</th>
+                          <th className="py-3 px-2 text-center ad-618dfe">Qty</th>
+                          <th className="py-3 px-2 text-end ad-bab089">Unit Price (₹)</th>
+                          <th className="py-3 px-2 text-end ad-436246">Discount (₹)</th>
+                          <th className="py-3 px-2 text-center ad-618dfe">Tax %</th>
+                          <th className="py-3 px-3 text-end ad-fd677b">Total (₹)</th>
+                          <th className="py-3 px-2 text-center ad-08fa11"></th>
                         </tr>
                       </thead>
                       <tbody>
@@ -483,11 +484,10 @@ export default function QuotationEditPage() {
                                 />
                                 <input
                                   type="text"
-                                  className="form-control form-control-sm text-secondary"
+                                  className="form-control form-control-sm text-secondary ad-86a87b"
                                   placeholder="Item details..."
                                   value={item.description}
                                   onChange={(e) => handleItemChange(index, "description", e.target.value)}
-                                  style={{ fontSize: "0.75rem" }}
                                 />
                               </td>
 
@@ -595,8 +595,7 @@ export default function QuotationEditPage() {
 
                     <div className="col-md-6">
                       <div
-                        className="p-3 rounded-2 h-100 d-flex flex-column justify-content-center"
-                        style={{ background: "rgba(59, 130, 246, 0.1)", border: "1px solid rgba(59, 130, 246, 0.3)" }}
+                        className="p-3 rounded-2 h-100 d-flex flex-column justify-content-center ad-39086f"
                       >
                         <span className="text-secondary small text-uppercase fw-bold">Updated Grand Total</span>
                         <div className="fs-3 fw-bold text-primary mt-1">
@@ -665,7 +664,7 @@ export default function QuotationEditPage() {
                   >
                     {isSubmitting ? (
                       <>
-                        <span className="spinner-border spinner-border-sm" role="status"></span>
+                        <CustomLoader variant="inline" />
                         <span>Saving Changes...</span>
                       </>
                     ) : (

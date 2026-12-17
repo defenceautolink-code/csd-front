@@ -9,6 +9,7 @@ import reportApi from "@/services/reportApi";
 import ReportsNav from "@/app/admin/reports/ReportsNav";
 import Pagination from "@/components/common/Pagination";
 import { logActivity } from "@/utils/activityLogger";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export default function ReportsPage() {
   const { showToast } = useToast();
@@ -187,8 +188,7 @@ export default function ReportsPage() {
           <div className="page-header-actions d-flex flex-wrap align-items-center gap-2">
             {/* Period Dropdown */}
             <select
-              className="form-select form-select-sm"
-              style={{ width: "auto" }}
+              className="form-select form-select-sm ad-7078e4"
               value={selectedPeriod}
               onChange={(e) => setSelectedPeriod(e.target.value)}
             >
@@ -206,8 +206,7 @@ export default function ReportsPage() {
 
             {/* Segment Filter */}
             <select
-              className="form-select form-select-sm"
-              style={{ width: "auto" }}
+              className="form-select form-select-sm ad-7078e4"
               value={selectedSegment}
               onChange={(e) => setSelectedSegment(e.target.value)}
             >
@@ -265,7 +264,7 @@ export default function ReportsPage() {
                 onClick={handleExportCsv}
                 disabled={exporting}
               >
-                <i className="bi bi-file-earmark-arrow-down"></i>
+                {exporting ? <CustomLoader variant="inline" className="me-1" /> : <i className="bi bi-file-earmark-arrow-down"></i>}
                 <span>{exporting ? "Exporting..." : "Export Excel / CSV"}</span>
               </button>
             )}
@@ -277,10 +276,8 @@ export default function ReportsPage() {
 
         {/* Loading State */}
         {loading ? (
-          <div className="text-center py-5 my-5">
-            <div className="spinner-border text-primary" role="status">
-              <span className="visually-hidden">Loading Analytics...</span>
-            </div>
+          <div className="text-center py-5 my-5 csd-loading-block">
+            <CustomLoader label="Loading Analytics..." />
             <p className="text-muted mt-3">Loading real-time dealership metrics & analytics...</p>
           </div>
         ) : (
@@ -398,14 +395,10 @@ export default function ReportsPage() {
                                 {stage.percentage}%)
                               </span>
                             </div>
-                            <div className="progress" style={{ height: "14px", background: "#E2E8F0" }}>
+                            <div className="progress ad-45e341">
                               <div
-                                className="progress-bar"
-                                style={{
-                                  width: `${Math.min(stage.percentage, 100)}%`,
-                                  background: getFunnelColor(idx),
-                                  borderRadius: "4px",
-                                }}
+                                className="progress-bar ad-9e250b"
+                                style={{ width: `${Math.min(stage.percentage, 100)}%`, background: getFunnelColor(idx) }}
                               ></div>
                             </div>
                           </div>
@@ -482,7 +475,7 @@ export default function ReportsPage() {
                 </div>
                 <div className="d-flex flex-wrap align-items-center gap-2">
                   {/* Search Staff */}
-                  <div className="input-group input-group-sm" style={{ width: "220px" }}>
+                  <div className="input-group input-group-sm ad-99fa5e">
                     <span className="input-group-text bg-light border-end-0">
                       <i className="bi bi-search text-muted"></i>
                     </span>
@@ -583,16 +576,14 @@ export default function ReportsPage() {
                             <td>
                               <div className="d-flex align-items-center gap-2">
                                 <span
-                                  className={`badge ${rankColor} fw-bold rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0`}
-                                  style={{ width: "28px", height: "28px", fontSize: "0.75rem" }}
+                                  className={`badge ${rankColor} fw-bold rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0 ad-4eaf59`}
                                 >
                                   #{rep.rank}
                                 </span>
                                 <img
                                   src={avatarSrc}
                                   alt={rep.rep_name || "Sales Rep"}
-                                  className="avatar rounded-circle flex-shrink-0 border"
-                                  style={{ width: "36px", height: "36px", minWidth: "36px", maxWidth: "36px", objectFit: "cover" }}
+                                  className="avatar rounded-circle flex-shrink-0 border ad-79b461"
                                   onError={(e) => {
                                     e.target.src = "/image/avatar-1.svg";
                                   }}
@@ -604,9 +595,9 @@ export default function ReportsPage() {
                                     title="Click to view assigned customer leads"
                                   >
                                     {rep.rep_name}
-                                    <i className="bi bi-box-arrow-up-right ms-1 text-muted" style={{ fontSize: "0.7rem" }}></i>
+                                    <i className="bi bi-box-arrow-up-right ms-1 text-muted ad-e71033"></i>
                                   </Link>
-                                  <span className="text-muted d-block" style={{ fontSize: "0.75rem" }}>
+                                  <span className="text-muted d-block ad-86a87b">
                                     {rep.designation || "Sales Consultant"}
                                   </span>
                                 </div>
@@ -639,8 +630,7 @@ export default function ReportsPage() {
                             <td>
                               <div className="d-flex align-items-center gap-2">
                                 <div
-                                  className="progress flex-grow-1"
-                                  style={{ height: "6px", width: "80px", background: "#E2E8F0" }}
+                                  className="progress flex-grow-1 ad-68c06b"
                                 >
                                   <div
                                     className="progress-bar bg-success"

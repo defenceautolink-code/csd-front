@@ -8,6 +8,7 @@ import { useToast } from "@/app/components/Toast";
 import { hasPermission, normalizeRole } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export default function BrandPage() {
   const { showToast } = useToast();
@@ -403,12 +404,11 @@ export default function BrandPage() {
                 {filteredBrands.length} Brands
               </span>
             </div>
-            <div className="d-flex gap-2" style={{ maxWidth: "420px" }}>
+            <div className="d-flex gap-2 ad-ae34c1">
               <select
-                className="form-select form-select-sm"
+                className="form-select form-select-sm ad-cac04b"
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value)}
-                style={{ width: "150px" }}
               >
                 <option value="">All Types</option>
                 <option value="4 Wheeler">4 Wheeler</option>
@@ -428,8 +428,8 @@ export default function BrandPage() {
             <table className="table table-custom">
               <thead>
                 <tr>
-                  <th style={{ width: "60px" }}>No</th>
-                  <th style={{ width: "90px" }} className="text-center">Actions</th>
+                  <th className="ad-8059a9">No</th>
+                  <th className="text-center ad-64a90d">Actions</th>
                   <th>Brand Name</th>
                   <th>Vehicle Types</th>
                   <th>Status</th>
@@ -439,7 +439,7 @@ export default function BrandPage() {
                 {isLoading ? (
                   <tr>
                     <td colSpan="5" className="text-center py-4 text-muted">
-                      <div className="spinner-border spinner-border-sm me-2" role="status"></div>
+                      <CustomLoader variant="inline" className="me-2" />
                       Loading brands from API...
                     </td>
                   </tr>
@@ -492,25 +492,12 @@ export default function BrandPage() {
                         <td>
                           <div className="d-flex align-items-center gap-2">
                             {brand.logo ? (
-                              <img
+                              <img className="ad-69f3e8"
                                 src={brand.logo.startsWith("http") ? brand.logo : `${BASE_STORAGE_URL}${brand.logo.startsWith("/") ? "" : "/"}${brand.logo}`}
                                 alt={brand.name}
-                                style={{ width: "28px", height: "28px", objectFit: "contain", borderRadius: "4px" }}
                               />
                             ) : (
-                              <div
-                                style={{
-                                  width: "28px",
-                                  height: "28px",
-                                  borderRadius: "4px",
-                                  background: "#2A301E",
-                                  color: "#A3E635",
-                                  display: "flex",
-                                  alignItems: "center",
-                                  justifyContent: "center",
-                                  fontSize: "12px",
-                                  fontWeight: "bold",
-                                }}
+                              <div className="ad-2ae906"
                               >
                                 {brand.name.charAt(0)}
                               </div>
@@ -524,8 +511,7 @@ export default function BrandPage() {
                               <span
                                 key={idx}
                                 className={`badge ${t === "2 Wheeler" ? "bg-warning-subtle text-warning" : "bg-info-subtle text-info"
-                                  } small`}
-                                style={{ fontSize: "11px" }}
+                                  } small ad-5f69c7`}
                               >
                                 <i className={`bi ${t === "2 Wheeler" ? "bi-bicycle" : "bi-car-front"} me-1`}></i>
                                 {t}
@@ -575,7 +561,7 @@ export default function BrandPage() {
             ------------------------------------------------------------------ */}
         {showAddModal && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "540px" }}>
+            <div className="modal-dialog-custom ad-11642e" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-shield-check text-info"></i> Add Brand
@@ -611,8 +597,7 @@ export default function BrandPage() {
                       Vehicle Type <span className="text-danger">*</span>
                     </label>
                     <div
-                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box"
-                      style={{ background: "#181A1B", border: "1px solid #33383B" }}
+                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ad-8b0a11 dark-surface"
                     >
                       <div className="form-check mb-0">
                         <input
@@ -622,7 +607,7 @@ export default function BrandPage() {
                           checked={formData.vehicle_type.includes("2 Wheeler")}
                           onChange={() => handleTypeToggle("2 Wheeler")}
                         />
-                        <label className="form-check-label small" style={{ color: "#FFFFFF" }} htmlFor="addCheck2W">
+                        <label className="form-check-label small ad-c1aac3" htmlFor="addCheck2W">
                           <i className="bi bi-bicycle text-info me-1"></i> 2 Wheeler
                         </label>
                       </div>
@@ -635,12 +620,12 @@ export default function BrandPage() {
                           checked={formData.vehicle_type.includes("4 Wheeler")}
                           onChange={() => handleTypeToggle("4 Wheeler")}
                         />
-                        <label className="form-check-label small" style={{ color: "#FFFFFF" }} htmlFor="addCheck4W">
+                        <label className="form-check-label small ad-c1aac3" htmlFor="addCheck4W">
                           <i className="bi bi-car-front-fill text-primary me-1"></i> 4 Wheeler
                         </label>
                       </div>
                     </div>
-                    <small className="text-muted d-block mt-1" style={{ fontSize: "12px" }}>
+                    <small className="text-muted d-block mt-1 ad-5a23e8">
                       Select one or both vehicle categories.
                     </small>
                   </div>
@@ -660,11 +645,11 @@ export default function BrandPage() {
                       }}
                     />
                     {logoError ? (
-                      <div className="invalid-feedback d-block fw-semibold" style={{ fontSize: "12px" }}>
+                      <div className="invalid-feedback d-block fw-semibold ad-5a23e8">
                         <i className="bi bi-exclamation-circle me-1"></i>{logoError}
                       </div>
                     ) : (
-                      <small className="text-muted d-block mt-1" style={{ fontSize: "12px" }}>
+                      <small className="text-muted d-block mt-1 ad-5a23e8">
                         Upload PNG, JPG, or SVG logo file.
                       </small>
                     )}
@@ -699,7 +684,7 @@ export default function BrandPage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Saving..." : "Save Brand"}</span>
                   </button>
                 </div>
@@ -713,7 +698,7 @@ export default function BrandPage() {
             ------------------------------------------------------------------ */}
         {editBrand && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "540px" }}>
+            <div className="modal-dialog-custom ad-11642e" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-shield-check text-info"></i> Edit Brand
@@ -749,8 +734,7 @@ export default function BrandPage() {
                       Vehicle Type <span className="text-danger">*</span>
                     </label>
                     <div
-                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box"
-                      style={{ background: "#181A1B", border: "1px solid #33383B" }}
+                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ad-8b0a11 dark-surface"
                     >
                       <div className="form-check mb-0">
                         <input
@@ -763,7 +747,7 @@ export default function BrandPage() {
                           }
                           onChange={() => handleEditTypeToggle("2 Wheeler")}
                         />
-                        <label className="form-check-label small" style={{ color: "#FFFFFF" }} htmlFor="editCheck2W">
+                        <label className="form-check-label small ad-c1aac3" htmlFor="editCheck2W">
                           <i className="bi bi-bicycle text-info me-1"></i> 2 Wheeler
                         </label>
                       </div>
@@ -779,12 +763,12 @@ export default function BrandPage() {
                           }
                           onChange={() => handleEditTypeToggle("4 Wheeler")}
                         />
-                        <label className="form-check-label small" style={{ color: "#FFFFFF" }} htmlFor="editCheck4W">
+                        <label className="form-check-label small ad-c1aac3" htmlFor="editCheck4W">
                           <i className="bi bi-car-front-fill text-primary me-1"></i> 4 Wheeler
                         </label>
                       </div>
                     </div>
-                    <small className="text-muted d-block mt-1" style={{ fontSize: "12px" }}>
+                    <small className="text-muted d-block mt-1 ad-5a23e8">
                       Select one or both vehicle categories.
                     </small>
                   </div>
@@ -800,7 +784,7 @@ export default function BrandPage() {
                       accept="image/png, image/jpeg, image/svg+xml"
                       onChange={(e) => setEditBrand({ ...editBrand, newLogo: e.target.files[0] })}
                     />
-                    <small className="text-muted d-block mt-1" style={{ fontSize: "12px" }}>
+                    <small className="text-muted d-block mt-1 ad-5a23e8">
                       Upload new PNG, JPG, or SVG logo file to replace existing.
                     </small>
                   </div>
@@ -834,7 +818,7 @@ export default function BrandPage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Updating..." : "Save Brand"}</span>
                   </button>
                 </div>
@@ -848,7 +832,7 @@ export default function BrandPage() {
             ------------------------------------------------------------------ */}
         {deleteTarget && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "460px" }}>
+            <div className="modal-dialog-custom ad-af6edb" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger d-flex align-items-center gap-2">
                   <i className="bi bi-exclamation-triangle-fill text-danger"></i> Delete Brand
@@ -862,11 +846,11 @@ export default function BrandPage() {
 
               <div className="modal-body-custom">
                 {deleteError ? (
-                  <div className="alert alert-danger d-flex align-items-start gap-3 mb-0 py-3 px-3 border-0 rounded-3 shadow-sm" style={{ backgroundColor: "#FEF2F2", color: "#991B1B" }}>
+                  <div className="alert alert-danger d-flex align-items-start gap-3 mb-0 py-3 px-3 border-0 rounded-3 shadow-sm ad-015630">
                     <i className="bi bi-shield-slash-fill text-danger fs-4 mt-0 flex-shrink-0"></i>
                     <div>
                       <div className="fw-bolder mb-1 fs-6">Deletion Restricted</div>
-                      <div className="small" style={{ lineHeight: "1.45" }}>{deleteError}</div>
+                      <div className="small ad-bedd66">{deleteError}</div>
                     </div>
                   </div>
                 ) : (
@@ -893,7 +877,7 @@ export default function BrandPage() {
                   >
                     {isDeleting ? (
                       <>
-                        <span className="spinner-border spinner-border-sm me-1" role="status"></span>
+                        <CustomLoader variant="inline" className="me-1" />
                         <span>Checking...</span>
                       </>
                     ) : (

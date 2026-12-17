@@ -27,20 +27,14 @@ export default function EmptyState({
   return (
     <div className={`text-center py-5 px-3 ${className}`}>
       <div
-        className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
-        style={{
-          width: "64px",
-          height: "64px",
-          background: "rgba(217, 221, 204, 0.1)",
-          border: "1px solid var(--border-color)",
-        }}
+        className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 ad-331e65"
       >
         <i className={`bi ${icon} fs-2 text-muted`}></i>
       </div>
 
       <h5 className="fw-bold text-dark mb-1">{title}</h5>
       {description && (
-        <p className="text-muted small mb-3 mx-auto" style={{ maxWidth: "420px" }}>
+        <p className="text-muted small mb-3 mx-auto ad-ae34c1">
           {description}
         </p>
       )}

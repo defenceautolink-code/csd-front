@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { getRoleDashboardPath, setAuthSession } from "@/utils/auth";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -419,7 +420,7 @@ export default function LoginPage() {
             <button type="submit" className="btn-login-submit" disabled={isLoading}>
               {isLoading ? (
                 <>
-                  <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                  <CustomLoader variant="inline" />
                   <span>Verifying Credentials...</span>
                 </>
               ) : (
@@ -584,11 +585,7 @@ export default function LoginPage() {
                     >
                       {forgotLoading ? (
                         <>
-                          <span
-                            className="spinner-border spinner-border-sm"
-                            role="status"
-                            aria-hidden="true"
-                          ></span>
+                          <CustomLoader variant="inline" />
                           <span>Sending OTP...</span>
                         </>
                       ) : (
@@ -687,11 +684,7 @@ export default function LoginPage() {
                     >
                       {forgotLoading ? (
                         <>
-                          <span
-                            className="spinner-border spinner-border-sm"
-                            role="status"
-                            aria-hidden="true"
-                          ></span>
+                          <CustomLoader variant="inline" />
                           <span>Verifying...</span>
                         </>
                       ) : (
@@ -788,11 +781,7 @@ export default function LoginPage() {
                     >
                       {forgotLoading ? (
                         <>
-                          <span
-                            className="spinner-border spinner-border-sm"
-                            role="status"
-                            aria-hidden="true"
-                          ></span>
+                          <CustomLoader variant="inline" />
                           <span>Saving...</span>
                         </>
                       ) : (

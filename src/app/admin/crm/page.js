@@ -7,11 +7,14 @@ import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import CKEditorComponent from "@/components/common/CKEditorComponent";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 const BACKEND_BASE_URL = API_BASE_URL.replace(/\/api\/?$/, "");
 
 export default function AdminCrmPages() {
+  const { run, isPending } = useAsyncAction();
   const { showToast } = useToast();
   const [pages, setPages] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -293,12 +296,11 @@ export default function AdminCrmPages() {
         <div className="row g-3 mb-4">
           <div className="col-md-4">
             <div
-              className={`card stat-card h-100 ${statusFilter === "all" ? "border-primary shadow" : ""}`}
+              className={`card stat-card h-100 ${statusFilter === "all" ? "border-primary shadow" : ""} ad-2bd33e`}
               onClick={() => {
                 setStatusFilter("all");
                 setCurrentPage(1);
               }}
-              style={{ cursor: "pointer" }}
             >
               <div className="stat-card-header">
                 <span className="stat-card-title">Total Useful Pages</span>
@@ -313,12 +315,11 @@ export default function AdminCrmPages() {
 
           <div className="col-md-4">
             <div
-              className={`card stat-card h-100 ${statusFilter === "active" ? "border-success shadow" : ""}`}
+              className={`card stat-card h-100 ${statusFilter === "active" ? "border-success shadow" : ""} ad-2bd33e`}
               onClick={() => {
                 setStatusFilter("active");
                 setCurrentPage(1);
               }}
-              style={{ cursor: "pointer" }}
             >
               <div className="stat-card-header">
                 <span className="stat-card-title text-success">Active &amp; Visible</span>
@@ -333,12 +334,11 @@ export default function AdminCrmPages() {
 
           <div className="col-md-4">
             <div
-              className={`card stat-card h-100 ${statusFilter === "inactive" ? "border-secondary shadow" : ""}`}
+              className={`card stat-card h-100 ${statusFilter === "inactive" ? "border-secondary shadow" : ""} ad-2bd33e`}
               onClick={() => {
                 setStatusFilter("inactive");
                 setCurrentPage(1);
               }}
-              style={{ cursor: "pointer" }}
             >
               <div className="stat-card-header">
                 <span className="stat-card-title text-muted">Inactive Pages</span>
@@ -362,13 +362,12 @@ export default function AdminCrmPages() {
                   <i className="bi bi-funnel-fill text-primary"></i> Status:
                 </span>
                 <select
-                  className="form-select form-select-sm fw-semibold shadow-sm"
+                  className="form-select form-select-sm fw-semibold shadow-sm ad-4ff061"
                   value={statusFilter}
                   onChange={(e) => {
                     setStatusFilter(e.target.value);
                     setCurrentPage(1);
                   }}
-                  style={{ width: "160px" }}
                 >
                   <option value="all">All Pages ({stats.total})</option>
                   <option value="active">Active Only ({stats.active})</option>
@@ -381,7 +380,7 @@ export default function AdminCrmPages() {
               </div>
 
               <div className="d-flex align-items-center gap-2 ms-auto">
-                <div className="position-relative" style={{ width: "260px" }}>
+                <div className="position-relative ad-f3eea1">
                   <input
                     type="text"
                     className="form-control form-control-sm pe-4"
@@ -395,9 +394,8 @@ export default function AdminCrmPages() {
                   {searchTerm && (
                     <button
                       type="button"
-                      className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted"
+                      className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted ad-58ae73"
                       onClick={() => setSearchTerm("")}
-                      style={{ fontSize: "12px", border: "none" }}
                     >
                       <i className="bi bi-x-circle-fill"></i>
                     </button>
@@ -418,23 +416,23 @@ export default function AdminCrmPages() {
           </div>
 
           {/* Table */}
-          <div className="table-responsive" style={{ minHeight: "360px" }}>
-            <table className="table table-custom align-middle mb-0" style={{ width: "100%" }}>
+          <div className="table-responsive ad-904c82">
+            <table className="table table-custom align-middle mb-0 ad-979cb9">
               <thead className="table-light">
                 <tr>
-                  <th style={{ width: "50px" }} className="text-center">NO.</th>
-                  <th style={{ width: "70px" }} className="text-center">IMG</th>
-                  <th style={{ minWidth: "260px" }}>PAGE TITLE &amp; SLUG</th>
-                  <th style={{ width: "130px" }} className="text-center">POSITION</th>
-                  <th style={{ width: "120px" }} className="text-center">STATUS</th>
-                  <th style={{ width: "140px" }} className="text-center">ACTION</th>
+                  <th className="text-center ad-7d5d6b">NO.</th>
+                  <th className="text-center ad-5ea64b">IMG</th>
+                  <th className="ad-d75b74">PAGE TITLE &amp; SLUG</th>
+                  <th className="text-center ad-45f2b7">POSITION</th>
+                  <th className="text-center ad-e18faf">STATUS</th>
+                  <th className="text-center ad-249544">ACTION</th>
                 </tr>
               </thead>
               <tbody>
                 {isLoading ? (
                   <tr>
-                    <td colSpan="6" className="text-center py-5">
-                      <div className="spinner-border text-primary" role="status"></div>
+                    <td colSpan="6" className="text-center py-5 csd-loading-block">
+                      <CustomLoader />
                       <div className="mt-2 text-muted small">Loading CRM pages...</div>
                     </td>
                   </tr>
@@ -464,11 +462,10 @@ export default function AdminCrmPages() {
                             <img
                               src={imgUrl}
                               alt={page.title}
-                              className="rounded border"
-                              style={{ width: "45px", height: "32px", objectFit: "cover" }}
+                              className="rounded border ad-785e9f"
                             />
                           ) : (
-                            <span className="badge bg-light text-muted border" style={{ fontSize: "10px" }}>
+                            <span className="badge bg-light text-muted border ad-b0551a">
                               No Img
                             </span>
                           )}
@@ -476,10 +473,10 @@ export default function AdminCrmPages() {
 
                         {/* 3. Title & Slug */}
                         <td>
-                          <div className="fw-bold text-dark text-truncate" style={{ maxWidth: "340px" }}>
+                          <div className="fw-bold text-dark text-truncate ad-332b66">
                             {page.title}
                           </div>
-                          <div className="text-muted small text-truncate" style={{ maxWidth: "340px", fontSize: "11px" }}>
+                          <div className="text-muted small text-truncate ad-f99f86">
                             <i className="bi bi-link-45deg me-1"></i>/page/{page.slug}
                           </div>
                         </td>
@@ -494,21 +491,21 @@ export default function AdminCrmPages() {
                         {/* 5. Status Toggle */}
                         <td className="text-center">
                           <button
+                            disabled={isPending(`toggle-${page.id}`)}
                             type="button"
                             className={`btn btn-sm ${
                               page.status === "active"
                                 ? "btn-success-subtle text-success border border-success"
                                 : "btn-secondary-subtle text-secondary border"
-                            } px-2 py-0 fw-semibold`}
-                            style={{ fontSize: "11px", borderRadius: "20px" }}
-                            onClick={() => handleToggleStatus(page)}
+                            } px-2 py-0 fw-semibold ad-303990`}
+                            onClick={() => run(`toggle-${page.id}`, () => handleToggleStatus(page))}
                             title="Click to toggle Active / Inactive"
                           >
-                            <i
+                            {isPending(`toggle-${page.id}`) ? <CustomLoader variant="inline" className="me-1" /> : <i
                               className={`bi ${
                                 page.status === "active" ? "bi-check-circle-fill text-success" : "bi-x-circle text-muted"
                               } me-1`}
-                            ></i>
+                            ></i>}
                             {page.status === "active" ? "Active" : "Inactive"}
                           </button>
                         </td>
@@ -579,9 +576,8 @@ export default function AdminCrmPages() {
             =================================================================== */}
         {modalMode && (
           <div
-            className="modal fade show d-block"
+            className="modal fade show d-block ad-bf3e1e"
             tabIndex="-1"
-            style={{ backgroundColor: "rgba(0,0,0,0.5)", zIndex: 1055 }}
           >
             <div className="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
               <div className="modal-content shadow-lg border-0 rounded-3">
@@ -599,7 +595,7 @@ export default function AdminCrmPages() {
                 </div>
 
                 <form onSubmit={handleSubmit}>
-                  <div className="modal-body p-4" style={{ maxHeight: "75vh", overflowY: "auto" }}>
+                  <div className="modal-body p-4 ad-98ee81">
                     <div className="row g-3">
                       {/* Title */}
                       <div className="col-12 col-md-8">
@@ -622,7 +618,7 @@ export default function AdminCrmPages() {
                           URL Slug <span className="text-danger">*</span>
                         </label>
                         <div className="input-group">
-                          <span className="input-group-text bg-light text-muted small" style={{ fontSize: "11px" }}>
+                          <span className="input-group-text bg-light text-muted small ad-5f69c7">
                             /page/
                           </span>
                           <input
@@ -685,8 +681,7 @@ export default function AdminCrmPages() {
                             <img
                               src={formData.previewImg}
                               alt="Preview"
-                              className="rounded border"
-                              style={{ width: "80px", height: "50px", objectFit: "cover" }}
+                              className="rounded border ad-60651f"
                             />
                             <span className="badge bg-dark-subtle text-dark border ms-2 small">Selected</span>
                           </div>
@@ -720,7 +715,7 @@ export default function AdminCrmPages() {
                     <button type="submit" className="btn btn-primary btn-sm px-4 fw-semibold" disabled={isSubmitting}>
                       {isSubmitting ? (
                         <>
-                          <span className="spinner-border spinner-border-sm me-1"></span> Saving...
+                          <CustomLoader variant="inline" className="me-1" /> Saving...
                         </>
                       ) : modalMode === "add" ? (
                         <>
@@ -742,9 +737,8 @@ export default function AdminCrmPages() {
         {/* Delete Confirmation */}
         {deletingPage && (
           <div
-            className="modal fade show d-block"
+            className="modal fade show d-block ad-307820"
             tabIndex="-1"
-            style={{ backgroundColor: "rgba(0,0,0,0.5)", zIndex: 1060 }}
           >
             <div className="modal-dialog modal-dialog-centered">
               <div className="modal-content border-0 shadow-lg rounded-3">
@@ -783,7 +777,7 @@ export default function AdminCrmPages() {
                     onClick={handleDeleteConfirm}
                     disabled={isSubmitting}
                   >
-                    {isSubmitting ? "Deleting..." : "Yes, Delete Page"}
+                    {isSubmitting && <CustomLoader variant="inline" className="me-1" />}{isSubmitting ? "Deleting..." : "Yes, Delete Page"}
                   </button>
                 </div>
               </div>

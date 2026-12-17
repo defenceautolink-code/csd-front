@@ -7,6 +7,8 @@ import AdminLayout from "@/app/components/AdminLayout";
 import { useToast } from "@/app/components/Toast";
 import { getRoleDashboardPath, normalizeRole } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 
@@ -54,6 +56,7 @@ const isDateToday = (d) => {
 };
 
 export default function LeadDatesPage() {
+  const { run, isPending } = useAsyncAction();
   const { showToast } = useToast();
   const [currentUser, setCurrentUser] = useState(null);
   const [leads, setLeads] = useState([]);
@@ -553,7 +556,7 @@ export default function LeadDatesPage() {
     <div className="d-flex align-items-center justify-content-center gap-1">
       {edit.isSaving ? (
         <button className="btn btn-sm btn-outline-primary p-1" disabled title="Saving changes...">
-          <span className="spinner-border spinner-border-sm" role="status"></span>
+          <CustomLoader variant="inline" />
         </button>
       ) : edit.isSaved ? (
         <span className="badge bg-success-subtle text-success border border-success p-1" title="Saved!">
@@ -590,7 +593,7 @@ export default function LeadDatesPage() {
   const renderDateEditor = (lead, field, value, isToday) => {
     const isBirth = field === "birth_date";
     return (
-      <div className="d-flex flex-column gap-1" style={{ maxWidth: "100%" }}>
+      <div className="d-flex flex-column gap-1 ad-bc1dcc">
         <div className="input-group input-group-sm">
           <input
             type="date"
@@ -617,13 +620,13 @@ export default function LeadDatesPage() {
           )}
         </div>
 
-        <div className="d-flex align-items-center gap-1" style={{ minHeight: "18px" }}>
+        <div className="d-flex align-items-center gap-1 ad-733662">
           {isToday ? (
-            <span className={`badge small ${isBirth ? "bg-danger text-white" : "bg-info text-white"}`} style={{ fontSize: "10px" }}>
+            <span className={`badge small ${isBirth ? "bg-danger text-white" : "bg-info text-white"} ad-b0551a`}>
               {isBirth ? "🎉 Birthday Today!" : "💍 Anniversary Today!"}
             </span>
           ) : value ? (
-            <span className="text-muted small" style={{ fontSize: "11px" }}>
+            <span className="text-muted small ad-5f69c7">
               <i className={`bi ${isBirth ? "bi-calendar2-check text-success" : "bi-heart text-danger"} me-1`}></i>
               {formatDisplayDate(value)}
             </span>
@@ -632,8 +635,7 @@ export default function LeadDatesPage() {
               className={`badge ${isBirth
                   ? "bg-danger-subtle text-danger border border-danger-subtle"
                   : "bg-secondary-subtle text-muted border"
-                }`}
-              style={{ fontSize: "10px" }}
+                } ad-b0551a`}
             >
               <i className={`bi ${isBirth ? "bi-exclamation-circle" : "bi-dash-circle"} me-1`}></i>
               Not Set
@@ -671,11 +673,12 @@ export default function LeadDatesPage() {
           <div className="page-header-actions d-flex align-items-center gap-2 flex-wrap">
             {unsavedCount > 0 && (
               <button
+                disabled={isPending("saveAllDates")}
                 className="btn btn-warning btn-sm d-flex align-items-center gap-2 shadow-sm animate__animated animate__pulse animate__infinite fw-semibold"
-                onClick={handleSaveAllDirty}
+                onClick={(e) => run("saveAllDates", () => handleSaveAllDirty(e))}
                 title="Save all edited dates at once"
               >
-                <i className="bi bi-cloud-arrow-up-fill"></i>
+                {isPending("saveAllDates") ? <CustomLoader variant="inline" /> : <i className="bi bi-cloud-arrow-up-fill"></i>}
                 <span>Save All ({unsavedCount})</span>
               </button>
             )}
@@ -751,9 +754,8 @@ export default function LeadDatesPage() {
                       <div className="d-flex align-items-center gap-2">
                         <i className={`bi ${item.icon}`}></i>
                         <label
-                          className="form-check-label small fw-semibold mb-0"
+                          className={`form-check-label small fw-semibold mb-0 ${isBusy ? "ad-d5a4de" : "ad-2bd33e"}`}
                           htmlFor={item.id}
-                          style={{ cursor: isBusy ? "wait" : "pointer" }}
                         >
                           {item.label}
                         </label>
@@ -761,14 +763,13 @@ export default function LeadDatesPage() {
                       <div className="d-flex align-items-center gap-2">
                         <div className="form-check form-switch mb-0">
                           <input
-                            className="form-check-input"
+                            className={`form-check-input ad-0d4823 ${isBusy ? "ad-d5a4de" : "ad-2bd33e"}`}
                             type="checkbox"
                             role="switch"
                             id={item.id}
                             checked={enabled}
                             disabled={isBusy}
                             onChange={() => handleToggleWishSetting(item.key, item.label)}
-                            style={{ cursor: isBusy ? "wait" : "pointer", width: "2.4em", height: "1.25em" }}
                           />
                         </div>
                         <span
@@ -793,13 +794,8 @@ export default function LeadDatesPage() {
           {/* 1. All Leads */}
           <div className="col-xl-3 col-sm-6">
             <div
-              className={`card stat-card h-100 ${dateFilter === "all" ? "border-primary shadow" : ""}`}
-              style={{
-                cursor: "pointer",
-                transition: "all 0.2s ease",
-                backgroundColor: "#FFFFFF",
-                border: dateFilter === "all" ? "2px solid #58632A !important" : undefined,
-              }}
+              className={`card stat-card h-100 ${dateFilter === "all" ? "border-primary shadow" : ""} ad-4fb2f8`}
+              style={{ border: dateFilter === "all" ? "2px solid #58632A !important" : undefined }}
               onClick={() => setDateFilter("all")}
               title="Click to view all leads"
             >
@@ -819,13 +815,8 @@ export default function LeadDatesPage() {
           {/* 2. Missing Birth Date */}
           <div className="col-xl-3 col-sm-6">
             <div
-              className={`card stat-card h-100 ${dateFilter === "missing_birth_date" ? "border-danger shadow" : ""}`}
-              style={{
-                cursor: "pointer",
-                transition: "all 0.2s ease",
-                backgroundColor: "#FFFFFF",
-                border: dateFilter === "missing_birth_date" ? "2px solid #dc3545 !important" : undefined,
-              }}
+              className={`card stat-card h-100 ${dateFilter === "missing_birth_date" ? "border-danger shadow" : ""} ad-4fb2f8`}
+              style={{ border: dateFilter === "missing_birth_date" ? "2px solid #dc3545 !important" : undefined }}
               onClick={() => setDateFilter("missing_birth_date")}
               title="Click to view leads missing Birth Date"
             >
@@ -845,13 +836,8 @@ export default function LeadDatesPage() {
           {/* 3. Missing Anniversary Date */}
           <div className="col-xl-3 col-sm-6">
             <div
-              className={`card stat-card h-100 ${dateFilter === "missing_anniversary_date" ? "border-info shadow" : ""}`}
-              style={{
-                cursor: "pointer",
-                transition: "all 0.2s ease",
-                backgroundColor: "#FFFFFF",
-                border: dateFilter === "missing_anniversary_date" ? "2px solid #0dcaf0 !important" : undefined,
-              }}
+              className={`card stat-card h-100 ${dateFilter === "missing_anniversary_date" ? "border-info shadow" : ""} ad-4fb2f8`}
+              style={{ border: dateFilter === "missing_anniversary_date" ? "2px solid #0dcaf0 !important" : undefined }}
               onClick={() => setDateFilter("missing_anniversary_date")}
               title="Click to view leads missing Anniversary Date"
             >
@@ -871,13 +857,8 @@ export default function LeadDatesPage() {
           {/* 4. Missing Both Dates */}
           <div className="col-xl-3 col-sm-6">
             <div
-              className={`card stat-card h-100 ${dateFilter === "missing_both" ? "border-dark shadow" : ""}`}
-              style={{
-                cursor: "pointer",
-                transition: "all 0.2s ease",
-                backgroundColor: "#FFFFFF",
-                border: dateFilter === "missing_both" ? "2px solid #212529 !important" : undefined,
-              }}
+              className={`card stat-card h-100 ${dateFilter === "missing_both" ? "border-dark shadow" : ""} ad-4fb2f8`}
+              style={{ border: dateFilter === "missing_both" ? "2px solid #212529 !important" : undefined }}
               onClick={() => setDateFilter("missing_both")}
               title="Click to view leads missing Both Dates"
             >
@@ -896,7 +877,7 @@ export default function LeadDatesPage() {
         </div>
 
         {/* Main Records Table Card - Contained & Never Overflows */}
-        <div className="card shadow-sm border" style={{ width: "100%", maxWidth: "100%", overflow: "hidden" }}>
+        <div className="card shadow-sm border ad-b84a6e">
           {/* Card Header Toolbar - Responsive Filter & Search Layout */}
           <div className="card-header bg-white border-bottom py-2 px-2 px-sm-3">
             <div className="d-flex flex-column flex-xl-row align-items-stretch align-items-xl-center justify-content-between gap-2">
@@ -906,10 +887,9 @@ export default function LeadDatesPage() {
                   <i className="bi bi-funnel-fill text-primary"></i> Filter:
                 </span>
                 <select
-                  className="form-select form-select-sm fw-semibold shadow-sm"
+                  className="form-select form-select-sm fw-semibold shadow-sm ad-dd54ae"
                   value={dateFilter}
                   onChange={(e) => setDateFilter(e.target.value)}
-                  style={{ flex: "1 1 170px", maxWidth: "220px", minWidth: 0 }}
                 >
                   <option value="all">All Leads ({kpiStats.total})</option>
                   <option value="missing_birth_date">No Birth Date ({kpiStats.missingBirth})</option>
@@ -919,9 +899,9 @@ export default function LeadDatesPage() {
                 </select>
 
                 {/* Date Range: From & To */}
-                <div className="d-flex align-items-center gap-1 flex-wrap" style={{ flex: "1 1 360px", minWidth: 0 }}>
-                  <div className="input-group input-group-sm" style={{ flex: "1 1 135px", minWidth: 0 }}>
-                    <span className="input-group-text bg-light text-muted px-2 py-0" style={{ fontSize: "11px", fontWeight: "600" }}>
+                <div className="d-flex align-items-center gap-1 flex-wrap ad-8b562e">
+                  <div className="input-group input-group-sm ad-b5da2b">
+                    <span className="input-group-text bg-light text-muted px-2 py-0 ad-edd2f5">
                       From
                     </span>
                     <input
@@ -933,8 +913,8 @@ export default function LeadDatesPage() {
                     />
                   </div>
 
-                  <div className="input-group input-group-sm" style={{ flex: "1 1 135px", minWidth: 0 }}>
-                    <span className="input-group-text bg-light text-muted px-2 py-0" style={{ fontSize: "11px", fontWeight: "600" }}>
+                  <div className="input-group input-group-sm ad-b5da2b">
+                    <span className="input-group-text bg-light text-muted px-2 py-0 ad-edd2f5">
                       To
                     </span>
                     <input
@@ -947,10 +927,9 @@ export default function LeadDatesPage() {
                   </div>
 
                   <select
-                    className="form-select form-select-sm shadow-sm"
+                    className="form-select form-select-sm shadow-sm ad-e6eb0c"
                     value={dateRangeTarget}
                     onChange={(e) => setDateRangeTarget(e.target.value)}
-                    style={{ flex: "0 1 115px", minWidth: "105px", fontSize: "12px" }}
                     title="Choose date target to filter (Any Date / Birth Date / Anniversary)"
                   >
                     <option value="any">Any Date</option>
@@ -967,7 +946,7 @@ export default function LeadDatesPage() {
               {/* Right Side: Search Bar & Reset */}
               <div className="d-flex align-items-center gap-2 ms-xl-auto">
                 {/* Search Bar */}
-                <div className="position-relative flex-grow-1" style={{ minWidth: 0, maxWidth: "280px" }}>
+                <div className="position-relative flex-grow-1 ad-f512d9">
                   <input
                     type="text"
                     className="form-control form-control-sm pe-4"
@@ -979,9 +958,8 @@ export default function LeadDatesPage() {
                   {searchTerm && (
                     <button
                       type="button"
-                      className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted text-decoration-none"
+                      className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted text-decoration-none ad-642acd"
                       onClick={() => setSearchTerm("")}
-                      style={{ fontSize: "12px", border: "none", background: "transparent" }}
                       title="Clear search"
                     >
                       <i className="bi bi-x-circle-fill"></i>
@@ -1014,10 +992,8 @@ export default function LeadDatesPage() {
           {/* Mobile Stacked Card View (< 768px) */}
           <div className="d-block d-md-none">
             {isLoading ? (
-              <div className="text-center py-5">
-                <div className="spinner-border text-primary" role="status">
-                  <span className="visually-hidden">Loading records...</span>
-                </div>
+              <div className="text-center py-5 csd-loading-block">
+                <CustomLoader label="Loading records..." />
                 <div className="mt-2 text-muted small">Loading customer records...</div>
               </div>
             ) : paginatedLeads.length === 0 ? (
@@ -1046,34 +1022,33 @@ export default function LeadDatesPage() {
                       className={`p-3 border-bottom ${edit.isDirty ? "bg-warning bg-opacity-10" : "bg-white"}`}
                     >
                       <div className="d-flex align-items-start justify-content-between gap-2 mb-2">
-                        <div style={{ minWidth: 0 }}>
+                        <div className="ad-6d24f2">
                           <div className="d-flex align-items-center gap-2">
                             <span className="badge bg-light text-muted border">#{rowNumber}</span>
                             <Link
                               href={`/admin/leads/${lead.id}`}
-                              className="customer-name-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 text-truncate"
-                              style={{ maxWidth: "100%" }}
+                              className="customer-name-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 text-truncate ad-bc1dcc"
                             >
                               <span className="text-truncate">{lead.name || "Unnamed Prospect"}</span>
-                              <i className="bi bi-box-arrow-up-right flex-shrink-0" style={{ fontSize: "0.7rem" }}></i>
+                              <i className="bi bi-box-arrow-up-right flex-shrink-0 ad-e71033"></i>
                             </Link>
                           </div>
                           <div className="d-flex align-items-center gap-2 mt-1 flex-wrap small text-muted">
                             {lead.phone && (
                               <a href={`tel:${lead.phone}`} className="text-muted text-decoration-none d-flex align-items-center gap-1">
-                                <i className="bi bi-telephone text-primary" style={{ fontSize: "11px" }}></i>
+                                <i className="bi bi-telephone text-primary ad-5f69c7"></i>
                                 <span>{lead.phone}</span>
                               </a>
                             )}
                             {(lead.city || lead.posting) && (
-                              <span className="text-truncate" style={{ fontSize: "11px", maxWidth: "100%" }}>
+                              <span className="text-truncate ad-9610b2">
                                 <i className="bi bi-geo-alt me-1 text-secondary"></i>
                                 {lead.posting || lead.city}
                               </span>
                             )}
                           </div>
                           {(lead.model_variant || lead.brand_name) && (
-                            <div className="text-muted mt-1 small text-truncate" style={{ fontSize: "11px" }}>
+                            <div className="text-muted mt-1 small text-truncate ad-5f69c7">
                               <i className="bi bi-car-front text-secondary me-1"></i>
                               {lead.brand_name ? `${lead.brand_name} ` : ""}{lead.model_variant || ""}
                             </div>
@@ -1106,34 +1081,32 @@ export default function LeadDatesPage() {
           </div>
 
           {/* Desktop & Tablet Table View (>= 768px) */}
-          <div className="d-none d-md-block table-responsive" style={{ width: "100%", minHeight: "360px" }}>
-            <table className="table table-custom align-middle mb-0" style={{ width: "100%", minWidth: "820px" }}>
+          <div className="d-none d-md-block table-responsive ad-187cf2">
+            <table className="table table-custom align-middle mb-0 ad-87992b">
               <thead className="table-light">
                 <tr>
-                  <th style={{ width: "55px", minWidth: "55px" }} className="text-center">NO.</th>
-                  <th style={{ width: "27%", minWidth: "215px" }}>CUSTOMER DETAILS</th>
-                  <th style={{ width: "30%", minWidth: "220px" }}>
+                  <th className="text-center ad-349c97">NO.</th>
+                  <th className="ad-8ce8d2">CUSTOMER DETAILS</th>
+                  <th className="ad-4e7618">
                     <div className="d-flex align-items-center gap-1 text-danger text-nowrap">
                       <i className="bi bi-cake2"></i>
                       <span>BIRTH DATE (DOB)</span>
                     </div>
                   </th>
-                  <th style={{ width: "30%", minWidth: "220px" }}>
+                  <th className="ad-4e7618">
                     <div className="d-flex align-items-center gap-1 text-info text-nowrap">
                       <i className="bi bi-heart-fill"></i>
                       <span>ANNIVERSARY DATE</span>
                     </div>
                   </th>
-                  <th style={{ width: "100px", minWidth: "100px" }} className="text-center">ACTION</th>
+                  <th className="text-center ad-de8470">ACTION</th>
                 </tr>
               </thead>
               <tbody>
                 {isLoading ? (
                   <tr>
-                    <td colSpan="5" className="text-center py-5">
-                      <div className="spinner-border text-primary" role="status">
-                        <span className="visually-hidden">Loading records...</span>
-                      </div>
+                    <td colSpan="5" className="text-center py-5 csd-loading-block">
+                      <CustomLoader label="Loading records..." />
                       <div className="mt-2 text-muted small">Loading customer records...</div>
                     </td>
                   </tr>
@@ -1165,8 +1138,7 @@ export default function LeadDatesPage() {
                     return (
                       <tr
                         key={lead.id}
-                        className={edit.isDirty ? "table-warning bg-opacity-25" : ""}
-                        style={{ transition: "background-color 0.2s" }}
+                        className={`${edit.isDirty ? "table-warning bg-opacity-25" : ""} ad-b34666`}
                       >
                         {/* 1. Row Index */}
                         <td className="text-center text-muted fw-semibold small">
@@ -1178,12 +1150,11 @@ export default function LeadDatesPage() {
                           <div className="lh-sm">
                             <Link
                               href={`/admin/leads/${lead.id}`}
-                              className="customer-name-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 hover-underline text-truncate"
-                              style={{ maxWidth: "90%" }}
+                              className="customer-name-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 hover-underline text-truncate ad-0dc2f7"
                               title="Click to view full lead details"
                             >
                               <span>{lead.name || "Unnamed Prospect"}</span>
-                              <i className="bi bi-box-arrow-up-right" style={{ fontSize: "0.7rem" }}></i>
+                              <i className="bi bi-box-arrow-up-right ad-e71033"></i>
                             </Link>
                             <div className="d-flex align-items-center gap-2 mt-1 flex-wrap">
                               {lead.phone && (
@@ -1192,19 +1163,19 @@ export default function LeadDatesPage() {
                                   className="text-muted text-decoration-none small d-flex align-items-center gap-1"
                                   title="Call Customer"
                                 >
-                                  <i className="bi bi-telephone text-primary" style={{ fontSize: "11px" }}></i>
+                                  <i className="bi bi-telephone text-primary ad-5f69c7"></i>
                                   <span>{lead.phone}</span>
                                 </a>
                               )}
                               {(lead.city || lead.posting) && (
-                                <span className="text-muted small text-truncate" style={{ fontSize: "11px", maxWidth: "160px" }}>
+                                <span className="text-muted small text-truncate ad-0d9271">
                                   <i className="bi bi-geo-alt me-1 text-secondary"></i>
                                   {lead.posting || lead.city}
                                 </span>
                               )}
                             </div>
                             {(lead.model_variant || lead.brand_name) && (
-                              <div className="text-muted mt-1 small text-truncate" style={{ fontSize: "11px", maxWidth: "90%" }}>
+                              <div className="text-muted mt-1 small text-truncate ad-52b1c6">
                                 <i className="bi bi-car-front text-secondary me-1"></i>
                                 <span>{lead.brand_name ? `${lead.brand_name} ` : ""}{lead.model_variant || ""}</span>
                               </div>

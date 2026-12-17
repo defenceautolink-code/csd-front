@@ -8,6 +8,8 @@ import { useToast } from "@/app/components/Toast";
 import { hasPermission, formatRoleDisplayName, normalizeRole } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 // Role Enum options matching Laravel UserRole Enum
 const ROLE_OPTIONS = [
@@ -19,6 +21,7 @@ const ROLE_OPTIONS = [
 ];
 
 export default function UsersPage() {
+  const { run, isPending } = useAsyncAction();
   const { showToast } = useToast();
   const [currentUser, setCurrentUser] = useState(null);
   useEffect(() => {
@@ -596,12 +599,11 @@ export default function UsersPage() {
                 {filteredUsers.length} Users
               </span>
             </div>
-            <div className="d-flex flex-wrap gap-2" style={{ maxWidth: "450px" }}>
+            <div className="d-flex flex-wrap gap-2 ad-50ef7c">
               <select
-                className="form-select form-select-sm"
+                className="form-select form-select-sm ad-439933"
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value)}
-                style={{ width: "170px" }}
               >
                 <option value="">All Roles</option>
                 {ROLE_OPTIONS.map((r) => (
@@ -613,11 +615,10 @@ export default function UsersPage() {
 
               <input
                 type="text"
-                className="form-control form-control-sm"
+                className="form-control form-control-sm ad-968e43"
                 placeholder="Search user name, email..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                style={{ width: "200px" }}
               />
             </div>
           </div>
@@ -626,8 +627,8 @@ export default function UsersPage() {
             <table className="table table-custom">
               <thead>
                 <tr>
-                  <th style={{ width: "60px" }}>No</th>
-                  <th style={{ width: "90px" }} className="text-center">Actions</th>
+                  <th className="ad-8059a9">No</th>
+                  <th className="text-center ad-64a90d">Actions</th>
                   <th>User Details</th>
                   <th>Contact No</th>
                   <th>Role (Enum)</th>
@@ -638,7 +639,7 @@ export default function UsersPage() {
                 {isLoading ? (
                   <tr>
                     <td colSpan="6" className="text-center py-4 text-muted">
-                      <div className="spinner-border spinner-border-sm me-2" role="status"></div>
+                      <CustomLoader variant="inline" className="me-2" />
                       Loading users from API...
                     </td>
                   </tr>
@@ -658,19 +659,18 @@ export default function UsersPage() {
                         {recordView === "trash" ? (
                           <div className="d-flex align-items-center justify-content-center gap-1">
                             <button
+                              disabled={isPending(`restoreUser-${user.id}`)}
                               type="button"
-                              className="btn btn-sm btn-outline-success fw-semibold d-inline-flex align-items-center gap-1 shadow-xs"
-                              style={{ fontSize: "0.8rem", padding: "4px 10px" }}
+                              className="btn btn-sm btn-outline-success fw-semibold d-inline-flex align-items-center gap-1 shadow-xs ad-f3cf9d"
                               title="Restore User Account"
-                              onClick={() => handleRestoreUser(user.id)}
+                              onClick={() => run(`restoreUser-${user.id}`, () => handleRestoreUser(user.id))}
                             >
-                              <i className="bi bi-arrow-counterclockwise"></i>
+                              {isPending(`restoreUser-${user.id}`) ? <CustomLoader variant="inline" /> : <i className="bi bi-arrow-counterclockwise"></i>}
                               <span>Restore</span>
                             </button>
                             <button
                               type="button"
-                              className="btn btn-sm btn-outline-danger fw-semibold d-inline-flex align-items-center gap-1 shadow-xs"
-                              style={{ fontSize: "0.8rem", padding: "4px 10px" }}
+                              className="btn btn-sm btn-outline-danger fw-semibold d-inline-flex align-items-center gap-1 shadow-xs ad-f3cf9d"
                               title="Permanently Delete User Forever"
                               onClick={() => setPermanentDeleteTarget(user)}
                             >
@@ -717,34 +717,16 @@ export default function UsersPage() {
                       <td>
                         <div className="d-flex align-items-center gap-2">
                           {user.profile_photo ? (
-                            <img
+                            <img className="ad-e9b609"
                               src={
                                 user.profile_photo.startsWith("http")
                                     ? user.profile_photo
                                     : `${BASE_STORAGE_URL}${user.profile_photo.startsWith("/") ? "" : "/"}${user.profile_photo}`
                               }
                               alt={user.name}
-                              style={{
-                                width: "32px",
-                                height: "32px",
-                                objectFit: "cover",
-                                borderRadius: "50%",
-                              }}
                             />
                           ) : (
-                            <div
-                              style={{
-                                width: "32px",
-                                height: "32px",
-                                borderRadius: "50%",
-                                background: "#2A301E",
-                                color: "#A3E635",
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                fontSize: "13px",
-                                fontWeight: "bold",
-                              }}
+                            <div className="ad-e863ab"
                             >
                               {user.name.charAt(0)}
                             </div>
@@ -781,16 +763,14 @@ export default function UsersPage() {
                           <div className="mt-1">
                             {user.sales_manager?.name ? (
                               <span
-                                className="badge bg-light text-dark border fw-normal"
-                                style={{ fontSize: "10.5px" }}
+                                className="badge bg-light text-dark border fw-normal ad-96a6de"
                               >
                                 <i className="bi bi-diagram-3 me-1 text-success"></i>
                                 Manager: {user.sales_manager.name}
                               </span>
                             ) : (
                               <span
-                                className="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-semibold"
-                                style={{ fontSize: "10.5px" }}
+                                className="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-semibold ad-96a6de"
                               >
                                 <i className="bi bi-exclamation-triangle me-1"></i>
                                 No Manager Assigned
@@ -805,7 +785,7 @@ export default function UsersPage() {
                             <span className="badge-dot-indicator"></span>Active
                           </span>
                         ) : user.status === "deleted" ? (
-                          <span className="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1" style={{ fontSize: "11px" }}>
+                          <span className="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1 ad-5f69c7">
                             Deleted
                           </span>
                         ) : (
@@ -845,9 +825,8 @@ export default function UsersPage() {
         {showAddModal && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom"
+              className="modal-dialog-custom ad-3674fb"
               onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "520px", maxHeight: "90vh", overflowY: "auto" }}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
@@ -930,7 +909,7 @@ export default function UsersPage() {
                       accept="image/png, image/jpeg, image/jpg, image/webp"
                       onChange={(e) => handlePhotoSelect(e, false)}
                     />
-                    <small className="text-muted d-block mt-1" style={{ fontSize: "12px" }}>
+                    <small className="text-muted d-block mt-1 ad-5a23e8">
                       Supports PNG, JPG, or WebP up to 2MB.
                     </small>
                   </div>
@@ -1006,11 +985,11 @@ export default function UsersPage() {
                         ))}
                       </select>
                       {salesManagers.length === 0 ? (
-                        <small className="text-danger d-block mt-1" style={{ fontSize: "11.5px" }}>
+                        <small className="text-danger d-block mt-1 ad-1dcd18">
                           No active Sales Manager found. Please create a Sales Manager first.
                         </small>
                       ) : (
-                        <small className="text-muted d-block mt-1" style={{ fontSize: "11.5px" }}>
+                        <small className="text-muted d-block mt-1 ad-1dcd18">
                           This Sales Executive will report to and appear in the selected manager&apos;s team.
                         </small>
                       )}
@@ -1031,7 +1010,7 @@ export default function UsersPage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Saving..." : "Save User"}</span>
                   </button>
                 </div>
@@ -1046,9 +1025,8 @@ export default function UsersPage() {
         {editUser && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom"
+              className="modal-dialog-custom ad-3674fb"
               onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "520px", maxHeight: "90vh", overflowY: "auto" }}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
@@ -1117,7 +1095,7 @@ export default function UsersPage() {
                       accept="image/png, image/jpeg, image/jpg, image/webp"
                       onChange={(e) => handlePhotoSelect(e, true)}
                     />
-                    <small className="text-muted d-block mt-1" style={{ fontSize: "12px" }}>
+                    <small className="text-muted d-block mt-1 ad-5a23e8">
                       Upload new PNG, JPG, or WebP up to 2MB to change photo.
                     </small>
                   </div>
@@ -1193,7 +1171,7 @@ export default function UsersPage() {
                             </option>
                           ))}
                       </select>
-                      <small className="text-muted d-block mt-1" style={{ fontSize: "11.5px" }}>
+                      <small className="text-muted d-block mt-1 ad-1dcd18">
                         Sales Executive data and discount approvals will route to this Sales Manager.
                       </small>
                     </div>
@@ -1226,7 +1204,7 @@ export default function UsersPage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Updating..." : "Save User"}</span>
                   </button>
                 </div>
@@ -1240,7 +1218,7 @@ export default function UsersPage() {
             ------------------------------------------------------------------ */}
         {deleteTarget && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "450px" }}>
+            <div className="modal-dialog-custom ad-50ef7c" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger">
                   <i className="bi bi-exclamation-triangle-fill text-danger me-1"></i> Delete User Account
@@ -1266,7 +1244,13 @@ export default function UsersPage() {
                 >
                   Cancel
                 </button>
-                <button type="button" className="btn btn-danger" onClick={handleDeleteSubmit}>
+                <button
+                  type="button"
+                  className="btn btn-danger"
+                  disabled={isPending("deleteUser")}
+                  onClick={(e) => run("deleteUser", () => handleDeleteSubmit(e))}
+                >
+                  {isPending("deleteUser") && <CustomLoader variant="inline" className="me-1" />}
                   Delete User
                 </button>
               </div>
@@ -1277,25 +1261,22 @@ export default function UsersPage() {
         {/* Sweet Alert Confirmation Modal for Permanent Delete */}
         {permanentDeleteTarget && (
           <div
-            className="modal fade show d-block"
-            style={{ backgroundColor: "rgba(15, 23, 42, 0.65)", backdropFilter: "blur(4px)", zIndex: 1080 }}
+            className="modal fade show d-block ad-4e7ff7"
             onClick={() => !isDeletingPermanent && setPermanentDeleteTarget(null)}
           >
             <div
-              className="modal-dialog modal-dialog-centered"
-              style={{ maxWidth: "420px" }}
+              className="modal-dialog modal-dialog-centered ad-ae34c1"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
                 <div className="modal-body p-4 text-center">
                   <div
-                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs"
-                    style={{ width: "64px", height: "64px", background: "#FEE2E2", color: "#DC2626" }}
+                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs ad-4daa3a"
                   >
                     <i className="bi bi-exclamation-triangle-fill fs-2"></i>
                   </div>
                   <h5 className="modal-title fw-bold text-dark mb-2">Delete Permanently?</h5>
-                  <p className="text-muted small mb-0 px-2" style={{ lineHeight: "1.5" }}>
+                  <p className="text-muted small mb-0 px-2 ad-fa996b">
                     Are you sure you want to permanently delete user <strong>&quot;{permanentDeleteTarget.name}&quot;</strong> ({permanentDeleteTarget.email})? This user account and all personal access sessions will be deleted forever and <strong>cannot be restored</strong>.
                   </p>
                 </div>
@@ -1316,7 +1297,7 @@ export default function UsersPage() {
                   >
                     {isDeletingPermanent ? (
                       <>
-                        <span className="spinner-border spinner-border-sm me-1" role="status"></span>
+                        <CustomLoader variant="inline" className="me-1" />
                         <span>Deleting...</span>
                       </>
                     ) : (

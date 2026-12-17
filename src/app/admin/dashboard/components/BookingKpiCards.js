@@ -26,28 +26,25 @@ export default function BookingKpiCards({ dealsPath = "/admin/deals", kpis = {},
       <div className="col">
         <Link
           href={todayHref}
-          className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-          style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+          className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
           title="Click to view today's bookings in Deals & Bookings"
         >
           <div className="d-flex align-items-center justify-content-between mb-2">
             <span
-              className="text-muted fw-bold text-uppercase small"
-              style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+              className="text-muted fw-bold text-uppercase small ad-e9db27"
             >
               TODAY&apos;S BOOKINGS
             </span>
             <span
-              className="badge fw-bold px-2 py-1 rounded-pill"
-              style={{ backgroundColor: "#E0F2FE", color: "#0284C7", fontSize: "0.7rem" }}
+              className="badge fw-bold px-2 py-1 rounded-pill ad-e442fa"
             >
               Today
             </span>
           </div>
-          <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#0284C7" }}>
+          <div className="fw-bolder ad-9379ff">
             {isLoadingStats ? "..." : (kpis.today_bookings ?? 0)}
           </div>
-          <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+          <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
             <i className="bi bi-calendar-check text-info"></i> View Today&apos;s Deals
           </div>
         </Link>
@@ -57,28 +54,25 @@ export default function BookingKpiCards({ dealsPath = "/admin/deals", kpis = {},
       <div className="col">
         <Link
           href={monthHref}
-          className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark"
-          style={{ transition: "transform 0.15s ease, box-shadow 0.15s ease", cursor: "pointer" }}
+          className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
           title="Click to view this month's bookings in Deals & Bookings"
         >
           <div className="d-flex align-items-center justify-content-between mb-2">
             <span
-              className="text-muted fw-bold text-uppercase small"
-              style={{ fontSize: "0.72rem", letterSpacing: "0.5px" }}
+              className="text-muted fw-bold text-uppercase small ad-e9db27"
             >
               THIS MONTH BOOKINGS
             </span>
             <span
-              className="badge fw-bold px-2 py-1 rounded-pill"
-              style={{ backgroundColor: "#EEF2FF", color: "#4F46E5", fontSize: "0.7rem" }}
+              className="badge fw-bold px-2 py-1 rounded-pill ad-48be20"
             >
               {monthShortLabel}
             </span>
           </div>
-          <div className="fw-bolder" style={{ fontSize: "1.9rem", lineHeight: "1", color: "#4F46E5" }}>
+          <div className="fw-bolder ad-94d057">
             {isLoadingStats ? "..." : (kpis.month_bookings ?? 0)}
           </div>
-          <div className="text-muted small mt-2 d-flex align-items-center gap-1" style={{ fontSize: "0.75rem" }}>
+          <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
             <i className="bi bi-calendar-range text-primary"></i> Monthly Bookings
           </div>
         </Link>

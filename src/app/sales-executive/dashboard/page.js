@@ -92,7 +92,7 @@ export default function SalesExecutiveDashboardPage() {
           <div className="modal-backdrop-custom">
             <div className="modal-dialog-custom modal-lg" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
-                <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold" style={{ color: "#FFFFFF" }}>
+                <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold ad-c1aac3">
                   <i className="bi bi-person-plus-fill text-primary"></i> Add Direct Customer Lead
                 </h5>
                 <button

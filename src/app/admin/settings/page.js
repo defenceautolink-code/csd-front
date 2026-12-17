@@ -208,66 +208,62 @@ export default function SettingsPage() {
 
                 <div className="card-body">
                   <div className="d-flex flex-column gap-3">
-                    <div className="d-flex justify-content-between align-items-center p-3 rounded-2 dark-selection-box" style={{ background: "#181a1b", border: "1px solid var(--border-color)", color: "#FFFFFF" }}>
+                    <div className="d-flex justify-content-between align-items-center p-3 rounded-2 dark-selection-box ad-14162b dark-surface">
                       <div>
-                        <h6 className="fw-bold mb-0" style={{ color: "#FFFFFF" }}>Instant SMS Alert on New Lead</h6>
-                        <span className="small" style={{ color: "#94A3B8" }}>Notify sales executive when a fresh inquiry is received</span>
+                        <h6 className="fw-bold mb-0 ad-c1aac3">Instant SMS Alert on New Lead</h6>
+                        <span className="small ad-d69466">Notify sales executive when a fresh inquiry is received</span>
                       </div>
                       <div className="form-check form-switch">
                         <input
-                          className="form-check-input"
+                          className="form-check-input ad-4fb307"
                           type="checkbox"
                           checked={smsOnNewLead}
                           onChange={(e) => setSmsOnNewLead(e.target.checked)}
-                          style={{ cursor: "pointer", width: "42px", height: "22px" }}
                         />
                       </div>
                     </div>
 
-                    <div className="d-flex justify-content-between align-items-center p-3 rounded-2 dark-selection-box" style={{ background: "#181a1b", border: "1px solid var(--border-color)", color: "#FFFFFF" }}>
+                    <div className="d-flex justify-content-between align-items-center p-3 rounded-2 dark-selection-box ad-14162b dark-surface">
                       <div>
-                        <h6 className="fw-bold mb-0" style={{ color: "#FFFFFF" }}>WhatsApp Test Drive Confirmation</h6>
-                        <span className="small" style={{ color: "#94A3B8" }}>Send automated booking confirmation & location map to customer</span>
+                        <h6 className="fw-bold mb-0 ad-c1aac3">WhatsApp Test Drive Confirmation</h6>
+                        <span className="small ad-d69466">Send automated booking confirmation & location map to customer</span>
                       </div>
                       <div className="form-check form-switch">
                         <input
-                          className="form-check-input"
+                          className="form-check-input ad-4fb307"
                           type="checkbox"
                           checked={waOnTestDrive}
                           onChange={(e) => setWaOnTestDrive(e.target.checked)}
-                          style={{ cursor: "pointer", width: "42px", height: "22px" }}
                         />
                       </div>
                     </div>
 
-                    <div className="d-flex justify-content-between align-items-center p-3 rounded-2 dark-selection-box" style={{ background: "#181a1b", border: "1px solid var(--border-color)", color: "#FFFFFF" }}>
+                    <div className="d-flex justify-content-between align-items-center p-3 rounded-2 dark-selection-box ad-14162b dark-surface">
                       <div>
-                        <h6 className="fw-bold mb-0" style={{ color: "#FFFFFF" }}>Official Quotation Copy to Sales Director</h6>
-                        <span className="small" style={{ color: "#94A3B8" }}>Email audit copy of generated quotation sheets</span>
+                        <h6 className="fw-bold mb-0 ad-c1aac3">Official Quotation Copy to Sales Director</h6>
+                        <span className="small ad-d69466">Email audit copy of generated quotation sheets</span>
                       </div>
                       <div className="form-check form-switch">
                         <input
-                          className="form-check-input"
+                          className="form-check-input ad-4fb307"
                           type="checkbox"
                           checked={emailQuoteAlert}
                           onChange={(e) => setEmailQuoteAlert(e.target.checked)}
-                          style={{ cursor: "pointer", width: "42px", height: "22px" }}
                         />
                       </div>
                     </div>
 
-                    <div className="d-flex justify-content-between align-items-center p-3 rounded-2 dark-selection-box" style={{ background: "#181a1b", border: "1px solid var(--border-color)", color: "#FFFFFF" }}>
+                    <div className="d-flex justify-content-between align-items-center p-3 rounded-2 dark-selection-box ad-14162b dark-surface">
                       <div>
-                        <h6 className="fw-bold mb-0" style={{ color: "#FFFFFF" }}>Overdue Follow-Up Call Escalations</h6>
-                        <span className="small" style={{ color: "#94A3B8" }}>Send reminder to sales manager if lead has no update in 48 hours</span>
+                        <h6 className="fw-bold mb-0 ad-c1aac3">Overdue Follow-Up Call Escalations</h6>
+                        <span className="small ad-d69466">Send reminder to sales manager if lead has no update in 48 hours</span>
                       </div>
                       <div className="form-check form-switch">
                         <input
-                          className="form-check-input"
+                          className="form-check-input ad-4fb307"
                           type="checkbox"
                           checked={overdueCallReminder}
                           onChange={(e) => setOverdueCallReminder(e.target.checked)}
-                          style={{ cursor: "pointer", width: "42px", height: "22px" }}
                         />
                       </div>
                     </div>
@@ -315,8 +311,8 @@ export default function SettingsPage() {
 
                       <div className="col-md-6">
                         <label className="form-label text-dark fw-semibold small">API Gateway Status</label>
-                        <div className="p-2 rounded-2 d-flex align-items-center gap-2" style={{ background: "#181a1b", border: "1px solid var(--border-color)" }}>
-                          <span style={{ width: "10px", height: "10px", background: "#22c55e", borderRadius: "50%" }}></span>
+                        <div className="p-2 rounded-2 d-flex align-items-center gap-2 ad-2ef90d dark-surface">
+                          <span className="ad-eeedb4"></span>
                           <span className="text-success fw-bold small">Connected & Active</span>
                         </div>
                       </div>
@@ -342,17 +338,17 @@ export default function SettingsPage() {
 
                 <div className="card-body">
                   <div className="d-flex flex-column gap-3">
-                    <div className="p-3 rounded-2 dark-selection-box" style={{ background: "#181a1b", border: "1px solid var(--border-color)", color: "#FFFFFF" }}>
+                    <div className="p-3 rounded-2 dark-selection-box ad-14162b dark-surface">
                       <div className="d-flex justify-content-between align-items-center mb-2">
-                        <h6 className="fw-bold mb-0" style={{ color: "#FFFFFF" }}>Two-Factor Authentication (2FA)</h6>
+                        <h6 className="fw-bold mb-0 ad-c1aac3">Two-Factor Authentication (2FA)</h6>
                         <span className="badge bg-success-subtle text-success">Enabled for Admins</span>
                       </div>
-                      <span className="small" style={{ color: "#94A3B8" }}>Requires OTP verification when logging in from new devices.</span>
+                      <span className="small ad-d69466">Requires OTP verification when logging in from new devices.</span>
                     </div>
 
-                    <div className="p-3 rounded-2 dark-selection-box" style={{ background: "#181a1b", border: "1px solid var(--border-color)", color: "#FFFFFF" }}>
-                      <h6 className="fw-bold mb-1" style={{ color: "#FFFFFF" }}>Session Inactivity Timeout</h6>
-                      <select className="form-select form-select-sm mt-2" style={{ maxWidth: "200px" }}>
+                    <div className="p-3 rounded-2 dark-selection-box ad-14162b dark-surface">
+                      <h6 className="fw-bold mb-1 ad-c1aac3">Session Inactivity Timeout</h6>
+                      <select className="form-select form-select-sm mt-2 ad-77f599">
                         <option value="30">30 Minutes</option>
                         <option value="60">1 Hour</option>
                         <option value="120">2 Hours</option>

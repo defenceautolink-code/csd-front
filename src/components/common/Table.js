@@ -4,6 +4,7 @@ import React from "react";
 import Loading from "./Loading";
 import EmptyState from "./EmptyState";
 import ErrorState from "./ErrorState";
+import CustomLoader from "./CustomLoader";
 
 /**
  * Reusable Data Table Component
@@ -71,7 +72,7 @@ export default function Table({
         <thead>
           <tr>
             {selectable && (
-              <th style={{ width: "42px" }} className="text-center align-middle">
+              <th className="text-center align-middle ad-cca0ca">
                 <input
                   type="checkbox"
                   className="form-check-input"
@@ -189,16 +190,9 @@ export default function Table({
       {/* Dimmed Loading Overlay when refetching with existing data */}
       {loading && data.length > 0 && (
         <div
-          className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
-          style={{
-            background: "rgba(19, 28, 39, 0.45)",
-            backdropFilter: "blur(2px)",
-            zIndex: 5,
-          }}
+          className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center ad-0b0443 csd-loading-block"
         >
-          <div className="spinner-border text-primary" role="status">
-            <span className="visually-hidden">Loading...</span>
-          </div>
+          <CustomLoader />
         </div>
       )}
     </div>

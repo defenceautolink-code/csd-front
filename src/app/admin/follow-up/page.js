@@ -17,6 +17,8 @@ import {
   toTimeInputValue,
   extractApiErrorMessage,
 } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 const countLeadHistoryEntries = (followUps) => {
   const seenQuotes = new Set();
@@ -40,6 +42,7 @@ const countLeadHistoryEntries = (followUps) => {
 };
 
 export default function FollowUpPage() {
+  const { run, isPending } = useAsyncAction();
   const { showToast } = useToast();
   const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
   const [currentUser, setCurrentUser] = useState(null);
@@ -830,11 +833,12 @@ export default function FollowUpPage() {
 
             {isSuperAdmin && (
               <button
+                disabled={isPending("exportCsv")}
                 className="btn btn-outline-custom"
-                onClick={handleExportCSV}
+                onClick={(e) => run("exportCsv", () => handleExportCSV(e))}
                 title="Download follow-up records as CSV"
               >
-                <i className="bi bi-file-earmark-arrow-down"></i>
+                {isPending("exportCsv") ? <CustomLoader variant="inline" /> : <i className="bi bi-file-earmark-arrow-down"></i>}
                 <span>Export CSV</span>
               </button>
             )}
@@ -967,13 +971,8 @@ export default function FollowUpPage() {
             return (
               <div key={c.id} className="col">
                 <div
-                  className={`card stat-card h-100 ${isSelected ? "shadow-sm border-2" : ""}`}
-                  style={{
-                    borderLeft: `4px solid ${c.borderColor}`,
-                    cursor: "pointer",
-                    borderColor: isSelected ? c.borderColor : undefined,
-                    transition: "transform 0.15s ease, box-shadow 0.15s ease",
-                  }}
+                  className={`card stat-card h-100 ${isSelected ? "shadow-sm border-2" : ""} ad-1b4be0`}
+                  style={{ borderLeft: `4px solid ${c.borderColor}`, borderColor: isSelected ? c.borderColor : undefined }}
                   onClick={() => {
                     setOutcomeFilter(c.filterVal);
                     setCurrentPage(1);
@@ -981,18 +980,18 @@ export default function FollowUpPage() {
                   title={`Filter by ${c.title}`}
                 >
                   <div className="stat-card-header d-flex align-items-center justify-content-between mb-2">
-                    <span className="stat-card-title fw-bold text-dark text-truncate" style={{ fontSize: "0.85rem" }}>
+                    <span className="stat-card-title fw-bold text-dark text-truncate ad-5682e8">
                       {c.title}
                     </span>
                     <div
-                      className="d-flex align-items-center justify-content-center rounded-circle"
-                      style={{ width: "32px", height: "32px", backgroundColor: c.bgSubtle }}
+                      className="d-flex align-items-center justify-content-center rounded-circle ad-ee375c"
+                      style={{ backgroundColor: c.bgSubtle }}
                     >
-                      <i className={`${c.icon} ${c.textColor}`} style={{ fontSize: "0.95rem" }}></i>
+                      <i className={`${c.icon} ${c.textColor} ad-34fbe0`}></i>
                     </div>
                   </div>
                   <div className="stat-card-value fs-3 fw-bolder text-dark mb-1">{c.count}</div>
-                  <span className="small text-muted text-truncate" style={{ fontSize: "0.74rem" }}>
+                  <span className="small text-muted text-truncate ad-62c8d3">
                     {c.subtitle}
                   </span>
                 </div>
@@ -1019,12 +1018,7 @@ export default function FollowUpPage() {
                       key={tab.id}
                       type="button"
                       className={`btn btn-sm px-3 py-1.5 rounded-pill fw-medium ${isActive ? "btn-primary shadow-sm" : "btn-outline-custom"
-                        }`}
-                      style={{
-                        borderColor: isActive ? "var(--primary)" : "#e2e8f0",
-                        gap: "6px",
-                        fontSize: "0.82rem",
-                      }}
+                        } ad-611af5 ${isActive ? "ad-a9dadf" : "ad-9d7ee8"}`}
                       onClick={() => {
                         if (activeTab !== tab.id) {
                           setActiveTab(tab.id);
@@ -1037,8 +1031,7 @@ export default function FollowUpPage() {
                         className={`badge px-2 py-0.5 rounded-pill ${isActive
                           ? "bg-white text-dark fw-bold"
                           : "bg-light text-secondary border"
-                          }`}
-                        style={{ fontSize: "0.72rem" }}
+                          } ad-dde278`}
                       >
                         {tab.count}
                       </span>
@@ -1050,10 +1043,10 @@ export default function FollowUpPage() {
               {/* Right Filter Controls: Outcome Filter + Date Range (Start & End) + Search */}
               <div className="d-flex align-items-center gap-2 flex-wrap">
                 {/* Call Outcome Filter */}
-                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "205px" }}>
+                <div className="input-group input-group-sm ad-2c2c77">
                   <span className="input-group-text bg-light text-muted px-2" title="Call Outcome">
                     <i className="bi bi-funnel me-1"></i>
-                    <span style={{ fontSize: "11px", fontWeight: "600" }}>Outcome</span>
+                    <span className="ad-edd2f5">Outcome</span>
                   </span>
                   <select
                     className="form-select form-select-sm"
@@ -1068,10 +1061,10 @@ export default function FollowUpPage() {
                 </div>
 
                 {/* Start Date */}
-                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
+                <div className="input-group input-group-sm ad-3d6e37">
                   <span className="input-group-text bg-light text-muted px-2" title="Start Date">
                     <i className="bi bi-calendar-event me-1"></i>
-                    <span style={{ fontSize: "11px", fontWeight: "600" }}>From</span>
+                    <span className="ad-edd2f5">From</span>
                   </span>
                   <input
                     type="date"
@@ -1083,10 +1076,10 @@ export default function FollowUpPage() {
                 </div>
 
                 {/* End Date */}
-                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "175px" }}>
+                <div className="input-group input-group-sm ad-a3ce14">
                   <span className="input-group-text bg-light text-muted px-2" title="End Date">
                     <i className="bi bi-calendar-check me-1"></i>
-                    <span style={{ fontSize: "11px", fontWeight: "600" }}>To</span>
+                    <span className="ad-edd2f5">To</span>
                   </span>
                   <input
                     type="date"
@@ -1101,8 +1094,7 @@ export default function FollowUpPage() {
                 {(startDate || endDate || outcomeFilter || searchTerm) && (
                   <button
                     type="button"
-                    className="btn btn-sm btn-outline-secondary px-2 d-flex align-items-center gap-1"
-                    style={{ fontSize: "0.8rem", height: "31px" }}
+                    className="btn btn-sm btn-outline-secondary px-2 d-flex align-items-center gap-1 ad-9e3ac6"
                     onClick={() => {
                       setStartDate("");
                       setEndDate("");
@@ -1117,7 +1109,7 @@ export default function FollowUpPage() {
                 )}
 
                 {/* Search Box */}
-                <div className="input-group input-group-sm" style={{ width: "190px" }}>
+                <div className="input-group input-group-sm ad-7877a5">
                   <span className="input-group-text">
                     <i className="bi bi-search"></i>
                   </span>
@@ -1151,12 +1143,12 @@ export default function FollowUpPage() {
             <span className="text-muted small">Real-time interaction queue</span>
           </div>
 
-          <div className="table-responsive" style={{ minHeight: "360px" }}>
+          <div className="table-responsive ad-904c82">
             <table className="table table-custom align-middle mb-0">
               <thead>
                 <tr>
-                  <th style={{ width: "50px" }} className="text-center">No</th>
-                  <th style={{ width: "65px" }} className="text-center">Action</th>
+                  <th className="text-center ad-7d5d6b">No</th>
+                  <th className="text-center ad-ec2806">Action</th>
                   <th>Customer & Contact</th>
                   <th>Vehicle Interested</th>
                   <th>Last Call Outcome</th>
@@ -1168,7 +1160,7 @@ export default function FollowUpPage() {
                 {loading ? (
                   <tr>
                     <td colSpan="7" className="text-center py-5">
-                      <div className="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
+                      <CustomLoader variant="inline" className="text-primary me-2" />
                       <span className="text-muted small">Loading follow-ups...</span>
                     </td>
                   </tr>
@@ -1192,12 +1184,13 @@ export default function FollowUpPage() {
                         {recordView === "trash" ? (
                           <div className="d-flex align-items-center justify-content-center gap-1">
                             <button
+                              disabled={isPending(`restoreFollowUp-${item.id}`)}
                               type="button"
                               className="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1 px-2.5 py-1 fw-bold rounded-pill shadow-xs"
-                              onClick={() => handleRestoreFollowUp(item.id)}
+                              onClick={() => run(`restoreFollowUp-${item.id}`, () => handleRestoreFollowUp(item.id))}
                               title="Restore this deleted follow-up"
                             >
-                              <i className="bi bi-arrow-counterclockwise"></i>
+                              {isPending(`restoreFollowUp-${item.id}`) ? <CustomLoader variant="inline" /> : <i className="bi bi-arrow-counterclockwise"></i>}
                               <span>Restore</span>
                             </button>
                             <button
@@ -1214,8 +1207,7 @@ export default function FollowUpPage() {
                           <div className="dropdown position-relative d-inline-block">
                             <button
                               type="button"
-                              className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center"
-                              style={{ width: "32px", height: "32px", cursor: "pointer" }}
+                              className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ad-0f55b9"
                               title="Quick Actions"
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -1227,14 +1219,8 @@ export default function FollowUpPage() {
 
                             {activeActionMenuId === item.id && (
                               <div
-                                className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start"
-                                style={{
-                                  minWidth: "210px",
-                                  zIndex: 1050,
-                                  top: index >= Math.max(1, displayedList.length - 4) ? "auto" : "100%",
-                                  bottom: index >= Math.max(1, displayedList.length - 4) ? "calc(100% + 4px)" : "auto",
-                                  backgroundColor: "#FFFFFF",
-                                }}
+                                className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start ad-4c5e8d"
+                                style={{ top: index >= Math.max(1, displayedList.length - 4) ? "auto" : "100%", bottom: index >= Math.max(1, displayedList.length - 4) ? "calc(100% + 4px)" : "auto" }}
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 {/* View Follow-Up History */}
@@ -1254,8 +1240,7 @@ export default function FollowUpPage() {
                                 {can("followup.call_now") && (
                                   <button
                                     type="button"
-                                    className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-primary"
-                                    style={{ backgroundColor: "rgba(13, 110, 253, 0.08)" }}
+                                    className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-primary ad-9b45bb"
                                     onClick={() => {
                                       setActiveActionMenuId(null);
                                       setSelectedLead(item.customer);
@@ -1340,10 +1325,9 @@ export default function FollowUpPage() {
                       {/* 2. Customer & Contact */}
                       <td>
                         <div className="d-flex align-items-center gap-2">
-                          <img
+                          <img className="ad-a82a7e"
                             src={item.avatar}
                             alt={item.customer}
-                            style={{ width: "36px", height: "36px", borderRadius: "50%", flexShrink: 0 }}
                           />
                           <div>
                             <div className="d-flex align-items-center gap-1">
@@ -1354,21 +1338,20 @@ export default function FollowUpPage() {
                                   title="View Lead Details"
                                 >
                                   <span>{item.customer}</span>
-                                  <i className="bi bi-box-arrow-up-right" style={{ fontSize: "0.7rem" }}></i>
+                                  <i className="bi bi-box-arrow-up-right ad-e71033"></i>
                                 </Link>
                               ) : (
                                 <span className="text-dark fw-bold small">{item.customer}</span>
                               )}
                               {item.followUpsCount > 0 && (
                                 <span
-                                  className="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill ms-1"
-                                  style={{ fontSize: "10px", padding: "2px 6px" }}
+                                  className="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill ms-1 ad-519d79"
                                 >
                                   <i className="bi bi-clock-history me-1"></i>{item.followUpsCount} Calls
                                 </span>
                               )}
                             </div>
-                            <div className="text-muted" style={{ fontSize: "0.75rem" }}>
+                            <div className="text-muted ad-86a87b">
                               {item.phone}{item.city ? ` • ${item.city}` : ""}
                             </div>
                           </div>
@@ -1379,7 +1362,7 @@ export default function FollowUpPage() {
                       <td>
                         <span className="text-dark fw-semibold small">{item.vehicle}</span>
                         {item.variant ? (
-                          <div className="text-muted" style={{ fontSize: "0.75rem" }}>
+                          <div className="text-muted ad-86a87b">
                             {item.variant}
                           </div>
                         ) : null}
@@ -1399,8 +1382,7 @@ export default function FollowUpPage() {
                             return (
                               <div className="mt-1">
                                 <span
-                                  className="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-bold"
-                                  style={{ fontSize: "10px", padding: "3px 7px" }}
+                                  className="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-bold ad-68fb20"
                                   title={`Discount ₹${discInfo.amount.toLocaleString("en-IN")} pending approval`}
                                 >
                                   <i className="bi bi-hourglass-split me-1 text-warning"></i>
@@ -1413,8 +1395,7 @@ export default function FollowUpPage() {
                             return (
                               <div className="mt-1">
                                 <span
-                                  className="badge bg-success text-white fw-bold"
-                                  style={{ fontSize: "10px", padding: "3px 7px" }}
+                                  className="badge bg-success text-white fw-bold ad-68fb20"
                                   title={`Discount ₹${discInfo.amount.toLocaleString("en-IN")} Approved`}
                                 >
                                   <i className="bi bi-patch-check-fill me-1"></i>
@@ -1427,8 +1408,7 @@ export default function FollowUpPage() {
                             return (
                               <div className="mt-1">
                                 <span
-                                  className="badge bg-danger-subtle text-danger border border-danger-subtle fw-semibold"
-                                  style={{ fontSize: "10px", padding: "3px 7px" }}
+                                  className="badge bg-danger-subtle text-danger border border-danger-subtle fw-semibold ad-68fb20"
                                   title="Discount request was rejected"
                                 >
                                   <i className="bi bi-x-circle-fill me-1"></i>
@@ -1439,7 +1419,7 @@ export default function FollowUpPage() {
                           }
                           return null;
                         })()}
-                        <div className="text-muted small mt-1 text-truncate" style={{ fontSize: "0.75rem", maxWidth: "220px" }} title={item.outcomeDesc}>
+                        <div className="text-muted small mt-1 text-truncate ad-6ca1f0" title={item.outcomeDesc}>
                           {item.outcomeDesc}
                         </div>
                       </td>
@@ -1450,7 +1430,7 @@ export default function FollowUpPage() {
                           <i className="bi bi-calendar-check text-primary"></i>
                           <span>{item.followUpDateFormatted}</span>
                           {item.follow_up_time && (
-                            <span className="text-muted fw-normal ms-1" style={{ fontSize: "0.75rem" }}>
+                            <span className="text-muted fw-normal ms-1 ad-86a87b">
                               • {item.follow_up_time}
                             </span>
                           )}
@@ -1468,8 +1448,7 @@ export default function FollowUpPage() {
                               <div className="mt-1">
                                 <Link
                                   href={item.lead_id ? `/admin/quotation/create?lead_id=${item.lead_id}` : `/admin/quotation`}
-                                  className="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1 py-0 px-2 rounded-pill shadow-xs"
-                                  style={{ fontSize: "11px", fontWeight: "600" }}
+                                  className="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1 py-0 px-2 rounded-pill shadow-xs ad-edd2f5"
                                   title="Send quotation for this customer"
                                 >
                                   <i className="bi bi-file-earmark-plus"></i>
@@ -1494,8 +1473,7 @@ export default function FollowUpPage() {
                               <div className="mt-1">
                                 <button
                                   type="button"
-                                  className="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1 py-0 px-2 rounded-pill shadow-xs"
-                                  style={{ fontSize: "11px", fontWeight: "600" }}
+                                  className="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1 py-0 px-2 rounded-pill shadow-xs ad-edd2f5"
                                   onClick={() => handleOpenConvertDeal(item)}
                                   title="Convert to Deal"
                                 >
@@ -1509,7 +1487,7 @@ export default function FollowUpPage() {
                         })()}
 
                         {item.nextDueDateFormatted && (
-                          <div className="text-warning-emphasis small mt-1" style={{ fontSize: "0.72rem" }}>
+                          <div className="text-warning-emphasis small mt-1 ad-dde278">
                             <i className="bi bi-alarm-fill text-warning me-1"></i>
                             Next: <strong>{item.nextDueDateFormatted}</strong> {item.next_follow_up_time || ""}
                           </div>
@@ -1520,7 +1498,7 @@ export default function FollowUpPage() {
                       <td>
                         <div className="d-flex flex-column align-items-start gap-1">
                           <span className="text-dark fw-semibold small">{item.rep}</span>
-                          <span className={`badge ${item.urgencyClass} px-2 py-1 rounded-pill small`} style={{ fontSize: "11px" }}>
+                          <span className={`badge ${item.urgencyClass} px-2 py-1 rounded-pill small ad-5f69c7`}>
                             {item.urgencyIcon && <i className={`${item.urgencyIcon} me-1`}></i>}
                             {item.urgency}
                           </span>
@@ -1553,7 +1531,7 @@ export default function FollowUpPage() {
           <div className="modal-backdrop-custom">
             <div className="modal-dialog-custom modal-lg" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
-                <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold" style={{ color: "#FFFFFF" }}>
+                <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold ad-c1aac3">
                   <i className="bi bi-telephone-outbound-fill text-primary"></i> Log Call Interaction
                 </h5>
                 <button
@@ -1563,7 +1541,7 @@ export default function FollowUpPage() {
                 ></button>
               </div>
 
-              <form onSubmit={handleLogSubmit}>
+              <form onSubmit={(e) => { e.preventDefault(); run("logFollowUp", () => handleLogSubmit(e)); }}>
                 <div className="modal-body-custom">
                   <div className="row g-3">
                     <div className="col-12">
@@ -1572,7 +1550,7 @@ export default function FollowUpPage() {
                           Choose Existing Customer Lead (Optional)
                         </label>
                         {isCustomerLocked && (
-                          <span className="badge bg-secondary-subtle text-dark border small" style={{ fontSize: "11px" }}>
+                          <span className="badge bg-secondary-subtle text-dark border small ad-5f69c7">
                             <i className="bi bi-lock-fill text-primary me-1"></i>
                             Locked to Current Customer Lead
                           </span>
@@ -1764,8 +1742,8 @@ export default function FollowUpPage() {
                   <button type="button" className="btn btn-outline-custom" onClick={() => setShowLogModal(false)}>
                     Cancel
                   </button>
-                  <button type="submit" className="btn btn-primary">
-                    <i className="bi bi-check-circle me-1"></i> Save Interaction
+                  <button type="submit" className="btn btn-primary" disabled={isPending("logFollowUp")}>
+                    {isPending("logFollowUp") ? <CustomLoader variant="inline" className="me-1" /> : <i className="bi bi-check-circle me-1"></i>} Save Interaction
                   </button>
                 </div>
               </form>
@@ -1795,10 +1773,10 @@ export default function FollowUpPage() {
                 ></button>
               </div>
 
-              <div className="modal-body-custom p-3" style={{ maxHeight: "70vh", overflowY: "auto" }}>
+              <div className="modal-body-custom p-3 ad-e9c3e9">
                 {historyLoading ? (
                   <div className="text-center py-5">
-                    <div className="spinner-border text-primary spinner-border-sm me-2" role="status"></div>
+                    <CustomLoader variant="inline" className="text-primary me-2" />
                     <span className="text-muted small">Loading complete interaction history...</span>
                   </div>
                 ) : (
@@ -1808,7 +1786,7 @@ export default function FollowUpPage() {
                       <div className="card-body p-3">
                         <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-2">
                           <div className="d-flex align-items-center gap-2">
-                            <span className="badge bg-primary text-white rounded-pill px-2 py-1" style={{ fontSize: "11px" }}>
+                            <span className="badge bg-primary text-white rounded-pill px-2 py-1 ad-5f69c7">
                               #{(viewHistoryCustomer.allFollowUps?.length || 1) - idx}
                             </span>
                             <span className={`badge ${follow.badgeClass || "bg-info-subtle text-info"} px-2.5 py-1 rounded-pill small fw-bold`}>
@@ -1832,21 +1810,22 @@ export default function FollowUpPage() {
                             )}
                             {recordView === "active" && (
                               <button
+                                disabled={isPending(`deleteFollowUp-${follow.id}`)}
                                 type="button"
                                 className="btn btn-sm btn-outline-danger p-0 px-1 border-0"
                                 title="Delete this interaction"
                                 onClick={async () => {
-                                  await handleDeleteFollowUp(follow.id);
+                                  await run(`deleteFollowUp-${follow.id}`, () => handleDeleteFollowUp(follow.id));
                                   setViewHistoryCustomer(null);
                                 }}
                               >
-                                <i className="bi bi-trash3"></i>
+                                {isPending(`deleteFollowUp-${follow.id}`) ? <CustomLoader variant="inline" /> : <i className="bi bi-trash3"></i>}
                               </button>
                             )}
                           </div>
                         </div>
 
-                        <div className="p-2.5 rounded bg-light border-start border-3 border-primary mb-2 text-dark small" style={{ whiteSpace: "pre-wrap" }}>
+                        <div className="p-2.5 rounded bg-light border-start border-3 border-primary mb-2 text-dark small ad-43748c">
                           {follow.outcomeDesc || follow.notes || "No call notes recorded for this interaction."}
                         </div>
 
@@ -1899,25 +1878,22 @@ export default function FollowUpPage() {
         {/* Sweet Alert Confirmation Modal for Permanent Delete */}
         {permanentDeleteTarget && (
           <div
-            className="modal fade show d-block"
-            style={{ backgroundColor: "rgba(15, 23, 42, 0.65)", backdropFilter: "blur(4px)", zIndex: 1080 }}
+            className="modal fade show d-block ad-4e7ff7"
             onClick={() => !isDeletingPermanent && setPermanentDeleteTarget(null)}
           >
             <div
-              className="modal-dialog modal-dialog-centered"
-              style={{ maxWidth: "420px" }}
+              className="modal-dialog modal-dialog-centered ad-ae34c1"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
                 <div className="modal-body p-4 text-center">
                   <div
-                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs"
-                    style={{ width: "64px", height: "64px", background: "#FEE2E2", color: "#DC2626" }}
+                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs ad-4daa3a"
                   >
                     <i className="bi bi-exclamation-triangle-fill fs-2"></i>
                   </div>
                   <h5 className="modal-title fw-bold text-dark mb-2">Delete Permanently?</h5>
-                  <p className="text-muted small mb-0 px-2" style={{ lineHeight: "1.5" }}>
+                  <p className="text-muted small mb-0 px-2 ad-fa996b">
                     Are you sure you want to permanently delete this follow-up record for <strong>&quot;{permanentDeleteTarget.customer || "this customer"}&quot;</strong>? This record will be deleted forever and <strong>cannot be restored</strong>.
                   </p>
                 </div>
@@ -1938,7 +1914,7 @@ export default function FollowUpPage() {
                   >
                     {isDeletingPermanent ? (
                       <>
-                        <span className="spinner-border spinner-border-sm me-1" role="status"></span>
+                        <CustomLoader variant="inline" className="me-1" />
                         <span>Deleting...</span>
                       </>
                     ) : (

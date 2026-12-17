@@ -7,6 +7,7 @@ import { useToast } from "@/app/components/Toast";
 import userApi from "@/services/userApi";
 import { getAuthenticatedUser, setAuthSession, getAuthToken, getRoleDashboardPath } from "@/utils/auth";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
 
 export default function ProfilePage() {
   const { showToast } = useToast();
@@ -206,10 +207,10 @@ export default function ProfilePage() {
 
   return (
     <AdminLayout>
-      <div className="container-fluid px-3 px-md-4 py-4" style={{ backgroundColor: "#F7F7F5", minHeight: "100vh" }}>
+      <div className="container-fluid px-3 px-md-4 py-4 ad-685951">
         {/* Breadcrumb Navigation */}
         <div className="mb-3">
-          <ul className="breadcrumb-custom mb-1" style={{ fontSize: "0.85rem" }}>
+          <ul className="breadcrumb-custom mb-1 ad-5682e8">
             <li className="breadcrumb-item">
               <Link href={getRoleDashboardPath(user?.role)} className="text-decoration-none text-muted">Home</Link>
             </li>
@@ -236,31 +237,20 @@ export default function ProfilePage() {
               {/* Left: Avatar + User Details */}
               <div className="d-flex align-items-center gap-3">
                 <div
-                  className="rounded-circle shadow-sm d-flex align-items-center justify-content-center text-white fw-bold"
-                  style={{
-                    width: "72px",
-                    height: "72px",
-                    background: getRoleGradient(),
-                    fontSize: "2rem",
-                    flexShrink: 0,
-                    border: "3px solid #FFFFFF",
-                    boxShadow: "0 4px 10px rgba(0,0,0,0.12)",
-                  }}
+                  className="rounded-circle shadow-sm d-flex align-items-center justify-content-center text-white fw-bold ad-a4cb34"
+                  style={{ background: getRoleGradient() }}
                 >
                   {user?.name ? user.name.charAt(0).toUpperCase() : "U"}
                 </div>
 
                 <div>
                   <div className="d-flex align-items-center gap-2 flex-wrap mb-1">
-                    <h4 className="fw-bold text-dark mb-0" style={{ fontSize: "1.35rem" }}>
+                    <h4 className="fw-bold text-dark mb-0 ad-f99eb5">
                       {user?.name || "Admin User"}
                     </h4>
                     <span
-                      className="badge px-2.5 py-1 fw-bold text-white shadow-none"
-                      style={{
-                        background: getRoleGradient(),
-                        fontSize: "0.75rem",
-                      }}
+                      className="badge px-2.5 py-1 fw-bold text-white shadow-none ad-86a87b"
+                      style={{ background: getRoleGradient() }}
                     >
                       {roleName}
                     </span>
@@ -305,8 +295,7 @@ export default function ProfilePage() {
                 <div className="d-flex align-items-center justify-content-between">
                   <div className="d-flex align-items-center gap-2">
                     <div
-                      className="rounded-circle d-flex align-items-center justify-content-center bg-primary-subtle text-primary"
-                      style={{ width: "36px", height: "36px" }}
+                      className="rounded-circle d-flex align-items-center justify-content-center bg-primary-subtle text-primary ad-c52848"
                     >
                       <i className="bi bi-person-lines-fill fs-5"></i>
                     </div>
@@ -335,10 +324,9 @@ export default function ProfilePage() {
                       </span>
                       <input
                         type="text"
-                        className="form-control bg-light text-dark fw-bold border-start-0 border-end-0"
+                        className="form-control bg-light text-dark fw-bold border-start-0 border-end-0 ad-5397c1"
                         value={user?.name || "Admin User"}
                         readOnly
-                        style={{ cursor: "not-allowed" }}
                       />
                       <span className="input-group-text bg-light text-muted border-start-0">
                         <i className="bi bi-lock-fill text-secondary"></i>
@@ -358,10 +346,9 @@ export default function ProfilePage() {
                       </span>
                       <input
                         type="text"
-                        className="form-control bg-light text-dark fw-semibold border-start-0 border-end-0"
+                        className="form-control bg-light text-dark fw-semibold border-start-0 border-end-0 ad-5397c1"
                         value={roleName}
                         readOnly
-                        style={{ cursor: "not-allowed" }}
                       />
                       <span className="input-group-text bg-light text-muted border-start-0">
                         <i className="bi bi-lock-fill text-secondary"></i>
@@ -375,7 +362,7 @@ export default function ProfilePage() {
                       <span>
                         Email Address <span className="text-danger">*</span>
                       </span>
-                      <span className="badge bg-success-subtle text-success border border-success-subtle px-1.5 py-0" style={{ fontSize: "0.7rem" }}>
+                      <span className="badge bg-success-subtle text-success border border-success-subtle px-1.5 py-0 ad-e71033">
                         <i className="bi bi-pencil-fill me-1"></i>Editable
                       </span>
                     </label>
@@ -401,7 +388,7 @@ export default function ProfilePage() {
                       <span>
                         Mobile / Phone Number <span className="text-danger">*</span>
                       </span>
-                      <span className="badge bg-success-subtle text-success border border-success-subtle px-1.5 py-0" style={{ fontSize: "0.7rem" }}>
+                      <span className="badge bg-success-subtle text-success border border-success-subtle px-1.5 py-0 ad-e71033">
                         <i className="bi bi-pencil-fill me-1"></i>Editable
                       </span>
                     </label>
@@ -425,16 +412,12 @@ export default function ProfilePage() {
                 <div className="border-top pt-3 d-flex justify-content-end">
                   <button
                     type="submit"
-                    className="btn text-white fw-bold px-4 py-2 d-flex align-items-center gap-2 shadow-sm"
-                    style={{
-                      backgroundColor: "var(--primary, #58632A)",
-                      borderColor: "var(--primary, #58632A)",
-                    }}
+                    className="btn text-white fw-bold px-4 py-2 d-flex align-items-center gap-2 shadow-sm ad-259044"
                     disabled={isUpdatingProfile}
                   >
                     {isUpdatingProfile ? (
                       <>
-                        <span className="spinner-border spinner-border-sm" role="status"></span>
+                        <CustomLoader variant="inline" />
                         <span>Saving Changes...</span>
                       </>
                     ) : (
@@ -457,8 +440,7 @@ export default function ProfilePage() {
               <div className="card-header bg-white border-bottom py-3 px-4">
                 <div className="d-flex align-items-center gap-2">
                   <div
-                    className="rounded-circle d-flex align-items-center justify-content-center bg-danger-subtle text-danger"
-                    style={{ width: "36px", height: "36px" }}
+                    className="rounded-circle d-flex align-items-center justify-content-center bg-danger-subtle text-danger ad-c52848"
                   >
                     <i className="bi bi-key-fill fs-5"></i>
                   </div>
@@ -559,7 +541,7 @@ export default function ProfilePage() {
                       </button>
                     </div>
                     {confirmPassword && newPassword !== confirmPassword && (
-                      <small className="text-danger d-block mt-1" style={{ fontSize: "0.75rem" }}>
+                      <small className="text-danger d-block mt-1 ad-86a87b">
                         <i className="bi bi-exclamation-triangle-fill me-1"></i>Passwords do not match.
                       </small>
                     )}
@@ -574,7 +556,7 @@ export default function ProfilePage() {
                   >
                     {isUpdatingPassword ? (
                       <>
-                        <span className="spinner-border spinner-border-sm" role="status"></span>
+                        <CustomLoader variant="inline" />
                         <span>Updating Password...</span>
                       </>
                     ) : (

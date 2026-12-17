@@ -15,8 +15,11 @@ import { logActivity } from "@/utils/activityLogger";
 import ConvertDealModal from "@/app/admin/leads/ConvertDealModal";
 import discountApprovalApi from "@/services/discountApprovalApi";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 export default function QuotationMainPage() {
+  const { run, isPending } = useAsyncAction();
   const [selectedQuoteForDeal, setSelectedQuoteForDeal] = useState(null);
   const [showConvertDealModal, setShowConvertDealModal] = useState(false);
   const [activeActionMenuId, setActiveActionMenuId] = useState(null);
@@ -992,70 +995,8 @@ export default function QuotationMainPage() {
 
   return (
     <AdminLayout>
-      {/* =========================================================================
-          PRINT-ONLY STYLESHEET: Ensures ONLY inner quotation sheet prints cleanly
-          ========================================================================= */}
-      <style jsx global>{`
-        @media print {
-          @page {
-            size: A4 portrait;
-            margin: 6mm 8mm;
-          }
-          html, body {
-            height: auto !important;
-            max-height: 100% !important;
-            overflow: visible !important;
-            background: #ffffff !important;
-            margin: 0 !important;
-            padding: 0 !important;
-          }
-          body * {
-            visibility: hidden !important;
-          }
-          .app-sidebar,
-          .app-header,
-          .page-header-wrapper,
-          aside,
-          header,
-          nav,
-          .no-print,
-          .col-xl-5,
-          .modal,
-          .modal-backdrop-custom {
-            display: none !important;
-          }
-          .app-main-content,
-          .page-body,
-          .container-fluid,
-          .row,
-          .col-xl-7 {
-            margin: 0 !important;
-            padding: 0 !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            display: block !important;
-          }
-          #printableQuoteCard,
-          #printableQuoteCard * {
-            visibility: visible !important;
-          }
-          #printableQuoteCard {
-            position: static !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            margin: 0 !important;
-            padding: 10px 15px !important;
-            background: #ffffff !important;
-            box-shadow: none !important;
-            border: none !important;
-            page-break-after: avoid !important;
-            page-break-inside: avoid !important;
-            break-inside: avoid !important;
-          }
-        }
-      `}</style>
 
-      <div className="page-body pb-5">
+      <div className="print-scope-quotation-list page-body pb-5">
         {/* ===================================================================
             TOP HEADER & ACTION BUTTONS (Matching Screenshot)
             =================================================================== */}
@@ -1097,12 +1038,13 @@ export default function QuotationMainPage() {
 
             ) : isAdminUser ? (
               <button
+                disabled={isPending("exportExcel")}
                 type="button"
                 className="btn btn-outline-success d-flex align-items-center gap-1 shadow-sm bg-white"
-                onClick={handleExportExcel}
+                onClick={(e) => run("exportExcel", () => handleExportExcel(e))}
                 title="Export Saved Quotations Archive to Excel"
               >
-                <i className="bi bi-file-earmark-excel-fill text-success"></i>
+                {isPending("exportExcel") ? <CustomLoader variant="inline" /> : <i className="bi bi-file-earmark-excel-fill text-success"></i>}
                 <span className="text-dark fw-medium">Export to Excel</span>
               </button>
             ) : null}
@@ -1179,8 +1121,7 @@ export default function QuotationMainPage() {
 
                       {showLeadDropdown && (
                         <div
-                          className="position-absolute start-0 end-0 mt-1 shadow-lg border rounded-3 p-1 bg-white"
-                          style={{ zIndex: 1050, maxHeight: "250px", overflowY: "auto" }}
+                          className="position-absolute start-0 end-0 mt-1 shadow-lg border rounded-3 p-1 bg-white ad-413df4"
                         >
                           {(() => {
                             const q = (leadSearchText || "").toLowerCase().trim();
@@ -1206,8 +1147,7 @@ export default function QuotationMainPage() {
                                 <div
                                   key={l.id}
                                   className={`p-2 rounded-2 d-flex align-items-center justify-content-between border-bottom border-light ${isSelected ? "bg-primary-subtle" : ""
-                                    }`}
-                                  style={{ cursor: "pointer" }}
+                                    } ad-2bd33e`}
                                   onClick={() => {
                                     setLeadSearchText(`${l.name || "Lead"} (${l.phone || "-"})`);
                                     setShowLeadDropdown(false);
@@ -1216,7 +1156,7 @@ export default function QuotationMainPage() {
                                 >
                                   <div>
                                     <div className="fw-bold text-dark small">{l.name || "Customer"}</div>
-                                    <div className="text-muted" style={{ fontSize: "0.75rem" }}>
+                                    <div className="text-muted ad-86a87b">
                                       <i className="bi bi-telephone me-1"></i>
                                       {l.phone || "-"} • {l.model_variant || l.brand_name || "Vehicle"}
                                     </div>
@@ -1317,7 +1257,7 @@ export default function QuotationMainPage() {
                     </div>
                     <div className="col-md-6">
                       <label className="form-label text-dark small fw-medium mb-1">
-                        Select Model {isLoadingModels && <span className="spinner-border spinner-border-sm ms-1"></span>}
+                        Select Model {isLoadingModels && <CustomLoader variant="inline" className="ms-1" />}
                       </label>
                       <select
                         className="form-select"
@@ -1339,7 +1279,7 @@ export default function QuotationMainPage() {
                   <div className="row g-2 mb-3">
                     <div className="col-12">
                       <label className="form-label text-dark small fw-medium mb-1">
-                        Select Variant {isLoadingVariants && <span className="spinner-border spinner-border-sm ms-1"></span>}
+                        Select Variant {isLoadingVariants && <CustomLoader variant="inline" className="ms-1" />}
                       </label>
                       <select
                         className="form-select"
@@ -1563,7 +1503,7 @@ export default function QuotationMainPage() {
                     >
                       {isSaving ? (
                         <>
-                          <span className="spinner-border spinner-border-sm" role="status"></span>
+                          <CustomLoader variant="inline" />
                           <span>Saving...</span>
                         </>
                       ) : (
@@ -1584,15 +1524,14 @@ export default function QuotationMainPage() {
                 ---------------------------------------------------- */}
             <div className="col-xl-7 col-lg-7">
               <div
-                className="card h-100 border shadow-sm rounded-3 p-4 bg-white"
-                style={{ minHeight: "750px" }}
+                className="card h-100 border shadow-sm rounded-3 p-4 bg-white ad-d3e057"
               >
                 <div className="d-flex align-items-center justify-content-between pb-3 border-bottom mb-3 flex-wrap gap-2">
                   <div>
                     <h5 className="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
                       <i className="bi bi-shuffle text-primary"></i>
                       <span>Comparable & Alternative Models</span>
-                      <span className="badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold rounded-pill px-2 py-0.5" style={{ fontSize: "11px" }}>
+                      <span className="badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold rounded-pill px-2 py-0.5 ad-5f69c7">
                         ± ₹1,00,000 Range
                       </span>
                     </h5>
@@ -1602,7 +1541,7 @@ export default function QuotationMainPage() {
                           {isUsingLeadBudget ? (
                             <>
                               Lead Budget: <strong>₹{comparableTargetPrice.toLocaleString("en-IN")}</strong>{" "}
-                              <span className="badge bg-success-subtle text-success border border-success-subtle me-1" style={{ fontSize: "10px" }}>
+                              <span className="badge bg-success-subtle text-success border border-success-subtle me-1 ad-b0551a">
                                 From Lead
                               </span>
                               •{" "}
@@ -1629,20 +1568,19 @@ export default function QuotationMainPage() {
 
                 {/* Comparable Variants Content */}
                 {isLoadingComparable ? (
-                  <div className="text-center py-5">
-                    <div className="spinner-border text-primary mb-2" role="status"></div>
+                  <div className="text-center py-5 csd-loading-block">
+                    <CustomLoader className="mb-2" />
                     <div className="text-muted small">Searching comparable vehicles within ± ₹1,00,000...</div>
                   </div>
                 ) : comparableTargetPrice <= 0 ? (
                   <div className="text-center py-5 my-auto">
                     <div
-                      className="mx-auto rounded-circle d-flex align-items-center justify-content-center mb-3"
-                      style={{ width: "64px", height: "64px", backgroundColor: "#EFF6FF" }}
+                      className="mx-auto rounded-circle d-flex align-items-center justify-content-center mb-3 ad-b71c56"
                     >
                       <i className="bi bi-car-front fs-2 text-primary"></i>
                     </div>
                     <h6 className="fw-bold text-dark">No Vehicle Variant or Budget Selected</h6>
-                    <p className="text-muted small mx-auto" style={{ maxWidth: "340px" }}>
+                    <p className="text-muted small mx-auto ad-332b66">
                       Select a Lead with Customer Budget or choose Brand, Model and Variant from the left form to automatically view all matching vehicle models within <strong>± ₹1,00,000</strong> price range.
                     </p>
                   </div>
@@ -1655,7 +1593,7 @@ export default function QuotationMainPage() {
                     </p>
                   </div>
                 ) : (
-                  <div className="row g-3" style={{ maxHeight: "700px", overflowY: "auto" }}>
+                  <div className="row g-3 ad-9981a1">
                     {comparableVariants.map((v) => {
                       const vPrice = Number(v.price || 0);
                       const currentP = comparableTargetPrice;
@@ -1666,21 +1604,20 @@ export default function QuotationMainPage() {
                         <div key={v.id} className="col-12 col-md-6">
                           <div
                             className={`card h-100 p-3 rounded-3 border ${isCurrentlySelected ? "border-primary bg-primary-subtle shadow-sm" : "hover-shadow-sm bg-light"
-                              }`}
-                            style={{ transition: "all 0.15s ease" }}
+                              } ad-c23f4c`}
                           >
                             <div className="d-flex align-items-center justify-content-between mb-2">
-                              <span className="badge bg-dark text-white text-uppercase px-2 py-0.5 rounded" style={{ fontSize: "10px" }}>
+                              <span className="badge bg-dark text-white text-uppercase px-2 py-0.5 rounded ad-b0551a">
                                 {v.brand?.name || "Brand"}
                               </span>
                               {diff === 0 ? (
-                                <span className="badge bg-secondary text-white" style={{ fontSize: "10px" }}>Current Match</span>
+                                <span className="badge bg-secondary text-white ad-b0551a">Current Match</span>
                               ) : diff > 0 ? (
-                                <span className="badge bg-danger-subtle text-danger border border-danger-subtle fw-bold" style={{ fontSize: "10px" }}>
+                                <span className="badge bg-danger-subtle text-danger border border-danger-subtle fw-bold ad-b0551a">
                                   + ₹{diff.toLocaleString("en-IN")}
                                 </span>
                               ) : (
-                                <span className="badge bg-success-subtle text-success border border-success-subtle fw-bold" style={{ fontSize: "10px" }}>
+                                <span className="badge bg-success-subtle text-success border border-success-subtle fw-bold ad-b0551a">
                                   - ₹{Math.abs(diff).toLocaleString("en-IN")}
                                 </span>
                               )}
@@ -1689,14 +1626,14 @@ export default function QuotationMainPage() {
                             <div className="fw-bold text-dark text-truncate" title={v.name}>
                               {v.name}
                             </div>
-                            <div className="text-muted small text-truncate mb-2" style={{ fontSize: "0.75rem" }}>
+                            <div className="text-muted small text-truncate mb-2 ad-86a87b">
                               Model: {v.model?.name || "-"}
                             </div>
 
                             <div className="d-flex align-items-center justify-content-between mt-auto pt-2 border-top">
                               <div>
-                                <span className="text-muted small d-block" style={{ fontSize: "10px" }}>CSD PRICE</span>
-                                <span className="fw-bolder text-success" style={{ fontSize: "1.05rem" }}>
+                                <span className="text-muted small d-block ad-b0551a">CSD PRICE</span>
+                                <span className="fw-bolder text-success ad-c71449">
                                   ₹{vPrice.toLocaleString("en-IN")}
                                 </span>
                               </div>
@@ -1756,10 +1693,10 @@ export default function QuotationMainPage() {
               </div>
               <div className="d-flex align-items-center gap-2 flex-wrap">
                 {/* Start Date */}
-                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
+                <div className="input-group input-group-sm ad-3d6e37">
                   <span className="input-group-text bg-light text-muted px-2" title="Start Date">
                     <i className="bi bi-calendar-event me-1"></i>
-                    <span style={{ fontSize: "11px", fontWeight: "600" }}>From</span>
+                    <span className="ad-edd2f5">From</span>
                   </span>
                   <input
                     type="date"
@@ -1771,10 +1708,10 @@ export default function QuotationMainPage() {
                 </div>
 
                 {/* End Date */}
-                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "175px" }}>
+                <div className="input-group input-group-sm ad-a3ce14">
                   <span className="input-group-text bg-light text-muted px-2" title="End Date">
                     <i className="bi bi-calendar-check me-1"></i>
-                    <span style={{ fontSize: "11px", fontWeight: "600" }}>To</span>
+                    <span className="ad-edd2f5">To</span>
                   </span>
                   <input
                     type="date"
@@ -1786,10 +1723,10 @@ export default function QuotationMainPage() {
                 </div>
 
                 {/* Status Filter */}
-                <div className="input-group input-group-sm" style={{ width: "auto", minWidth: "185px" }}>
+                <div className="input-group input-group-sm ad-3d6e37">
                   <span className="input-group-text bg-light text-muted px-2" title="Filter by Status">
                     <i className="bi bi-funnel me-1"></i>
-                    <span style={{ fontSize: "11px", fontWeight: "600" }}>Status</span>
+                    <span className="ad-edd2f5">Status</span>
                   </span>
                   <select
                     className="form-select form-select-sm"
@@ -1808,8 +1745,7 @@ export default function QuotationMainPage() {
                 {(startDate || endDate || statusFilter || searchTerm) && (
                   <button
                     type="button"
-                    className="btn btn-sm btn-outline-secondary px-2 d-flex align-items-center gap-1"
-                    style={{ fontSize: "0.8rem", height: "31px" }}
+                    className="btn btn-sm btn-outline-secondary px-2 d-flex align-items-center gap-1 ad-9e3ac6"
                     onClick={() => {
                       setStartDate("");
                       setEndDate("");
@@ -1824,7 +1760,7 @@ export default function QuotationMainPage() {
                 )}
 
                 {/* Search Box */}
-                <div className="input-group input-group-sm" style={{ width: "220px" }}>
+                <div className="input-group input-group-sm ad-99fa5e">
                   <input
                     type="text"
                     className="form-control form-control-sm"
@@ -1861,12 +1797,12 @@ export default function QuotationMainPage() {
               </div>
             </div>
 
-            <div className="table-responsive" style={{ minHeight: "360px" }}>
+            <div className="table-responsive ad-904c82">
               <table className="table table-custom align-middle mb-0">
                 <thead className="border-bottom border-secondary border-opacity-25 text-secondary small text-uppercase">
                   <tr>
-                    <th className="py-3 px-3 text-center" style={{ width: "50px" }}>No</th>
-                    <th className="py-3 px-3 text-center" style={{ width: "85px" }}>Actions</th>
+                    <th className="py-3 px-3 text-center ad-7d5d6b">No</th>
+                    <th className="py-3 px-3 text-center ad-e1fe9c">Actions</th>
                     <th className="py-3 px-3">Quotation No</th>
                     <th className="py-3 px-3">Customer</th>
                     <th className="py-3 px-3">Subject / Vehicle</th>
@@ -1879,7 +1815,7 @@ export default function QuotationMainPage() {
                   {isLoadingQuotes ? (
                     <tr>
                       <td colSpan="8" className="text-center py-4 text-muted">
-                        <div className="spinner-border spinner-border-sm me-2" role="status"></div>
+                        <CustomLoader variant="inline" className="me-2" />
                         Loading quotations...
                       </td>
                     </tr>
@@ -1904,12 +1840,13 @@ export default function QuotationMainPage() {
                           {recordView === "trash" ? (
                             <div className="d-flex align-items-center justify-content-center gap-1">
                               <button
+                                disabled={isPending(`restoreQuotation-${quote.id}`)}
                                 type="button"
                                 className="btn btn-outline-success btn-sm px-2.5 py-1 d-inline-flex align-items-center gap-1 rounded-pill shadow-xs fw-semibold"
                                 title="Restore Quotation"
-                                onClick={() => handleRestoreQuotation(quote.id)}
+                                onClick={() => run(`restoreQuotation-${quote.id}`, () => handleRestoreQuotation(quote.id))}
                               >
-                                <i className="bi bi-arrow-counterclockwise"></i>
+                                {isPending(`restoreQuotation-${quote.id}`) ? <CustomLoader variant="inline" /> : <i className="bi bi-arrow-counterclockwise"></i>}
                                 <span>Restore</span>
                               </button>
                               <button
@@ -1926,8 +1863,7 @@ export default function QuotationMainPage() {
                             <div className="dropdown position-relative d-inline-block">
                               <button
                                 type="button"
-                                className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center"
-                                style={{ width: "32px", height: "32px", cursor: "pointer" }}
+                                className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ad-0f55b9"
                                 title="Quotation Actions"
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -1939,14 +1875,8 @@ export default function QuotationMainPage() {
 
                               {activeActionMenuId === quote.id && (
                                 <div
-                                  className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start"
-                                  style={{
-                                    minWidth: "195px",
-                                    zIndex: 1050,
-                                    top: index >= Math.max(1, quotations.length - 4) ? "auto" : "100%",
-                                    bottom: index >= Math.max(1, quotations.length - 4) ? "calc(100% + 4px)" : "auto",
-                                    backgroundColor: "#FFFFFF",
-                                  }}
+                                  className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start ad-5fab7f"
+                                  style={{ top: index >= Math.max(1, quotations.length - 4) ? "auto" : "100%", bottom: index >= Math.max(1, quotations.length - 4) ? "calc(100% + 4px)" : "auto" }}
                                   onClick={(e) => e.stopPropagation()}
                                 >
                                   {(can("quotation.view") || isReceptionist) && (
@@ -2012,7 +1942,7 @@ export default function QuotationMainPage() {
                               title="View Customer 360 Profile"
                             >
                               <span>{quote.customer_name}</span>
-                              <i className="bi bi-box-arrow-up-right" style={{ fontSize: "10px" }}></i>
+                              <i className="bi bi-box-arrow-up-right ad-b0551a"></i>
                             </Link>
                           ) : (
                             <Link
@@ -2021,7 +1951,7 @@ export default function QuotationMainPage() {
                               title="Search Customer in Leads Pipeline"
                             >
                               <span>{quote.customer_name}</span>
-                              <i className="bi bi-box-arrow-up-right" style={{ fontSize: "10px" }}></i>
+                              <i className="bi bi-box-arrow-up-right ad-b0551a"></i>
                             </Link>
                           )}
                           <div className="text-secondary small">{quote.customer_phone || quote.customer_email || "-"}</div>
@@ -2029,7 +1959,7 @@ export default function QuotationMainPage() {
 
                         {/* 4. Subject / Vehicle */}
                         <td className="py-3 px-3">
-                          <div className="text-dark small fw-medium text-truncate" style={{ maxWidth: "250px" }}>
+                          <div className="text-dark small fw-medium text-truncate ad-40ec7f">
                             {quote.subject}
                           </div>
                         </td>
@@ -2079,11 +2009,11 @@ export default function QuotationMainPage() {
             =================================================================== */}
         {showEmailModal && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "520px" }}>
+            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
-                <h5 className="modal-title-custom text-white d-flex align-items-center gap-2 mb-0" style={{ color: "#FFFFFF" }}>
+                <h5 className="modal-title-custom text-white d-flex align-items-center gap-2 mb-0 ad-c1aac3">
                   <i className="bi bi-envelope-fill text-warning"></i>
-                  <span style={{ color: "#FFFFFF" }}>Email Quotation to Client</span>
+                  <span className="ad-c1aac3">Email Quotation to Client</span>
                 </h5>
                 <button
                   type="button"
@@ -2142,7 +2072,7 @@ export default function QuotationMainPage() {
                   <button type="submit" className="btn btn-primary d-flex align-items-center gap-2" disabled={isSendingEmail}>
                     {isSendingEmail ? (
                       <>
-                        <span className="spinner-border spinner-border-sm" role="status"></span>
+                        <CustomLoader variant="inline" />
                         <span>Sending Email & PDF...</span>
                       </>
                     ) : (
@@ -2161,25 +2091,22 @@ export default function QuotationMainPage() {
         {/* Sweet Alert Confirmation Modal for Permanent Delete */}
         {permanentDeleteTarget && (
           <div
-            className="modal fade show d-block"
-            style={{ backgroundColor: "rgba(15, 23, 42, 0.65)", backdropFilter: "blur(4px)", zIndex: 1080 }}
+            className="modal fade show d-block ad-4e7ff7"
             onClick={() => !isDeletingPermanent && setPermanentDeleteTarget(null)}
           >
             <div
-              className="modal-dialog modal-dialog-centered"
-              style={{ maxWidth: "420px" }}
+              className="modal-dialog modal-dialog-centered ad-ae34c1"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
                 <div className="modal-body p-4 text-center">
                   <div
-                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs"
-                    style={{ width: "64px", height: "64px", background: "#FEE2E2", color: "#DC2626" }}
+                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs ad-4daa3a"
                   >
                     <i className="bi bi-exclamation-triangle-fill fs-2"></i>
                   </div>
                   <h5 className="modal-title fw-bold text-dark mb-2">Delete Permanently?</h5>
-                  <p className="text-muted small mb-0 px-2" style={{ lineHeight: "1.5" }}>
+                  <p className="text-muted small mb-0 px-2 ad-fa996b">
                     Are you sure you want to permanently delete quotation <strong>&quot;{permanentDeleteTarget.quote_no || `#${permanentDeleteTarget.id}`}&quot;</strong> for <strong>{permanentDeleteTarget.customer_name || "this customer"}</strong>? This record will be deleted forever and <strong>cannot be restored</strong>.
                   </p>
                 </div>
@@ -2200,7 +2127,7 @@ export default function QuotationMainPage() {
                   >
                     {isDeletingPermanent ? (
                       <>
-                        <span className="spinner-border spinner-border-sm me-1" role="status"></span>
+                        <CustomLoader variant="inline" className="me-1" />
                         <span>Deleting...</span>
                       </>
                     ) : (

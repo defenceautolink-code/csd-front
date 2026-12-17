@@ -7,8 +7,11 @@ import { useToast } from "@/app/components/Toast";
 import Pagination from "@/components/common/Pagination";
 import expenseApi from "@/services/expenseApi";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import CustomLoader from "@/components/common/CustomLoader";
+import useAsyncAction from "@/utils/useAsyncAction";
 
 export default function ExpenseMasterPage() {
+  const { run, isPending } = useAsyncAction();
   const { showToast } = useToast();
 
   // State Management
@@ -231,7 +234,7 @@ export default function ExpenseMasterPage() {
             </div>
 
             {/* Search Bar */}
-            <div style={{ minWidth: "260px" }}>
+            <div className="ad-d75b74">
               <div className="input-group input-group-sm">
                 <span className="input-group-text bg-light border-end-0">
                   <i className="bi bi-search text-muted"></i>
@@ -260,9 +263,9 @@ export default function ExpenseMasterPage() {
             <table className="table table-custom mb-0">
               <thead>
                 <tr>
-                  <th style={{ width: "60px" }}>No</th>
-                  <th style={{ width: "90px" }} className="text-center">Actions</th>
-                  <th style={{ width: "260px" }}>Expense Title</th>
+                  <th className="ad-8059a9">No</th>
+                  <th className="text-center ad-64a90d">Actions</th>
+                  <th className="ad-f3eea1">Expense Title</th>
                   <th>Description</th>
                 </tr>
               </thead>
@@ -270,7 +273,7 @@ export default function ExpenseMasterPage() {
                 {isLoading ? (
                   <tr>
                     <td colSpan="4" className="text-center py-4 text-muted">
-                      <div className="spinner-border spinner-border-sm me-2" role="status"></div>
+                      <CustomLoader variant="inline" className="me-2" />
                       Loading master categories...
                     </td>
                   </tr>
@@ -330,19 +333,7 @@ export default function ExpenseMasterPage() {
                         </td>
                         <td>
                           <div className="d-flex align-items-center gap-2">
-                            <div
-                              style={{
-                                width: "32px",
-                                height: "32px",
-                                borderRadius: "8px",
-                                backgroundColor: "rgba(88, 99, 42, 0.1)",
-                                color: "#58632A",
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                fontWeight: "bold",
-                                fontSize: "14px",
-                              }}
+                            <div className="ad-6f660d"
                             >
                               <i className="bi bi-tag-fill"></i>
                             </div>
@@ -392,9 +383,8 @@ export default function ExpenseMasterPage() {
         {showAddModal && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom"
+              className="modal-dialog-custom ad-4f514a"
               onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "480px" }}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
@@ -452,7 +442,7 @@ export default function ExpenseMasterPage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Saving..." : "Save Title"}</span>
                   </button>
                 </div>
@@ -467,9 +457,8 @@ export default function ExpenseMasterPage() {
         {editItem && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom"
+              className="modal-dialog-custom ad-4f514a"
               onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "480px" }}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
@@ -530,7 +519,7 @@ export default function ExpenseMasterPage() {
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
                     disabled={isSubmitting}
                   >
-                    <i className="bi bi-check2"></i>
+                    {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
                     <span>{isSubmitting ? "Updating..." : "Update Title"}</span>
                   </button>
                 </div>
@@ -545,9 +534,8 @@ export default function ExpenseMasterPage() {
         {deleteTarget && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom"
+              className="modal-dialog-custom ad-63f124"
               onClick={(e) => e.stopPropagation()}
-              style={{ maxWidth: "440px" }}
             >
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger d-flex align-items-center gap-2">
@@ -578,10 +566,12 @@ export default function ExpenseMasterPage() {
                   Cancel
                 </button>
                 <button
+                  disabled={isPending("deleteCategory")}
                   type="button"
                   className="btn btn-danger"
-                  onClick={handleDeleteConfirm}
+                  onClick={(e) => run("deleteCategory", () => handleDeleteConfirm(e))}
                 >
+                {isPending("deleteCategory") && <CustomLoader variant="inline" className="me-1" />}
                   Delete Category
                 </button>
               </div>

@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import axios from "axios";
+import CustomLoader from "@/components/common/CustomLoader";
 
 function ResetPasswordForm() {
   const router = useRouter();
@@ -107,8 +108,7 @@ function ResetPasswordForm() {
     return (
       <div className="reset-pass-card text-center">
         <div
-          className="forgot-modal-icon-badge mx-auto mb-3"
-          style={{ width: "56px", height: "56px", fontSize: "1.6rem", background: "#FEE2E2", color: "#DC2626" }}
+          className="forgot-modal-icon-badge mx-auto mb-3 ad-d1f623"
         >
           <i className="bi bi-shield-x"></i>
         </div>
@@ -160,8 +160,7 @@ function ResetPasswordForm() {
               <div className="mt-2">
                 <Link
                   href="/login"
-                  className="btn btn-sm btn-outline-danger fw-bold"
-                  style={{ fontSize: "0.78rem" }}
+                  className="btn btn-sm btn-outline-danger fw-bold ad-909846"
                 >
                   Request a New Link
                 </Link>
@@ -267,7 +266,7 @@ function ResetPasswordForm() {
           >
             {isLoading ? (
               <>
-                <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                <CustomLoader variant="inline" />
                 <span>Saving Password...</span>
               </>
             ) : (
@@ -295,8 +294,8 @@ export default function ResetPasswordPage() {
     <div className="reset-pass-wrapper">
       <Suspense
         fallback={
-          <div className="reset-pass-card text-center p-5">
-            <div className="spinner-border text-primary mb-3" role="status"></div>
+          <div className="reset-pass-card text-center p-5 csd-loading-block">
+            <CustomLoader className="mb-3" />
             <p className="text-muted small mb-0">Loading password reset form...</p>
           </div>
         }

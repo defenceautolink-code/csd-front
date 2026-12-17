@@ -77,13 +77,7 @@ export default function Modal({
       aria-modal="true"
     >
       <div
-        className={`modal-dialog-custom ${getSizeClass()} ${className}`}
-        style={{
-          maxHeight: "90vh",
-          display: "flex",
-          flexDirection: "column",
-          overflow: "hidden",
-        }}
+        className={`modal-dialog-custom ${getSizeClass()} ${className} ad-9c814a`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -106,8 +100,7 @@ export default function Modal({
 
         {/* Modal Body (Scrollable) */}
         <div
-          className="modal-body-custom flex-grow-1"
-          style={{ overflowY: "auto" }}
+          className="modal-body-custom flex-grow-1 ad-5a5c19"
         >
           {children}
         </div>

@@ -1,5 +1,7 @@
-import "./globals.css";
-import "./visitor.css";
+// Centralized stylesheets (order matters: common → admin → visitor)
+import "@/css/commoncss.css";
+import "@/css/admincss.css";
+import "@/css/visitorcss.css";
 import { ToastProvider } from "./components/Toast";
 
 export const metadata = {
@@ -25,6 +27,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        <link rel="preload" as="image" href="/image/da-mark-loader.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

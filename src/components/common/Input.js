@@ -51,14 +51,7 @@ export default function Input({
       <div className="position-relative">
         {icon && (
           <i
-            className={`bi ${icon} position-absolute text-muted`}
-            style={{
-              left: "12px",
-              top: "50%",
-              transform: "translateY(-50%)",
-              zIndex: 3,
-              pointerEvents: "none",
-            }}
+            className={`bi ${icon} position-absolute text-muted ad-17c12a`}
           ></i>
         )}
 
@@ -79,14 +72,7 @@ export default function Input({
         {isPasswordType && (
           <button
             type="button"
-            className="btn btn-link position-absolute text-muted p-0 border-0"
-            style={{
-              right: "12px",
-              top: "50%",
-              transform: "translateY(-50%)",
-              zIndex: 3,
-              textDecoration: "none",
-            }}
+            className="btn btn-link position-absolute text-muted p-0 border-0 ad-1d2826"
             onClick={() => setShowPassword(!showPassword)}
             aria-label="Toggle password visibility"
           >
@@ -97,7 +83,7 @@ export default function Input({
 
       {error && <div className="invalid-feedback d-block small mt-1">{error}</div>}
       {!error && helperText && (
-        <small className="text-muted d-block mt-1" style={{ fontSize: "0.75rem" }}>
+        <small className="text-muted d-block mt-1 ad-86a87b">
           {helperText}
         </small>
       )}

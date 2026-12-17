@@ -4,10 +4,10 @@ import React, { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import axios from "axios";
-import "@/app/visitor.css";
 import VisitorNavbar from "@/components/visitornavbar";
 import FooterSection from "@/components/home/FooterSection";
 import FindCarModal from "@/components/FindCarModal";
+import CustomLoader from "@/components/common/CustomLoader";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 const BACKEND_BASE_URL = API_BASE_URL.replace(/\/api\/?$/, "");
@@ -55,11 +55,11 @@ export default function VisitorCrmPage() {
     <div className="visitor-page crm-dynamic-page">
       <VisitorNavbar onOpenSearch={() => setIsModalOpen(true)} />
 
-      <main style={{ minHeight: "65vh" }}>
+      <main className="vs-e98478">
         {/* Banner */}
-        <section className="blogs-banner" style={{ padding: "60px 0" }}>
+        <section className="blogs-banner vs-89c1de">
           <div className="container">
-            <h1 className="blogs-banner-title" style={{ fontSize: "2.2rem" }}>
+            <h1 className="blogs-banner-title vs-dbc074">
               {pageData ? pageData.title : "Information"}
             </h1>
             <nav className="blogs-breadcrumb" aria-label="breadcrumb">
@@ -72,10 +72,10 @@ export default function VisitorCrmPage() {
 
         {/* Content */}
         <section className="py-5 bg-white">
-          <div className="container" style={{ maxWidth: "900px" }}>
+          <div className="container vs-c5b4e8">
             {isLoading ? (
-              <div className="text-center py-5">
-                <div className="spinner-border text-primary" role="status"></div>
+              <div className="text-center py-5 csd-loading-block">
+                <CustomLoader />
                 <div className="mt-3 text-muted">Loading page content...</div>
               </div>
             ) : error ? (
@@ -94,15 +94,13 @@ export default function VisitorCrmPage() {
                     <img
                       src={getFullImageUrl(pageData.img)}
                       alt={pageData.title}
-                      className="img-fluid rounded-3 shadow-sm"
-                      style={{ maxHeight: "380px", width: "100%", objectFit: "cover" }}
+                      className="img-fluid rounded-3 shadow-sm vs-9f617b"
                     />
                   </div>
                 )}
 
                 <div
-                  className="crm-page-html-content lh-lg"
-                  style={{ fontSize: "16px", color: "#2d3748" }}
+                  className="crm-page-html-content lh-lg vs-c90319"
                   dangerouslySetInnerHTML={{ __html: pageData.detail }}
                 />
               </article>

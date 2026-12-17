@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useToast } from "./Toast";
 import { clearAuthSession, getClientAuthCache, setClientAuthCache } from "@/utils/auth";
+import CustomLoader from "@/components/common/CustomLoader";
 
 function SalesExecutiveLayoutInner({ children }) {
   const router = useRouter();
@@ -54,45 +55,23 @@ function SalesExecutiveLayoutInner({ children }) {
 
   if (!isAuthorized) {
     return (
-      <div
-        style={{
-          minHeight: "100vh",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: "#0d131f",
-          color: "#94a3b8",
-          gap: "14px",
-        }}
-      >
-        <div
-          className="spinner-border text-primary"
-          role="status"
-          style={{ width: "2.4rem", height: "2.4rem", borderWidth: "0.22em" }}
-        >
-          <span className="visually-hidden">Authenticating...</span>
-        </div>
-        <div style={{ fontSize: "0.85rem", letterSpacing: "0.5px" }}>
-          Authenticating session...
-        </div>
-      </div>
+      <CustomLoader variant="page" tone="dark" delay={0} text="Authenticating session..." />
     );
   }
 
   return (
-    <div className="se-portal-root" style={{ minHeight: "100vh", backgroundColor: "var(--body-bg)", color: "var(--text-primary)" }}>
+    <div className="se-portal-root ad-864edd">
       {/* Top Navigation Bar */}
-      <nav className="navbar navbar-expand-lg navbar-dark border-bottom px-3 px-md-4 py-2" style={{ backgroundColor: "var(--header-bg)", borderColor: "rgba(217, 221, 204, 0.15)", backdropFilter: "blur(12px)" }}>
+      <nav className="navbar navbar-expand-lg navbar-dark border-bottom px-3 px-md-4 py-2 ad-ad1343">
         <div className="container-fluid px-0 d-flex align-items-center justify-content-between">
           {/* Brand Logo & Title */}
           <Link href="/sales-executive/leads" className="navbar-brand d-flex align-items-center gap-2 text-decoration-none">
-            <div style={{ width: 38, height: 38, borderRadius: 10, background: "linear-gradient(135deg, #58632A, #3F4912)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 12px rgba(88, 99, 42, 0.4)" }}>
+            <div className="ad-54018d">
               <i className="bi bi-shield-check text-white fs-5"></i>
             </div>
             <div className="d-flex flex-column">
               <span className="fw-bold text-white fs-6 lh-sm">Defence Autolink</span>
-              <span className="small fw-semibold" style={{ fontSize: "0.72rem", letterSpacing: "0.5px", color: "var(--header-title-color)" }}>
+              <span className="small fw-semibold ad-90431e">
                 SALES EXECUTIVE PORTAL
               </span>
             </div>
@@ -115,26 +94,14 @@ function SalesExecutiveLayoutInner({ children }) {
 
           {/* Right User Card & Logout */}
           <div className="d-flex align-items-center gap-3">
-            <div className="d-flex align-items-center gap-2 px-3 py-1 rounded-pill" style={{ background: "rgba(255, 255, 255, 0.08)", border: "1px solid rgba(217, 221, 204, 0.2)" }}>
-              <div
-                style={{
-                  width: 30,
-                  height: 30,
-                  borderRadius: "50%",
-                  background: "linear-gradient(135deg, #58632A, #3F4912)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontWeight: "bold",
-                  fontSize: "0.8rem",
-                  color: "#fff",
-                }}
+            <div className="d-flex align-items-center gap-2 px-3 py-1 rounded-pill ad-0f3e4a">
+              <div className="ad-94e1fc"
               >
                 {currentUser?.name ? currentUser.name.charAt(0).toUpperCase() : "S"}
               </div>
               <div className="d-none d-sm-block text-start">
                 <div className="fw-bold text-white small lh-1">{currentUser?.name || "Sales Executive"}</div>
-                <div style={{ fontSize: "0.68rem", color: "var(--header-title-color)" }}>
+                <div className="ad-f2020b">
                   ● Active
                 </div>
               </div>
