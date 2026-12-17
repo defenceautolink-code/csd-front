@@ -2895,75 +2895,75 @@ a.csd-contact-val:hover {
    COMPONENT STYLES MIGRATED FROM INLINE style={{}} PROPS
    See admincss.css for how these generated classes work.
    ========================================================================== */
-/* app/blogs/[slug]/page.js */
+/* Blog Detail Page */
 :where(.blog-detail-box-2) {
   font-size: 16px !important;
   color: #333 !important;
 }
 
-/* app/blogs/[slug]/page.js */
+/* Blog Detail Page */
 :where(.blog-detail-el) {
   min-height: 60vh !important;
 }
 
-/* app/blogs/[slug]/page.js, app/page/[slug]/page.js, app/privacy-policy/page.js */
+/* Blog Detail Page, CMS Dynamic Page, Privacy Policy Page */
 :where(.ui-section) {
   padding: 60px 0 !important;
 }
 
-/* app/page/[slug]/page.js */
+/* CMS Dynamic Page */
 :where(.page-detail-img) {
   max-height: 380px !important;
   width: 100% !important;
   object-fit: cover !important;
 }
 
-/* app/blogs/[slug]/page.js */
+/* Blog Detail Page */
 :where(.blog-detail-title-2) {
   font-size: 2rem !important;
 }
 
-/* app/page/[slug]/page.js, app/privacy-policy/page.js */
+/* CMS Dynamic Page, Privacy Policy Page */
 :where(.ui-box-maxw-900) {
   max-width: 900px !important;
 }
 
-/* app/page/[slug]/page.js */
+/* CMS Dynamic Page */
 :where(.page-detail-box) {
   font-size: 16px !important;
   color: #2d3748 !important;
 }
 
-/* app/blogs/[slug]/page.js */
+/* Blog Detail Page */
 :where(.blog-detail-img) {
   max-height: 480px !important;
   width: 100% !important;
   object-fit: cover !important;
 }
 
-/* app/privacy-policy/page.js */
+/* Privacy Policy Page */
 :where(.privacy-policy-el) {
   font-size: 15.5px !important;
   color: #2d3748 !important;
   line-height: 1.8 !important;
 }
 
-/* app/page/[slug]/page.js, app/privacy-policy/page.js */
+/* CMS Dynamic Page, Privacy Policy Page */
 :where(.ui-title-fs-35) {
   font-size: 2.2rem !important;
 }
 
-/* app/page/[slug]/page.js, app/privacy-policy/page.js */
+/* CMS Dynamic Page, Privacy Policy Page */
 :where(.ui-el) {
   min-height: 65vh !important;
 }
 
-/* components/blogs/BlogsSection.js */
+/* Blogs Section */
 :where(.blogs-box) {
   font-size: 12px !important;
 }
 
-/* app/blogs/[slug]/page.js */
+/* Blog Detail Page */
 :where(.blog-detail-box) {
   max-width: 860px !important;
 }

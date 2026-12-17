@@ -1,7 +1,5 @@
 /* admincss.css
- * Admin panel (CRM) styles: layout, sidebar, header, tables, modals, login, page-specific print rules,
- * and the component styles migrated from inline style={{}} props.
- */
+
 
 /* --------------------------------------------------------------------------
    3. Main App Layout Architecture
@@ -3387,7 +3385,7 @@ h1.page-title.text-white {
    these rules used to be injected after the Bootstrap CDN stylesheet and must still win ties against it.
    Per-page @page settings use named pages (CSS `page` property).
    ========================================================================== */
-/* --- Quotations list page (app/admin/quotation/page.js) — active while .print-scope-quotation-list is mounted --- */
+/* --- Quotations list page — active while .print-scope-quotation-list is mounted --- */
 @media print {
   @page quotationListSheet {
     size: A4 portrait;
@@ -3449,7 +3447,7 @@ h1.page-title.text-white {
   }
 }
 
-/* --- Quotation view page (app/admin/quotation/[id]/page.js) — active while .print-scope-quotation-view is mounted --- */
+/* --- Quotation view page — active while .print-scope-quotation-view is mounted --- */
 @media print {
   @page quotationViewSheet {
     size: A4 portrait;
@@ -3559,7 +3557,7 @@ h1.page-title.text-white {
   background-color: transparent !important;
 }
 
-/* --- Create quotation page (app/admin/quotation/create/page.js) — active while .print-scope-quotation-create is mounted --- */
+/* --- Create quotation page — active while .print-scope-quotation-create is mounted --- */
 @media print {
   @page quotationCreateSheet {
     size: A4 portrait;
@@ -3621,7 +3619,7 @@ h1.page-title.text-white {
   }
 }
 
-/* --- Lead 360 detail page (app/admin/leads/[id]/page.js) — active while .print-scope-lead-detail is mounted --- */
+/* --- Lead 360 detail page — active while .print-scope-lead-detail is mounted --- */
 @media print {
   @page leadDetailSheet {
     size: A4 portrait;
@@ -3807,7 +3805,7 @@ h1.page-title.text-white {
   }
 }
 
-/* --- Deals page (vouchers & ledger) (app/admin/deals/page.js) — active while .print-scope-deals is mounted --- */
+/* --- Deals page (vouchers & ledger) — active while .print-scope-deals is mounted --- */
 @media print {
   @page dealVoucherSheet {
     size: A4 portrait;
@@ -3920,7 +3918,7 @@ h1.page-title.text-white {
   }
 }
 
-/* --- Invoice page (app/admin/invoice/page.js) — active while .print-scope-invoice is mounted --- */
+/* --- Invoice page — active while .print-scope-invoice is mounted --- */
 @media print {
   @page invoiceSheet {
     size: A4 portrait;
@@ -3994,14 +3992,9 @@ h1.page-title.text-white {
 }
 
 /* ==========================================================================
-   COMPONENT STYLES MIGRATED FROM INLINE style={{}} PROPS
-   Naming: <page>-<element>[-n] for page-specific styles (e.g. leads-title, brand-icon-2);
-   ui-<element>-<what it does> for styles shared by several pages (e.g. ui-head-cell-w-120).
-   Identical styles share one class; the comment above each rule lists the files that use it.
-   :where() = zero specificity and !important = the exact precedence an inline style had:
-   they beat every normal rule and lose to every !important rule (e.g. Bootstrap utilities).
+   COMPONENT STYLES MIGRATED FROM INLINE 
    ========================================================================== */
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Sales Executive Dashboard, Super Admin Dashboard */
 :where(.ui-text-fs-13-bg-bordered) {
   background-color: #F3F4F6 !important;
   border-color: #E5E7EB !important;
@@ -4009,29 +4002,29 @@ h1.page-title.text-white {
   font-size: 0.82rem !important;
 }
 
-/* app/admin/brand/page.js, app/admin/model/page.js, app/admin/variant/page.js */
+/* Brands Page, Vehicle Models Page, Vehicle Variants Page */
 :where(.ui-box-bg-color) {
   background-color: #FEF2F2 !important;
   color: #991B1B !important;
 }
 
-/* app/sales-executive/leads/page.js */
+/* Sales Executive Leads Page */
 :where(.sales-executive-leads-box-2) {
   border-left: 4px solid var(--secondary) !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Accountant Dashboard, Super Admin Dashboard */
 :where(.ui-text-fs-11-2) {
   font-size: 0.68rem !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard */
 :where(.ui-text-fs-13-color) {
   font-size: 0.8rem !important;
   color: #16A34A !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-box-7) {
   width: 56px !important;
   height: 56px !important;
@@ -4042,18 +4035,18 @@ h1.page-title.text-white {
   font-size: 1.15rem !important;
 }
 
-/* app/admin/invoice/page.js */
+/* Invoice Page */
 :where(.invoice-text-2) {
   color: #131C27 !important;
   letter-spacing: 0.5px !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-label-3) {
   color: #38BDF8 !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-box-10) {
   font-size: 0.86rem !important;
   font-weight: 700 !important;
@@ -4061,113 +4054,113 @@ h1.page-title.text-white {
   margin-top: 3px !important;
 }
 
-/* app/admin/blogs/page.js */
+/* Admin Blogs Page */
 :where(.blogs-img) {
   width: 56px !important;
   height: 38px !important;
   object-fit: cover !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-box-5) {
   width: 30px !important;
   height: 30px !important;
   font-size: 12px !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-box-10) {
   background-color: #FFFFFF !important;
   border: 1px solid #E2E8F0 !important;
   box-shadow: 0 2px 6px rgba(0,0,0,0.03) !important;
 }
 
-/* app/admin/deals/page.js, app/admin/leads/[id]/page.js, components/call-recordings/StaffCallRecordingsManager.js */
+/* Deals & Bookings Page, Lead 360 Detail Page, Staff Call Recordings */
 :where(.ui-box-bg-5) {
   background-color: rgba(0,0,0,0.65) !important;
   z-index: 1060 !important;
 }
 
-/* app/admin/quotation/[id]/edit/page.js */
+/* Edit Quotation Page */
 :where(.quotation-detail-edit-head-cell-4) {
   width: 5% !important;
 }
 
-/* app/admin/update-price/page.js */
+/* Update Price Page */
 :where(.update-price-head-cell-2) {
   min-width: 155px !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-select) {
   width: 145px !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-text) {
   font-size: 0.76rem !important;
   letter-spacing: 0.8px !important;
 }
 
-/* components/common/Table.js */
+/* Shared Table */
 :where(.table-box) {
   background: rgba(19, 28, 39, 0.45) !important;
   backdrop-filter: blur(2px) !important;
   z-index: 5 !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-box-9) {
   border-color: #F1F5F9 !important;
   font-size: 0.76rem !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-20) {
   max-width: 500px !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-box-5) {
   background-color: transparent !important;
   border: 1px solid transparent !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-14) {
   background-color: #F8FAFC !important;
 }
 
-/* app/admin/expense-detail/page.js */
+/* Expense Details Page */
 :where(.expense-detail-cell-2) {
   white-space: normal !important;
   max-width: 220px !important;
   word-break: break-word !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-input) {
   width: 2.4em !important;
   height: 1.25em !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-text-2) {
   font-size: 11px !important;
   max-width: 160px !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-link) {
   max-width: 90% !important;
 }
 
-/* components/call-recordings/StaffCallRecordingsManager.js */
+/* Staff Call Recordings */
 :where(.staff-call-recordings-box-3) {
   height: 10px !important;
 }
 
-/* app/components/Sidebar.js */
+/* Sidebar Navigation */
 :where(.sidebar-box) {
   width: 38px !important;
   height: 38px !important;
@@ -4181,26 +4174,26 @@ h1.page-title.text-white {
   flex-shrink: 0 !important;
 }
 
-/* app/components/SalesExecutiveLayout.js */
+/* components - SalesExecutiveLayout */
 :where(.sales-executive-layout-box-3) {
   background: rgba(255, 255, 255, 0.08) !important;
   border: 1px solid rgba(217, 221, 204, 0.2) !important;
 }
 
-/* app/admin/deals/page.js, app/admin/follow-up/page.js, app/admin/invoice/page.js, app/admin/leads/page.js, app/admin/quotation/page.js, components/insurance/InsuranceManager.js, components/insurance/InsuranceRecordsManager.js */
+/* Deals & Bookings Page, Follow-Ups Page, Invoice Page, Leads Pipeline Page, Quotations List Page, Insurance Reminders Manager, Insurance Records Manager */
 :where(.ui-btn-size-32-clickable) {
   width: 32px !important;
   height: 32px !important;
   cursor: pointer !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-box-10) {
   background-color: rgba(0,0,0,0.75) !important;
   z-index: 1070 !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Sales Executive Dashboard, Super Admin Dashboard */
 :where(.ui-box-size-54-fs-18-bg-2) {
   width: 54px !important;
   height: 54px !important;
@@ -4211,29 +4204,29 @@ h1.page-title.text-white {
   font-size: 1.15rem !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-box-3) {
   position: relative !important;
   z-index: 1 !important;
 }
 
-/* app/admin/brand/page.js */
+/* Brands Page */
 :where(.brand-box-2) {
   max-width: 540px !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js */
+/* Deals & Bookings Page, Invoice Page */
 :where(.ui-box-maxw-280) {
   max-width: 280px !important;
 }
 
-/* app/admin/leads/LeadImportModal.js, app/admin/leads/page.js */
+/* Lead Import Modal, Leads Pipeline Page */
 :where(.ui-text-fs-11-5) {
   font-size: 11px !important;
   padding: 3px 8px !important;
 }
 
-/* app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Super Admin Dashboard */
 :where(.super-admin-dashboard-link-3) {
   border-color: #E5E7EB !important;
   border-radius: 14px !important;
@@ -4242,20 +4235,20 @@ h1.page-title.text-white {
   font-size: 0.86rem !important;
 }
 
-/* app/admin/settings/page.js */
+/* Settings Page */
 :where(.settings-box) {
   background: #181a1b !important;
   border: 1px solid var(--border-color) !important;
   color: #FFFFFF !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-cell) {
   border: 1px solid #334155 !important;
   padding: 8px 12px !important;
 }
 
-/* app/admin/invoice/page.js */
+/* Invoice Page */
 :where(.invoice-box-3) {
   min-width: 185px !important;
   z-index: 1055 !important;
@@ -4263,7 +4256,7 @@ h1.page-title.text-white {
   background-color: #FFFFFF !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-btn) {
   border-color: #E5E7EB !important;
   color: #4D5D25 !important;
@@ -4271,18 +4264,18 @@ h1.page-title.text-white {
   font-size: 0.84rem !important;
 }
 
-/* components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
+/* Call Recordings Audit, Staff Call Recordings */
 :where(.ui-box-bordered-3) {
   border-left: 4px solid #2563eb !important;
 }
 
-/* app/admin/invoice/page.js */
+/* Invoice Page */
 :where(.invoice-img) {
   height: 60px !important;
   object-fit: contain !important;
 }
 
-/* components/common/Input.js */
+/* common - Input */
 :where(.input-icon-2) {
   left: 12px !important;
   top: 50% !important;
@@ -4291,7 +4284,7 @@ h1.page-title.text-white {
   pointer-events: none !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-text-4) {
   background-color: #F1F5F9 !important;
   color: #475569 !important;
@@ -4299,13 +4292,13 @@ h1.page-title.text-white {
   letter-spacing: 0.5px !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-box-8) {
   width: 100% !important;
   min-height: 360px !important;
 }
 
-/* app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Super Admin Dashboard */
 :where(.super-admin-dashboard-box) {
   width: 54px !important;
   height: 54px !important;
@@ -4314,40 +4307,40 @@ h1.page-title.text-white {
   font-size: 1.15rem !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-row) {
   border-bottom: 1px solid #F1F5F9 !important;
   font-size: 0.75rem !important;
 }
 
-/* app/admin/leads/ConvertDealModal.js */
+/* Convert Deal Modal */
 :where(.convert-deal-modal-box-2) {
   max-width: 780px !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-box) {
   max-width: 850px !important;
 }
 
-/* app/admin/follow-up/page.js */
+/* Follow-Ups Page */
 :where(.follow-up-box) {
   cursor: pointer !important;
   transition: transform 0.15s ease, box-shadow 0.15s ease !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-link) {
   min-height: 115px !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-7) {
   background: #f8fafc !important;
   border: 1px dashed #cbd5e1 !important;
 }
 
-/* components/common/Input.js */
+/* common - Input */
 :where(.input-btn) {
   right: 12px !important;
   top: 50% !important;
@@ -4356,7 +4349,7 @@ h1.page-title.text-white {
   text-decoration: none !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-box-9) {
   width: 22px !important;
   height: 22px !important;
@@ -4366,12 +4359,12 @@ h1.page-title.text-white {
   font-size: 0.65rem !important;
 }
 
-/* app/admin/logs/page.js, app/admin/users/page.js */
+/* Activity Logs Page, Users & Team Page */
 :where(.ui-note-fs-12-2) {
   font-size: 11.5px !important;
 }
 
-/* app/admin/invoice/page.js */
+/* Invoice Page */
 :where(.invoice-box-6) {
   width: 42px !important;
   height: 42px !important;
@@ -4379,86 +4372,86 @@ h1.page-title.text-white {
   color: #DCE9A2 !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-box-5) {
   font-size: 11px !important;
   color: #64748b !important;
   line-height: 1.4 !important;
 }
 
-/* app/admin/expense-detail/page.js */
+/* Expense Details Page */
 :where(.expense-detail-btn) {
   width: 30px !important;
   height: 30px !important;
   cursor: pointer !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-box-5) {
   width: 34% !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-12) {
   background-color: #FFF1F2 !important;
   border: 1px solid #FECDD3 !important;
 }
 
-/* components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
+/* Call Recordings Audit, Staff Call Recordings */
 :where(.ui-box-bg-11) {
   background-color: rgba(0,0,0,0.6) !important;
   z-index: 1055 !important;
 }
 
-/* app/admin/crm/page.js, app/admin/insurance-companies/page.js, app/admin/km-logs/page.js, app/admin/model/page.js */
+/* CMS Pages, Insurance Companies Page, Petrol Allowance Page, Vehicle Models Page */
 :where(.ui-head-cell-w-140) {
   width: 140px !important;
 }
 
-/* components/insurance/InsuranceManager.js, components/insurance/InsuranceRecordsManager.js */
+/* Insurance Reminders Manager, Insurance Records Manager */
 :where(.ui-table-minw-1050) {
   min-width: 1050px !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-17) {
   color: #3F4912 !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-title) {
   color: #ffffff !important;
   font-size: 15px !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/km-logs/[userId]/page.js, app/admin/model/page.js, app/admin/variant/page.js */
+/* Deals & Bookings Page, Invoice Page, KM Logs Detail Page, Vehicle Models Page, Vehicle Variants Page */
 :where(.ui-head-cell-w-180) {
   width: 180px !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js, app/admin/profile/page.js */
+/* Deals & Bookings Page, Invoice Page, Lead 360 Detail Page, My Profile Page */
 :where(.ui-btn-bg-bordered) {
   background-color: var(--primary, #58632A) !important;
   border-color: var(--primary, #58632A) !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-head-cell-2) {
   font-size: 0.68rem !important;
   width: 42% !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-text-5) {
   color: #E11D48 !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-box-7) {
   background: linear-gradient(135deg, #58632A, #3F4912) !important;
 }
 
-/* components/insurance/InsuranceRecordsManager.js */
+/* Insurance Records Manager */
 :where(.insurance-records-box) {
   min-width: 175px !important;
   z-index: 1050 !important;
@@ -4466,13 +4459,13 @@ h1.page-title.text-white {
   background-color: #FFFFFF !important;
 }
 
-/* app/admin/leads/LeadImportModal.js */
+/* Lead Import Modal */
 :where(.lead-import-modal-box-4) {
   width: 42px !important;
   height: 42px !important;
 }
 
-/* app/admin/brand/page.js */
+/* Brands Page */
 :where(.brand-box) {
   width: 28px !important;
   height: 28px !important;
@@ -4486,18 +4479,18 @@ h1.page-title.text-white {
   font-weight: bold !important;
 }
 
-/* app/admin/dashboard/components/BookingKpiCards.js, app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Booking KPI Cards, Backoffice Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard */
 :where(.ui-link-clickable) {
   transition: transform 0.15s ease, box-shadow 0.15s ease !important;
   cursor: pointer !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/crm/page.js, app/admin/deals/page.js, app/admin/leads/ConvertDealModal.js, app/admin/leads/LeadImportModal.js, app/admin/leads/dates/page.js, app/admin/quotation/create/page.js, app/admin/quotation/page.js, app/components/Header.js, components/call-recordings/StaffCallRecordingsManager.js */
+/* Admin Blogs Page, CMS Pages, Deals & Bookings Page, Convert Deal Modal, Lead Import Modal, Lead Dates Page, Create Quotation Page, Quotations List Page, Top Header, Staff Call Recordings */
 :where(.ui-box-clickable) {
   cursor: pointer !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-box-8) {
   width: 22px !important;
   height: 22px !important;
@@ -4507,7 +4500,7 @@ h1.page-title.text-white {
   font-size: 0.75rem !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js */
+/* Sales Executive Dashboard */
 :where(.sales-executive-dashboard-btn-2) {
   border-color: #4D5D25 !important;
   color: #4D5D25 !important;
@@ -4515,35 +4508,35 @@ h1.page-title.text-white {
   font-size: 0.88rem !important;
 }
 
-/* app/admin/follow-up/page.js */
+/* Follow-Ups Page */
 :where(.follow-up-box-2) {
   width: auto !important;
   min-width: 205px !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-btn-3) {
   font-size: 10px !important;
   height: 22px !important;
 }
 
-/* app/admin/update-price/page.js */
+/* Update Price Page */
 :where(.update-price-select) {
   border-color: var(--border-color, #D9DDCC) !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js */
+/* Deals & Bookings Page, Invoice Page */
 :where(.ui-head-cell-w-35) {
   width: 35px !important;
 }
 
-/* app/admin/settings/page.js */
+/* Settings Page */
 :where(.settings-box-2) {
   background: #181a1b !important;
   border: 1px solid var(--border-color) !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-box-6) {
   width: 36px !important;
   height: 36px !important;
@@ -4557,36 +4550,36 @@ h1.page-title.text-white {
   box-shadow: 0 2px 6px rgba(0,0,0,0.3) !important;
 }
 
-/* app/admin/leads/[id]/page.js */
+/* Lead 360 Detail Page */
 :where(.lead-detail-text) {
   font-size: 12px !important;
   padding: 4px 10px !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/crm/page.js */
+/* Admin Blogs Page, CMS Pages */
 :where(.ui-btn-fs-11) {
   font-size: 11px !important;
   border-radius: 20px !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-5) {
   background: #FFFFFF !important;
   padding: 0.85rem 1.5rem !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/contacts/page.js, app/admin/crm/page.js, app/admin/dashboard/components/AccountantDashboard.js */
+/* Admin Blogs Page, Contact Inquiries Page, CMS Pages, Accountant Dashboard */
 :where(.ui-box-bg-2) {
   background-color: rgba(0,0,0,0.5) !important;
   z-index: 1060 !important;
 }
 
-/* app/admin/invoice/page.js */
+/* Invoice Page */
 :where(.invoice-btn-2) {
   border-bottom: 3px solid var(--primary, #58632A) !important;
 }
 
-/* app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Super Admin Dashboard */
 :where(.super-admin-dashboard-btn-2) {
   border-color: #E5E7EB !important;
   color: #DC2626 !important;
@@ -4594,7 +4587,7 @@ h1.page-title.text-white {
   font-size: 0.88rem !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-4) {
   width: 32px !important;
   height: 32px !important;
@@ -4602,18 +4595,18 @@ h1.page-title.text-white {
   color: #8B5CF6 !important;
 }
 
-/* components/call-recordings/StaffCallRecordingsManager.js */
+/* Staff Call Recordings */
 :where(.staff-call-recordings-box-4) {
   max-height: 300px !important;
   overflow-y: auto !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js, app/admin/expense-detail/page.js */
+/* Accountant Dashboard, Expense Details Page */
 :where(.ui-box-fs-13) {
   font-size: 0.84rem !important;
 }
 
-/* components/common/EmptyState.js */
+/* Empty State */
 :where(.empty-state-box) {
   width: 64px !important;
   height: 64px !important;
@@ -4621,12 +4614,12 @@ h1.page-title.text-white {
   border: 1px solid var(--border-color) !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/crm/page.js, app/admin/quotation/create/page.js, app/admin/quotation/page.js */
+/* Admin Blogs Page, CMS Pages, Create Quotation Page, Quotations List Page */
 :where(.ui-box-maxw-340) {
   max-width: 340px !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-box-9) {
   width: 42px !important;
   height: 42px !important;
@@ -4634,42 +4627,42 @@ h1.page-title.text-white {
   border: 1px solid rgba(255,255,255,0.2) !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-head-cell) {
   width: 55px !important;
   min-width: 55px !important;
 }
 
-/* app/admin/follow-up/page.js */
+/* Follow-Ups Page */
 :where(.follow-up-icon) {
   font-size: 0.95rem !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js */
+/* Deals & Bookings Page, Invoice Page */
 :where(.ui-box-bg-3) {
   background-color: rgba(19, 28, 39, 0.65) !important;
   z-index: 1050 !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js */
+/* Sales Executive Dashboard */
 :where(.sales-executive-dashboard-box) {
   font-size: 0.72rem !important;
   letter-spacing: 0.8px !important;
 }
 
-/* app/admin/users/page.js */
+/* Users & Team Page */
 :where(.users-box-2) {
   max-width: 520px !important;
   max-height: 90vh !important;
   overflow-y: auto !important;
 }
 
-/* app/admin/quotation/[id]/edit/page.js */
+/* Edit Quotation Page */
 :where(.quotation-detail-edit-head-cell) {
   width: 35% !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-box) {
   position: absolute !important;
   top: 100% !important;
@@ -4682,18 +4675,18 @@ h1.page-title.text-white {
   border-radius: 8px !important;
 }
 
-/* app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js, app/admin/logs/page.js */
+/* KM Logs Detail Page, Petrol Allowance Page, Activity Logs Page */
 :where(.ui-box-6) {
   border-radius: 12px !important;
 }
 
-/* app/admin/quotation/[id]/edit/page.js */
+/* Edit Quotation Page */
 :where(.quotation-detail-edit-box-2) {
   background: rgba(59, 130, 246, 0.1) !important;
   border: 1px solid rgba(59, 130, 246, 0.3) !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-11) {
   background-color: #fffde7 !important;
   color: #b45309 !important;
@@ -4702,24 +4695,24 @@ h1.page-title.text-white {
   border-radius: 6px !important;
 }
 
-/* components/call-recordings/CallRecordingAudioPlayer.js */
+/* Call Recording Audio Player */
 :where(.call-recording-audio-player-btn) {
   font-size: 0.75rem !important;
   height: 28px !important;
 }
 
-/* app/admin/update-price/page.js */
+/* Update Price Page */
 :where(.update-price-head-cell-4) {
   width: 165px !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-18) {
   font-size: 12px !important;
   line-height: 1.4 !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-5) {
   width: 32px !important;
   height: 32px !important;
@@ -4727,33 +4720,33 @@ h1.page-title.text-white {
   color: #F43F5E !important;
 }
 
-/* app/admin/deals/page.js, app/admin/expense-detail/page.js, app/admin/follow-up/page.js, app/admin/invoice/page.js, app/admin/leads/page.js, app/admin/quotation/page.js */
+/* Deals & Bookings Page, Expense Details Page, Follow-Ups Page, Invoice Page, Leads Pipeline Page, Quotations List Page */
 :where(.ui-box-minw-185) {
   width: auto !important;
   min-width: 185px !important;
 }
 
-/* app/sales-executive/leads/page.js */
+/* Sales Executive Leads Page */
 :where(.sales-executive-leads-box-7) {
   background: #F7F7F5 !important;
   border: 1px solid var(--border-color) !important;
 }
 
-/* app/admin/insurance-companies/page.js */
+/* Insurance Companies Page */
 :where(.insurance-companies-box-2) {
   width: 48px !important;
   height: 48px !important;
   background: rgba(13, 110, 253, 0.1) !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-box) {
   color: #DC2626 !important;
   font-size: 0.75rem !important;
   letter-spacing: 0.8px !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-5) {
   background-color: #fef2f2 !important;
   color: #dc2626 !important;
@@ -4762,7 +4755,7 @@ h1.page-title.text-white {
   border-radius: 5px !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-box-12) {
   border-top: 1.5px solid #475569 !important;
   font-size: 0.76rem !important;
@@ -4770,7 +4763,7 @@ h1.page-title.text-white {
   color: #0f172a !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-box-8) {
   background-color: #131C27 !important;
   border-top-left-radius: 12px !important;
@@ -4778,7 +4771,7 @@ h1.page-title.text-white {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
-/* app/admin/variant/page.js */
+/* Vehicle Variants Page */
 :where(.variant-text) {
   background: #181A1B !important;
   border-color: #33383B !important;
@@ -4786,51 +4779,51 @@ h1.page-title.text-white {
   font-weight: bold !important;
 }
 
-/* app/admin/quotation/page.js */
+/* Quotations List Page */
 :where(.quotation-box-2) {
   max-width: 250px !important;
 }
 
-/* app/admin/leads/[id]/page.js */
+/* Lead 360 Detail Page */
 :where(.lead-detail-box-3) {
   background-color: #F1F3ED !important;
   cursor: pointer !important;
   user-select: none !important;
 }
 
-/* app/admin/quotation/create/page.js, app/admin/quotation/page.js */
+/* Create Quotation Page, Quotations List Page */
 :where(.ui-box-maxh-250) {
   z-index: 1050 !important;
   max-height: 250px !important;
   overflow-y: auto !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-box-2) {
   border-color: rgba(255, 255, 255, 0.08) !important;
 }
 
-/* app/admin/contacts/page.js, app/admin/update-price/page.js */
+/* Contact Inquiries Page, Update Price Page */
 :where(.ui-head-cell-minw-200) {
   min-width: 200px !important;
 }
 
-/* app/admin/quotation/[id]/edit/page.js */
+/* Edit Quotation Page */
 :where(.quotation-detail-edit-head-cell-2) {
   width: 13% !important;
 }
 
-/* app/admin/follow-up/page.js, app/admin/leads/[id]/page.js */
+/* Follow-Ups Page, Lead 360 Detail Page */
 :where(.ui-box-5) {
   white-space: pre-wrap !important;
 }
 
-/* app/admin/users/page.js */
+/* Users & Team Page */
 :where(.users-select) {
   width: 170px !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-img-3) {
   height: 78px !important;
   width: auto !important;
@@ -4838,30 +4831,30 @@ h1.page-title.text-white {
   object-fit: contain !important;
 }
 
-/* app/admin/leads/LeadImportModal.js */
+/* Lead Import Modal */
 :where(.lead-import-modal-box-2) {
   overflow-y: auto !important;
   flex: 1 1 auto !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Backoffice Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard */
 :where(.ui-box-fs-30-color-2) {
   font-size: 1.9rem !important;
   line-height: 1 !important;
   color: #16A34A !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-text) {
   background-color: #6366f1 !important;
 }
 
-/* app/admin/expense-detail/page.js, app/admin/km-logs/[userId]/page.js, app/admin/leads/page.js */
+/* Expense Details Page, KM Logs Detail Page, Leads Pipeline Page */
 :where(.ui-head-cell-w-45) {
   width: 45px !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-box-9) {
   position: absolute !important;
   top: 100% !important;
@@ -4874,23 +4867,23 @@ h1.page-title.text-white {
   margin-top: 8px !important;
 }
 
-/* app/admin/reports/page.js */
+/* Reports & Analytics Page */
 :where(.reports-box) {
   height: 14px !important;
   background: #E2E8F0 !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/crm/page.js, app/admin/km-logs/page.js, app/admin/logs/page.js */
+/* Admin Blogs Page, CMS Pages, Petrol Allowance Page, Activity Logs Page */
 :where(.ui-head-cell-w-130) {
   width: 130px !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-btn-2) {
   background-color: rgba(220, 38, 38, 0.05) !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-table) {
   --bs-table-bg: transparent !important;
   --bs-table-accent-bg: transparent !important;
@@ -4900,12 +4893,12 @@ h1.page-title.text-white {
   font-weight: 600 !important;
 }
 
-/* app/admin/contacts/page.js, app/admin/dashboard/components/AccountantDashboard.js */
+/* Contact Inquiries Page, Accountant Dashboard */
 :where(.ui-text-maxw-160) {
   max-width: 160px !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js */
+/* Sales Executive Dashboard */
 :where(.sales-executive-dashboard-box-3) {
   width: 54px !important;
   height: 54px !important;
@@ -4914,19 +4907,19 @@ h1.page-title.text-white {
   font-size: 1.15rem !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-11) {
   border-top: 1px dashed #E2E8F0 !important;
   margin: 8px 0 !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js */
+/* Deals & Bookings Page, Invoice Page */
 :where(.ui-box-minw-225) {
   width: auto !important;
   min-width: 225px !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-15) {
   background-color: #eff6ff !important;
   color: #2563eb !important;
@@ -4935,20 +4928,20 @@ h1.page-title.text-white {
   border-radius: 6px !important;
 }
 
-/* app/admin/dashboard/components/BookingKpiCards.js */
+/* Booking KPI Cards */
 :where(.booking-kpi-cards-text-2) {
   background-color: #EEF2FF !important;
   color: #4F46E5 !important;
   font-size: 0.7rem !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-13) {
   font-size: 0.7rem !important;
   max-width: 160px !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-2) {
   background-color: #fffde7 !important;
   color: #b45309 !important;
@@ -4957,7 +4950,7 @@ h1.page-title.text-white {
   border-radius: 5px !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-img-2) {
   height: 86px !important;
   width: auto !important;
@@ -4965,23 +4958,23 @@ h1.page-title.text-white {
   object-fit: contain !important;
 }
 
-/* app/admin/expense-detail/page.js */
+/* Expense Details Page */
 :where(.expense-detail-head-cell-2) {
   width: 105px !important;
 }
 
-/* app/sales-executive/leads/page.js */
+/* Sales Executive Leads Page */
 :where(.sales-executive-leads-box-3) {
   border-left: 4px solid #DC2626 !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js */
+/* Backoffice Dashboard, Sales Executive Dashboard */
 :where(.ui-box-bg-bordered-2) {
   background: #F8F9FA !important;
   border: 1px solid #E5E7EB !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-box-4) {
   width: 46px !important;
   height: 46px !important;
@@ -4990,12 +4983,12 @@ h1.page-title.text-white {
   flex-shrink: 0 !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-box-14) {
   letter-spacing: 0.3px !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Sales Executive Dashboard, Super Admin Dashboard */
 :where(.ui-box-size-54-fs-18-bg-3) {
   width: 54px !important;
   height: 54px !important;
@@ -5006,7 +4999,7 @@ h1.page-title.text-white {
   font-size: 1.15rem !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-head-cell) {
   width: 55% !important;
   border: 1px solid #334155 !important;
@@ -5016,21 +5009,21 @@ h1.page-title.text-white {
   background-color: rgba(148, 163, 184, 0.9) !important;
 }
 
-/* app/admin/blogs/page.js */
+/* Admin Blogs Page */
 :where(.blogs-img-2) {
   width: 100px !important;
   height: 60px !important;
   object-fit: cover !important;
 }
 
-/* app/admin/deals/page.js, app/admin/follow-up/page.js */
+/* Deals & Bookings Page, Follow-Ups Page */
 :where(.ui-box-minw-210-bg) {
   min-width: 210px !important;
   z-index: 1050 !important;
   background-color: #FFFFFF !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-19) {
   width: 42px !important;
   height: 42px !important;
@@ -5038,14 +5031,14 @@ h1.page-title.text-white {
   color: #0284C7 !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-text) {
   background-color: var(--primary, #58632A) !important;
   letter-spacing: 1px !important;
   font-size: 14px !important;
 }
 
-/* app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/quotation/page.js, app/admin/users/page.js */
+/* Follow-Ups Page, Leads Pipeline Page, Quotations List Page, Users & Team Page */
 :where(.ui-box-size-64-bg) {
   width: 64px !important;
   height: 64px !important;
@@ -5053,73 +5046,73 @@ h1.page-title.text-white {
   color: #DC2626 !important;
 }
 
-/* app/admin/expense-detail/page.js, app/admin/insurance-companies/page.js, app/admin/lead-source/page.js, app/admin/leads/[id]/page.js, app/admin/model/page.js, app/admin/quotation/create/page.js, app/admin/quotation/page.js, app/admin/variant/page.js */
+/* Expense Details Page, Insurance Companies Page, Lead Sources Page, Lead 360 Detail Page, Vehicle Models Page, Create Quotation Page, Quotations List Page, Vehicle Variants Page */
 :where(.ui-box-maxw-520) {
   max-width: 520px !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-box-7) {
   font-size: 0.78rem !important;
   color: #0f172a !important;
   line-height: 1.45 !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-head-cell-3) {
   width: 30% !important;
   min-width: 220px !important;
 }
 
-/* app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/quotation/page.js, app/admin/users/page.js */
+/* Follow-Ups Page, Leads Pipeline Page, Quotations List Page, Users & Team Page */
 :where(.ui-box-bg-8) {
   background-color: rgba(15, 23, 42, 0.65) !important;
   backdrop-filter: blur(4px) !important;
   z-index: 1080 !important;
 }
 
-/* app/admin/reports/page.js */
+/* Reports & Analytics Page */
 :where(.reports-text) {
   width: 28px !important;
   height: 28px !important;
   font-size: 0.75rem !important;
 }
 
-/* app/admin/expense-master/page.js, app/admin/leads/page.js */
+/* Expense Master Page, Leads Pipeline Page */
 :where(.ui-box-maxw-480) {
   max-width: 480px !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-box-3) {
   cursor: pointer !important;
   transition: all 0.2s ease !important;
   background-color: #FFFFFF !important;
 }
 
-/* app/admin/settings/page.js */
+/* Settings Page */
 :where(.settings-input) {
   cursor: pointer !important;
   width: 42px !important;
   height: 22px !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/contacts/page.js, app/admin/crm/page.js, app/admin/deals/page.js, app/admin/expense-detail/page.js, app/admin/invoice/page.js, app/admin/km-logs/page.js, app/admin/leads/[id]/page.js, app/admin/model/page.js, app/admin/update-price/page.js, app/admin/variant/page.js */
+/* Admin Blogs Page, Contact Inquiries Page, CMS Pages, Deals & Bookings Page, Expense Details Page, Invoice Page, Petrol Allowance Page, Lead 360 Detail Page, Vehicle Models Page, Update Price Page, Vehicle Variants Page */
 :where(.ui-head-cell-w-160) {
   width: 160px !important;
 }
 
-/* app/admin/leads/ConvertDealModal.js */
+/* Convert Deal Modal */
 :where(.convert-deal-modal-box) {
   z-index: 1060 !important;
 }
 
-/* app/admin/lead-source/page.js */
+/* Lead Sources Page */
 :where(.lead-source-box) {
   max-width: 260px !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Sales Executive Dashboard, Super Admin Dashboard */
 :where(.ui-box-size-54-fs-18-bg-4) {
   width: 54px !important;
   height: 54px !important;
@@ -5130,32 +5123,32 @@ h1.page-title.text-white {
   font-size: 1.15rem !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-18) {
   background-color: #FEF2F2 !important;
   border-color: #FCA5A5 !important;
   color: #991B1B !important;
 }
 
-/* app/admin/lead-source/page.js, app/admin/leads/[id]/page.js, app/admin/leads/page.js, app/admin/users/page.js, components/common/ErrorState.js */
+/* Lead Sources Page, Lead 360 Detail Page, Leads Pipeline Page, Users & Team Page, common - ErrorState */
 :where(.ui-box-maxw-450) {
   max-width: 450px !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Backoffice Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard */
 :where(.ui-text-fs-11-bg-4) {
   background-color: #FFF7ED !important;
   color: #C2410C !important;
   font-size: 0.7rem !important;
 }
 
-/* app/admin/follow-up/page.js, app/admin/leads/page.js */
+/* Follow-Ups Page, Leads Pipeline Page */
 :where(.ui-text-fs-10-2) {
   font-size: 10px !important;
   padding: 2px 6px !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Sales Executive Dashboard, Super Admin Dashboard */
 :where(.ui-box-size-54-fs-18-bg) {
   width: 54px !important;
   height: 54px !important;
@@ -5166,7 +5159,7 @@ h1.page-title.text-white {
   font-size: 1.15rem !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-box-5) {
   width: 56px !important;
   height: 56px !important;
@@ -5177,32 +5170,32 @@ h1.page-title.text-white {
   font-size: 1.15rem !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-box-9) {
   font-size: 11px !important;
   max-width: 90% !important;
 }
 
-/* app/admin/leads/page.js, app/admin/profile/page.js, components/call-recordings/StaffCallRecordingsManager.js */
+/* Leads Pipeline Page, My Profile Page, Staff Call Recordings */
 :where(.ui-box-11) {
   cursor: not-allowed !important;
 }
 
-/* app/admin/invoice/page.js */
+/* Invoice Page */
 :where(.invoice-box-5) {
   max-height: 260px !important;
   overflow-y: auto !important;
   z-index: 1100 !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Backoffice Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard */
 :where(.ui-text-fs-11-bg) {
   background-color: #DCFCE7 !important;
   color: #16A34A !important;
   font-size: 0.7rem !important;
 }
 
-/* app/components/SalesExecutiveLayout.js */
+/* components - SalesExecutiveLayout */
 :where(.sales-executive-layout-box-2) {
   width: 38px !important;
   height: 38px !important;
@@ -5214,34 +5207,34 @@ h1.page-title.text-white {
   box-shadow: 0 0 12px rgba(88, 99, 42, 0.4) !important;
 }
 
-/* app/admin/deals/page.js, app/admin/leads/[id]/page.js */
+/* Deals & Bookings Page, Lead 360 Detail Page */
 :where(.ui-box-bg-6) {
   background-color: #2A3816 !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-text-4) {
   color: #E11D48 !important;
   letter-spacing: 0.6px !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-divider) {
   border-color: var(--border-color) !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-box-13) {
   color: #991b1b !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-link) {
   color: #4D5D25 !important;
   font-size: 0.84rem !important;
 }
 
-/* components/common/ErrorState.js */
+/* common - ErrorState */
 :where(.error-state-box) {
   width: 64px !important;
   height: 64px !important;
@@ -5249,56 +5242,56 @@ h1.page-title.text-white {
   border: 1px solid rgba(220, 38, 38, 0.3) !important;
 }
 
-/* app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/profile/page.js */
+/* Follow-Ups Page, Leads Pipeline Page, My Profile Page */
 :where(.ui-btn-fs-14) {
   font-size: 0.85rem !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js, app/admin/update-price/page.js */
+/* Deals & Bookings Page, Invoice Page, Lead 360 Detail Page, Update Price Page */
 :where(.ui-head-cell-w-40) {
   width: 40px !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/contacts/page.js, app/admin/crm/page.js */
+/* Admin Blogs Page, Contact Inquiries Page, CMS Pages */
 :where(.ui-btn-fs-12-bordered) {
   font-size: 12px !important;
   border: none !important;
 }
 
-/* app/admin/invoice/page.js */
+/* Invoice Page */
 :where(.invoice-box-2) {
   min-height: 320px !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-cell-3) {
   padding: 0.75rem 0.75rem !important;
   white-space: normal !important;
   word-break: break-word !important;
 }
 
-/* app/admin/brand/page.js, app/admin/deals/page.js, app/admin/km-logs/page.js, app/admin/leads/LeadImportModal.js, app/admin/leads/[id]/page.js, app/admin/leads/page.js, app/admin/logs/page.js, app/admin/users/page.js, app/components/Header.js, components/insurance/InsuranceManager.js, components/insurance/InsuranceRecordsManager.js */
+/* Brands Page, Deals & Bookings Page, Petrol Allowance Page, Lead Import Modal, Lead 360 Detail Page, Leads Pipeline Page, Activity Logs Page, Users & Team Page, Top Header, Insurance Reminders Manager, Insurance Records Manager */
 :where(.ui-note-fs-12) {
   font-size: 12px !important;
 }
 
-/* app/admin/leads/page.js, components/common/Modal.js */
+/* Leads Pipeline Page, common - Modal */
 :where(.ui-box-10) {
   overflow-y: auto !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-2) {
   width: 185px !important;
 }
 
-/* components/common/CKEditorComponent.js */
+/* common - CKEditorComponent */
 :where(.ckeditor-textarea) {
   resize: vertical !important;
   font-size: 14px !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-10) {
   background-color: #e8f5e9 !important;
   color: #2e7d32 !important;
@@ -5307,31 +5300,31 @@ h1.page-title.text-white {
   border-radius: 6px !important;
 }
 
-/* components/insurance/InsuranceManager.js */
+/* Insurance Reminders Manager */
 :where(.insurance-box-3) {
   background-color: rgba(0,0,0,0.55) !important;
   z-index: 1055 !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-cell) {
   text-align: center !important;
   padding: 0.75rem 0.5rem !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Sales Manager Dashboard, Super Admin Dashboard */
 :where(.ui-box-bg-bordered-3) {
   background-color: #F9FAFB !important;
   border: 1px solid #F3F4F6 !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-box-10) {
   background-color: #fef2f2 !important;
   border-color: #fecaca !important;
 }
 
-/* app/admin/leads/LeadImportModal.js */
+/* Lead Import Modal */
 :where(.lead-import-modal-box) {
   max-width: 1000px !important;
   max-height: 92vh !important;
@@ -5339,7 +5332,7 @@ h1.page-title.text-white {
   flex-direction: column !important;
 }
 
-/* components/common/Search.js */
+/* common - Search */
 :where(.search-icon) {
   left: 12px !important;
   z-index: 3 !important;
@@ -5347,68 +5340,68 @@ h1.page-title.text-white {
   font-size: 0.85rem !important;
 }
 
-/* app/admin/leads/[id]/page.js */
+/* Lead 360 Detail Page */
 :where(.lead-detail-box) {
   background: #ffffff !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-strong) {
   color: #FBBF24 !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-15) {
   font-size: 0.62rem !important;
 }
 
-/* app/sales-executive/leads/page.js */
+/* Sales Executive Leads Page */
 :where(.sales-executive-leads-box-4) {
   border-left: 4px solid #15803D !important;
 }
 
-/* app/admin/crm/page.js, app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/page.js, components/insurance/InsuranceManager.js, components/insurance/InsuranceRecordsManager.js */
+/* CMS Pages, Deals & Bookings Page, Invoice Page, Leads Pipeline Page, Insurance Reminders Manager, Insurance Records Manager */
 :where(.ui-head-cell-w-70) {
   width: 70px !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Backoffice Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard */
 :where(.ui-text-fs-11-bg-3) {
   background-color: #FEF3C7 !important;
   color: #D97706 !important;
   font-size: 0.7rem !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js */
+/* Backoffice Dashboard, Sales Executive Dashboard */
 :where(.ui-btn-bg) {
   background-color: #4D5D25 !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-btn-4) {
   font-size: 12px !important;
   line-height: 1 !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/brand/page.js, app/admin/contacts/page.js, app/admin/crm/page.js, app/admin/deals/page.js, app/admin/follow-up/page.js, app/admin/invoice/page.js, app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js, app/admin/leads/ConvertDealModal.js, app/admin/leads/LeadImportModal.js, app/admin/leads/[id]/page.js, app/admin/leads/dates/page.js, app/admin/leads/page.js, app/admin/logs/page.js, app/admin/quotation/create/page.js, app/admin/quotation/page.js, app/admin/users/page.js, components/insurance/InsuranceManager.js, components/insurance/InsuranceRecordsManager.js */
+/* Admin Blogs Page, Brands Page, Contact Inquiries Page, CMS Pages, Deals & Bookings Page, Follow-Ups Page, Invoice Page, KM Logs Detail Page, Petrol Allowance Page, Convert Deal Modal, Lead Import Modal, Lead 360 Detail Page, Lead Dates Page, Leads Pipeline Page, Activity Logs Page, Create Quotation Page, Quotations List Page, Users & Team Page, Insurance Reminders Manager, Insurance Records Manager */
 :where(.ui-text-fs-11) {
   font-size: 11px !important;
 }
 
-/* app/admin/quotation/page.js */
+/* Quotations List Page */
 :where(.quotation-box) {
   min-width: 195px !important;
   z-index: 1050 !important;
   background-color: #FFFFFF !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js */
+/* Deals & Bookings Page, Invoice Page, Lead 360 Detail Page */
 :where(.ui-list-fs-12) {
   font-size: 0.72rem !important;
   line-height: 1.4 !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box) {
   width: 32px !important;
   height: 32px !important;
@@ -5416,7 +5409,7 @@ h1.page-title.text-white {
   color: #3B82F6 !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-box-4) {
   width: 56px !important;
   height: 56px !important;
@@ -5425,78 +5418,78 @@ h1.page-title.text-white {
   font-size: 1.15rem !important;
 }
 
-/* app/admin/crm/page.js */
+/* CMS Pages */
 :where(.crm-img-2) {
   width: 80px !important;
   height: 50px !important;
   object-fit: cover !important;
 }
 
-/* components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
+/* Call Recordings Audit, Staff Call Recordings */
 :where(.ui-note-color) {
   color: #cbd5e1 !important;
 }
 
-/* app/admin/leads/ConvertDealModal.js */
+/* Convert Deal Modal */
 :where(.convert-deal-modal-box-4) {
   max-height: 78vh !important;
   overflow-y: auto !important;
 }
 
-/* app/admin/follow-up/page.js */
+/* Follow-Ups Page */
 :where(.follow-up-btn) {
   gap: 6px !important;
   font-size: 0.82rem !important;
 }
 
-/* app/admin/leads/LeadImportModal.js, app/admin/quotation/[id]/edit/page.js */
+/* Lead Import Modal, Edit Quotation Page */
 :where(.ui-head-cell-4) {
   width: 10% !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js, app/admin/follow-up/page.js */
+/* Backoffice Dashboard, Super Admin Dashboard, Follow-Ups Page */
 :where(.ui-text-fs-12-2) {
   font-size: 0.74rem !important;
 }
 
-/* app/admin/expense-detail/page.js, app/admin/expense-master/page.js */
+/* Expense Details Page, Expense Master Page */
 :where(.ui-box-maxw-440) {
   max-width: 440px !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/insurance-companies/page.js, app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js */
+/* Admin Blogs Page, Insurance Companies Page, KM Logs Detail Page, Petrol Allowance Page */
 :where(.ui-head-cell-w-110) {
   width: 110px !important;
 }
 
-/* app/admin/leads/dates/page.js, app/admin/leads/page.js */
+/* Lead Dates Page, Leads Pipeline Page */
 :where(.ui-btn-fs-12-bg-bordered) {
   font-size: 12px !important;
   border: none !important;
   background: transparent !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-9) {
   border-color: #f1f5f9 !important;
 }
 
-/* app/admin/contacts/page.js, app/admin/expense-detail/page.js */
+/* Contact Inquiries Page, Expense Details Page */
 :where(.ui-head-cell-minw-160) {
   min-width: 160px !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js, app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js */
+/* Accountant Dashboard, Deals & Bookings Page, Invoice Page, Lead 360 Detail Page */
 :where(.ui-tbody-fs-14) {
   font-size: 0.88rem !important;
 }
 
-/* app/admin/brand/page.js, app/admin/expense-master/page.js, app/admin/lead-source/page.js, app/admin/model/page.js, app/admin/users/page.js, app/admin/variant/page.js */
+/* Brands Page, Expense Master Page, Lead Sources Page, Vehicle Models Page, Users & Team Page, Vehicle Variants Page */
 :where(.ui-head-cell-w-90) {
   width: 90px !important;
 }
 
-/* app/admin/leads/ConvertDealModal.js */
+/* Convert Deal Modal */
 :where(.convert-deal-modal-box-7) {
   width: 34px !important;
   height: 34px !important;
@@ -5507,52 +5500,52 @@ h1.page-title.text-white {
   justify-content: center !important;
 }
 
-/* app/admin/deals/page.js, app/admin/leads/LeadImportModal.js */
+/* Deals & Bookings Page, Lead Import Modal */
 :where(.ui-text) {
   cursor: default !important;
 }
 
-/* app/admin/reports/ReportsNav.js */
+/* admin - reports - ReportsNav */
 :where(.reports-nav-link) {
   font-size: 0.875rem !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-row-2) {
   border-bottom: 1px solid #F8FAFC !important;
 }
 
-/* app/admin/update-price/page.js */
+/* Update Price Page */
 :where(.update-price-text) {
   border-color: #eab308 !important;
 }
 
-/* app/admin/invoice/page.js, app/admin/profile/page.js */
+/* Invoice Page, My Profile Page */
 :where(.ui-box-bg-9) {
   background-color: #F7F7F5 !important;
   min-height: 100vh !important;
 }
 
-/* app/admin/reports/page.js */
+/* Reports & Analytics Page */
 :where(.reports-box-3) {
   height: 6px !important;
   width: 80px !important;
   background: #E2E8F0 !important;
 }
 
-/* app/admin/follow-up/page.js */
+/* Follow-Ups Page */
 :where(.follow-up-text) {
   font-size: 10px !important;
   padding: 3px 7px !important;
 }
 
-/* app/admin/update-price/page.js */
+/* Update Price Page */
 :where(.update-price-box-3) {
   background: linear-gradient(90deg, rgba(88, 99, 42, 0.12), rgba(19, 28, 39, 0.08)) !important;
   border-color: var(--primary, #58632A) !important;
 }
 
-/* app/admin/brand/page.js */
+/* Brands Page */
 :where(.brand-img) {
   width: 28px !important;
   height: 28px !important;
@@ -5560,7 +5553,7 @@ h1.page-title.text-white {
   border-radius: 4px !important;
 }
 
-/* app/components/Toast.js */
+/* components - Toast */
 :where(.toast-box) {
   position: fixed !important;
   top: 20px !important;
@@ -5571,44 +5564,44 @@ h1.page-title.text-white {
   gap: 10px !important;
 }
 
-/* app/admin/leads/LeadImportModal.js, components/call-recordings/AdminCallRecordingsAudit.js */
+/* Lead Import Modal, Call Recordings Audit */
 :where(.ui-box-maxw-220) {
   max-width: 220px !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-box-2) {
   flex: 1 !important;
 }
 
-/* app/admin/follow-up/page.js */
+/* Follow-Ups Page */
 :where(.follow-up-box-4) {
   font-size: 0.75rem !important;
   max-width: 220px !important;
 }
 
-/* app/admin/leads/dates/page.js, app/components/Header.js, app/components/Sidebar.js */
+/* Lead Dates Page, Top Header, Sidebar Navigation */
 :where(.ui-box-9) {
   min-width: 0 !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js, app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Accountant Dashboard, Backoffice Dashboard, Sales Manager Dashboard, Super Admin Dashboard */
 :where(.ui-divider-bordered) {
   border-color: #F1F5F9 !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-link-2) {
   font-size: 0.75rem !important;
   letter-spacing: 0.5px !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-row) {
   border-color: #F8FAFC !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-box-8) {
   width: 56px !important;
   height: 56px !important;
@@ -5619,12 +5612,12 @@ h1.page-title.text-white {
   font-size: 1.15rem !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-box-7) {
   max-width: 60% !important;
 }
 
-/* app/admin/expense-master/page.js */
+/* Expense Master Page */
 :where(.expense-master-box) {
   width: 32px !important;
   height: 32px !important;
@@ -5638,41 +5631,41 @@ h1.page-title.text-white {
   font-size: 14px !important;
 }
 
-/* app/admin/expense-detail/page.js */
+/* Expense Details Page */
 :where(.expense-detail-box) {
   min-height: 220px !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-12) {
   font-size: 11px !important;
   border-color: #f1f5f9 !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-head-cell-5) {
   min-width: 160px !important;
   padding: 0.75rem 0.75rem !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-btn) {
   font-size: 0.8rem !important;
   padding: 4px 9px !important;
 }
 
-/* app/admin/reports/page.js, app/admin/update-price/page.js */
+/* Reports & Analytics Page, Update Price Page */
 :where(.ui-select) {
   width: auto !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-box-3) {
   border-left: 1px solid #E5E7EB !important;
   height: 24px !important;
 }
 
-/* app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Super Admin Dashboard */
 :where(.super-admin-dashboard-link-2) {
   border-color: #E5E7EB !important;
   border-radius: 14px !important;
@@ -5681,70 +5674,70 @@ h1.page-title.text-white {
   font-size: 0.86rem !important;
 }
 
-/* app/admin/contacts/page.js */
+/* Contact Inquiries Page */
 :where(.contacts-box-3) {
   min-height: 120px !important;
   white-space: pre-wrap !important;
   line-height: 1.6 !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-icon) {
   font-size: 16px !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-box-2) {
   min-height: 18px !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-text-3) {
   color: #94A3B8 !important;
   font-size: 11px !important;
 }
 
-/* app/admin/contacts/page.js */
+/* Contact Inquiries Page */
 :where(.contacts-head-cell) {
   min-width: 180px !important;
 }
 
-/* app/admin/deals/page.js, app/admin/leads/[id]/page.js */
+/* Deals & Bookings Page, Lead 360 Detail Page */
 :where(.ui-title-color) {
   color: var(--primary, #58632A) !important;
 }
 
-/* app/admin/leads/[id]/page.js */
+/* Lead 360 Detail Page */
 :where(.lead-detail-box-5) {
   transition: all 0.15s ease !important;
   border-color: #e2e8f0 !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-icon-2) {
   color: #64748B !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Backoffice Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard */
 :where(.ui-text-fs-11-bg-2) {
   background-color: #EFF6FF !important;
   color: #2563EB !important;
   font-size: 0.7rem !important;
 }
 
-/* app/components/Sidebar.js */
+/* Sidebar Navigation */
 :where(.sidebar-link) {
   min-width: 0 !important;
   flex: 1 !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-box-4) {
   background-color: rgba(220, 233, 162, 0.15) !important;
   border: 1px solid rgba(220, 233, 162, 0.3) !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-btn) {
   border-color: #E5E7EB !important;
   color: #DC2626 !important;
@@ -5752,20 +5745,20 @@ h1.page-title.text-white {
   font-size: 0.85rem !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-4) {
   max-width: 680px !important;
   max-height: 90vh !important;
   overflow: hidden !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-8) {
   background: #ffffff !important;
   border: 1px solid #e2e8f0 !important;
 }
 
-/* app/admin/expense-detail/page.js */
+/* Expense Details Page */
 :where(.expense-detail-box-2) {
   min-width: 165px !important;
   z-index: 1060 !important;
@@ -5774,7 +5767,7 @@ h1.page-title.text-white {
   background-color: #FFFFFF !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-text-4) {
   background: rgba(255, 255, 255, 0.06) !important;
   color: #94A3B8 !important;
@@ -5783,36 +5776,36 @@ h1.page-title.text-white {
   max-width: 110px !important;
 }
 
-/* app/admin/settings/page.js, components/call-recordings/StaffCallRecordingsManager.js */
+/* Settings Page, Staff Call Recordings */
 :where(.ui-select-maxw-200) {
   max-width: 200px !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-text-2) {
   color: #E2E8F0 !important;
 }
 
-/* app/admin/crm/page.js */
+/* CMS Pages */
 :where(.crm-img) {
   width: 45px !important;
   height: 32px !important;
   object-fit: cover !important;
 }
 
-/* app/admin/follow-up/page.js */
+/* Follow-Ups Page */
 :where(.follow-up-box-3) {
   width: 190px !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Backoffice Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard */
 :where(.ui-box-fs-30-color) {
   font-size: 1.9rem !important;
   line-height: 1 !important;
   color: #2563EB !important;
 }
 
-/* app/admin/reports/page.js */
+/* Reports & Analytics Page */
 :where(.reports-img) {
   width: 36px !important;
   height: 36px !important;
@@ -5821,53 +5814,53 @@ h1.page-title.text-white {
   object-fit: cover !important;
 }
 
-/* app/admin/update-price/page.js */
+/* Update Price Page */
 :where(.update-price-box-2) {
   background: linear-gradient(135deg, rgba(88, 99, 42, 0.05), rgba(19, 28, 39, 0.02)) !important;
   border: 1px solid var(--border-color, #D9DDCC) !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-6) {
   max-width: 560px !important;
 }
 
-/* app/sales-executive/leads/page.js */
+/* Sales Executive Leads Page */
 :where(.sales-executive-leads-box) {
   border-left: 4px solid var(--primary) !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-14) {
   max-width: 460px !important;
   width: 92% !important;
 }
 
-/* app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js */
+/* KM Logs Detail Page, Petrol Allowance Page */
 :where(.ui-box-bg-10) {
   background-color: rgba(19, 28, 39, 0.65) !important;
   z-index: 1065 !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/contacts/page.js, app/admin/crm/page.js, app/admin/deals/page.js, app/admin/follow-up/page.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js, app/admin/quotation/page.js, app/admin/update-price/page.js, components/insurance/InsuranceManager.js, components/insurance/InsuranceRecordsManager.js */
+/* Admin Blogs Page, Contact Inquiries Page, CMS Pages, Deals & Bookings Page, Follow-Ups Page, Invoice Page, Lead 360 Detail Page, Quotations List Page, Update Price Page, Insurance Reminders Manager, Insurance Records Manager */
 :where(.ui-head-cell-w-50) {
   width: 50px !important;
 }
 
-/* app/admin/leads/[id]/page.js */
+/* Lead 360 Detail Page */
 :where(.lead-detail-btn) {
   width: 32px !important;
   height: 32px !important;
   background: rgba(0,0,0,0.05) !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-head-cell-3) {
   width: 130px !important;
   padding: 0.75rem 0.75rem !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-3) {
   width: 32px !important;
   height: 32px !important;
@@ -5875,35 +5868,35 @@ h1.page-title.text-white {
   color: #0284C7 !important;
 }
 
-/* app/admin/brand/page.js, app/admin/expense-master/page.js, app/admin/insurance-companies/page.js, app/admin/lead-source/page.js, app/admin/model/page.js, app/admin/users/page.js, app/admin/variant/page.js */
+/* Brands Page, Expense Master Page, Insurance Companies Page, Lead Sources Page, Vehicle Models Page, Users & Team Page, Vehicle Variants Page */
 :where(.ui-head-cell-w-60) {
   width: 60px !important;
 }
 
-/* components/call-recordings/CallRecordingAudioPlayer.js */
+/* Call Recording Audio Player */
 :where(.call-recording-audio-player-audio) {
   height: 32px !important;
   max-width: 240px !important;
 }
 
-/* components/insurance/InsuranceRecordsManager.js */
+/* Insurance Records Manager */
 :where(.insurance-records-box-3) {
   background-color: rgba(0,0,0,0.55) !important;
   z-index: 1060 !important;
 }
 
-/* components/call-recordings/AdminCallRecordingsAudit.js */
+/* Call Recordings Audit */
 :where(.admin-call-recordings-audit-box-2) {
   background-color: rgba(0,0,0,0.65) !important;
   z-index: 1065 !important;
 }
 
-/* components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
+/* Call Recordings Audit, Staff Call Recordings */
 :where(.ui-head-cell-w-56) {
   width: 56px !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js */
+/* Sales Executive Dashboard */
 :where(.sales-executive-dashboard-box-6) {
   width: 38px !important;
   height: 38px !important;
@@ -5911,7 +5904,7 @@ h1.page-title.text-white {
   color: #16A34A !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-7) {
   background-color: #f3f4f6 !important;
   color: #4b5563 !important;
@@ -5920,7 +5913,7 @@ h1.page-title.text-white {
   border-radius: 5px !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-text) {
   font-size: 11px !important;
   padding: 3px 8px !important;
@@ -5929,14 +5922,14 @@ h1.page-title.text-white {
   border-color: #FED7AA !important;
 }
 
-/* app/components/SalesExecutiveLayout.js */
+/* components - SalesExecutiveLayout */
 :where(.sales-executive-layout-box) {
   min-height: 100vh !important;
   background-color: var(--body-bg) !important;
   color: var(--text-primary) !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-box-11) {
   border-top: 1px dashed #666 !important;
   width: 200px !important;
@@ -5944,23 +5937,23 @@ h1.page-title.text-white {
   padding-top: 6px !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js, app/admin/dashboard/components/BookingKpiCards.js, app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js, app/admin/deals/page.js, app/admin/follow-up/page.js, app/admin/profile/page.js, app/admin/quotation/[id]/edit/page.js, app/admin/quotation/create/page.js, app/admin/quotation/page.js, app/admin/reports/insurance-renewals/page.js, app/admin/reports/page.js, app/admin/reports/payment-collection/page.js, app/admin/reports/sales-register/page.js, app/sales-executive/leads/page.js, components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js, components/common/Input.js, components/common/Select.js, components/common/Textarea.js */
+/* Accountant Dashboard, Booking KPI Cards, Backoffice Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard, Deals & Bookings Page, Follow-Ups Page, My Profile Page, Edit Quotation Page, Create Quotation Page, Quotations List Page, Insurance Renewals Report, Reports & Analytics Page, Payment Collection Report, Sales Register Report, Sales Executive Leads Page, Call Recordings Audit, Staff Call Recordings, common - Input, common - Select, common - Textarea */
 :where(.ui-box-fs-12) {
   font-size: 0.75rem !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js */
+/* Deals & Bookings Page, Invoice Page */
 :where(.ui-tbody-fs-14-2) {
   font-size: 0.9rem !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-table) {
   width: 100% !important;
   min-width: 820px !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-input) {
   background-color: #f1f5f9 !important;
   color: #131C27 !important;
@@ -5968,7 +5961,7 @@ h1.page-title.text-white {
   user-select: none !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-cell-4) {
   width: 185px !important;
   min-width: 185px !important;
@@ -5976,7 +5969,7 @@ h1.page-title.text-white {
   white-space: nowrap !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-14) {
   background-color: #fef2f2 !important;
   color: #dc2626 !important;
@@ -5985,18 +5978,18 @@ h1.page-title.text-white {
   border-radius: 6px !important;
 }
 
-/* app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js */
+/* KM Logs Detail Page, Petrol Allowance Page */
 :where(.ui-head-cell-w-55) {
   width: 55px !important;
 }
 
-/* app/admin/brand/page.js, app/admin/leads/page.js, app/admin/model/page.js */
+/* Brands Page, Leads Pipeline Page, Vehicle Models Page */
 :where(.ui-box-bg-bordered) {
   background: #181A1B !important;
   border: 1px solid #33383B !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-4) {
   background-color: #f0fdf4 !important;
   color: #16a34a !important;
@@ -6005,19 +5998,19 @@ h1.page-title.text-white {
   border-radius: 5px !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-box-5) {
   flex: 1 1 360px !important;
   min-width: 0 !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-head-cell-2) {
   width: 27% !important;
   min-width: 215px !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-6) {
   background-color: #eff6ff !important;
   color: #2563eb !important;
@@ -6026,12 +6019,12 @@ h1.page-title.text-white {
   border-radius: 5px !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-cell-2) {
   padding: 0.75rem 0.75rem !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-18) {
   width: 42px !important;
   height: 42px !important;
@@ -6039,58 +6032,58 @@ h1.page-title.text-white {
   color: #E11D48 !important;
 }
 
-/* app/admin/contacts/page.js */
+/* Contact Inquiries Page */
 :where(.contacts-box-2) {
   max-width: 280px !important;
   cursor: pointer !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-text-3) {
   font-size: 0.74rem !important;
   letter-spacing: 0.8px !important;
 }
 
-/* app/components/SalesExecutiveLayout.js */
+/* components - SalesExecutiveLayout */
 :where(.sales-executive-layout-text) {
   font-size: 0.72rem !important;
   letter-spacing: 0.5px !important;
   color: var(--header-title-color) !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/contacts/page.js, app/admin/crm/page.js, app/admin/deals/page.js, app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/quotation/page.js */
+/* Admin Blogs Page, Contact Inquiries Page, CMS Pages, Deals & Bookings Page, Follow-Ups Page, Leads Pipeline Page, Quotations List Page */
 :where(.ui-box) {
   min-height: 360px !important;
 }
 
-/* app/admin/update-price/page.js */
+/* Update Price Page */
 :where(.update-price-row) {
   transition: background-color 0.15s ease !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js, app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js, app/reset-password/page.js, components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
+/* Accountant Dashboard, Backoffice Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard, Reset Password Page, Call Recordings Audit, Staff Call Recordings */
 :where(.ui-box-fs-12-2) {
   font-size: 0.78rem !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-text-2) {
   color: #111827 !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-text-2) {
   font-size: 0.68rem !important;
   letter-spacing: 0.6px !important;
   color: #94A3B8 !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js, app/admin/quotation/[id]/page.js */
+/* Backoffice Dashboard, Super Admin Dashboard, Quotation View Page */
 :where(.ui-box-fs-13-2) {
   font-size: 0.82rem !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-9) {
   width: 32px !important;
   height: 32px !important;
@@ -6098,13 +6091,13 @@ h1.page-title.text-white {
   color: #FFFFFF !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js */
+/* Deals & Bookings Page, Invoice Page */
 :where(.ui-box-4) {
   border-radius: 14px !important;
   overflow: hidden !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js */
+/* Sales Executive Dashboard */
 :where(.sales-executive-dashboard-box-4) {
   width: 40px !important;
   height: 40px !important;
@@ -6112,7 +6105,7 @@ h1.page-title.text-white {
   color: #334155 !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js */
+/* Sales Executive Dashboard */
 :where(.sales-executive-dashboard-btn) {
   background-color: #4D5D25 !important;
   color: #ffffff !important;
@@ -6121,26 +6114,26 @@ h1.page-title.text-white {
   border: none !important;
 }
 
-/* app/admin/dashboard/components/BookingKpiCards.js */
+/* Booking KPI Cards */
 :where(.booking-kpi-cards-box) {
   font-size: 1.9rem !important;
   line-height: 1 !important;
   color: #0284C7 !important;
 }
 
-/* app/admin/contacts/page.js */
+/* Contact Inquiries Page */
 :where(.contacts-head-cell-2) {
   min-width: 250px !important;
 }
 
-/* app/admin/dashboard/components/BookingKpiCards.js */
+/* Booking KPI Cards */
 :where(.booking-kpi-cards-box-2) {
   font-size: 1.9rem !important;
   line-height: 1 !important;
   color: #4F46E5 !important;
 }
 
-/* app/components/SalesExecutiveLayout.js */
+/* components - SalesExecutiveLayout */
 :where(.sales-executive-layout-box-4) {
   width: 30px !important;
   height: 30px !important;
@@ -6154,7 +6147,7 @@ h1.page-title.text-white {
   color: #fff !important;
 }
 
-/* app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Super Admin Dashboard */
 :where(.super-admin-dashboard-box-2) {
   width: 2px !important;
   background-color: #E2E8F0 !important;
@@ -6163,12 +6156,12 @@ h1.page-title.text-white {
   bottom: -16px !important;
 }
 
-/* app/admin/reports/insurance-renewals/page.js, app/admin/reports/payment-collection/page.js */
+/* Insurance Renewals Report, Payment Collection Report */
 :where(.ui-box-bordered-2) {
   border-left: 4px solid #dc3545 !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-box-2) {
   width: 42px !important;
   height: 42px !important;
@@ -6176,49 +6169,49 @@ h1.page-title.text-white {
   color: #16A34A !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-text) {
   font-size: 11px !important;
   max-width: 100% !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-btn-2) {
   background-color: #4D5D25 !important;
   border-color: #4D5D25 !important;
 }
 
-/* components/call-recordings/StaffCallRecordingsManager.js */
+/* Staff Call Recordings */
 :where(.staff-call-recordings-box) {
   border: 2px dashed !important;
   transition: all 0.2s ease !important;
 }
 
-/* app/admin/deals/page.js, app/admin/expense-detail/page.js, app/admin/users/page.js */
+/* Deals & Bookings Page, Expense Details Page, Users & Team Page */
 :where(.ui-box-w-200) {
   width: 200px !important;
 }
 
-/* app/admin/leads/[id]/page.js, app/admin/users/page.js */
+/* Lead 360 Detail Page, Users & Team Page */
 :where(.ui-text-fs-11-4) {
   font-size: 10.5px !important;
 }
 
-/* app/admin/insurance-companies/page.js */
+/* Insurance Companies Page */
 :where(.insurance-companies-box-4) {
   width: 48px !important;
   height: 48px !important;
   background: rgba(108, 117, 125, 0.1) !important;
 }
 
-/* app/admin/leads/ConvertDealModal.js */
+/* Convert Deal Modal */
 :where(.convert-deal-modal-box-5) {
   line-height: 1.4 !important;
   word-break: break-word !important;
   white-space: normal !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-cell-6) {
   border: 1px solid #334155 !important;
   padding: 7px 12px !important;
@@ -6230,7 +6223,7 @@ h1.page-title.text-white {
   background-color: rgba(255, 247, 237, 0.78) !important;
 }
 
-/* app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Super Admin Dashboard */
 :where(.super-admin-dashboard-text-2) {
   width: 10px !important;
   height: 10px !important;
@@ -6238,29 +6231,29 @@ h1.page-title.text-white {
   top: 4px !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/contacts/page.js, app/admin/crm/page.js, app/admin/expense-detail/page.js, app/admin/logs/page.js */
+/* Admin Blogs Page, Contact Inquiries Page, CMS Pages, Expense Details Page, Activity Logs Page */
 :where(.ui-table) {
   width: 100% !important;
 }
 
-/* app/admin/update-price/page.js */
+/* Update Price Page */
 :where(.update-price-box-4) {
   max-width: 180px !important;
   font-size: 11px !important;
 }
 
-/* components/call-recordings/StaffCallRecordingsManager.js */
+/* Staff Call Recordings */
 :where(.staff-call-recordings-box-2) {
   background-color: rgba(37, 99, 235, 0.06) !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/crm/page.js */
+/* Admin Blogs Page, CMS Pages */
 :where(.ui-box-2) {
   max-height: 75vh !important;
   overflow-y: auto !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-cell-2) {
   border: 1px solid #334155 !important;
   padding: 8px 12px !important;
@@ -6268,29 +6261,29 @@ h1.page-title.text-white {
   font-weight: 700 !important;
 }
 
-/* app/admin/quotation/create/page.js, app/admin/quotation/page.js */
+/* Create Quotation Page, Quotations List Page */
 :where(.ui-box-maxh-700) {
   max-height: 700px !important;
   overflow-y: auto !important;
 }
 
-/* app/admin/quotation/page.js, app/admin/reports/page.js */
+/* Quotations List Page, Reports & Analytics Page */
 :where(.ui-box-w-220) {
   width: 220px !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-15) {
   background-color: #131C27 !important;
   border-bottom: 2px solid #58632A !important;
 }
 
-/* app/admin/follow-up/page.js */
+/* Follow-Ups Page */
 :where(.follow-up-btn-4) {
   background-color: rgba(13, 110, 253, 0.08) !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-6) {
   width: 32px !important;
   height: 32px !important;
@@ -6298,12 +6291,12 @@ h1.page-title.text-white {
   color: #F97316 !important;
 }
 
-/* components/call-recordings/AdminCallRecordingsAudit.js */
+/* Call Recordings Audit */
 :where(.admin-call-recordings-audit-box) {
   border-left: 4px solid #ef4444 !important;
 }
 
-/* components/common/Modal.js */
+/* common - Modal */
 :where(.modal-box) {
   max-height: 90vh !important;
   display: flex !important;
@@ -6311,86 +6304,86 @@ h1.page-title.text-white {
   overflow: hidden !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-label-2) {
   color: #F59E0B !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js */
+/* Deals & Bookings Page, Invoice Page */
 :where(.ui-box-bg-color-3) {
   background-color: #131C27 !important;
   color: #DCE9A2 !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-10) {
   width: 34px !important;
   height: 34px !important;
 }
 
-/* app/admin/leads/[id]/page.js */
+/* Lead 360 Detail Page */
 :where(.lead-detail-box-7) {
   max-width: 180px !important;
 }
 
-/* components/insurance/InsuranceManager.js */
+/* Insurance Reminders Manager */
 :where(.insurance-box-2) {
   background-color: rgba(0, 0, 0, 0.55) !important;
   z-index: 1055 !important;
 }
 
-/* app/admin/follow-up/page.js */
+/* Follow-Ups Page */
 :where(.follow-up-btn-3) {
   border-color: #e2e8f0 !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Backoffice Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard */
 :where(.ui-box-fs-30-color-3) {
   font-size: 1.9rem !important;
   line-height: 1 !important;
   color: #C2410C !important;
 }
 
-/* app/admin/reports/page.js */
+/* Reports & Analytics Page */
 :where(.reports-box-2) {
   border-radius: 4px !important;
 }
 
-/* app/admin/expense-detail/page.js, app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/quotation/page.js */
+/* Expense Details Page, Follow-Ups Page, Leads Pipeline Page, Quotations List Page */
 :where(.ui-btn-h-31-fs-13) {
   font-size: 0.8rem !important;
   height: 31px !important;
 }
 
-/* app/admin/quotation/[id]/edit/page.js */
+/* Edit Quotation Page */
 :where(.quotation-detail-edit-box) {
   border-top: 3px solid #3b82f6 !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-title) {
   letter-spacing: 0.5px !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-input) {
   font-size: 11px !important;
   height: 24px !important;
 }
 
-/* app/admin/update-price/page.js */
+/* Update Price Page */
 :where(.update-price-head-cell-3) {
   min-width: 110px !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-head-cell-6) {
   width: 120px !important;
   text-align: center !important;
   padding: 0.75rem 0.5rem !important;
 }
 
-/* app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Super Admin Dashboard */
 :where(.super-admin-dashboard-btn) {
   background-color: #0D1554 !important;
   border-radius: 10px !important;
@@ -6398,18 +6391,18 @@ h1.page-title.text-white {
   border: none !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Backoffice Dashboard, Super Admin Dashboard */
 :where(.ui-title-fs-30-spaced) {
   font-size: 1.85rem !important;
   letter-spacing: -0.5px !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js, app/admin/leads/page.js, app/components/Header.js */
+/* Deals & Bookings Page, Invoice Page, Lead 360 Detail Page, Leads Pipeline Page, Top Header */
 :where(.ui-text-color) {
   color: #DCE9A2 !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-12) {
   background-color: #fff8e1 !important;
   color: #b45309 !important;
@@ -6418,32 +6411,32 @@ h1.page-title.text-white {
   border-radius: 6px !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js */
+/* Backoffice Dashboard, Sales Executive Dashboard */
 :where(.ui-box-bg-color-2) {
   background-color: #4D5D25 !important;
   color: #fff !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-text) {
   font-size: 0.68rem !important;
   letter-spacing: 0.6px !important;
 }
 
-/* app/admin/expense-detail/page.js, app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/quotation/page.js */
+/* Expense Details Page, Follow-Ups Page, Leads Pipeline Page, Quotations List Page */
 :where(.ui-box-minw-175) {
   width: auto !important;
   min-width: 175px !important;
 }
 
-/* app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Super Admin Dashboard */
 :where(.super-admin-dashboard-text) {
   background-color: #DCFCE7 !important;
   color: #15803D !important;
   font-size: 0.68rem !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-img) {
   position: absolute !important;
   top: 43% !important;
@@ -6458,7 +6451,7 @@ h1.page-title.text-white {
   z-index: 2 !important;
 }
 
-/* app/admin/profile/page.js */
+/* My Profile Page */
 :where(.profile-box) {
   width: 72px !important;
   height: 72px !important;
@@ -6468,29 +6461,29 @@ h1.page-title.text-white {
   box-shadow: 0 4px 10px rgba(0,0,0,0.12) !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-box-8) {
   background: linear-gradient(135deg, #000080, #131C27) !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-box-4) {
   border-bottom: 1.5px solid #475569 !important;
 }
 
-/* app/admin/expense-detail/page.js, app/admin/km-logs/page.js, app/admin/leads/page.js */
+/* Expense Details Page, Petrol Allowance Page, Leads Pipeline Page */
 :where(.ui-head-cell-w-125) {
   width: 125px !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Backoffice Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard */
 :where(.ui-text-fs-11-bg-5) {
   background-color: #FEE2E2 !important;
   color: #DC2626 !important;
   font-size: 0.7rem !important;
 }
 
-/* app/admin/follow-up/page.js */
+/* Follow-Ups Page */
 :where(.follow-up-img) {
   width: 36px !important;
   height: 36px !important;
@@ -6498,64 +6491,64 @@ h1.page-title.text-white {
   flex-shrink: 0 !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-cell-3) {
   border: 1px solid #334155 !important;
   padding: 8px 12px !important;
   text-align: center !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-row-3) {
   background: rgba(255, 247, 237, 0.78) !important;
 }
 
-/* components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
+/* Call Recordings Audit, Staff Call Recordings */
 :where(.ui-box-bordered-5) {
   border-left: 4px solid #f59e0b !important;
 }
 
-/* app/admin/follow-up/page.js */
+/* Follow-Ups Page */
 :where(.follow-up-btn-2) {
   border-color: var(--primary) !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/reports/insurance-renewals/page.js, app/admin/reports/payment-collection/page.js, app/admin/reports/sales-register/page.js */
+/* Admin Blogs Page, Insurance Renewals Report, Payment Collection Report, Sales Register Report */
 :where(.ui-head-cell-w-80) {
   width: 80px !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js */
+/* Deals & Bookings Page, Invoice Page */
 :where(.ui-box-h-5) {
   height: 5px !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-10) {
   max-height: 200px !important;
   overflow-y: auto !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Backoffice Dashboard, Sales Executive Dashboard, Super Admin Dashboard */
 :where(.ui-text-fs-12-bg) {
   background-color: #FEE2E2 !important;
   color: #DC2626 !important;
   font-size: 0.75rem !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-box-4) {
   overflow-x: auto !important;
 }
 
-/* app/components/SalesExecutiveLayout.js */
+/* components - SalesExecutiveLayout */
 :where(.sales-executive-layout-nav) {
   background-color: var(--header-bg) !important;
   border-color: rgba(217, 221, 204, 0.15) !important;
   backdrop-filter: blur(12px) !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-13) {
   background-color: #f0fdf4 !important;
   color: #16a34a !important;
@@ -6564,7 +6557,7 @@ h1.page-title.text-white {
   border-radius: 6px !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-7) {
   width: 32px !important;
   height: 32px !important;
@@ -6572,12 +6565,12 @@ h1.page-title.text-white {
   color: #475569 !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-form) {
   min-height: 0 !important;
 }
 
-/* components/insurance/InsuranceManager.js */
+/* Insurance Reminders Manager */
 :where(.insurance-box) {
   min-width: 160px !important;
   z-index: 1050 !important;
@@ -6585,38 +6578,38 @@ h1.page-title.text-white {
   background-color: #FFFFFF !important;
 }
 
-/* app/admin/deals/page.js, app/admin/leads/page.js */
+/* Deals & Bookings Page, Leads Pipeline Page */
 :where(.ui-icon-fs-9) {
   font-size: 9px !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-row-2) {
   background: rgba(254, 243, 199, 0.78) !important;
 }
 
-/* app/admin/brand/page.js, app/admin/deals/page.js, app/admin/follow-up/page.js, app/admin/insurance-companies/page.js, app/admin/leads/page.js, app/admin/quotation/page.js, app/admin/users/page.js, components/common/EmptyState.js, components/insurance/InsuranceRecordsManager.js */
+/* Brands Page, Deals & Bookings Page, Follow-Ups Page, Insurance Companies Page, Leads Pipeline Page, Quotations List Page, Users & Team Page, Empty State, Insurance Records Manager */
 :where(.ui-box-maxw-420) {
   max-width: 420px !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-16) {
   background-color: #F8FAFC !important;
   border-color: #E2E8F0 !important;
 }
 
-/* app/admin/brand/page.js, app/admin/logs/page.js, app/admin/model/page.js, app/admin/variant/page.js */
+/* Brands Page, Activity Logs Page, Vehicle Models Page, Vehicle Variants Page */
 :where(.ui-box-maxw-460) {
   max-width: 460px !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/crm/page.js, app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/ConvertDealModal.js, app/admin/leads/LeadImportModal.js, app/admin/leads/dates/page.js, app/admin/leads/page.js, app/admin/logs/page.js, app/admin/quotation/create/page.js, app/admin/quotation/page.js, app/components/Header.js, app/sales-executive/leads/page.js, components/insurance/InsuranceManager.js, components/insurance/InsuranceRecordsManager.js */
+/* Admin Blogs Page, CMS Pages, Deals & Bookings Page, Invoice Page, Convert Deal Modal, Lead Import Modal, Lead Dates Page, Leads Pipeline Page, Activity Logs Page, Create Quotation Page, Quotations List Page, Top Header, Sales Executive Leads Page, Insurance Reminders Manager, Insurance Records Manager */
 :where(.ui-text-fs-10) {
   font-size: 10px !important;
 }
 
-/* components/common/Search.js */
+/* common - Search */
 :where(.search-btn) {
   right: 10px !important;
   z-index: 3 !important;
@@ -6624,81 +6617,81 @@ h1.page-title.text-white {
   font-size: 0.8rem !important;
 }
 
-/* app/admin/leads/LeadImportModal.js, app/admin/leads/[id]/page.js, app/admin/leads/page.js, app/components/Header.js */
+/* Lead Import Modal, Lead 360 Detail Page, Leads Pipeline Page, Top Header */
 :where(.ui-box-fs-13-3) {
   font-size: 13px !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-row) {
   transition: background-color 0.2s !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-box-3) {
   border-color: #E5E7EB !important;
 }
 
-/* components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
+/* Call Recordings Audit, Staff Call Recordings */
 :where(.ui-box-bordered-4) {
   border-left: 4px solid #10b981 !important;
 }
 
-/* components/common/CKEditorComponent.js */
+/* common - CKEditorComponent */
 :where(.ckeditor-box) {
   margin: 0 !important;
   padding: 0 !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-9) {
   font-size: 11px !important;
   border-radius: 5px !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-box-6) {
   flex: 1 1 135px !important;
   min-width: 0 !important;
 }
 
-/* app/admin/contacts/page.js */
+/* Contact Inquiries Page */
 :where(.contacts-box) {
   width: 280px !important;
 }
 
-/* app/admin/quotation/create/page.js, app/admin/quotation/page.js */
+/* Create Quotation Page, Quotations List Page */
 :where(.ui-box-size-64-bg-2) {
   width: 64px !important;
   height: 64px !important;
   background-color: #EFF6FF !important;
 }
 
-/* components/insurance/InsuranceRecordsManager.js */
+/* Insurance Records Manager */
 :where(.insurance-records-box-2) {
   background-color: rgba(0,0,0,0.55) !important;
   z-index: 1050 !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-box-4) {
   width: 100% !important;
   max-width: 100% !important;
   overflow: hidden !important;
 }
 
-/* app/admin/update-price/page.js */
+/* Update Price Page */
 :where(.update-price-select-2) {
   width: 175px !important;
 }
 
-/* app/sales-executive/leads/page.js */
+/* Sales Executive Leads Page */
 :where(.sales-executive-leads-box-6) {
   max-width: 160px !important;
   font-size: 0.72rem !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-3) {
   min-width: 205px !important;
   z-index: 1050 !important;
@@ -6706,14 +6699,14 @@ h1.page-title.text-white {
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08) !important;
 }
 
-/* app/admin/leads/[id]/page.js */
+/* Lead 360 Detail Page */
 :where(.lead-detail-box-2) {
   border-radius: 16px !important;
   overflow: hidden !important;
   background: #ffffff !important;
 }
 
-/* app/sales-executive/leads/page.js */
+/* Sales Executive Leads Page */
 :where(.sales-executive-leads-box-5) {
   width: 64px !important;
   height: 64px !important;
@@ -6727,18 +6720,18 @@ h1.page-title.text-white {
   margin: 0 auto 1rem !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-text-3) {
   font-size: 0.72rem !important;
   color: #94A3B8 !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-item) {
   color: #dc2626 !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-16) {
   background-color: #ecfeff !important;
   color: #0891b2 !important;
@@ -6747,22 +6740,22 @@ h1.page-title.text-white {
   border-radius: 6px !important;
 }
 
-/* app/admin/dashboard/components/SuperAdminDashboard.js, app/admin/expense-detail/page.js */
+/* Super Admin Dashboard, Expense Details Page */
 :where(.ui-cell-nowrap) {
   white-space: nowrap !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/quotation/[id]/edit/page.js */
+/* Backoffice Dashboard, Edit Quotation Page */
 :where(.ui-head-cell-2) {
   width: 18% !important;
 }
 
-/* app/admin/leads/[id]/page.js */
+/* Lead 360 Detail Page */
 :where(.lead-detail-box-4) {
   border-bottom: 1px solid #DFE2D6 !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-3) {
   background-color: #fff8e1 !important;
   color: #b45309 !important;
@@ -6771,57 +6764,57 @@ h1.page-title.text-white {
   border-radius: 5px !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-box-3) {
   max-width: 600px !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-box) {
   max-width: 100% !important;
 }
 
-/* app/admin/quotation/create/page.js */
+/* Create Quotation Page */
 :where(.quotation-create-btn) {
   color: #facc15 !important;
   border-color: rgba(234, 179, 8, 0.4) !important;
 }
 
-/* app/admin/leads/LeadImportModal.js */
+/* Lead Import Modal */
 :where(.lead-import-modal-box-3) {
   cursor: pointer !important;
   transition: all 0.2s ease !important;
 }
 
-/* app/admin/leads/LeadImportModal.js, app/admin/quotation/[id]/page.js */
+/* Lead Import Modal, Quotation View Page */
 :where(.ui-head-cell-3) {
   width: 24% !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js */
+/* Sales Executive Dashboard */
 :where(.sales-executive-dashboard-text) {
   font-size: 0.68rem !important;
   letter-spacing: 0.5px !important;
 }
 
-/* app/admin/brand/page.js, app/admin/model/page.js, app/admin/variant/page.js */
+/* Brands Page, Vehicle Models Page, Vehicle Variants Page */
 :where(.ui-box-3) {
   line-height: 1.45 !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-head-cell-2) {
   width: 190px !important;
   padding: 0.75rem 0.75rem !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/contacts/page.js, app/admin/crm/page.js */
+/* Admin Blogs Page, Contact Inquiries Page, CMS Pages */
 :where(.ui-box-bg) {
   background-color: rgba(0,0,0,0.5) !important;
   z-index: 1055 !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-text-2) {
   background-color: #FEE2E2 !important;
   color: #DC2626 !important;
@@ -6829,29 +6822,29 @@ h1.page-title.text-white {
   letter-spacing: 0.5px !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-box-9) {
   width: 38% !important;
   font-size: 0.92rem !important;
   color: #0f172a !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-box-6) {
   font-size: 0.76rem !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-box-6) {
   width: 66% !important;
 }
 
-/* app/admin/brand/page.js, app/admin/dashboard/page.js, app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/quotation/create/page.js, app/admin/quotation/page.js, app/admin/settings/page.js, app/components/AdminLayout.js, app/components/Header.js, app/sales-executive/dashboard/page.js */
+/* Brands Page, admin - dashboard, Follow-Ups Page, Leads Pipeline Page, Create Quotation Page, Quotations List Page, Settings Page, Admin Layout, Top Header, sales-executive - dashboard */
 :where(.ui-label-color) {
   color: #FFFFFF !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-cell-5) {
   border: 1px solid #334155 !important;
   padding: 10px 12px !important;
@@ -6862,7 +6855,7 @@ h1.page-title.text-white {
   background-color: rgba(254, 243, 199, 0.78) !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-btn) {
   cursor: pointer !important;
   background-color: #fff !important;
@@ -6870,45 +6863,45 @@ h1.page-title.text-white {
   padding-right: 28px !important;
 }
 
-/* app/admin/expense-detail/page.js */
+/* Expense Details Page */
 :where(.expense-detail-head-cell-3) {
   width: 115px !important;
 }
 
-/* app/admin/quotation/create/page.js, app/admin/quotation/page.js */
+/* Create Quotation Page, Quotations List Page */
 :where(.ui-box-13) {
   transition: all 0.15s ease !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Backoffice Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard */
 :where(.ui-box-fs-30-color-4) {
   font-size: 1.9rem !important;
   line-height: 1 !important;
   color: #DC2626 !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-btn-2) {
   font-size: 12.5px !important;
 }
 
-/* app/admin/invoice/page.js */
+/* Invoice Page */
 :where(.invoice-box) {
   width: 230px !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-head-cell) {
   width: 22% !important;
 }
 
-/* app/components/Toast.js */
+/* components - Toast */
 :where(.toast-box-2) {
   display: block !important;
   min-width: 300px !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-head-cell-2) {
   width: 45% !important;
   border: 1px solid #334155 !important;
@@ -6919,7 +6912,7 @@ h1.page-title.text-white {
   background-color: rgba(148, 163, 184, 0.9) !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-8) {
   background-color: #0B1320 !important;
   background: #0B1320 !important;
@@ -6927,25 +6920,25 @@ h1.page-title.text-white {
   min-height: 115px !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-19) {
   background-color: #F4F8E8 !important;
   border-color: #C5D882 !important;
   color: #3F4912 !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-label) {
   color: #EF4444 !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js, app/admin/km-logs/page.js, app/admin/profile/page.js */
+/* Accountant Dashboard, Petrol Allowance Page, My Profile Page */
 :where(.ui-box-size-36) {
   width: 36px !important;
   height: 36px !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js */
+/* Sales Executive Dashboard */
 :where(.sales-executive-dashboard-box-2) {
   width: 48px !important;
   height: 48px !important;
@@ -6953,41 +6946,41 @@ h1.page-title.text-white {
   color: #4D5D25 !important;
 }
 
-/* app/admin/quotation/create/page.js, app/admin/quotation/page.js */
+/* Create Quotation Page, Quotations List Page */
 :where(.ui-text-fs-17) {
   font-size: 1.05rem !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-text-5) {
   font-size: 0.75rem !important;
   color: var(--header-title-color) !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-box) {
   min-width: 225px !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-table) {
   min-width: 540px !important;
 }
 
-/* app/admin/leads/ConvertDealModal.js */
+/* Convert Deal Modal */
 :where(.convert-deal-modal-box-6) {
   background-color: rgba(0, 0, 0, 0.7) !important;
   z-index: 1075 !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-head-cell) {
   width: 45px !important;
   text-align: center !important;
   padding: 0.75rem 0.5rem !important;
 }
 
-/* app/admin/leads/ConvertDealModal.js */
+/* Convert Deal Modal */
 :where(.convert-deal-modal-box-3) {
   width: 36px !important;
   height: 36px !important;
@@ -7000,36 +6993,36 @@ h1.page-title.text-white {
   font-size: 18px !important;
 }
 
-/* app/admin/brand/page.js, app/admin/km-logs/page.js, app/admin/logs/page.js */
+/* Brands Page, Petrol Allowance Page, Activity Logs Page */
 :where(.ui-select-w-150) {
   width: 150px !important;
 }
 
-/* app/admin/expense-detail/page.js */
+/* Expense Details Page */
 :where(.expense-detail-cell) {
   white-space: normal !important;
   max-width: 180px !important;
 }
 
-/* app/admin/insurance-companies/page.js */
+/* Insurance Companies Page */
 :where(.insurance-companies-box-3) {
   width: 48px !important;
   height: 48px !important;
   background: rgba(25, 135, 84, 0.1) !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-head-cell) {
   font-size: 0.68rem !important;
   width: 28% !important;
 }
 
-/* app/admin/update-price/page.js */
+/* Update Price Page */
 :where(.update-price-box) {
   min-width: 125px !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-8) {
   background-color: #ecfeff !important;
   color: #0891b2 !important;
@@ -7038,18 +7031,18 @@ h1.page-title.text-white {
   border-radius: 5px !important;
 }
 
-/* app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js */
+/* KM Logs Detail Page, Petrol Allowance Page */
 :where(.ui-box-7) {
   border-radius: 12px !important;
   overflow: hidden !important;
 }
 
-/* app/admin/leads/page.js, components/common/Table.js */
+/* Leads Pipeline Page, Shared Table */
 :where(.ui-head-cell-w-42) {
   width: 42px !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-box-4) {
   font-size: 24px !important;
   font-weight: 800 !important;
@@ -7057,7 +7050,7 @@ h1.page-title.text-white {
   letter-spacing: 0.5px !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-16) {
   width: 42px !important;
   height: 42px !important;
@@ -7065,7 +7058,7 @@ h1.page-title.text-white {
   color: #2563EB !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text) {
   background-color: #e8f5e9 !important;
   color: #2e7d32 !important;
@@ -7074,20 +7067,20 @@ h1.page-title.text-white {
   border-radius: 5px !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-box-11) {
   background-color: transparent !important;
   font-size: 0.76rem !important;
   line-height: 1.5 !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js */
+/* Deals & Bookings Page, Invoice Page */
 :where(.ui-box-bg-4) {
   background-color: rgba(19, 28, 39, 0.75) !important;
   z-index: 1060 !important;
 }
 
-/* app/admin/invoice/page.js */
+/* Invoice Page */
 :where(.invoice-text) {
   background: #F7F7F5 !important;
   color: #131C27 !important;
@@ -7096,7 +7089,7 @@ h1.page-title.text-white {
   font-size: 0.82rem !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-cell-4) {
   border: 1px solid #334155 !important;
   padding: 10px 12px !important;
@@ -7105,7 +7098,7 @@ h1.page-title.text-white {
   background-color: rgba(254, 243, 199, 0.78) !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-box-9) {
   width: 34px !important;
   height: 34px !important;
@@ -7114,35 +7107,35 @@ h1.page-title.text-white {
   color: #ef4444 !important;
 }
 
-/* app/admin/leads/LeadImportModal.js */
+/* Lead Import Modal */
 :where(.lead-import-modal-head-cell) {
   width: 36% !important;
 }
 
-/* components/call-recordings/AdminCallRecordingsAudit.js */
+/* Call Recordings Audit */
 :where(.admin-call-recordings-audit-box-3) {
   background-color: rgba(0,0,0,0.65) !important;
   z-index: 1070 !important;
 }
 
-/* app/admin/leads/ConvertDealModal.js */
+/* Convert Deal Modal */
 :where(.convert-deal-modal-box-8) {
   max-height: 72vh !important;
   overflow-y: auto !important;
 }
 
-/* app/admin/leads/page.js, components/call-recordings/StaffCallRecordingsManager.js */
+/* Leads Pipeline Page, Staff Call Recordings */
 :where(.ui-box-maxh-180) {
   max-height: 180px !important;
   overflow-y: auto !important;
 }
 
-/* app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js */
+/* KM Logs Detail Page, Petrol Allowance Page */
 :where(.ui-box-8) {
   border-radius: 14px !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-box) {
   position: absolute !important;
   top: calc(100% + 8px) !important;
@@ -7159,7 +7152,7 @@ h1.page-title.text-white {
   padding: 8px !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-box-3) {
   background-color: #ffffff !important;
   border-radius: 10px !important;
@@ -7169,18 +7162,18 @@ h1.page-title.text-white {
   padding: 12px 16px !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js */
+/* Sales Executive Dashboard */
 :where(.sales-executive-dashboard-title) {
   font-size: 1.75rem !important;
   letter-spacing: -0.5px !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-icon-3) {
   color: var(--header-title-color) !important;
 }
 
-/* app/reset-password/page.js */
+/* Reset Password Page */
 :where(.reset-password-box) {
   width: 56px !important;
   height: 56px !important;
@@ -7189,7 +7182,7 @@ h1.page-title.text-white {
   color: #DC2626 !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-box-5) {
   width: 42px !important;
   height: 42px !important;
@@ -7197,48 +7190,48 @@ h1.page-title.text-white {
   color: #4D5D25 !important;
 }
 
-/* components/common/Pagination.js */
+/* Pagination */
 :where(.pagination-select) {
   width: 72px !important;
   padding: 2px 8px !important;
   font-size: 0.8rem !important;
 }
 
-/* app/admin/quotation/create/page.js, app/admin/quotation/page.js */
+/* Create Quotation Page, Quotations List Page */
 :where(.ui-box-12) {
   min-height: 750px !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-box-11) {
   background-color: #F8FAFC !important;
   border: 1px solid transparent !important;
   box-shadow: none !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js, app/admin/leads/[id]/page.js, app/admin/quotation/[id]/page.js */
+/* Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard, Lead 360 Detail Page, Quotation View Page */
 :where(.ui-text-fs-13) {
   font-size: 0.8rem !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-label) {
   cursor: wait !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js */
+/* Deals & Bookings Page, Invoice Page */
 :where(.ui-box-minw-200) {
   width: auto !important;
   min-width: 200px !important;
 }
 
-/* components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
+/* Call Recordings Audit, Staff Call Recordings */
 :where(.ui-box-maxh-420) {
   max-height: 420px !important;
   overflow-y: auto !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-box-6) {
   margin-top: 8px !important;
   font-size: 14px !important;
@@ -7249,35 +7242,35 @@ h1.page-title.text-white {
   text-decoration: underline !important;
 }
 
-/* app/admin/settings/page.js */
+/* Settings Page */
 :where(.settings-text) {
   color: #94A3B8 !important;
 }
 
-/* app/admin/model/page.js, app/admin/variant/page.js */
+/* Vehicle Models Page, Vehicle Variants Page */
 :where(.ui-box-maxw-550) {
   max-width: 550px !important;
 }
 
-/* app/admin/crm/page.js, app/admin/expense-master/page.js */
+/* CMS Pages, Expense Master Page */
 :where(.ui-head-cell-minw-260) {
   min-width: 260px !important;
 }
 
-/* app/admin/insurance-companies/page.js */
+/* Insurance Companies Page */
 :where(.insurance-companies-box-5) {
   border-radius: 12px !important;
   background: #ffffff !important;
 }
 
-/* app/admin/leads/LeadImportModal.js */
+/* Lead Import Modal */
 :where(.lead-import-modal-box-6) {
   background-color: #F7F7F5 !important;
   border-bottom: 1px solid #EBEFE3 !important;
   font-size: 14px !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-box-8) {
   width: 38% !important;
   font-size: 0.86rem !important;
@@ -7285,17 +7278,17 @@ h1.page-title.text-white {
   line-height: 1.45 !important;
 }
 
-/* app/admin/leads/[id]/page.js */
+/* Lead 360 Detail Page */
 :where(.lead-detail-head-cell) {
   width: 95px !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js */
+/* Sales Executive Dashboard */
 :where(.sales-executive-dashboard-link) {
   min-height: 88px !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-text-2) {
   border: 2px solid #0f172a !important;
   color: #b91c1c !important;
@@ -7304,7 +7297,7 @@ h1.page-title.text-white {
   letter-spacing: 1px !important;
 }
 
-/* app/admin/invoice/page.js */
+/* Invoice Page */
 :where(.invoice-box-4) {
   min-width: 170px !important;
   z-index: 1055 !important;
@@ -7312,30 +7305,30 @@ h1.page-title.text-white {
   background-color: #FFFFFF !important;
 }
 
-/* app/admin/expense-detail/page.js */
+/* Expense Details Page */
 :where(.expense-detail-head-cell) {
   width: 135px !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-select) {
   flex: 1 1 170px !important;
   max-width: 220px !important;
   min-width: 0 !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js, app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js, app/admin/follow-up/page.js, app/admin/quotation/[id]/page.js */
+/* Accountant Dashboard, Backoffice Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard, Follow-Ups Page, Quotation View Page */
 :where(.ui-text-fs-12) {
   font-size: 0.72rem !important;
 }
 
-/* app/admin/contacts/page.js */
+/* Contact Inquiries Page */
 :where(.contacts-link) {
   max-width: 200px !important;
   font-size: 11px !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-text) {
   color: #FFFFFF !important;
   font-size: 11px !important;
@@ -7343,18 +7336,18 @@ h1.page-title.text-white {
   text-transform: uppercase !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-head-cell-4) {
   width: 100px !important;
   min-width: 100px !important;
 }
 
-/* app/admin/invoice/page.js */
+/* Invoice Page */
 :where(.invoice-btn) {
   background-color: transparent !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-el) {
   padding: 1px 4px !important;
   font-size: 10px !important;
@@ -7363,47 +7356,47 @@ h1.page-title.text-white {
   border-radius: 3px !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-box-7) {
   background-color: rgba(0, 0, 0, 0.5) !important;
   z-index: 1060 !important;
 }
 
-/* app/admin/contacts/page.js, app/admin/crm/page.js, app/admin/invoice/page.js, app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js */
+/* Contact Inquiries Page, CMS Pages, Invoice Page, KM Logs Detail Page, Petrol Allowance Page */
 :where(.ui-head-cell-w-120) {
   width: 120px !important;
 }
 
-/* app/admin/expense-detail/page.js */
+/* Expense Details Page */
 :where(.expense-detail-box-4) {
   max-width: 620px !important;
 }
 
-/* app/admin/quotation/page.js */
+/* Quotations List Page */
 :where(.quotation-head-cell) {
   width: 85px !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-text) {
   background-color: #DCFCE7 !important;
   color: #16A34A !important;
   font-size: 0.75rem !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-box-7) {
   min-width: 48px !important;
   font-size: 0.82rem !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Backoffice Dashboard, Sales Manager Dashboard */
 :where(.ui-text-fs-11-spaced) {
   font-size: 0.7rem !important;
   letter-spacing: 0.5px !important;
 }
 
-/* app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Super Admin Dashboard */
 :where(.super-admin-dashboard-link) {
   background-color: #0D1554 !important;
   border-radius: 14px !important;
@@ -7413,46 +7406,46 @@ h1.page-title.text-white {
   border: none !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js */
+/* Backoffice Dashboard */
 :where(.receptionist-dashboard-box) {
   border-left: 5px solid #DC2626 !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/leads/LeadImportModal.js */
+/* Backoffice Dashboard, Lead Import Modal */
 :where(.ui-head-cell) {
   width: 30% !important;
 }
 
-/* app/admin/dashboard/components/BookingKpiCards.js */
+/* Booking KPI Cards */
 :where(.booking-kpi-cards-text) {
   background-color: #E0F2FE !important;
   color: #0284C7 !important;
   font-size: 0.7rem !important;
 }
 
-/* app/admin/dashboard/components/SalesExecutiveDashboard.js */
+/* Sales Executive Dashboard */
 :where(.sales-executive-dashboard-box-5) {
   border-left: 4px solid #4D5D25 !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-select-2) {
   flex: 0 1 115px !important;
   min-width: 105px !important;
   font-size: 12px !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/follow-up/page.js, app/admin/invoice/page.js, app/admin/leads/dates/page.js, app/admin/leads/page.js, app/admin/profile/page.js, app/admin/reports/ReportsNav.js, app/admin/reports/page.js, components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js, components/insurance/InsuranceRecordsManager.js */
+/* Accountant Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Follow-Ups Page, Invoice Page, Lead Dates Page, Leads Pipeline Page, My Profile Page, admin - reports - ReportsNav, Reports & Analytics Page, Call Recordings Audit, Staff Call Recordings, Insurance Records Manager */
 :where(.ui-text-fs-11-3) {
   font-size: 0.7rem !important;
 }
 
-/* app/admin/leads/LeadImportModal.js, components/call-recordings/StaffCallRecordingsManager.js */
+/* Lead Import Modal, Staff Call Recordings */
 :where(.ui-box-h-8) {
   height: 8px !important;
 }
 
-/* app/admin/users/page.js */
+/* Users & Team Page */
 :where(.users-box) {
   width: 32px !important;
   height: 32px !important;
@@ -7466,12 +7459,12 @@ h1.page-title.text-white {
   font-weight: bold !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-box-6) {
   max-width: 150px !important;
 }
 
-/* app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Super Admin Dashboard */
 :where(.super-admin-dashboard-link-4) {
   border-color: #E5E7EB !important;
   border-radius: 14px !important;
@@ -7480,7 +7473,7 @@ h1.page-title.text-white {
   font-size: 0.86rem !important;
 }
 
-/* app/admin/users/page.js */
+/* Users & Team Page */
 :where(.users-img) {
   width: 32px !important;
   height: 32px !important;
@@ -7488,35 +7481,35 @@ h1.page-title.text-white {
   border-radius: 50% !important;
 }
 
-/* app/admin/follow-up/page.js */
+/* Follow-Ups Page */
 :where(.follow-up-box-5) {
   max-height: 70vh !important;
   overflow-y: auto !important;
 }
 
-/* app/admin/dashboard/components/BookingKpiCards.js, app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Booking KPI Cards, Backoffice Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard */
 :where(.ui-text-fs-12-spaced) {
   font-size: 0.72rem !important;
   letter-spacing: 0.5px !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-box-2) {
   min-height: 680px !important;
 }
 
-/* app/components/Header.js */
+/* Top Header */
 :where(.header-box-3) {
   cursor: pointer !important;
   transition: all 0.15s ease !important;
 }
 
-/* app/admin/expense-detail/page.js, app/admin/follow-up/page.js */
+/* Expense Details Page, Follow-Ups Page */
 :where(.ui-head-cell-w-65) {
   width: 65px !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-btn-2) {
   background-color: #0D1527 !important;
   border-radius: 10px !important;
@@ -7524,29 +7517,29 @@ h1.page-title.text-white {
   border: none !important;
 }
 
-/* app/admin/deals/page.js, app/admin/expense-detail/page.js, app/admin/follow-up/page.js, app/admin/invoice/page.js, app/admin/leads/dates/page.js, app/admin/leads/page.js, app/admin/quotation/page.js */
+/* Deals & Bookings Page, Expense Details Page, Follow-Ups Page, Invoice Page, Lead Dates Page, Leads Pipeline Page, Quotations List Page */
 :where(.ui-text-fs-11-fw-600) {
   font-size: 11px !important;
   font-weight: 600 !important;
 }
 
-/* app/admin/update-price/page.js */
+/* Update Price Page */
 :where(.update-price-head-cell) {
   min-width: 165px !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js, app/admin/follow-up/page.js */
+/* Accountant Dashboard, Follow-Ups Page */
 :where(.ui-text-size-32) {
   width: 32px !important;
   height: 32px !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js */
+/* Backoffice Dashboard, Invoice Page, Lead 360 Detail Page */
 :where(.ui-box-bordered) {
   border-bottom: none !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-text-17) {
   background-color: #f3f4f6 !important;
   color: #4b5563 !important;
@@ -7555,7 +7548,7 @@ h1.page-title.text-white {
   border-radius: 6px !important;
 }
 
-/* app/admin/settings/page.js */
+/* Settings Page */
 :where(.settings-text-2) {
   width: 10px !important;
   height: 10px !important;
@@ -7563,25 +7556,25 @@ h1.page-title.text-white {
   border-radius: 50% !important;
 }
 
-/* app/admin/expense-detail/page.js */
+/* Expense Details Page */
 :where(.expense-detail-box-3) {
   max-width: 120px !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-box-8) {
   border-radius: 16px !important;
   overflow: hidden !important;
 }
 
-/* components/insurance/InsuranceManager.js */
+/* Insurance Reminders Manager */
 :where(.insurance-box-4) {
   background-color: rgba(0, 0, 0, 0.55) !important;
   backdrop-filter: blur(2px) !important;
   z-index: 1055 !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-box-6) {
   width: 56px !important;
   height: 56px !important;
@@ -7592,12 +7585,12 @@ h1.page-title.text-white {
   font-size: 1.15rem !important;
 }
 
-/* app/admin/expense-detail/page.js */
+/* Expense Details Page */
 :where(.expense-detail-text) {
   max-width: 105px !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-2) {
   width: 32px !important;
   height: 32px !important;
@@ -7605,69 +7598,69 @@ h1.page-title.text-white {
   color: #10B981 !important;
 }
 
-/* app/admin/invoice/page.js */
+/* Invoice Page */
 :where(.invoice-box-7) {
   line-height: 1.4 !important;
 }
 
-/* app/components/SalesExecutiveLayout.js */
+/* components - SalesExecutiveLayout */
 :where(.sales-executive-layout-box-5) {
   font-size: 0.68rem !important;
   color: var(--header-title-color) !important;
 }
 
-/* app/admin/leads/[id]/page.js */
+/* Lead 360 Detail Page */
 :where(.lead-detail-btn-2) {
   width: 28px !important;
   height: 28px !important;
 }
 
-/* app/admin/leads/LeadImportModal.js */
+/* Lead Import Modal */
 :where(.lead-import-modal-box-5) {
   background-color: rgba(13, 110, 253, 0.08) !important;
   border-color: rgba(13, 110, 253, 0.2) !important;
 }
 
-/* app/admin/deals/page.js, app/admin/leads/[id]/page.js */
+/* Deals & Bookings Page, Lead 360 Detail Page */
 :where(.ui-box-bg-7) {
   border-radius: 16px !important;
   overflow: hidden !important;
   background-color: #FFFFFF !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-box-2) {
   max-height: 230px !important;
 }
 
-/* app/admin/users/page.js */
+/* Users & Team Page */
 :where(.users-btn) {
   font-size: 0.8rem !important;
   padding: 4px 10px !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/crm/page.js, app/admin/expense-master/page.js */
+/* Admin Blogs Page, CMS Pages, Expense Master Page */
 :where(.ui-box-w-260) {
   width: 260px !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
+/* Backoffice Dashboard, Sales Executive Dashboard, Sales Manager Dashboard, Super Admin Dashboard */
 :where(.ui-box-fs-30) {
   font-size: 1.9rem !important;
   line-height: 1 !important;
 }
 
-/* app/admin/leads/[id]/page.js */
+/* Lead 360 Detail Page */
 :where(.lead-detail-box-6) {
   border-left: 4px solid #10B981 !important;
 }
 
-/* app/components/Header.js, app/sales-executive/leads/page.js */
+/* Top Header, Sales Executive Leads Page */
 :where(.ui-box-color) {
   color: var(--text-primary) !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-box-17) {
   width: 42px !important;
   height: 42px !important;
@@ -7675,35 +7668,35 @@ h1.page-title.text-white {
   color: #10B981 !important;
 }
 
-/* app/admin/leads/dates/page.js */
+/* Lead Dates Page */
 :where(.lead-dates-box-7) {
   min-width: 0 !important;
   max-width: 280px !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-link) {
   min-height: 85px !important;
 }
 
-/* app/admin/insurance-companies/page.js */
+/* Insurance Companies Page */
 :where(.insurance-companies-box) {
   background: #ffffff !important;
   border-radius: 12px !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js */
+/* Deals & Bookings Page, Invoice Page */
 :where(.ui-box-maxw-170) {
   max-width: 170px !important;
 }
 
-/* app/admin/quotation/[id]/page.js */
+/* Quotation View Page */
 :where(.quotation-detail-row) {
   background: rgba(148, 163, 184, 0.9) !important;
   color: #0f172a !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-11) {
   font-size: 12px !important;
   background: #f8fafc !important;
@@ -7711,54 +7704,54 @@ h1.page-title.text-white {
   border: 1px solid #f1f5f9 !important;
 }
 
-/* app/admin/insurance-companies/page.js */
+/* Insurance Companies Page */
 :where(.insurance-companies-box-6) {
   border-radius: 12px !important;
   background: #ffffff !important;
   overflow: hidden !important;
 }
 
-/* app/admin/dashboard/components/AccountantDashboard.js */
+/* Accountant Dashboard */
 :where(.accountant-dashboard-head-cell-3) {
   font-size: 0.68rem !important;
   width: 30% !important;
 }
 
-/* app/admin/deals/page.js, app/admin/km-logs/[userId]/page.js */
+/* Deals & Bookings Page, KM Logs Detail Page */
 :where(.ui-head-cell-w-100) {
   width: 100px !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-icon) {
   width: 18px !important;
   font-size: 0.95rem !important;
 }
 
-/* app/admin/blogs/page.js */
+/* Admin Blogs Page */
 :where(.blogs-head-cell) {
   min-width: 280px !important;
 }
 
-/* app/admin/profile/page.js */
+/* My Profile Page */
 :where(.profile-title) {
   font-size: 1.35rem !important;
 }
 
-/* app/admin/blogs/page.js, app/admin/crm/page.js */
+/* Admin Blogs Page, CMS Pages */
 :where(.ui-box-maxw-340-fs-11) {
   max-width: 340px !important;
   font-size: 11px !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-head-cell-4) {
   width: 95px !important;
   text-align: center !important;
   padding: 0.75rem 0.5rem !important;
 }
 
-/* app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js */
+/* Deals & Bookings Page, Invoice Page, Lead 360 Detail Page */
 :where(.ui-box-fs-12-fw-700-bordered) {
   border: 2px dashed #58632A !important;
   color: #58632A !important;
@@ -7766,22 +7759,22 @@ h1.page-title.text-white {
   font-size: 0.75rem !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box-13) {
   z-index: 1090 !important;
 }
 
-/* components/call-recordings/StaffCallRecordingsManager.js */
+/* Staff Call Recordings */
 :where(.staff-call-recordings-text) {
   min-width: 28px !important;
 }
 
-/* app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/quotation/page.js, app/admin/users/page.js */
+/* Follow-Ups Page, Leads Pipeline Page, Quotations List Page, Users & Team Page */
 :where(.ui-text-2) {
   line-height: 1.5 !important;
 }
 
-/* app/admin/leads/page.js */
+/* Leads Pipeline Page */
 :where(.leads-box) {
   position: absolute !important;
   right: 0 !important;
@@ -7789,14 +7782,14 @@ h1.page-title.text-white {
   z-index: 1060 !important;
 }
 
-/* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js */
+/* Backoffice Dashboard, Sales Executive Dashboard */
 :where(.ui-text-fs-12-bg-2) {
   background-color: #FEE2E2 !important;
   color: #DC2626 !important;
   font-size: 0.72rem !important;
 }
 
-/* app/admin/logs/page.js */
+/* Activity Logs Page */
 :where(.logs-head-cell-7) {
   width: 185px !important;
   min-width: 185px !important;
@@ -7804,27 +7797,27 @@ h1.page-title.text-white {
   text-align: left !important;
 }
 
-/* app/admin/dashboard/components/SalesManagerDashboard.js */
+/* Sales Manager Dashboard */
 :where(.sales-manager-dashboard-box-2) {
   border: 1.5px solid #FCA5A5 !important;
 }
 
-/* app/admin/quotation/[id]/edit/page.js */
+/* Edit Quotation Page */
 :where(.quotation-detail-edit-head-cell-3) {
   width: 14% !important;
 }
 
-/* app/admin/deals/page.js */
+/* Deals & Bookings Page */
 :where(.deals-btn) {
   background-color: rgba(21, 128, 61, 0.08) !important;
 }
 
-/* app/admin/update-price/page.js */
+/* Update Price Page */
 :where(.update-price-text-2) {
   border-color: #ced4da !important;
 }
 
-/* app/admin/leads/[id]/page.js */
+/* Lead 360 Detail Page */
 :where(.lead-detail-text-2) {
   font-size: 12px !important;
   padding: 4px 10px !important;
@@ -7833,7 +7826,7 @@ h1.page-title.text-white {
   border-color: #FED7AA !important;
 }
 
-/* app/admin/invoice/page.js */
+/* Invoice Page */
 :where(.invoice-text-3) {
   background-color: var(--primary, #58632A) !important;
   color: #FFFFFF !important;
