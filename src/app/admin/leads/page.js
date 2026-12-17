@@ -179,6 +179,14 @@ export default function LeadsPage() {
     (typeof pathname === "string" && pathname.startsWith("/sales-manager"));
   const roleNorm = normalizeRole(currentUser?.role);
   const isSuperAdmin = roleNorm === "super_admin" || roleNorm === "admin";
+  const isSalesExecutive =
+    roleNorm === "sales_executive" ||
+    roleNorm === "sales" ||
+    roleNorm === "executive" ||
+    (typeof pathname === "string" && pathname.startsWith("/sales-executive"));
+  const selfAssignLabel = currentUser?.name
+    ? `${currentUser.name} (${currentUser.role || "Sales Executive"})`
+    : "";
 
   const getLeadsBaseHref = () => {
     if (roleNorm === "sales_executive" || roleNorm === "sales" || roleNorm === "executive") {
@@ -642,8 +650,12 @@ export default function LeadsPage() {
 
     setIsSubmitting(true);
     try {
-      const assignedToId = selectedUser ? selectedUser.id : null;
-      const assignedName = formData.assigned_user_name ? (selectedUser ? selectedUser.name : formData.assigned_user_name) : "";
+      const assignedToId = isSalesExecutive
+        ? currentUser?.id || null
+        : (selectedUser ? selectedUser.id : null);
+      const assignedName = isSalesExecutive
+        ? (currentUser?.name || "")
+        : (formData.assigned_user_name ? (selectedUser ? selectedUser.name : formData.assigned_user_name) : "");
 
       const response = await axios.post(`${API_URL}/leads`, {
         name: formData.name.trim(),
@@ -698,7 +710,7 @@ export default function LeadsPage() {
           source_id: "",
           status_id: "",
           status_name: "New",
-          assigned_user_name: "",
+          assigned_user_name: isSalesExecutive ? selfAssignLabel : "",
         });
         setAddModels([]);
         setAddVariants([]);
@@ -750,7 +762,7 @@ export default function LeadsPage() {
       showToast("Please select Lead Priority / Temperature.", "error");
       return;
     }
-    if (!formData.assigned_user_name) {
+    if (!isSalesExecutive && !formData.assigned_user_name) {
       showToast("Please select Assigned Executive.", "error");
       return;
     }
@@ -1609,7 +1621,7 @@ export default function LeadsPage() {
                       source_id: "",
                       status_id: statuses[0]?.id || "",
                       status_name: "New",
-                      assigned_user_name: "",
+                      assigned_user_name: isSalesExecutive ? selfAssignLabel : "",
                     });
                     setShowAddModal(true);
                   }}
@@ -2831,19 +2843,32 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-bold small">
                         Assigned Executive <span className="text-danger">*</span>
                       </label>
-                      <select
-                        className="form-select"
-                        value={formData.assigned_user_name}
-                        onChange={(e) => setFormData({ ...formData, assigned_user_name: e.target.value })}
-                        required
-                      >
-                        <option value="">Choose Executive</option>
-                        {executiveOptions.map((opt, idx) => (
-                          <option key={`${opt}-${idx}`} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
+                      {isSalesExecutive ? (
+                        <>
+                          <input
+                            type="text"
+                            className="form-control bg-light text-dark fw-semibold"
+                            value={selfAssignLabel || currentUser?.name || "Self"}
+                            disabled
+                            readOnly
+                          />
+                          <small className="text-muted">Auto-assigned to your profile</small>
+                        </>
+                      ) : (
+                        <select
+                          className="form-select"
+                          value={formData.assigned_user_name}
+                          onChange={(e) => setFormData({ ...formData, assigned_user_name: e.target.value })}
+                          required
+                        >
+                          <option value="">Choose Executive</option>
+                          {executiveOptions.map((opt, idx) => (
+                            <option key={`${opt}-${idx}`} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -3280,17 +3305,27 @@ export default function LeadsPage() {
 
                     <div className="col-md-4">
                       <label className="form-label text-dark fw-bold small">Assigned Executive</label>
-                      <select
-                        className="form-select"
-                        value={editLead.assigned_user_name}
-                        onChange={(e) => setEditLead({ ...editLead, assigned_user_name: e.target.value })}
-                      >
-                        {executiveOptions.map((opt, idx) => (
-                          <option key={`${opt}-${idx}`} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
+                      {isSalesExecutive ? (
+                        <input
+                          type="text"
+                          className="form-control bg-light text-dark fw-semibold"
+                          value={editLead.assigned_user_name || selfAssignLabel || currentUser?.name || "Self"}
+                          disabled
+                          readOnly
+                        />
+                      ) : (
+                        <select
+                          className="form-select"
+                          value={editLead.assigned_user_name}
+                          onChange={(e) => setEditLead({ ...editLead, assigned_user_name: e.target.value })}
+                        >
+                          {executiveOptions.map((opt, idx) => (
+                            <option key={`${opt}-${idx}`} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      )}
                     </div>
                   </div>
                 </div>
