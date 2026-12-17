@@ -404,9 +404,9 @@ export default function BrandPage() {
                 {filteredBrands.length} Brands
               </span>
             </div>
-            <div className="d-flex gap-2 ad-ae34c1">
+            <div className="d-flex gap-2 ui-box-maxw-420">
               <select
-                className="form-select form-select-sm ad-cac04b"
+                className="form-select form-select-sm ui-select-w-150"
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value)}
               >
@@ -428,8 +428,8 @@ export default function BrandPage() {
             <table className="table table-custom">
               <thead>
                 <tr>
-                  <th className="ad-8059a9">No</th>
-                  <th className="text-center ad-64a90d">Actions</th>
+                  <th className="ui-head-cell-w-60">No</th>
+                  <th className="text-center ui-head-cell-w-90">Actions</th>
                   <th>Brand Name</th>
                   <th>Vehicle Types</th>
                   <th>Status</th>
@@ -492,12 +492,12 @@ export default function BrandPage() {
                         <td>
                           <div className="d-flex align-items-center gap-2">
                             {brand.logo ? (
-                              <img className="ad-69f3e8"
+                              <img className="brand-img"
                                 src={brand.logo.startsWith("http") ? brand.logo : `${BASE_STORAGE_URL}${brand.logo.startsWith("/") ? "" : "/"}${brand.logo}`}
                                 alt={brand.name}
                               />
                             ) : (
-                              <div className="ad-2ae906"
+                              <div className="brand-box"
                               >
                                 {brand.name.charAt(0)}
                               </div>
@@ -511,7 +511,7 @@ export default function BrandPage() {
                               <span
                                 key={idx}
                                 className={`badge ${t === "2 Wheeler" ? "bg-warning-subtle text-warning" : "bg-info-subtle text-info"
-                                  } small ad-5f69c7`}
+                                  } small ui-text-fs-11`}
                               >
                                 <i className={`bi ${t === "2 Wheeler" ? "bi-bicycle" : "bi-car-front"} me-1`}></i>
                                 {t}
@@ -561,7 +561,7 @@ export default function BrandPage() {
             ------------------------------------------------------------------ */}
         {showAddModal && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-11642e" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom brand-box-2" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-shield-check text-info"></i> Add Brand
@@ -597,7 +597,7 @@ export default function BrandPage() {
                       Vehicle Type <span className="text-danger">*</span>
                     </label>
                     <div
-                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ad-8b0a11 dark-surface"
+                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ui-box-bg-bordered dark-surface"
                     >
                       <div className="form-check mb-0">
                         <input
@@ -607,7 +607,7 @@ export default function BrandPage() {
                           checked={formData.vehicle_type.includes("2 Wheeler")}
                           onChange={() => handleTypeToggle("2 Wheeler")}
                         />
-                        <label className="form-check-label small ad-c1aac3" htmlFor="addCheck2W">
+                        <label className="form-check-label small ui-label-color" htmlFor="addCheck2W">
                           <i className="bi bi-bicycle text-info me-1"></i> 2 Wheeler
                         </label>
                       </div>
@@ -620,12 +620,12 @@ export default function BrandPage() {
                           checked={formData.vehicle_type.includes("4 Wheeler")}
                           onChange={() => handleTypeToggle("4 Wheeler")}
                         />
-                        <label className="form-check-label small ad-c1aac3" htmlFor="addCheck4W">
+                        <label className="form-check-label small ui-label-color" htmlFor="addCheck4W">
                           <i className="bi bi-car-front-fill text-primary me-1"></i> 4 Wheeler
                         </label>
                       </div>
                     </div>
-                    <small className="text-muted d-block mt-1 ad-5a23e8">
+                    <small className="text-muted d-block mt-1 ui-note-fs-12">
                       Select one or both vehicle categories.
                     </small>
                   </div>
@@ -645,11 +645,11 @@ export default function BrandPage() {
                       }}
                     />
                     {logoError ? (
-                      <div className="invalid-feedback d-block fw-semibold ad-5a23e8">
+                      <div className="invalid-feedback d-block fw-semibold ui-note-fs-12">
                         <i className="bi bi-exclamation-circle me-1"></i>{logoError}
                       </div>
                     ) : (
-                      <small className="text-muted d-block mt-1 ad-5a23e8">
+                      <small className="text-muted d-block mt-1 ui-note-fs-12">
                         Upload PNG, JPG, or SVG logo file.
                       </small>
                     )}
@@ -698,7 +698,7 @@ export default function BrandPage() {
             ------------------------------------------------------------------ */}
         {editBrand && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-11642e" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom brand-box-2" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-shield-check text-info"></i> Edit Brand
@@ -734,7 +734,7 @@ export default function BrandPage() {
                       Vehicle Type <span className="text-danger">*</span>
                     </label>
                     <div
-                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ad-8b0a11 dark-surface"
+                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ui-box-bg-bordered dark-surface"
                     >
                       <div className="form-check mb-0">
                         <input
@@ -747,7 +747,7 @@ export default function BrandPage() {
                           }
                           onChange={() => handleEditTypeToggle("2 Wheeler")}
                         />
-                        <label className="form-check-label small ad-c1aac3" htmlFor="editCheck2W">
+                        <label className="form-check-label small ui-label-color" htmlFor="editCheck2W">
                           <i className="bi bi-bicycle text-info me-1"></i> 2 Wheeler
                         </label>
                       </div>
@@ -763,12 +763,12 @@ export default function BrandPage() {
                           }
                           onChange={() => handleEditTypeToggle("4 Wheeler")}
                         />
-                        <label className="form-check-label small ad-c1aac3" htmlFor="editCheck4W">
+                        <label className="form-check-label small ui-label-color" htmlFor="editCheck4W">
                           <i className="bi bi-car-front-fill text-primary me-1"></i> 4 Wheeler
                         </label>
                       </div>
                     </div>
-                    <small className="text-muted d-block mt-1 ad-5a23e8">
+                    <small className="text-muted d-block mt-1 ui-note-fs-12">
                       Select one or both vehicle categories.
                     </small>
                   </div>
@@ -784,7 +784,7 @@ export default function BrandPage() {
                       accept="image/png, image/jpeg, image/svg+xml"
                       onChange={(e) => setEditBrand({ ...editBrand, newLogo: e.target.files[0] })}
                     />
-                    <small className="text-muted d-block mt-1 ad-5a23e8">
+                    <small className="text-muted d-block mt-1 ui-note-fs-12">
                       Upload new PNG, JPG, or SVG logo file to replace existing.
                     </small>
                   </div>
@@ -832,7 +832,7 @@ export default function BrandPage() {
             ------------------------------------------------------------------ */}
         {deleteTarget && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-af6edb" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom ui-box-maxw-460" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger d-flex align-items-center gap-2">
                   <i className="bi bi-exclamation-triangle-fill text-danger"></i> Delete Brand
@@ -846,11 +846,11 @@ export default function BrandPage() {
 
               <div className="modal-body-custom">
                 {deleteError ? (
-                  <div className="alert alert-danger d-flex align-items-start gap-3 mb-0 py-3 px-3 border-0 rounded-3 shadow-sm ad-015630">
+                  <div className="alert alert-danger d-flex align-items-start gap-3 mb-0 py-3 px-3 border-0 rounded-3 shadow-sm ui-box-bg-color">
                     <i className="bi bi-shield-slash-fill text-danger fs-4 mt-0 flex-shrink-0"></i>
                     <div>
                       <div className="fw-bolder mb-1 fs-6">Deletion Restricted</div>
-                      <div className="small ad-bedd66">{deleteError}</div>
+                      <div className="small ui-box-3">{deleteError}</div>
                     </div>
                   </div>
                 ) : (

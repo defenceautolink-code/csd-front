@@ -339,19 +339,19 @@ export default function KmLogsPage() {
 
         {/* Admin Per-KM Rate Configuration Card */}
         {isAdmin && (
-          <div className="card border-0 shadow-sm mb-3 ad-389b8e">
+          <div className="card border-0 shadow-sm mb-3 ui-box-6">
             <div className="card-body py-3 px-3">
               <form onSubmit={handleSaveRate} className="row g-2 align-items-end">
                 <div className="col-md-5 col-lg-6">
                   <div className="d-flex align-items-center gap-2">
                     <div
-                      className="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0 ad-c52848"
+                      className="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0 ui-box-size-36"
                     >
                       <i className="bi bi-currency-rupee fs-5"></i>
                     </div>
                     <div>
                       <div className="fw-bold text-dark small">Per-KM Travel Rate (₹ / KM)</div>
-                      <div className="text-muted ad-5a23e8">
+                      <div className="text-muted ui-note-fs-12">
                         Applies automatically to new KM entries. Older saved records retain their original locked rate.
                       </div>
                     </div>
@@ -390,7 +390,7 @@ export default function KmLogsPage() {
         )}
 
         {/* Filters Card */}
-        <div className="card border-0 shadow-sm mb-4 ad-389b8e">
+        <div className="card border-0 shadow-sm mb-4 ui-box-6">
           <div className="card-body p-3">
             <div className="row g-2 align-items-end">
               <div className={canFilterByUser ? "col-md-5" : "col-lg-3 col-md-4"}>
@@ -510,20 +510,20 @@ export default function KmLogsPage() {
         </div>
 
         {/* Table Card */}
-        <div className="table-card card border-0 shadow-sm ad-cc72b0">
+        <div className="table-card card border-0 shadow-sm ui-box-7">
           <div className="table-responsive">
             {isExecutive ? (
               <table className="table table-hover align-middle mb-0">
                 <thead className="table-light text-uppercase small">
                   <tr>
-                    <th className="text-center ad-8b09fe">#</th>
-                    <th className="ad-e18faf">Date</th>
-                    <th className="text-end ad-a5cb28">Distance (KM)</th>
-                    <th className="text-end ad-e18faf">Rate (₹/KM)</th>
-                    <th className="text-end ad-45f2b7">Amount (₹)</th>
+                    <th className="text-center ui-head-cell-w-55">#</th>
+                    <th className="ui-head-cell-w-120">Date</th>
+                    <th className="text-end ui-head-cell-w-125">Distance (KM)</th>
+                    <th className="text-end ui-head-cell-w-120">Rate (₹/KM)</th>
+                    <th className="text-end ui-head-cell-w-130">Amount (₹)</th>
                     <th>Remark</th>
-                    <th className="text-center ad-cac04b">Status</th>
-                    <th className="text-center ad-63facf">Actions</th>
+                    <th className="text-center ui-select-w-150">Status</th>
+                    <th className="text-center ui-head-cell-w-110">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -567,7 +567,7 @@ export default function KmLogsPage() {
                                   <i className="bi bi-check-circle-fill me-1"></i>Paid
                                 </span>
                                 {item.payment && (
-                                  <div className="text-muted mt-1 ad-5f69c7">
+                                  <div className="text-muted mt-1 ui-text-fs-11">
                                     {item.payment.payment_type}
                                     {item.payment.payment_date ? ` • ${item.payment.payment_date}` : ""}
                                   </div>
@@ -614,14 +614,14 @@ export default function KmLogsPage() {
               <table className="table table-hover align-middle mb-0">
                 <thead className="table-light text-uppercase small">
                   <tr>
-                    <th className="text-center ad-8b09fe">#</th>
+                    <th className="text-center ui-head-cell-w-55">#</th>
                     <th>Sales Executive</th>
-                    <th className="text-center ad-63facf">Entries</th>
-                    <th className="text-end ad-45f2b7">Total KM</th>
-                    <th className="text-end ad-249544">Paid (₹)</th>
-                    <th className="text-end ad-4ff061">Unpaid Payable (₹)</th>
-                    <th className="text-center ad-e18faf">Status</th>
-                    <th className="text-center ad-249544">Action</th>
+                    <th className="text-center ui-head-cell-w-110">Entries</th>
+                    <th className="text-end ui-head-cell-w-130">Total KM</th>
+                    <th className="text-end ui-head-cell-w-140">Paid (₹)</th>
+                    <th className="text-end ui-head-cell-w-160">Unpaid Payable (₹)</th>
+                    <th className="text-center ui-head-cell-w-120">Status</th>
+                    <th className="text-center ui-head-cell-w-140">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -648,7 +648,7 @@ export default function KmLogsPage() {
                         <td>
                           <div className="fw-bold text-dark">{exec.user_name}</div>
                           {exec.latest_date && (
-                            <div className="text-muted ad-5f69c7">
+                            <div className="text-muted ui-text-fs-11">
                               Latest entry: {exec.latest_date}
                             </div>
                           )}
@@ -667,7 +667,7 @@ export default function KmLogsPage() {
                         <td className="text-end fw-bold text-danger">
                           <div>₹{formatINR(exec.unpaid_amount)}</div>
                           {Number(exec.unpaid_km || 0) > 0 && (
-                            <div className="text-muted fw-normal ad-5f69c7">
+                            <div className="text-muted fw-normal ui-text-fs-11">
                               ({Number(exec.unpaid_km).toFixed(1)} km unpaid)
                             </div>
                           )}
@@ -725,11 +725,11 @@ export default function KmLogsPage() {
       {/* Add / Edit KM Entry Modal (Sales Executive) */}
       {showModal && (
         <div
-          className="modal fade show d-block ad-7cc9fd"
+          className="modal fade show d-block ui-box-bg-10"
           tabIndex="-1"
         >
           <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content border-0 shadow-lg ad-d0aae5">
+            <div className="modal-content border-0 shadow-lg ui-box-8">
               <div className="modal-header border-bottom px-4 py-3">
                 <h5 className="modal-title fw-bold text-white mb-0">
                   <i className="bi bi-speedometer2 me-2 text-warning"></i>

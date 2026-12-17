@@ -74,7 +74,7 @@ export default function Pagination({
           <div className="d-flex align-items-center gap-2">
             <span className="d-none d-sm-inline">Show:</span>
             <select
-              className="form-select form-select-sm ad-d303a7"
+              className="form-select form-select-sm pagination-select"
               value={perPage}
               onChange={(e) => onPerPageChange(Number(e.target.value))}
               aria-label="Records per page"

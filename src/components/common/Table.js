@@ -72,7 +72,7 @@ export default function Table({
         <thead>
           <tr>
             {selectable && (
-              <th className="text-center align-middle ad-cca0ca">
+              <th className="text-center align-middle ui-head-cell-w-42">
                 <input
                   type="checkbox"
                   className="form-check-input"
@@ -190,7 +190,7 @@ export default function Table({
       {/* Dimmed Loading Overlay when refetching with existing data */}
       {loading && data.length > 0 && (
         <div
-          className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center ad-0b0443 csd-loading-block"
+          className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center table-box csd-loading-block"
         >
           <CustomLoader />
         </div>

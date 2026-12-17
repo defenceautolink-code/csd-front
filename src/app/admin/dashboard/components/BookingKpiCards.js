@@ -26,25 +26,25 @@ export default function BookingKpiCards({ dealsPath = "/admin/deals", kpis = {},
       <div className="col">
         <Link
           href={todayHref}
-          className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
+          className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
           title="Click to view today's bookings in Deals & Bookings"
         >
           <div className="d-flex align-items-center justify-content-between mb-2">
             <span
-              className="text-muted fw-bold text-uppercase small ad-e9db27"
+              className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
             >
               TODAY&apos;S BOOKINGS
             </span>
             <span
-              className="badge fw-bold px-2 py-1 rounded-pill ad-e442fa"
+              className="badge fw-bold px-2 py-1 rounded-pill booking-kpi-cards-text"
             >
               Today
             </span>
           </div>
-          <div className="fw-bolder ad-9379ff">
+          <div className="fw-bolder booking-kpi-cards-box">
             {isLoadingStats ? "..." : (kpis.today_bookings ?? 0)}
           </div>
-          <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
+          <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
             <i className="bi bi-calendar-check text-info"></i> View Today&apos;s Deals
           </div>
         </Link>
@@ -54,25 +54,25 @@ export default function BookingKpiCards({ dealsPath = "/admin/deals", kpis = {},
       <div className="col">
         <Link
           href={monthHref}
-          className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
+          className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
           title="Click to view this month's bookings in Deals & Bookings"
         >
           <div className="d-flex align-items-center justify-content-between mb-2">
             <span
-              className="text-muted fw-bold text-uppercase small ad-e9db27"
+              className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
             >
               THIS MONTH BOOKINGS
             </span>
             <span
-              className="badge fw-bold px-2 py-1 rounded-pill ad-48be20"
+              className="badge fw-bold px-2 py-1 rounded-pill booking-kpi-cards-text-2"
             >
               {monthShortLabel}
             </span>
           </div>
-          <div className="fw-bolder ad-94d057">
+          <div className="fw-bolder booking-kpi-cards-box-2">
             {isLoadingStats ? "..." : (kpis.month_bookings ?? 0)}
           </div>
-          <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
+          <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
             <i className="bi bi-calendar-range text-primary"></i> Monthly Bookings
           </div>
         </Link>

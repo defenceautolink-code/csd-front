@@ -55,11 +55,11 @@ export default function VisitorCrmPage() {
     <div className="visitor-page crm-dynamic-page">
       <VisitorNavbar onOpenSearch={() => setIsModalOpen(true)} />
 
-      <main className="vs-e98478">
+      <main className="ui-el">
         {/* Banner */}
-        <section className="blogs-banner vs-89c1de">
+        <section className="blogs-banner ui-section">
           <div className="container">
-            <h1 className="blogs-banner-title vs-dbc074">
+            <h1 className="blogs-banner-title ui-title-fs-35">
               {pageData ? pageData.title : "Information"}
             </h1>
             <nav className="blogs-breadcrumb" aria-label="breadcrumb">
@@ -72,7 +72,7 @@ export default function VisitorCrmPage() {
 
         {/* Content */}
         <section className="py-5 bg-white">
-          <div className="container vs-c5b4e8">
+          <div className="container ui-box-maxw-900">
             {isLoading ? (
               <div className="text-center py-5 csd-loading-block">
                 <CustomLoader />
@@ -94,13 +94,13 @@ export default function VisitorCrmPage() {
                     <img
                       src={getFullImageUrl(pageData.img)}
                       alt={pageData.title}
-                      className="img-fluid rounded-3 shadow-sm vs-9f617b"
+                      className="img-fluid rounded-3 shadow-sm page-detail-img"
                     />
                   </div>
                 )}
 
                 <div
-                  className="crm-page-html-content lh-lg vs-c90319"
+                  className="crm-page-html-content lh-lg page-detail-box"
                   dangerouslySetInnerHTML={{ __html: pageData.detail }}
                 />
               </article>

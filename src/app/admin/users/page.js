@@ -599,9 +599,9 @@ export default function UsersPage() {
                 {filteredUsers.length} Users
               </span>
             </div>
-            <div className="d-flex flex-wrap gap-2 ad-50ef7c">
+            <div className="d-flex flex-wrap gap-2 ui-box-maxw-450">
               <select
-                className="form-select form-select-sm ad-439933"
+                className="form-select form-select-sm users-select"
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value)}
               >
@@ -615,7 +615,7 @@ export default function UsersPage() {
 
               <input
                 type="text"
-                className="form-control form-control-sm ad-968e43"
+                className="form-control form-control-sm ui-box-w-200"
                 placeholder="Search user name, email..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -627,8 +627,8 @@ export default function UsersPage() {
             <table className="table table-custom">
               <thead>
                 <tr>
-                  <th className="ad-8059a9">No</th>
-                  <th className="text-center ad-64a90d">Actions</th>
+                  <th className="ui-head-cell-w-60">No</th>
+                  <th className="text-center ui-head-cell-w-90">Actions</th>
                   <th>User Details</th>
                   <th>Contact No</th>
                   <th>Role (Enum)</th>
@@ -661,7 +661,7 @@ export default function UsersPage() {
                             <button
                               disabled={isPending(`restoreUser-${user.id}`)}
                               type="button"
-                              className="btn btn-sm btn-outline-success fw-semibold d-inline-flex align-items-center gap-1 shadow-xs ad-f3cf9d"
+                              className="btn btn-sm btn-outline-success fw-semibold d-inline-flex align-items-center gap-1 shadow-xs users-btn"
                               title="Restore User Account"
                               onClick={() => run(`restoreUser-${user.id}`, () => handleRestoreUser(user.id))}
                             >
@@ -670,7 +670,7 @@ export default function UsersPage() {
                             </button>
                             <button
                               type="button"
-                              className="btn btn-sm btn-outline-danger fw-semibold d-inline-flex align-items-center gap-1 shadow-xs ad-f3cf9d"
+                              className="btn btn-sm btn-outline-danger fw-semibold d-inline-flex align-items-center gap-1 shadow-xs users-btn"
                               title="Permanently Delete User Forever"
                               onClick={() => setPermanentDeleteTarget(user)}
                             >
@@ -717,7 +717,7 @@ export default function UsersPage() {
                       <td>
                         <div className="d-flex align-items-center gap-2">
                           {user.profile_photo ? (
-                            <img className="ad-e9b609"
+                            <img className="users-img"
                               src={
                                 user.profile_photo.startsWith("http")
                                     ? user.profile_photo
@@ -726,7 +726,7 @@ export default function UsersPage() {
                               alt={user.name}
                             />
                           ) : (
-                            <div className="ad-e863ab"
+                            <div className="users-box"
                             >
                               {user.name.charAt(0)}
                             </div>
@@ -763,14 +763,14 @@ export default function UsersPage() {
                           <div className="mt-1">
                             {user.sales_manager?.name ? (
                               <span
-                                className="badge bg-light text-dark border fw-normal ad-96a6de"
+                                className="badge bg-light text-dark border fw-normal ui-text-fs-11-4"
                               >
                                 <i className="bi bi-diagram-3 me-1 text-success"></i>
                                 Manager: {user.sales_manager.name}
                               </span>
                             ) : (
                               <span
-                                className="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-semibold ad-96a6de"
+                                className="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-semibold ui-text-fs-11-4"
                               >
                                 <i className="bi bi-exclamation-triangle me-1"></i>
                                 No Manager Assigned
@@ -785,7 +785,7 @@ export default function UsersPage() {
                             <span className="badge-dot-indicator"></span>Active
                           </span>
                         ) : user.status === "deleted" ? (
-                          <span className="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1 ad-5f69c7">
+                          <span className="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1 ui-text-fs-11">
                             Deleted
                           </span>
                         ) : (
@@ -825,7 +825,7 @@ export default function UsersPage() {
         {showAddModal && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom ad-3674fb"
+              className="modal-dialog-custom users-box-2"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
@@ -909,7 +909,7 @@ export default function UsersPage() {
                       accept="image/png, image/jpeg, image/jpg, image/webp"
                       onChange={(e) => handlePhotoSelect(e, false)}
                     />
-                    <small className="text-muted d-block mt-1 ad-5a23e8">
+                    <small className="text-muted d-block mt-1 ui-note-fs-12">
                       Supports PNG, JPG, or WebP up to 2MB.
                     </small>
                   </div>
@@ -985,11 +985,11 @@ export default function UsersPage() {
                         ))}
                       </select>
                       {salesManagers.length === 0 ? (
-                        <small className="text-danger d-block mt-1 ad-1dcd18">
+                        <small className="text-danger d-block mt-1 ui-note-fs-12-2">
                           No active Sales Manager found. Please create a Sales Manager first.
                         </small>
                       ) : (
-                        <small className="text-muted d-block mt-1 ad-1dcd18">
+                        <small className="text-muted d-block mt-1 ui-note-fs-12-2">
                           This Sales Executive will report to and appear in the selected manager&apos;s team.
                         </small>
                       )}
@@ -1025,7 +1025,7 @@ export default function UsersPage() {
         {editUser && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom ad-3674fb"
+              className="modal-dialog-custom users-box-2"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
@@ -1095,7 +1095,7 @@ export default function UsersPage() {
                       accept="image/png, image/jpeg, image/jpg, image/webp"
                       onChange={(e) => handlePhotoSelect(e, true)}
                     />
-                    <small className="text-muted d-block mt-1 ad-5a23e8">
+                    <small className="text-muted d-block mt-1 ui-note-fs-12">
                       Upload new PNG, JPG, or WebP up to 2MB to change photo.
                     </small>
                   </div>
@@ -1171,7 +1171,7 @@ export default function UsersPage() {
                             </option>
                           ))}
                       </select>
-                      <small className="text-muted d-block mt-1 ad-1dcd18">
+                      <small className="text-muted d-block mt-1 ui-note-fs-12-2">
                         Sales Executive data and discount approvals will route to this Sales Manager.
                       </small>
                     </div>
@@ -1218,7 +1218,7 @@ export default function UsersPage() {
             ------------------------------------------------------------------ */}
         {deleteTarget && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-50ef7c" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom ui-box-maxw-450" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger">
                   <i className="bi bi-exclamation-triangle-fill text-danger me-1"></i> Delete User Account
@@ -1261,22 +1261,22 @@ export default function UsersPage() {
         {/* Sweet Alert Confirmation Modal for Permanent Delete */}
         {permanentDeleteTarget && (
           <div
-            className="modal fade show d-block ad-4e7ff7"
+            className="modal fade show d-block ui-box-bg-8"
             onClick={() => !isDeletingPermanent && setPermanentDeleteTarget(null)}
           >
             <div
-              className="modal-dialog modal-dialog-centered ad-ae34c1"
+              className="modal-dialog modal-dialog-centered ui-box-maxw-420"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
                 <div className="modal-body p-4 text-center">
                   <div
-                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs ad-4daa3a"
+                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs ui-box-size-64-bg"
                   >
                     <i className="bi bi-exclamation-triangle-fill fs-2"></i>
                   </div>
                   <h5 className="modal-title fw-bold text-dark mb-2">Delete Permanently?</h5>
-                  <p className="text-muted small mb-0 px-2 ad-fa996b">
+                  <p className="text-muted small mb-0 px-2 ui-text-2">
                     Are you sure you want to permanently delete user <strong>&quot;{permanentDeleteTarget.name}&quot;</strong> ({permanentDeleteTarget.email})? This user account and all personal access sessions will be deleted forever and <strong>cannot be restored</strong>.
                   </p>
                 </div>

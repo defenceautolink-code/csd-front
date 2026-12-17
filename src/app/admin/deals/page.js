@@ -979,10 +979,10 @@ export default function DealsPage() {
               {/* Filters & Search */}
               <div className="d-flex flex-wrap align-items-center gap-2">
                 {/* Stage Filter */}
-                <div className="input-group input-group-sm ad-3d6e37">
+                <div className="input-group input-group-sm ui-box-minw-185">
                   <span className="input-group-text bg-light text-muted px-2" title="Delivery Stage">
                     <i className="bi bi-truck me-1"></i>
-                    <span className="ad-edd2f5">Stage</span>
+                    <span className="ui-text-fs-11-fw-600">Stage</span>
                   </span>
                   <select
                     className="form-select form-select-sm"
@@ -1001,10 +1001,10 @@ export default function DealsPage() {
                 </div>
 
                 {/* Payment Status Filter */}
-                <div className="input-group input-group-sm ad-4809e2">
+                <div className="input-group input-group-sm ui-box-minw-225">
                   <span className="input-group-text bg-light text-muted px-2" title="Payment Status">
                     <i className="bi bi-credit-card me-1"></i>
-                    <span className="ad-edd2f5">Payment</span>
+                    <span className="ui-text-fs-11-fw-600">Payment</span>
                   </span>
                   <select
                     className="form-select form-select-sm"
@@ -1019,10 +1019,10 @@ export default function DealsPage() {
                 </div>
 
                 {/* Booking Date From */}
-                <div className="input-group input-group-sm ad-d5e552">
+                <div className="input-group input-group-sm ui-box-minw-200">
                   <span className="input-group-text bg-light text-muted px-2">
                     <i className="bi bi-calendar-event me-1"></i>
-                    <span className="ad-edd2f5">From</span>
+                    <span className="ui-text-fs-11-fw-600">From</span>
                   </span>
                   <input
                     type="date"
@@ -1033,10 +1033,10 @@ export default function DealsPage() {
                 </div>
 
                 {/* Booking Date To */}
-                <div className="input-group input-group-sm ad-3d6e37">
+                <div className="input-group input-group-sm ui-box-minw-185">
                   <span className="input-group-text bg-light text-muted px-2">
                     <i className="bi bi-calendar-check me-1"></i>
-                    <span className="ad-edd2f5">To</span>
+                    <span className="ui-text-fs-11-fw-600">To</span>
                   </span>
                   <input
                     type="date"
@@ -1066,7 +1066,7 @@ export default function DealsPage() {
                 )}
 
                 {/* Search */}
-                <div className="ad-968e43">
+                <div className="ui-box-w-200">
                   <div className="input-group input-group-sm">
                     <span className="input-group-text bg-light border-end-0">
                       <i className="bi bi-search text-muted"></i>
@@ -1093,13 +1093,13 @@ export default function DealsPage() {
             </div>
           </div>
 
-          <div className="table-responsive ad-904c82">
+          <div className="table-responsive ui-box">
             <table className="table table-custom align-middle mb-0">
               <thead className="border-bottom border-secondary border-opacity-25 text-secondary small text-uppercase">
                 <tr>
-                  <th className="text-center ad-7d5d6b">No</th>
-                  <th className="text-center ad-5ea64b">Action</th>
-                  <th className="ad-f8442b">Deal No</th>
+                  <th className="text-center ui-head-cell-w-50">No</th>
+                  <th className="text-center ui-head-cell-w-70">Action</th>
+                  <th className="ui-head-cell-w-100">Deal No</th>
                   <th>Customer</th>
                   <th>Vehicle & Spec</th>
                   <th>Deal Financials</th>
@@ -1147,7 +1147,7 @@ export default function DealsPage() {
                           <div className="dropdown position-relative d-inline-block">
                             <button
                               type="button"
-                              className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ad-0f55b9"
+                              className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ui-btn-size-32-clickable"
                               title="Actions"
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -1159,7 +1159,7 @@ export default function DealsPage() {
 
                             {activeActionMenuId === deal.id && (
                               <div
-                                className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start ad-4c5e8d"
+                                className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start ui-box-minw-210-bg"
                                 style={{ top: index >= Math.max(1, deals.length - 4) ? "auto" : "100%", bottom: index >= Math.max(1, deals.length - 4) ? "calc(100% + 4px)" : "auto" }}
                                 onClick={(e) => e.stopPropagation()}
                               >
@@ -1169,7 +1169,7 @@ export default function DealsPage() {
                                   String(deal.discount_approval_status || "").toLowerCase() !== "pending" && (
                                     <button
                                       type="button"
-                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-success ad-fd9f8f"
+                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-success deals-btn"
                                       onClick={() => {
                                         setActiveActionMenuId(null);
                                         handleOpenPayment(deal);
@@ -1223,7 +1223,7 @@ export default function DealsPage() {
                                 {recordView !== "trash" && deal.deal_status !== "cancelled" && (
                                   <button
                                     type="button"
-                                    className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-danger fw-semibold ad-45fde0"
+                                    className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-danger fw-semibold deals-btn-2"
                                     onClick={() => {
                                       setActiveActionMenuId(null);
                                       handleOpenRefundModal(deal);
@@ -1286,7 +1286,7 @@ export default function DealsPage() {
                                 title="Open Lead 360 Complete Profile"
                               >
                                 {deal.customer_name}
-                                <i className="bi bi-box-arrow-up-right text-muted ad-b0551a"></i>
+                                <i className="bi bi-box-arrow-up-right text-muted ui-text-fs-10"></i>
                               </Link>
                             ) : (
                               <h6 className="mb-0 text-dark fw-bold">{deal.customer_name}</h6>
@@ -1296,7 +1296,7 @@ export default function DealsPage() {
                               {deal.customer_phone || "-"}
                             </div>
                             {deal.customer_city && (
-                              <div className="small text-secondary ad-5f69c7">
+                              <div className="small text-secondary ui-text-fs-11">
                                 <i className="bi bi-geo-alt me-1"></i>{deal.customer_city}
                               </div>
                             )}
@@ -1334,14 +1334,14 @@ export default function DealsPage() {
                         <td>
                           {editingDiscountDealId === deal.id ? (
                             <div
-                              className="p-2 bg-light border rounded ad-c7b118"
+                              className="p-2 bg-light border rounded deals-box"
                               onClick={(e) => e.stopPropagation()}
                             >
                               <div className="d-flex justify-content-between align-items-center mb-1">
-                                <span className="fw-bold text-dark ad-5f69c7">
+                                <span className="fw-bold text-dark ui-text-fs-11">
                                   Edit Discount (₹)
                                 </span>
-                                <span className="text-muted ad-b0551a">
+                                <span className="text-muted ui-text-fs-10">
                                   Orig: ₹{formatIndianCurrency(deal.total_amount)}
                                 </span>
                               </div>
@@ -1351,8 +1351,8 @@ export default function DealsPage() {
                                   { key: "accessories_discount", label: "Acc" },
                                   { key: "other_discount", label: "Other" },
                                 ].map((f) => (
-                                  <div className="ad-6ab0ef" key={f.key}>
-                                    <label className="text-muted d-block ad-adf23a">
+                                  <div className="deals-box-2" key={f.key}>
+                                    <label className="text-muted d-block ui-icon-fs-9">
                                       {f.label}
                                     </label>
                                     <input
@@ -1360,7 +1360,7 @@ export default function DealsPage() {
                                       min={f.key === "accessories_discount" ? undefined : "0"}
                                       step={f.key === "accessories_discount" ? undefined : "any"}
                                       placeholder={f.key === "accessories_discount" ? "0 or text" : undefined}
-                                      className="form-control form-control-sm px-1 py-0 ad-9f8d51"
+                                      className="form-control form-control-sm px-1 py-0 deals-input"
                                       value={inlineDiscountForm[f.key]}
                                       onChange={(e) =>
                                         setInlineDiscountForm({ ...inlineDiscountForm, [f.key]: e.target.value })
@@ -1385,13 +1385,13 @@ export default function DealsPage() {
                                 const netPrev = Math.max(0, (Number(deal.total_amount) || 0) - dSum);
                                 return (
                                   <div className="d-flex justify-content-between align-items-center mt-1">
-                                    <span className="fw-bold text-primary ad-5f69c7">
+                                    <span className="fw-bold text-primary ui-text-fs-11">
                                       Net: ₹{formatIndianCurrency(netPrev)}
                                     </span>
                                     <div className="d-flex gap-1">
                                       <button
                                         type="button"
-                                        className="btn btn-success btn-sm px-2 py-0 ad-2e0206"
+                                        className="btn btn-success btn-sm px-2 py-0 deals-btn-3"
                                         disabled={isSavingInlineDiscount}
                                         onClick={() => handleSaveInlineDiscountEdit(deal)}
                                       >
@@ -1399,7 +1399,7 @@ export default function DealsPage() {
                                       </button>
                                       <button
                                         type="button"
-                                        className="btn btn-outline-secondary btn-sm px-1 py-0 ad-2e0206"
+                                        className="btn btn-outline-secondary btn-sm px-1 py-0 deals-btn-3"
                                         disabled={isSavingInlineDiscount}
                                         onClick={() => setEditingDiscountDealId(null)}
                                       >
@@ -1421,7 +1421,7 @@ export default function DealsPage() {
                                   String(deal.discount_approval_status || "").toLowerCase() === "pending" && (
                                     <button
                                       type="button"
-                                      className="btn btn-link btn-sm p-0 text-primary ms-1 ad-5f1c3c"
+                                      className="btn btn-link btn-sm p-0 text-primary ms-1 deals-btn-4"
                                       title="Edit Cash / Accessories / Other Discount"
                                       onClick={(e) => {
                                         e.stopPropagation();
@@ -1435,7 +1435,7 @@ export default function DealsPage() {
                               {(deal.discount_amount > 0 || hasAccessoriesValue(deal.accessories_discount)) &&
                                 String(deal.discount_approval_status || "").toLowerCase() !== "rejected" && (
                                   <div
-                                    className={`small text-success ad-5f69c7 ${recordView !== "trash" && deal.deal_status !== "cancelled" && (isAdminUser || String(deal.discount_approval_status || "").toLowerCase() === "pending") ? "ad-2bd33e" : "ad-66470d"}`}
+                                    className={`small text-success ui-text-fs-11 ${recordView !== "trash" && deal.deal_status !== "cancelled" && (isAdminUser || String(deal.discount_approval_status || "").toLowerCase() === "pending") ? "ui-box-clickable" : "ui-text"}`}
                                     title={
                                       isAdminUser || String(deal.discount_approval_status || "").toLowerCase() === "pending"
                                         ? "Click to edit discount"
@@ -1454,7 +1454,7 @@ export default function DealsPage() {
                                   >
                                     Incl. ₹{formatIndianCurrency(deal.discount_amount)} disc.
                                     {(deal.cash_discount > 0 || hasAccessoriesValue(deal.accessories_discount) || deal.other_discount > 0) && (
-                                      <div className="text-muted ad-b0551a">
+                                      <div className="text-muted ui-text-fs-10">
                                         Cash: ₹{formatIndianCurrency(deal.cash_discount || 0)} • Acc: {formatAccessoriesDisplay(deal.accessories_discount)} • Other: ₹{formatIndianCurrency(deal.other_discount || 0)}
                                       </div>
                                     )}
@@ -1481,7 +1481,7 @@ export default function DealsPage() {
                                   <span className="badge bg-warning text-dark px-2 py-1">
                                     {stageLabel}
                                   </span>
-                                  <div className="text-muted mt-1 ad-b0551a">
+                                  <div className="text-muted mt-1 ui-text-fs-10">
                                     Add Bill locked
                                   </div>
                                 </div>
@@ -1500,7 +1500,7 @@ export default function DealsPage() {
                                   <span className="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1">
                                     Rejected
                                   </span>
-                                  <div className="text-muted mt-1 ad-b0551a">
+                                  <div className="text-muted mt-1 ui-text-fs-10">
                                     Original Price
                                   </div>
                                 </div>
@@ -1516,16 +1516,16 @@ export default function DealsPage() {
 
                         {/* 6. Payment Status & Progress */}
                         <td>
-                          <div className="ad-f574cd">
+                          <div className="ui-box-maxw-170">
                             <div className="d-flex justify-content-between align-items-center small mb-1">
-                              <span className="fw-semibold text-success ad-5f69c7">
+                              <span className="fw-semibold text-success ui-text-fs-11">
                                 Paid: ₹{formatIndianCurrency(deal.paid_amount || 0)}
                               </span>
-                              <span className="fw-semibold text-danger ad-5f69c7">
+                              <span className="fw-semibold text-danger ui-text-fs-11">
                                 Due: ₹{formatIndianCurrency(deal.balance_amount || 0)}
                               </span>
                             </div>
-                            <div className="progress ad-aa8329">
+                            <div className="progress ui-box-h-5">
                               <div
                                 className={`progress-bar ${pctPaid === 100 ? "bg-success" : "bg-warning"}`}
                                 role="progressbar"
@@ -1540,11 +1540,11 @@ export default function DealsPage() {
                                 className={`badge ${deal.payment_status === "Fully Paid"
                                   ? "bg-success text-white"
                                   : "bg-warning text-dark"
-                                  } px-2 py-0.5 ad-b0551a`}
+                                  } px-2 py-0.5 ui-text-fs-10`}
                               >
                                 {deal.payment_status}
                               </span>
-                              <span className="text-muted ad-b0551a">
+                              <span className="text-muted ui-text-fs-10">
                                 {pctPaid}%
                               </span>
                             </div>
@@ -1603,17 +1603,17 @@ export default function DealsPage() {
             =================================================================== */}
       {showPaymentModal && selectedDealForPayment && (
         <div
-          className="modal fade show d-block ad-35144e"
+          className="modal fade show d-block ui-box-bg-3"
           tabIndex="-1"
         >
           <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <form
               onSubmit={handlePaymentSubmit}
-              className="modal-content border-0 shadow-lg ad-92a486"
+              className="modal-content border-0 shadow-lg ui-box-4"
             >
               {/* Header */}
               <div
-                className="modal-header px-4 py-3 ad-9ce51e"
+                className="modal-header px-4 py-3 ui-box-bg-color-3"
               >
                 <div className="d-flex align-items-center gap-2">
                   <i className="bi bi-receipt fs-4 text-warning"></i>
@@ -1621,7 +1621,7 @@ export default function DealsPage() {
                     <h5 className="modal-title fw-bold text-white mb-0">
                       Generate Tax Invoice & Record Payment
                     </h5>
-                    <span className="small ad-a27972">
+                    <span className="small ui-text-color">
                       Links directly to Vehicle Deals & Bookings Database
                     </span>
                   </div>
@@ -1939,8 +1939,8 @@ export default function DealsPage() {
                       <thead className="table-light small">
                         <tr>
                           <th>Description</th>
-                          <th className="ad-4ff061">Amount (₹)</th>
-                          <th className="ad-2e3cfb"></th>
+                          <th className="ui-head-cell-w-160">Amount (₹)</th>
+                          <th className="ui-head-cell-w-35"></th>
                         </tr>
                       </thead>
                       <tbody>
@@ -1995,7 +1995,7 @@ export default function DealsPage() {
 
                 <button
                   type="submit"
-                  className="btn text-white px-4 fw-bold shadow d-flex align-items-center gap-2 ad-259044"
+                  className="btn text-white px-4 fw-bold shadow d-flex align-items-center gap-2 ui-btn-bg-bordered"
                   disabled={isSubmittingPayment}
                 >
                   {isSubmittingPayment ? (
@@ -2022,7 +2022,7 @@ export default function DealsPage() {
       {showUpdateModal && selectedDealForUpdate && (
         <div className="modal-backdrop-custom">
           <div
-            className="modal-dialog-custom ad-bbc9ae"
+            className="modal-dialog-custom deals-box-3"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="modal-header-custom d-flex justify-content-between align-items-center">
@@ -2229,7 +2229,7 @@ export default function DealsPage() {
                             </div>
                           );
                         })()}
-                        <div className="text-muted mt-1 ad-5f69c7">
+                        <div className="text-muted mt-1 ui-text-fs-11">
                           {isAdminUser
                             ? "Direct Admin Approval: Discount changes will be approved immediately with no approval request."
                             : "Changing discount sends a fresh approval request to Admin / Sales Manager Dashboard (Add Bill stays hidden until approved or rejected)."}
@@ -2269,7 +2269,7 @@ export default function DealsPage() {
       {/* Move to Trash Modal */}
       {deleteTarget && (
         <div className="modal-backdrop-custom">
-          <div className="modal-dialog-custom modal-sm ad-ae34c1" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-dialog-custom modal-sm ui-box-maxw-420" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header-custom bg-danger text-white">
               <h5 className="modal-title-custom text-white mb-0 fs-6 fw-bold">
                 <i className="bi bi-trash-fill me-2"></i> Move to Trash
@@ -2323,7 +2323,7 @@ export default function DealsPage() {
       {/* Restore Deal Modal */}
       {restoreTarget && (
         <div className="modal-backdrop-custom">
-          <div className="modal-dialog-custom modal-sm ad-ae34c1" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-dialog-custom modal-sm ui-box-maxw-420" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header-custom bg-success text-white">
               <h5 className="modal-title-custom text-white mb-0 fs-6 fw-bold">
                 <i className="bi bi-arrow-counterclockwise me-2"></i> Restore Deal
@@ -2376,7 +2376,7 @@ export default function DealsPage() {
       {/* Permanent Force Delete Deal Modal */}
       {forceDeleteTarget && (
         <div className="modal-backdrop-custom">
-          <div className="modal-dialog-custom modal-sm ad-ae34c1" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-dialog-custom modal-sm ui-box-maxw-420" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header-custom bg-danger text-white">
               <h5 className="modal-title-custom text-white mb-0 fs-6 fw-bold">
                 <i className="bi bi-exclamation-triangle-fill me-2"></i> Permanent Delete
@@ -2456,17 +2456,17 @@ export default function DealsPage() {
             <div className="modal-body-custom py-3">
               {/* Official Dealership Header (Visible on Print) */}
               <div className="d-none print-only-block text-center border-bottom pb-3 mb-3">
-                <div className="ad-cd829a">
+                <div className="deals-box-4">
                   DEFENCE AUTOLINK
                 </div>
-                <div className="ad-207e22">
+                <div className="deals-box-5">
                   Head Office : D/601, 6th Floor, SG Business Hub, Nr. Gota Flyover, S. G. Highway, Gota, Ahmedabad-380060.<br />
                   Email: defenceautolink@gmail.com
                 </div>
-                <div className="ad-d634f2">
+                <div className="deals-box-6">
                   OFFICIAL VEHICLE DEAL ORDER VOUCHER & PAYMENT RECEIPT
                 </div>
-                <div className="d-flex justify-content-between align-items-center mt-3 small text-muted px-2 ad-5a23e8">
+                <div className="d-flex justify-content-between align-items-center mt-3 small text-muted px-2 ui-note-fs-12">
                   <span><strong>Deal Reference:</strong> <span className="font-monospace text-dark fw-bold">{viewDeal.deal_number}</span></span>
                   <span><strong>Booking Date:</strong> <span className="text-dark fw-semibold">{viewDeal.created_at ? viewDeal.created_at.split("T")[0] : new Date().toISOString().split("T")[0]}</span></span>
                   <span><strong>Status:</strong> <span className={viewDeal.deal_status === "cancelled" ? "text-danger fw-bold" : "text-success fw-bold"}>{viewDeal.deal_status === "cancelled" ? "Cancelled" : "Booking Confirmed"}</span></span>
@@ -2488,11 +2488,11 @@ export default function DealsPage() {
                   </div>
                   <div className="mt-1">
                     {viewDeal.has_insurance === "Yes" ? (
-                      <span className="badge bg-success-subtle text-success border border-success-subtle ad-5f69c7">
+                      <span className="badge bg-success-subtle text-success border border-success-subtle ui-text-fs-11">
                         <i className="bi bi-shield-check me-1"></i>Insurance: Yes
                       </span>
                     ) : (
-                      <span className="badge bg-secondary-subtle text-muted border ad-5f69c7">
+                      <span className="badge bg-secondary-subtle text-muted border ui-text-fs-11">
                         Insurance: No
                       </span>
                     )}
@@ -2501,7 +2501,7 @@ export default function DealsPage() {
                 <div className="text-end">
                   <span className="small text-muted text-uppercase fw-bold">Deal Value</span>
                   <h5 className="mb-0 text-dark fw-bold">₹{formatIndianCurrency(viewDeal.net_amount)}</h5>
-                  <div className="small text-muted fst-italic ad-5f69c7">
+                  <div className="small text-muted fst-italic ui-text-fs-11">
                     {numberToWords(viewDeal.net_amount)}
                   </div>
                 </div>
@@ -2556,7 +2556,7 @@ export default function DealsPage() {
               {(!viewDeal.payments || viewDeal.payments.length === 0) ? (
                 <p className="text-muted small py-2">No payment transactions recorded yet.</p>
               ) : (
-                <div className="table-responsive ad-904c82">
+                <div className="table-responsive ui-box">
                   <table className="table table-sm table-bordered align-middle mb-0">
                     <thead className="table-light small">
                       <tr>
@@ -2604,9 +2604,9 @@ export default function DealsPage() {
 
               {/* Official Terms & Seal (Visible on Print) */}
               <div className="d-none print-only-flex justify-content-between align-items-end mt-4 pt-3 border-top">
-                <div className="ad-6eff16">
+                <div className="deals-box-7">
                   <span className="small fw-bold text-dark d-block mb-1">Terms & Conditions:</span>
-                  <ol className="small text-muted ps-3 mb-0 ad-5fd558">
+                  <ol className="small text-muted ps-3 mb-0 ui-list-fs-12">
                     <li>This is an official computer-generated voucher for your booking.</li>
                     <li>Token booking amounts are adjusted against final vehicle invoice upon delivery.</li>
                     <li>Vehicle allocation is subject to availability and CSD AFD portal approval.</li>
@@ -2614,11 +2614,11 @@ export default function DealsPage() {
                 </div>
                 <div className="text-center">
                   <div
-                    className="mb-1 d-inline-block px-3 py-1 rounded ad-fa47c5"
+                    className="mb-1 d-inline-block px-3 py-1 rounded ui-box-fs-12-fw-700-bordered"
                   >
                     DEFENCE AUTOLINK AUTHORIZED
                   </div>
-                  <div className="small fw-semibold text-muted pt-2 border-top ad-86a87b">
+                  <div className="small fw-semibold text-muted pt-2 border-top ui-box-fs-12">
                     This document does not require a physical signature.
                   </div>
                 </div>
@@ -2652,14 +2652,14 @@ export default function DealsPage() {
             =================================================================== */}
       {selectedInvoiceForSingleView && (
         <div
-          className="modal fade show d-block ad-ce311e"
+          className="modal fade show d-block ui-box-bg-4"
           tabIndex="-1"
         >
           <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div className="modal-content border-0 shadow-lg ad-92a486">
+            <div className="modal-content border-0 shadow-lg ui-box-4">
               {/* Modal Top Control Bar (Hidden on print) */}
               <div
-                className="modal-header px-4 py-3 no-print ad-9ce51e"
+                className="modal-header px-4 py-3 no-print ui-box-bg-color-3"
               >
                 <div className="d-flex align-items-center gap-2">
                   <i className="bi bi-receipt fs-4 text-warning"></i>
@@ -2694,15 +2694,15 @@ export default function DealsPage() {
                   <div className="col-7">
                     <div className="d-flex align-items-center gap-2">
                       <span
-                        className="px-2.5 py-1 fw-bold text-white rounded font-monospace ad-4d27d2"
+                        className="px-2.5 py-1 fw-bold text-white rounded font-monospace deals-text"
                       >
                         DAL
                       </span>
                       <div>
-                        <h4 className="fw-bold mb-0 text-dark ad-9f29b9">
+                        <h4 className="fw-bold mb-0 text-dark deals-title">
                           DEFENCE AUTOLINK
                         </h4>
-                        <span className="small text-muted ad-5f69c7">
+                        <span className="small text-muted ui-text-fs-11">
                           Official Multi-Brand Automotive Showroom • CSD AFD Invoicing
                         </span>
                       </div>
@@ -2784,12 +2784,12 @@ export default function DealsPage() {
                   <table className="table table-bordered align-middle mb-0">
                     <thead className="table-light small text-uppercase">
                       <tr>
-                        <th className="text-center ad-5765ea">#</th>
+                        <th className="text-center ui-head-cell-w-40">#</th>
                         <th>Item Description</th>
-                        <th className="text-end ad-4ff061">Amount (₹)</th>
+                        <th className="text-end ui-head-cell-w-160">Amount (₹)</th>
                       </tr>
                     </thead>
-                    <tbody className="ad-64a455">
+                    <tbody className="ui-tbody-fs-14">
                       {(selectedInvoiceForSingleView.items || []).map((it, idx) => (
                         <tr key={idx}>
                           <td className="text-center text-muted">{idx + 1}</td>
@@ -2873,7 +2873,7 @@ export default function DealsPage() {
                     <span className="small fw-bold text-dark d-block mb-1">
                       Terms & Conditions:
                     </span>
-                    <ol className="small text-muted ps-3 mb-0 ad-5fd558">
+                    <ol className="small text-muted ps-3 mb-0 ui-list-fs-12">
                       <li>This is an official computer-generated receipt for your payment.</li>
                       <li>Token booking amounts are adjusted against final vehicle invoice upon delivery.</li>
                       <li>Vehicle allocation is subject to availability and CSD AFD portal approval.</li>
@@ -2882,12 +2882,12 @@ export default function DealsPage() {
 
                   <div className="col-5 text-center">
                     <div
-                      className="mb-1 d-inline-block px-3 py-1 rounded ad-fa47c5"
+                      className="mb-1 d-inline-block px-3 py-1 rounded ui-box-fs-12-fw-700-bordered"
                     >
                       DEFENCE AUTOLINK AUTHORIZED
                     </div>
                     <div
-                      className="small fw-semibold text-muted pt-3 border-top mx-auto ad-120462"
+                      className="small fw-semibold text-muted pt-3 border-top mx-auto ui-box-maxw-280"
                     >
                       This document does not require a physical signature.
                     </div>
@@ -2908,7 +2908,7 @@ export default function DealsPage() {
                 <div className="d-flex gap-2">
                   <button
                     type="button"
-                    className="btn btn-primary d-flex align-items-center gap-1 fw-bold ad-259044"
+                    className="btn btn-primary d-flex align-items-center gap-1 fw-bold ui-btn-bg-bordered"
                     onClick={() => printElement("printable-single-invoice-voucher", "Tax Invoice Voucher")}
                   >
                     <i className="bi bi-printer-fill me-1"></i>
@@ -2926,7 +2926,7 @@ export default function DealsPage() {
             ========================================================================= */}
       {showRefundModal && selectedDealForRefund && (
         <div
-          className="modal fade show d-block ad-0862f4"
+          className="modal fade show d-block ui-box-bg-5"
           tabIndex="-1"
           onClick={() => setShowRefundModal(false)}
         >
@@ -2934,14 +2934,14 @@ export default function DealsPage() {
             className="modal-dialog modal-dialog-centered modal-lg"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="modal-content border-0 shadow-lg ad-efc296">
+            <div className="modal-content border-0 shadow-lg deals-box-8">
               {/* Header */}
               <div
-                className="modal-header px-4 py-3 text-white d-flex align-items-center justify-content-between ad-545c17"
+                className="modal-header px-4 py-3 text-white d-flex align-items-center justify-content-between ui-box-bg-6"
               >
                 <div className="d-flex align-items-center gap-3">
                   <div
-                    className="rounded-circle d-flex align-items-center justify-content-center text-white ad-33dc69"
+                    className="rounded-circle d-flex align-items-center justify-content-center text-white deals-box-9"
                   >
                     <i className="bi bi-arrow-counterclockwise fs-5 text-warning"></i>
                   </div>
@@ -2949,7 +2949,7 @@ export default function DealsPage() {
                     <h5 className="modal-title fw-bold text-white mb-0">
                       Money Return & Deal Cancellation
                     </h5>
-                    <span className="small ad-a27972">
+                    <span className="small ui-text-color">
                       Deal #{selectedDealForRefund.deal_number} • Customer: {selectedDealForRefund.customer_name}
                     </span>
                   </div>
@@ -3019,7 +3019,7 @@ export default function DealsPage() {
                             required
                           />
                         </div>
-                        <span className="text-success small ad-5f69c7">
+                        <span className="text-success small ui-text-fs-11">
                           Actual money returned to customer (Max: ₹{formatIndianCurrency(refundForm.total_received)}).
                         </span>
                       </div>
@@ -3150,7 +3150,7 @@ export default function DealsPage() {
             ========================================================================= */}
       {refundSuccessVoucher && (
         <div
-          className="modal fade show d-block ad-0fa3b4"
+          className="modal fade show d-block deals-box-10"
           tabIndex="-1"
           onClick={() => setRefundSuccessVoucher(null)}
         >
@@ -3159,11 +3159,11 @@ export default function DealsPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div
-              className="modal-content border-0 shadow-lg print-card-content ad-f2a5d9"
+              className="modal-content border-0 shadow-lg print-card-content ui-box-bg-7"
             >
               {/* Header */}
               <div
-                className="modal-header px-4 py-3 text-white d-flex align-items-center justify-content-between no-print ad-545c17"
+                className="modal-header px-4 py-3 text-white d-flex align-items-center justify-content-between no-print ui-box-bg-6"
               >
                 <div className="d-flex align-items-center gap-2">
                   <i className="bi bi-receipt-cutoff fs-5 text-warning"></i>
@@ -3188,7 +3188,7 @@ export default function DealsPage() {
                 {/* Top Branding */}
                 <div className="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
                   <div>
-                    <h4 className="fw-bold mb-0 ad-73e9c4">
+                    <h4 className="fw-bold mb-0 ui-title-color">
                       DEFENCE AUTOLINK
                     </h4>
                     <div className="small text-muted">
@@ -3256,12 +3256,12 @@ export default function DealsPage() {
                     <thead className="table-light small text-uppercase">
                       <tr>
                         <th>Particulars</th>
-                        <th className="text-center ad-4ff061">Payment Mode</th>
-                        <th className="text-center ad-2578a1">Reference / UTR</th>
-                        <th className="text-end ad-4ff061">Amount (₹)</th>
+                        <th className="text-center ui-head-cell-w-160">Payment Mode</th>
+                        <th className="text-center ui-head-cell-w-180">Reference / UTR</th>
+                        <th className="text-end ui-head-cell-w-160">Amount (₹)</th>
                       </tr>
                     </thead>
-                    <tbody className="ad-86dfc5">
+                    <tbody className="ui-tbody-fs-14-2">
                       <tr>
                         <td>
                           <strong>Advance / Payment Received for Booking</strong>
@@ -3331,12 +3331,12 @@ export default function DealsPage() {
                 {/* Signatures */}
                 <div className="row pt-4 mt-2">
                   <div className="col-6 text-center">
-                    <div className="ad-868952">
+                    <div className="deals-box-11">
                       <span className="small text-muted fw-bold">Customer Signature</span>
                     </div>
                   </div>
                   <div className="col-6 text-center">
-                    <div className="ad-868952">
+                    <div className="deals-box-11">
                       <span className="small text-muted fw-bold">Authorized Signatory / Seal</span>
                     </div>
                   </div>
@@ -3355,7 +3355,7 @@ export default function DealsPage() {
 
                 <button
                   type="button"
-                  className="btn btn-primary d-flex align-items-center gap-1 fw-bold ad-259044"
+                  className="btn btn-primary d-flex align-items-center gap-1 fw-bold ui-btn-bg-bordered"
                   onClick={() => printElement("printable-refund-voucher", "Refund Voucher & Cancellation Receipt")}
                 >
                   <i className="bi bi-printer-fill me-1"></i>

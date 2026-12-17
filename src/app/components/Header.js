@@ -169,7 +169,7 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
             onKeyDown={handleSearchKeyDown}
           />
           <span
-            className="search-shortcut ad-2bd33e"
+            className="search-shortcut ui-box-clickable"
             title="Press ⌘K or Ctrl+K to search"
             onClick={() => {
               searchInputRef.current?.focus();
@@ -182,16 +182,16 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
           {/* Searchable Sidebar Pages Dropdown */}
           {isSearchOpen && (
             <div
-              className="sidebar-search-results shadow-lg ad-d0f15b"
+              className="sidebar-search-results shadow-lg header-box"
             >
               <div
-                className="d-flex align-items-center justify-content-between px-2 py-1 mb-1 border-bottom ad-427377"
+                className="d-flex align-items-center justify-content-between px-2 py-1 mb-1 border-bottom header-box-2"
               >
-                <span className="text-white small fw-semibold ad-de75ba">
+                <span className="text-white small fw-semibold header-text">
                   Sidebar Pages ({filteredPages.length})
                 </span>
-                <span className="text-white-50 ad-b0551a">
-                  Press <kbd className="ad-df7d15">↵</kbd> to open
+                <span className="text-white-50 ui-text-fs-10">
+                  Press <kbd className="header-el">↵</kbd> to open
                 </span>
               </div>
 
@@ -199,7 +199,7 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
                 <div className="text-center py-4 px-3 text-muted">
                   <i className="bi bi-search fs-4 d-block mb-2 opacity-50"></i>
                   <div className="small fw-semibold text-white">No pages found</div>
-                  <div className="ad-5a23e8">No sidebar page matches &quot;{searchQuery}&quot;</div>
+                  <div className="ui-note-fs-12">No sidebar page matches &quot;{searchQuery}&quot;</div>
                 </div>
               ) : (
                 <div className="d-flex flex-column gap-1">
@@ -208,19 +208,19 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
                     return (
                       <div
                         key={page.path}
-                        className={`d-flex align-items-center justify-content-between p-2 rounded-2 ad-ebd145 ${isSelected ? "ad-76343d" : "ad-0c6dcf"}`}
+                        className={`d-flex align-items-center justify-content-between p-2 rounded-2 header-box-3 ${isSelected ? "header-box-4" : "header-box-5"}`}
                         onMouseEnter={() => setSelectedIndex(index)}
                         onClick={() => navigateToPage(page)}
                       >
-                        <div className="d-flex align-items-center overflow-hidden ad-6d24f2">
-                          <div className="d-flex flex-column ad-6d24f2">
+                        <div className="d-flex align-items-center overflow-hidden ui-box-9">
+                          <div className="d-flex flex-column ui-box-9">
                             <span
-                              className={`text-truncate fw-semibold ad-b0fd99 ${isSelected ? "ad-c1aac3" : "ad-77f80d"}`}
+                              className={`text-truncate fw-semibold ui-box-fs-13-3 ${isSelected ? "ui-label-color" : "header-text-2"}`}
                             >
                               {page.title}
                             </span>
                             <span
-                              className="text-truncate ad-7376e9"
+                              className="text-truncate header-text-3"
                             >
                               {page.section}
                             </span>
@@ -228,12 +228,12 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
                         </div>
                         <div className="d-flex align-items-center gap-1 flex-shrink-0 ms-2">
                           <span
-                            className="badge text-truncate ad-77cbf0"
+                            className="badge text-truncate header-text-4"
                           >
                             {page.path}
                           </span>
                           <i
-                            className={`bi bi-arrow-right-short ad-724f72 ${isSelected ? "ad-a27972" : "ad-7489ab"}`}
+                            className={`bi bi-arrow-right-short header-icon ${isSelected ? "ui-text-color" : "header-icon-2"}`}
                           ></i>
                         </div>
                       </div>
@@ -269,7 +269,7 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
               setShowProfileMenu(!showProfileMenu);
             }}
           >
-            <div className={`ad-2fa9bf ${mounted && currentUser?.role === "Sales Executive" ? "ad-280b57" : "ad-a4f376"}`}
+            <div className={`header-box-6 ${mounted && currentUser?.role === "Sales Executive" ? "header-box-7" : "header-box-8"}`}
             >
               {mounted && currentUser?.name ? currentUser.name.charAt(0).toUpperCase() : "A"}
             </div>
@@ -277,30 +277,30 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
               <span className="header-profile-name text-white fw-bold small">
                 {mounted ? (currentUser?.name || "Admin User") : "Admin User"}
               </span>
-              <span className="header-profile-role ad-c79486">
+              <span className="header-profile-role header-text-5">
                 {mounted ? formatRoleDisplayName(currentUser?.role || "Super Admin") : "Super Admin"}
               </span>
             </div>
-            <i className="bi bi-chevron-down fs-7 ad-d12e33"></i>
+            <i className="bi bi-chevron-down fs-7 header-icon-3"></i>
           </button>
 
           {showProfileMenu && (
             <div
-              className="dropdown-menu dropdown-menu-end shadow-lg p-2 show ad-4593a1"
+              className="dropdown-menu dropdown-menu-end shadow-lg p-2 show header-box-9"
             >
               <div className="p-2 border-bottom" style={{ borderColor: "var(--border-color) !important" }}>
-                <p className="mb-0 fw-bold ad-f44a68">{currentUser?.name || "Alexander Vance"}</p>
+                <p className="mb-0 fw-bold ui-box-color">{currentUser?.name || "Alexander Vance"}</p>
                 <span className="text-muted small">{currentUser?.email || "user@carcrm.com"}</span>
               </div>
               <div className="pt-2">
                 <Link
-                  className="dropdown-item py-2 d-flex align-items-center ad-f44a68"
+                  className="dropdown-item py-2 d-flex align-items-center ui-box-color"
                   href="/admin/profile"
                   onClick={() => setShowProfileMenu(false)}
                 >
                   <i className="bi bi-person me-2 text-primary"></i> My Profile
                 </Link>
-                <hr className="dropdown-divider my-1 ad-54d1ba" />
+                <hr className="dropdown-divider my-1 header-divider" />
                 <a
                   aria-disabled={isPending("signOut")}
                   className="dropdown-item py-2 d-flex align-items-center text-danger"

@@ -119,7 +119,7 @@ export default function BlogsSection() {
                       <div className="blog-card-body">
                         {/* Publish Date Badge */}
                         {blog.publish_date && (
-                          <div className="text-primary fw-semibold small mb-1 d-flex align-items-center gap-1 vs-ed42af">
+                          <div className="text-primary fw-semibold small mb-1 d-flex align-items-center gap-1 blogs-box">
                             <i className="bi bi-calendar3"></i>
                             <span>{blog.publish_date}</span>
                           </div>

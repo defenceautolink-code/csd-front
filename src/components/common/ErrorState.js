@@ -25,14 +25,14 @@ export default function ErrorState({
   return (
     <div className={`text-center py-5 px-3 ${className}`}>
       <div
-        className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 ad-565fa4"
+        className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 error-state-box"
       >
         <i className={`bi ${icon} fs-2 text-danger`}></i>
       </div>
 
       <h5 className="fw-bold text-dark mb-1">{title}</h5>
       {message && (
-        <p className="text-muted small mb-3 mx-auto ad-50ef7c">
+        <p className="text-muted small mb-3 mx-auto ui-box-maxw-450">
           {message}
         </p>
       )}

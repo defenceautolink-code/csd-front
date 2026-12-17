@@ -13,11 +13,11 @@ export default function PrivacyPolicyPage() {
     <div className="visitor-page crm-dynamic-page">
       <VisitorNavbar onOpenSearch={() => setIsModalOpen(true)} />
 
-      <main className="vs-e98478">
+      <main className="ui-el">
         {/* Banner */}
-        <section className="blogs-banner vs-89c1de">
+        <section className="blogs-banner ui-section">
           <div className="container">
-            <h1 className="blogs-banner-title vs-dbc074">
+            <h1 className="blogs-banner-title ui-title-fs-35">
               Privacy Policy
             </h1>
             <nav className="blogs-breadcrumb" aria-label="breadcrumb">
@@ -30,8 +30,8 @@ export default function PrivacyPolicyPage() {
 
         {/* Privacy Policy Content */}
         <section className="py-5 bg-white">
-          <div className="container vs-c5b4e8">
-            <article className="crm-page-article vs-db2693">
+          <div className="container ui-box-maxw-900">
+            <article className="crm-page-article privacy-policy-el">
               {/* <p className="text-muted small mb-4">
                 Last Updated: December 2026 &bull; Defence Autolink
               </p> */}

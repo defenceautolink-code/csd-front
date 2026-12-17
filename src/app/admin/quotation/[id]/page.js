@@ -212,7 +212,7 @@ export default function QuotationDetailsPage() {
       case "print":
       case "printed":
         return (
-          <span className="badge text-white fs-6 px-3 py-1 ad-454edb">
+          <span className="badge text-white fs-6 px-3 py-1 quotation-detail-text">
             <i className="bi bi-printer-fill me-1"></i>Print
           </span>
         );
@@ -467,36 +467,36 @@ export default function QuotationDetailsPage() {
         {/* ===================================================================
             OFFICIAL DEALERSHIP QUOTATION GRID SHEET (EXACT SS 2 MATCH)
             =================================================================== */}
-        <div className="card shadow-sm border-0 mx-auto ad-1ab544">
+        <div className="card shadow-sm border-0 mx-auto quotation-detail-box">
           <div
-            className="card-body p-4 bg-white text-dark rounded-3 position-relative overflow-hidden ad-eb859e"
+            className="card-body p-4 bg-white text-dark rounded-3 position-relative overflow-hidden quotation-detail-box-2"
             id="printableQuoteCard"
           >
             {/* Background Logo Watermark (SS 1 DA emblem spanning table + delivery notice) */}
-            <img className="ad-a4a441"
+            <img className="quotation-detail-img"
               src="/image/da-mark.png"
               alt=""
               aria-hidden="true"
             />
 
-            <div className="ad-10c09c">
+            <div className="quotation-detail-box-3">
               {/* Official Letterhead Header (SS 1 Top Format) */}
               <div
-                className="mb-3 pb-2 quotation-print-header ad-a59eee"
+                className="mb-3 pb-2 quotation-print-header quotation-detail-box-4"
               >
                 <div className="d-flex align-items-center justify-content-between gap-3">
                   {/* Left: DA Emblem */}
-                  <div className="d-flex align-items-center ad-23aba1">
-                    <img className="ad-4aa99c"
+                  <div className="d-flex align-items-center quotation-detail-box-5">
+                    <img className="quotation-detail-img-2"
                       src="/image/da-mark.png"
                       alt="Defence Autolink Logo"
                     />
                   </div>
 
                   {/* Right: Wordmark */}
-                  <div className="text-end ad-c174d1">
+                  <div className="text-end quotation-detail-box-6">
                     <div className="d-flex flex-column align-items-end">
-                      <img className="ad-43b88c"
+                      <img className="quotation-detail-img-3"
                         src="/image/da-wordmark.png"
                         alt="Defence Autolink - CSD Multi Brand Car Dealer"
                       />
@@ -506,7 +506,7 @@ export default function QuotationDetailsPage() {
 
                 {/* Head Office & E-mail centered */}
                 <div
-                  className="text-center mt-2 quotation-print-office ad-4e6352"
+                  className="text-center mt-2 quotation-print-office quotation-detail-box-7"
                 >
                   <div>
                     <strong>Head Office :</strong> D/601, 6th Floor, SG Business Hub, Nr. Gota Flyover, S. G. Highway, Gota, Ahmedabad-380060.
@@ -519,7 +519,7 @@ export default function QuotationDetailsPage() {
 
               {/* Client + Mobile (Left), QUOTATION Badge (Center) & Date (Right) */}
               <div className="d-flex align-items-start justify-content-between mb-3 mt-3 gap-2 quotation-print-meta">
-                <div className="fw-bold text-start ad-d97fce">
+                <div className="fw-bold text-start quotation-detail-box-8">
                   {clientName && (
                     <div>
                       CLIENT: <span className="text-primary text-uppercase">{clientName.toUpperCase()}</span>
@@ -532,15 +532,15 @@ export default function QuotationDetailsPage() {
                   )}
                 </div>
 
-                <div className="text-center ad-be9e05">
+                <div className="text-center ui-head-cell-3">
                   <span
-                    className="px-4 py-1 d-inline-block ad-db7181"
+                    className="px-4 py-1 d-inline-block quotation-detail-text-2"
                   >
                     QUOTATION
                   </span>
                 </div>
 
-                <div className="fw-bold text-end ad-c0246d">
+                <div className="fw-bold text-end quotation-detail-box-9">
                   DATE : {displayDate}
                 </div>
               </div>
@@ -548,15 +548,15 @@ export default function QuotationDetailsPage() {
             {/* Dealership Spreadsheet Grid Table */}
             <div className="table-responsive">
               <table
-                className="table mb-0 quotation-grid-table ad-46faf6"
+                className="table mb-0 quotation-grid-table quotation-detail-table"
               >
                 <thead>
-                  <tr className="ad-f75d93">
-                    <th className="ad-4c57f6"
+                  <tr className="quotation-detail-row">
+                    <th className="quotation-detail-head-cell"
                     >
                       CAR: {carName}
                     </th>
-                    <th className="ad-c33d41"
+                    <th className="quotation-detail-head-cell-2"
                     >
                       MODEL: {modelSpec}
                     </th>
@@ -565,8 +565,8 @@ export default function QuotationDetailsPage() {
                 <tbody>
                   {/* CSD PRICE */}
                   <tr>
-                    <td className="ad-14fca8">CSD PRICE</td>
-                    <td className="ad-9971cc">
+                    <td className="quotation-detail-cell">CSD PRICE</td>
+                    <td className="quotation-detail-cell-2">
                       {csdPrice}
                     </td>
                   </tr>
@@ -574,8 +574,8 @@ export default function QuotationDetailsPage() {
                   {/* SELECTED RTO / CRTM ROW */}
                   {rtoRows.map((row) => (
                     <tr key={row.label}>
-                      <td className="ad-14fca8">{row.label}</td>
-                      <td className="ad-a8731a">
+                      <td className="quotation-detail-cell">{row.label}</td>
+                      <td className="quotation-detail-cell-3">
                         {row.value}
                       </td>
                     </tr>
@@ -583,77 +583,77 @@ export default function QuotationDetailsPage() {
 
                   {/* INSURANCE */}
                   <tr>
-                    <td className="ad-14fca8">INSURANCE</td>
-                    <td className="ad-a8731a">
+                    <td className="quotation-detail-cell">INSURANCE</td>
+                    <td className="quotation-detail-cell-3">
                       {insurance}
                     </td>
                   </tr>
 
                   {/* ACCESSORIES */}
                   <tr>
-                    <td className="ad-14fca8">ACCESSORIES</td>
-                    <td className="ad-9971cc">
+                    <td className="quotation-detail-cell">ACCESSORIES</td>
+                    <td className="quotation-detail-cell-2">
                       {accessories}
                     </td>
                   </tr>
 
                   {/* AMC */}
                   <tr>
-                    <td className="ad-14fca8">AMC</td>
-                    <td className="ad-a8731a">
+                    <td className="quotation-detail-cell">AMC</td>
+                    <td className="quotation-detail-cell-3">
                       {amc}
                     </td>
                   </tr>
 
                   {/* MS REWARDS */}
                   <tr>
-                    <td className="ad-14fca8">MS REWARDS</td>
-                    <td className="ad-a8731a">
+                    <td className="quotation-detail-cell">MS REWARDS</td>
+                    <td className="quotation-detail-cell-3">
                       {msReward}
                     </td>
                   </tr>
 
                   {/* SERVICE CHARGE */}
                   <tr>
-                    <td className="ad-14fca8">SERVICE CHARGE</td>
-                    <td className="ad-a8731a">
+                    <td className="quotation-detail-cell">SERVICE CHARGE</td>
+                    <td className="quotation-detail-cell-3">
                       {serviceCharge}
                     </td>
                   </tr>
 
                   {/* MODEL DIFFERENCE */}
                   <tr>
-                    <td className="ad-14fca8">MODEL DIFFERENCE</td>
-                    <td className="ad-a8731a">
+                    <td className="quotation-detail-cell">MODEL DIFFERENCE</td>
+                    <td className="quotation-detail-cell-3">
                       {modelDifference}
                     </td>
                   </tr>
 
                   {/* TRANSPORTATION */}
                   <tr>
-                    <td className="ad-14fca8">TRANSPORTATION</td>
-                    <td className="ad-a8731a">
+                    <td className="quotation-detail-cell">TRANSPORTATION</td>
+                    <td className="quotation-detail-cell-3">
                       {transportation}
                     </td>
                   </tr>
 
                   {/* ON ROAD TOTAL */}
-                  <tr className="ad-ae253f">
-                    <td className="ad-ce600e">
+                  <tr className="quotation-detail-row-2">
+                    <td className="quotation-detail-cell-4">
                       ON ROAD
                     </td>
-                    <td className="ad-c1bd1a">
+                    <td className="quotation-detail-cell-5">
                       ₹ {grandTotal.toLocaleString("en-IN")}/-
                     </td>
                   </tr>
 
                   {/* Price applicable at delivery highlight row */}
-                  <tr className="ad-a88a6f">
-                    <td className="ad-972339"
+                  <tr className="quotation-detail-row-3">
+                    <td className="quotation-detail-cell-6"
                       colSpan={2}
                     >
                       <div>Price applicable at the time of delivery</div>
-                      <div className="ad-072588">
+                      <div className="quotation-detail-box-10">
                         Note : This Quotation is not valid for Bank Loan Purpose
                       </div>
                     </td>
@@ -663,8 +663,8 @@ export default function QuotationDetailsPage() {
             </div>
 
             {/* Terms & Conditions */}
-            <div className="mt-3 p-3 border rounded-2 quotation-print-terms ad-ce253f">
-              <div className="fw-bold text-dark mb-1 ad-923a34">Terms &amp; Conditions:</div>
+            <div className="mt-3 p-3 border rounded-2 quotation-print-terms quotation-detail-box-11">
+              <div className="fw-bold text-dark mb-1 ui-box-fs-13-2">Terms &amp; Conditions:</div>
               <ol className="mb-0 ps-3 text-dark">
                 <li>Insurance &amp; Registration charge may change at the time of delivery in case price change of car.</li>
                 <li>Bank loan Quotation and Availability Certificate only issue after booking of car.</li>
@@ -672,12 +672,12 @@ export default function QuotationDetailsPage() {
                 <li>No interest will be paid on the deposit amount.</li>
                 <li>Price will be applicable at the time of delivery.</li>
                 <li>Subject to Ahmedabad Jurisdiction only.</li>
-                <li className="fw-semibold ad-ba6c82">Municipal tax will be extra if applicable in your city.</li>
+                <li className="fw-semibold quotation-detail-item">Municipal tax will be extra if applicable in your city.</li>
               </ol>
             </div>
 
             {/* Dealership Executive & Signature Footer */}
-            <div className="mt-4 pt-3 border-top d-flex justify-content-between align-items-end quotation-print-exec ad-d570b3">
+            <div className="mt-4 pt-3 border-top d-flex justify-content-between align-items-end quotation-print-exec ui-text-fs-13">
               <div>
                 <div className="fw-bold text-dark">
                   Executive: <span className="text-primary">{executiveName}</span>
@@ -687,7 +687,7 @@ export default function QuotationDetailsPage() {
 
               <div className="text-end">
                 <div className="fw-bold text-dark">For DEFENCE AUTOLINK</div>
-                <div className="text-muted ad-dde278">
+                <div className="text-muted ui-text-fs-12">
                   This document does not require a physical signature.
                 </div>
               </div>
@@ -695,12 +695,12 @@ export default function QuotationDetailsPage() {
 
             {/* Official Letterhead Branches & Social Footer (SS 1 Bottom Format) */}
             <div
-              className="mt-3 pt-2 text-center quotation-print-branches ad-406359"
+              className="mt-3 pt-2 text-center quotation-print-branches quotation-detail-box-12"
             >
-              <div className="fw-bold ad-54de4e">
+              <div className="fw-bold quotation-detail-box-13">
                 : Branches :
               </div>
-              <div className="fw-semibold ad-4beda1">
+              <div className="fw-semibold quotation-detail-box-14">
                 AHMEDABAD | GANDHINAGAR | DHRANGADHRA | VADODARA | BHAVNAGAR
               </div>
               <div className="d-flex justify-content-center align-items-center gap-3 mt-1 flex-wrap fw-semibold">

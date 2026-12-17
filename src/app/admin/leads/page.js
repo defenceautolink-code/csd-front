@@ -60,9 +60,9 @@ export const renderLeadStatusBadge = (statusName) => {
   if (sLower === "new") {
     return (
       <span
-        className="badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold ad-13c3c0"
+        className="badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold ui-text-fs-11-5"
       >
-        <i className="bi bi-stars me-1 ad-adf23a"></i>
+        <i className="bi bi-stars me-1 ui-icon-fs-9"></i>
         New
       </span>
     );
@@ -70,9 +70,9 @@ export const renderLeadStatusBadge = (statusName) => {
   if (sLower.includes("follow") || sLower.includes("discount")) {
     return (
       <span
-        className="badge bg-warning-subtle text-dark border border-warning-subtle fw-semibold ad-13c3c0"
+        className="badge bg-warning-subtle text-dark border border-warning-subtle fw-semibold ui-text-fs-11-5"
       >
-        <i className="bi bi-telephone-forward me-1 ad-adf23a"></i>
+        <i className="bi bi-telephone-forward me-1 ui-icon-fs-9"></i>
         Follow-up
       </span>
     );
@@ -80,9 +80,9 @@ export const renderLeadStatusBadge = (statusName) => {
   if (sLower.includes("quotation") || sLower.includes("quote")) {
     return (
       <span
-        className="badge bg-info-subtle text-dark border border-info-subtle fw-semibold ad-13c3c0"
+        className="badge bg-info-subtle text-dark border border-info-subtle fw-semibold ui-text-fs-11-5"
       >
-        <i className="bi bi-file-earmark-spreadsheet me-1 ad-adf23a"></i>
+        <i className="bi bi-file-earmark-spreadsheet me-1 ui-icon-fs-9"></i>
         Quotation Sent
       </span>
     );
@@ -90,9 +90,9 @@ export const renderLeadStatusBadge = (statusName) => {
   if (sLower.includes("deal") || sLower.includes("booking") || sLower.includes("won")) {
     return (
       <span
-        className="badge bg-success-subtle text-success border border-success-subtle fw-semibold ad-13c3c0"
+        className="badge bg-success-subtle text-success border border-success-subtle fw-semibold ui-text-fs-11-5"
       >
-        <i className="bi bi-trophy-fill me-1 ad-adf23a"></i>
+        <i className="bi bi-trophy-fill me-1 ui-icon-fs-9"></i>
         Booking Done
       </span>
     );
@@ -100,9 +100,9 @@ export const renderLeadStatusBadge = (statusName) => {
   if (sLower.includes("drop")) {
     return (
       <span
-        className="badge border fw-semibold ad-84f3b5"
+        className="badge border fw-semibold leads-text"
       >
-        <i className="bi bi-slash-circle-fill me-1 ad-adf23a"></i>
+        <i className="bi bi-slash-circle-fill me-1 ui-icon-fs-9"></i>
         Drop
       </span>
     );
@@ -110,16 +110,16 @@ export const renderLeadStatusBadge = (statusName) => {
   if (sLower.includes("lost")) {
     return (
       <span
-        className="badge bg-danger-subtle text-danger border border-danger-subtle fw-semibold ad-13c3c0"
+        className="badge bg-danger-subtle text-danger border border-danger-subtle fw-semibold ui-text-fs-11-5"
       >
-        <i className="bi bi-x-circle-fill me-1 ad-adf23a"></i>
+        <i className="bi bi-x-circle-fill me-1 ui-icon-fs-9"></i>
         Lost
       </span>
     );
   }
   return (
     <span
-      className="badge bg-secondary-subtle text-dark border border-secondary fw-semibold ad-13c3c0"
+      className="badge bg-secondary-subtle text-dark border border-secondary fw-semibold ui-text-fs-11-5"
     >
       {s}
     </span>
@@ -1765,7 +1765,7 @@ export default function LeadsPage() {
                     </button>
                     {openStatusDropdown && (
                       <div
-                        className="bulk-dropdown-menu dropdown-menu show ad-fab55c"
+                        className="bulk-dropdown-menu dropdown-menu show leads-box"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <h6 className="dropdown-header text-muted px-2 py-1 small fw-bold">Change Status To:</h6>
@@ -1823,7 +1823,7 @@ export default function LeadsPage() {
                     </button>
                     {openPriorityDropdown && (
                       <div
-                        className="bulk-dropdown-menu dropdown-menu show ad-fab55c"
+                        className="bulk-dropdown-menu dropdown-menu show leads-box"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <h6 className="dropdown-header text-muted px-2 py-1 small fw-bold">Set Temperature:</h6>
@@ -1908,7 +1908,7 @@ export default function LeadsPage() {
 
             <div className="d-flex flex-wrap align-items-center gap-2">
               <select
-                className="form-select form-select-sm ad-a5cb28"
+                className="form-select form-select-sm ui-head-cell-w-125"
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value)}
               >
@@ -1919,7 +1919,7 @@ export default function LeadsPage() {
               </select>
 
               <select
-                className="form-select form-select-sm ad-a5cb28"
+                className="form-select form-select-sm ui-head-cell-w-125"
                 value={segmentFilter}
                 onChange={(e) => setSegmentFilter(e.target.value)}
               >
@@ -1929,7 +1929,7 @@ export default function LeadsPage() {
               </select>
 
               <select
-                className="form-select form-select-sm ad-0a3d59"
+                className="form-select form-select-sm leads-select"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
               >
@@ -1942,7 +1942,7 @@ export default function LeadsPage() {
               </select>
 
               {/* Search Bar */}
-              <div className="position-relative ad-5b00dc">
+              <div className="position-relative leads-box-2">
                 <input
                   type="text"
                   className="form-control form-control-sm pe-4"
@@ -1954,7 +1954,7 @@ export default function LeadsPage() {
                 {searchTerm && (
                   <button
                     type="button"
-                    className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted text-decoration-none ad-642acd"
+                    className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted text-decoration-none ui-btn-fs-12-bg-bordered"
                     onClick={() => setSearchTerm("")}
                     title="Clear search"
                   >
@@ -1964,10 +1964,10 @@ export default function LeadsPage() {
               </div>
 
               {/* Created Date Filter: From */}
-              <div className="input-group input-group-sm ad-3d6e37">
+              <div className="input-group input-group-sm ui-box-minw-185">
                 <span className="input-group-text bg-light text-muted px-2" title="Filter by Created Date From">
                   <i className="bi bi-calendar-event me-1 text-primary"></i>
-                  <span className="ad-edd2f5">From</span>
+                  <span className="ui-text-fs-11-fw-600">From</span>
                 </span>
                 <input
                   type="date"
@@ -1979,10 +1979,10 @@ export default function LeadsPage() {
               </div>
 
               {/* Created Date Filter: To */}
-              <div className="input-group input-group-sm ad-a3ce14">
+              <div className="input-group input-group-sm ui-box-minw-175">
                 <span className="input-group-text bg-light text-muted px-2" title="Filter by Created Date To">
                   <i className="bi bi-calendar-check me-1 text-primary"></i>
-                  <span className="ad-edd2f5">To</span>
+                  <span className="ui-text-fs-11-fw-600">To</span>
                 </span>
                 <input
                   type="date"
@@ -1997,7 +1997,7 @@ export default function LeadsPage() {
               {(startDate || endDate) && (
                 <button
                   type="button"
-                  className="btn btn-sm btn-outline-danger px-2 d-flex align-items-center gap-1 ad-9e3ac6"
+                  className="btn btn-sm btn-outline-danger px-2 d-flex align-items-center gap-1 ui-btn-h-31-fs-13"
                   onClick={() => {
                     setStartDate("");
                     setEndDate("");
@@ -2011,11 +2011,11 @@ export default function LeadsPage() {
             </div>
           </div>
 
-          <div className="table-responsive ad-904c82">
+          <div className="table-responsive ui-box">
             <table className="table table-custom align-middle">
               <thead>
                 <tr>
-                  <th className="text-center ad-cca0ca">
+                  <th className="text-center ui-head-cell-w-42">
                     <input
                       type="checkbox"
                       className="form-check-input"
@@ -2028,8 +2028,8 @@ export default function LeadsPage() {
                       aria-label="Select all leads"
                     />
                   </th>
-                  <th className="ad-454f15">No</th>
-                  <th className="text-center ad-5ea64b">Actions</th>
+                  <th className="ui-head-cell-w-45">No</th>
+                  <th className="text-center ui-head-cell-w-70">Actions</th>
                   <th>Customer</th>
                   <th>Vehicle Requirement</th>
                   <th>Priority & Status</th>
@@ -2076,7 +2076,7 @@ export default function LeadsPage() {
                               <button
                                 disabled={isPending(`restoreLead-${lead.id}`)}
                                 type="button"
-                                className="btn btn-sm btn-outline-success fw-semibold d-inline-flex align-items-center gap-1 shadow-xs ad-70333f"
+                                className="btn btn-sm btn-outline-success fw-semibold d-inline-flex align-items-center gap-1 shadow-xs leads-btn"
                                 title="Restore Lead, Follow-Ups & Quotations"
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -2088,7 +2088,7 @@ export default function LeadsPage() {
                               </button>
                               <button
                                 type="button"
-                                className="btn btn-sm btn-outline-danger fw-semibold d-inline-flex align-items-center gap-1 shadow-xs ad-70333f"
+                                className="btn btn-sm btn-outline-danger fw-semibold d-inline-flex align-items-center gap-1 shadow-xs leads-btn"
                                 title="Permanently Delete Forever"
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -2103,7 +2103,7 @@ export default function LeadsPage() {
                             <div className="dropdown position-relative d-inline-block">
                               <button
                                 type="button"
-                                className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ad-0f55b9"
+                                className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ui-btn-size-32-clickable"
                                 title="Lead Actions"
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -2115,7 +2115,7 @@ export default function LeadsPage() {
 
                               {activeActionMenuId === lead.id && (
                                 <div
-                                  className="dropdown-menu show shadow-lg border rounded-3 p-1.5 position-absolute start-0 text-start ad-b8f39f"
+                                  className="dropdown-menu show shadow-lg border rounded-3 p-1.5 position-absolute start-0 text-start leads-box-3"
                                   style={{ top: index >= Math.max(1, paginatedLeads.length - 4) ? "auto" : "100%", bottom: index >= Math.max(1, paginatedLeads.length - 4) ? "calc(100% + 4px)" : "auto" }}
                                   onClick={(e) => e.stopPropagation()}
                                 >
@@ -2123,13 +2123,13 @@ export default function LeadsPage() {
                                   {(can("lead.followup") || can("followup.log_call") || !currentUser) && (
                                     <button
                                       type="button"
-                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark ad-5682e8"
+                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark ui-btn-fs-14"
                                       onClick={() => {
                                         setActiveActionMenuId(null);
                                         handleOpenFollowUpModal(lead);
                                       }}
                                     >
-                                      <i className="bi bi-telephone-plus text-primary text-center ad-f93072"></i>
+                                      <i className="bi bi-telephone-plus text-primary text-center leads-icon"></i>
                                       <span>Log Follow-Up</span>
                                     </button>
                                   )}
@@ -2138,10 +2138,10 @@ export default function LeadsPage() {
                                   {can("lead.send_quotation") && (
                                     <Link
                                       href={`/admin/quotation/create?lead_id=${lead.id}`}
-                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark text-decoration-none ad-5682e8"
+                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark text-decoration-none ui-btn-fs-14"
                                       onClick={() => setActiveActionMenuId(null)}
                                     >
-                                      <i className="bi bi-file-earmark-spreadsheet text-info text-center ad-f93072"></i>
+                                      <i className="bi bi-file-earmark-spreadsheet text-info text-center leads-icon"></i>
                                       <span>Send Quotation</span>
                                     </Link>
                                   )}
@@ -2152,13 +2152,13 @@ export default function LeadsPage() {
                                     convertedLeadIds.includes(lead.id)) && (
                                       <button
                                         type="button"
-                                        className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 fw-semibold text-success ad-5682e8"
+                                        className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 fw-semibold text-success ui-btn-fs-14"
                                         onClick={() => {
                                           setActiveActionMenuId(null);
                                           setConvertDealTarget(lead);
                                         }}
                                       >
-                                        <i className="bi bi-trophy-fill text-success text-center ad-f93072"></i>
+                                        <i className="bi bi-trophy-fill text-success text-center leads-icon"></i>
                                         <span>Convert Booking</span>
                                       </button>
                                     )}
@@ -2169,13 +2169,13 @@ export default function LeadsPage() {
                                   {(can("lead.view_assigned") || can("lead.view_all")) && (
                                     <button
                                       type="button"
-                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark ad-5682e8"
+                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark ui-btn-fs-14"
                                       onClick={() => {
                                         setActiveActionMenuId(null);
                                         handleOpenViewLead(lead);
                                       }}
                                     >
-                                      <i className="bi bi-eye text-secondary text-center ad-f93072"></i>
+                                      <i className="bi bi-eye text-secondary text-center leads-icon"></i>
                                       <span>View Lead Details</span>
                                     </button>
                                   )}
@@ -2184,7 +2184,7 @@ export default function LeadsPage() {
                                   {can("lead.edit") && (
                                     <button
                                       type="button"
-                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark ad-5682e8"
+                                      className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark ui-btn-fs-14"
                                       onClick={() => {
                                         setActiveActionMenuId(null);
                                         setEditLead({
@@ -2215,7 +2215,7 @@ export default function LeadsPage() {
                                         if (lead.model_id) fetchEditVariants(lead.model_id);
                                       }}
                                     >
-                                      <i className="bi bi-pencil-square text-warning text-center ad-f93072"></i>
+                                      <i className="bi bi-pencil-square text-warning text-center leads-icon"></i>
                                       <span>Edit Lead</span>
                                     </button>
                                   )}
@@ -2236,15 +2236,15 @@ export default function LeadsPage() {
                                 title="Click to view complete 360 lead profile"
                               >
                                 <span>{lead.name}</span>
-                                <i className="bi bi-box-arrow-up-right ad-e71033"></i>
+                                <i className="bi bi-box-arrow-up-right ui-text-fs-11-3"></i>
                               </Link>
                               {lead.is_birthday_today && (
-                                <span className="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-0 ad-b0551a">
+                                <span className="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-0 ui-text-fs-10">
                                   🎂 Birthday Today
                                 </span>
                               )}
                               {lead.is_anniversary_today && (
-                                <span className="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-0 ad-b0551a">
+                                <span className="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-0 ui-text-fs-10">
                                   💐 Anniversary Today
                                 </span>
                               )}
@@ -2261,14 +2261,14 @@ export default function LeadsPage() {
                                 </span>
                               )}
                               {lead.posting && (
-                                <span className="badge bg-light text-dark border px-1.5 py-0.5 ad-5f69c7" title="Posting Location">
+                                <span className="badge bg-light text-dark border px-1.5 py-0.5 ui-text-fs-11" title="Posting Location">
                                   <i className="bi bi-geo-alt-fill text-danger me-1"></i>
                                   {lead.posting}
                                 </span>
                               )}
                             </div>
                             {lead.created_at && (
-                              <div className="text-muted small mt-1 ad-5f69c7">
+                              <div className="text-muted small mt-1 ui-text-fs-11">
                                 <i className="bi bi-calendar3 me-1 text-secondary"></i>
                                 Created: {new Date(lead.created_at).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}
                               </div>
@@ -2283,11 +2283,11 @@ export default function LeadsPage() {
                               {lead.model_variant || (lead.variant ? `${lead.model?.name ? lead.model.name + " " : ""}${lead.variant.name}` : lead.model?.name || "General Inquiry")}
                             </div>
                             <div className="d-flex align-items-center gap-1 mt-1 flex-wrap">
-                              <span className="badge bg-secondary-subtle text-black small ad-5f69c7">
+                              <span className="badge bg-secondary-subtle text-black small ui-text-fs-11">
                                 {lead.brand?.name || lead.brand_name || lead.vehicle_segment}
                               </span>
                               {/* Source Badge inside Vehicle Requirement */}
-                              <span className="badge bg-dark border text-light ad-b0551a" title="Lead Source">
+                              <span className="badge bg-dark border text-light ui-text-fs-10" title="Lead Source">
                                 <i className="bi bi-broadcast me-1 text-warning"></i>
                                 {lead.source?.title || lead.source_name || "Direct"}
                               </span>
@@ -2299,7 +2299,7 @@ export default function LeadsPage() {
                               lead.status?.name === "Discount Pending") && (
                                 <div className="mt-1">
                                   <span
-                                    className="badge bg-warning-subtle text-dark border border-warning-subtle fw-semibold d-inline-flex align-items-center gap-1 ad-519d79"
+                                    className="badge bg-warning-subtle text-dark border border-warning-subtle fw-semibold d-inline-flex align-items-center gap-1 ui-text-fs-10-2"
                                     title="Discount Approval Requested"
                                   >
                                     <i className="bi bi-tag-fill text-warning"></i>
@@ -2320,7 +2320,7 @@ export default function LeadsPage() {
                                 : lead.priority === "Warm"
                                   ? "bg-warning-subtle text-warning border border-warning-subtle"
                                   : "bg-info-subtle text-info border border-info-subtle"
-                                } ad-13c3c0`}
+                                } ui-text-fs-11-5`}
                             >
                               {lead.priority === "Hot" ? "🔥 Hot" : lead.priority === "Warm" ? "☀️ Warm" : "❄️ Cold"}
                             </span>
@@ -2345,7 +2345,7 @@ export default function LeadsPage() {
                             className={`badge ${lead.assigned_by_display && lead.assigned_by_display !== "-"
                               ? "bg-secondary-subtle text-black border border-secondary fw-semibold"
                               : "text-muted"
-                              } small px-2 py-1 ad-5f69c7`}
+                              } small px-2 py-1 ui-text-fs-11`}
                           >
                             {lead.assigned_by_display && lead.assigned_by_display !== "-" ? (
                               <>
@@ -2389,7 +2389,7 @@ export default function LeadsPage() {
         {showAddModal && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom d-flex flex-column ad-77323b"
+              className="modal-dialog-custom d-flex flex-column leads-box-4"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center flex-shrink-0">
@@ -2403,8 +2403,8 @@ export default function LeadsPage() {
                 ></button>
               </div>
 
-              <form onSubmit={handleAddSubmit} className="d-flex flex-column flex-grow-1 overflow-hidden ad-ada000">
-                <div className="modal-body-custom py-3 flex-grow-1 ad-5a5c19">
+              <form onSubmit={handleAddSubmit} className="d-flex flex-column flex-grow-1 overflow-hidden leads-form">
+                <div className="modal-body-custom py-3 flex-grow-1 ui-box-10">
                   {/* SECTION 1: Customer Details */}
                   <h6 className="text-dark fw-bold mb-3 pb-1 border-bottom border-secondary">
                     1. Customer Details
@@ -2531,7 +2531,7 @@ export default function LeadsPage() {
                       Vehicle Segment <span className="text-danger">*</span>
                     </label>
                     <div
-                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ad-8b0a11 dark-surface"
+                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ui-box-bg-bordered dark-surface"
                     >
                       <div className="form-check mb-0">
                         <input
@@ -2557,7 +2557,7 @@ export default function LeadsPage() {
                             }
                           }}
                         />
-                        <label className="form-check-label small ad-c1aac3" htmlFor="addSeg2W">
+                        <label className="form-check-label small ui-label-color" htmlFor="addSeg2W">
                           <i className="bi bi-bicycle text-info me-1"></i> 2 Wheeler (Bike / Scooter)
                         </label>
                       </div>
@@ -2586,7 +2586,7 @@ export default function LeadsPage() {
                             }
                           }}
                         />
-                        <label className="form-check-label small ad-c1aac3" htmlFor="addSeg4W">
+                        <label className="form-check-label small ui-label-color" htmlFor="addSeg4W">
                           <i className="bi bi-car-front-fill text-primary me-1"></i> 4 Wheeler (Car / SUV)
                         </label>
                       </div>
@@ -2698,7 +2698,7 @@ export default function LeadsPage() {
                         Lead Priority / Temperature <span className="text-danger">*</span>
                       </label>
                       <div
-                        className="p-2 rounded-2 d-flex align-items-center gap-3 dark-selection-box ad-8b0a11 dark-surface"
+                        className="p-2 rounded-2 d-flex align-items-center gap-3 dark-selection-box ui-box-bg-bordered dark-surface"
                       >
                         <div className="form-check mb-0">
                           <input
@@ -2710,7 +2710,7 @@ export default function LeadsPage() {
                             checked={formData.priority === "Hot"}
                             onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
                           />
-                          <label className="form-check-label small fw-bold ad-c4e8bb" htmlFor="addPrioHot">
+                          <label className="form-check-label small fw-bold leads-label" htmlFor="addPrioHot">
                             🔥 Hot
                           </label>
                         </div>
@@ -2725,7 +2725,7 @@ export default function LeadsPage() {
                             checked={formData.priority === "Warm"}
                             onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
                           />
-                          <label className="form-check-label small fw-bold ad-9cac91" htmlFor="addPrioWarm">
+                          <label className="form-check-label small fw-bold leads-label-2" htmlFor="addPrioWarm">
                             ☀️ Warm
                           </label>
                         </div>
@@ -2740,7 +2740,7 @@ export default function LeadsPage() {
                             checked={formData.priority === "Cold"}
                             onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
                           />
-                          <label className="form-check-label small fw-bold ad-06acda" htmlFor="addPrioCold">
+                          <label className="form-check-label small fw-bold leads-label-3" htmlFor="addPrioCold">
                             ❄️ Cold
                           </label>
                         </div>
@@ -2767,11 +2767,11 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-bold small">
                         Variant Price (₹) <span className="text-muted fw-normal">(Auto from Variant)</span>
                       </label>
-                      <div className="input-group ad-5397c1" title="Auto-filled from selected variant price">
+                      <div className="input-group ui-box-11" title="Auto-filled from selected variant price">
                         <span className="input-group-text bg-light fw-bold">₹</span>
                         <input
                           type="number"
-                          className="form-control fw-bold ad-889205"
+                          className="form-control fw-bold leads-input"
                           placeholder="Select Variant to auto-fill"
                           value={formData.variant_price || ""}
                           disabled
@@ -2873,7 +2873,7 @@ export default function LeadsPage() {
                   </div>
                 </div>
 
-                <div className="modal-footer-custom d-flex justify-content-end gap-2 flex-shrink-0 border-top border-secondary border-opacity-10 ad-30664e">
+                <div className="modal-footer-custom d-flex justify-content-end gap-2 flex-shrink-0 border-top border-secondary border-opacity-10 leads-box-5">
                   <button
                     type="button"
                     className="btn btn-outline-custom"
@@ -2901,7 +2901,7 @@ export default function LeadsPage() {
         {editLead && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom d-flex flex-column ad-77323b"
+              className="modal-dialog-custom d-flex flex-column leads-box-4"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center flex-shrink-0">
@@ -2915,8 +2915,8 @@ export default function LeadsPage() {
                 ></button>
               </div>
 
-              <form onSubmit={handleEditSubmit} className="d-flex flex-column flex-grow-1 overflow-hidden ad-ada000">
-                <div className="modal-body-custom py-3 flex-grow-1 ad-5a5c19">
+              <form onSubmit={handleEditSubmit} className="d-flex flex-column flex-grow-1 overflow-hidden leads-form">
+                <div className="modal-body-custom py-3 flex-grow-1 ui-box-10">
                   {/* Customer Details */}
                   <h6 className="text-dark fw-bold mb-3 pb-1 border-bottom border-secondary">
                     1. Customer Details
@@ -3041,7 +3041,7 @@ export default function LeadsPage() {
                       Vehicle Segment <span className="text-danger">*</span>
                     </label>
                     <div
-                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ad-8b0a11 dark-surface"
+                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ui-box-bg-bordered dark-surface"
                     >
                       <div className="form-check mb-0">
                         <input
@@ -3067,7 +3067,7 @@ export default function LeadsPage() {
                             }
                           }}
                         />
-                        <label className="form-check-label small ad-c1aac3" htmlFor="editSeg2W">
+                        <label className="form-check-label small ui-label-color" htmlFor="editSeg2W">
                           <i className="bi bi-bicycle text-info me-1"></i> 2 Wheeler (Bike / Scooter)
                         </label>
                       </div>
@@ -3096,7 +3096,7 @@ export default function LeadsPage() {
                             }
                           }}
                         />
-                        <label className="form-check-label small ad-c1aac3" htmlFor="editSeg4W">
+                        <label className="form-check-label small ui-label-color" htmlFor="editSeg4W">
                           <i className="bi bi-car-front-fill text-primary me-1"></i> 4 Wheeler (Car / SUV)
                         </label>
                       </div>
@@ -3227,11 +3227,11 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-bold small">
                         Variant Price (₹) <span className="text-muted fw-normal">(Auto from Variant)</span>
                       </label>
-                      <div className="input-group ad-5397c1" title="Auto-filled from selected variant price">
+                      <div className="input-group ui-box-11" title="Auto-filled from selected variant price">
                         <span className="input-group-text bg-light fw-bold">₹</span>
                         <input
                           type="number"
-                          className="form-control fw-bold ad-889205"
+                          className="form-control fw-bold leads-input"
                           placeholder="Select Variant to auto-fill"
                           value={
                             editLead.variant_price ||
@@ -3330,7 +3330,7 @@ export default function LeadsPage() {
                   </div>
                 </div>
 
-                <div className="modal-footer-custom d-flex justify-content-end gap-2 flex-shrink-0 border-top border-secondary border-opacity-10 ad-30664e">
+                <div className="modal-footer-custom d-flex justify-content-end gap-2 flex-shrink-0 border-top border-secondary border-opacity-10 leads-box-5">
                   <button
                     type="button"
                     className="btn btn-outline-custom"
@@ -3357,7 +3357,7 @@ export default function LeadsPage() {
             ------------------------------------------------------------------ */}
         {viewLead && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-7a80a2" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom leads-box-6" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-person-badge text-info"></i> Customer Lead Profile
@@ -3475,31 +3475,31 @@ export default function LeadsPage() {
                       Loading history...
                     </div>
                   ) : leadAssignmentHistory.length === 0 ? (
-                    <div className="text-muted small py-3 px-3 rounded-2 text-center ad-1cecac">
+                    <div className="text-muted small py-3 px-3 rounded-2 text-center leads-box-7">
                       No reassignment history recorded yet.
                     </div>
                   ) : (
-                    <div className="d-flex flex-column gap-2 ad-d071c7">
+                    <div className="d-flex flex-column gap-2 ui-box-maxh-180">
                       {leadAssignmentHistory.map((hist) => (
                         <div
                           key={hist.id}
-                          className="p-3 rounded-2 shadow-sm ad-7757b6"
+                          className="p-3 rounded-2 shadow-sm leads-box-8"
                         >
                           <div className="d-flex align-items-center justify-content-between">
-                            <span className="fw-bold small ad-91a027">
+                            <span className="fw-bold small leads-text-2">
                               <i className="bi bi-person-check text-primary me-1"></i>
                               {hist.assign_to_name || "Unassigned"}
                             </span>
-                            <span className="text-muted ad-5f69c7">
+                            <span className="text-muted ui-text-fs-11">
                               {new Date(hist.created_at).toLocaleString()}
                             </span>
                           </div>
-                          <div className="d-flex align-items-center justify-content-between mt-2 pt-1 border-top ad-644594">
-                            <span className="text-muted ad-5a23e8">
-                              By: <strong className="ad-91a027">{hist.assign_by_name || "System"}</strong>
+                          <div className="d-flex align-items-center justify-content-between mt-2 pt-1 border-top leads-box-9">
+                            <span className="text-muted ui-note-fs-12">
+                              By: <strong className="leads-text-2">{hist.assign_by_name || "System"}</strong>
                             </span>
                             {hist.remarks && (
-                              <span className="badge bg-light text-dark border ad-5f69c7">
+                              <span className="badge bg-light text-dark border ui-text-fs-11">
                                 {hist.remarks}
                               </span>
                             )}
@@ -3527,32 +3527,32 @@ export default function LeadsPage() {
                       Loading follow-ups...
                     </div>
                   ) : leadFollowUpHistory.length === 0 ? (
-                    <div className="text-muted small py-3 px-3 rounded-2 text-center ad-1cecac">
+                    <div className="text-muted small py-3 px-3 rounded-2 text-center leads-box-7">
                       No follow-up interaction logged yet for this lead.
                     </div>
                   ) : (
-                    <div className="d-flex flex-column gap-2 ad-aacd21">
+                    <div className="d-flex flex-column gap-2 leads-box-10">
                       {leadFollowUpHistory.map((fu) => (
                         <div
                           key={fu.id}
-                          className="p-3 rounded-2 shadow-sm ad-7757b6"
+                          className="p-3 rounded-2 shadow-sm leads-box-8"
                         >
                           <div className="d-flex align-items-center justify-content-between">
-                            <span className="fw-bold small ad-91a027">
+                            <span className="fw-bold small leads-text-2">
                               <i className="bi bi-telephone-forward text-success me-1"></i>
                               {fu.type || "Phone Call"}: <span className="badge bg-info-subtle text-info border ms-1">{fu.status || "Follow-up"}</span>
                             </span>
-                            <span className="text-muted ad-5f69c7">
+                            <span className="text-muted ui-text-fs-11">
                               {fu.follow_up_date} {fu.follow_up_time ? `• ${fu.follow_up_time}` : ""}
                             </span>
                           </div>
                           {fu.notes && (
-                            <div className="small mt-2 p-2 rounded ad-f7d713">
+                            <div className="small mt-2 p-2 rounded leads-box-11">
                               {fu.notes}
                             </div>
                           )}
-                          <div className="d-flex align-items-center justify-content-between mt-2 pt-1 border-top text-muted ad-6fb357">
-                            <span>Logged by: <strong className="ad-91a027">{fu.user_name || fu.user?.name || "Rep"}</strong></span>
+                          <div className="d-flex align-items-center justify-content-between mt-2 pt-1 border-top text-muted leads-box-12">
+                            <span>Logged by: <strong className="leads-text-2">{fu.user_name || fu.user?.name || "Rep"}</strong></span>
                             {fu.next_follow_up_date && (
                               <span className="text-warning-emphasis fw-semibold">
                                 <i className="bi bi-calendar-event me-1"></i>
@@ -3583,22 +3583,22 @@ export default function LeadsPage() {
                       Loading quotations...
                     </div>
                   ) : leadQuotationsHistory.length === 0 ? (
-                    <div className="text-muted small py-3 px-3 rounded-2 text-center ad-1cecac">
+                    <div className="text-muted small py-3 px-3 rounded-2 text-center leads-box-7">
                       No quotation generated yet for this lead.
                     </div>
                   ) : (
-                    <div className="d-flex flex-column gap-2 ad-d071c7">
+                    <div className="d-flex flex-column gap-2 ui-box-maxh-180">
                       {leadQuotationsHistory.map((q) => (
                         <div
                           key={q.id}
-                          className="p-3 rounded-2 shadow-sm ad-7757b6"
+                          className="p-3 rounded-2 shadow-sm leads-box-8"
                         >
                           <div className="d-flex align-items-center justify-content-between">
-                            <span className="fw-bold small ad-91a027">
+                            <span className="fw-bold small leads-text-2">
                               <i className="bi bi-file-earmark-text text-info me-1"></i>
                               {q.quotation_number || `#Q-${q.id}`}
                             </span>
-                            <span className="text-success fw-bold ad-b0fd99">
+                            <span className="text-success fw-bold ui-box-fs-13-3">
                               ₹{Number(
                                 q.grand_total ||
                                 q.total_amount ||
@@ -3611,8 +3611,8 @@ export default function LeadsPage() {
                               ).toLocaleString("en-IN")}
                             </span>
                           </div>
-                          <div className="d-flex align-items-center justify-content-between mt-2 pt-1 border-top text-muted ad-6fb357">
-                            <span>Status: <strong className="text-capitalize ad-91a027">{q.status || "Draft"}</strong></span>
+                          <div className="d-flex align-items-center justify-content-between mt-2 pt-1 border-top text-muted leads-box-12">
+                            <span>Status: <strong className="text-capitalize leads-text-2">{q.status || "Draft"}</strong></span>
                             <span>{q.quotation_date || (q.created_at ? new Date(q.created_at).toLocaleDateString("en-IN") : "-")}</span>
                           </div>
                         </div>
@@ -3671,7 +3671,7 @@ export default function LeadsPage() {
             ------------------------------------------------------------------ */}
         {deleteTarget && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-50ef7c" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom ui-box-maxw-450" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger">
                   <i className="bi bi-exclamation-triangle-fill text-danger me-1"></i> Delete Customer Lead
@@ -3717,7 +3717,7 @@ export default function LeadsPage() {
         {showBulkAssignModal && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom ad-4f514a"
+              className="modal-dialog-custom ui-box-maxw-480"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
@@ -3733,10 +3733,10 @@ export default function LeadsPage() {
 
               <div className="modal-body-custom py-3">
                 <div
-                  className="p-3 mb-3 rounded-2 dark-selection-box ad-8b0a11 dark-surface"
+                  className="p-3 mb-3 rounded-2 dark-selection-box ui-box-bg-bordered dark-surface"
                 >
-                  <span className="small ad-c1aac3">
-                    Assigning <strong className="ad-5e1dae">{selectedLeadIds.length}</strong> selected customer {selectedLeadIds.length === 1 ? "lead" : "leads"} to sales representative.
+                  <span className="small ui-label-color">
+                    Assigning <strong className="leads-strong">{selectedLeadIds.length}</strong> selected customer {selectedLeadIds.length === 1 ? "lead" : "leads"} to sales representative.
                   </span>
                 </div>
 
@@ -3796,7 +3796,7 @@ export default function LeadsPage() {
         {showBulkDeleteModal && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom ad-50ef7c"
+              className="modal-dialog-custom ui-box-maxw-450"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-header-custom">
@@ -4049,7 +4049,7 @@ export default function LeadsPage() {
                   </button>
                   <button
                     type="submit"
-                    className="btn btn-success d-inline-flex align-items-center gap-1 ad-96405a"
+                    className="btn btn-success d-inline-flex align-items-center gap-1 leads-btn-2"
                     disabled={isSubmittingFollowUp}
                   >
                     {isSubmittingFollowUp ? (
@@ -4072,22 +4072,22 @@ export default function LeadsPage() {
         {/* Sweet Alert Confirmation Modal for Permanent Delete */}
         {permanentDeleteTarget && (
           <div
-            className="modal fade show d-block ad-4e7ff7"
+            className="modal fade show d-block ui-box-bg-8"
             onClick={() => !isDeletingPermanent && setPermanentDeleteTarget(null)}
           >
             <div
-              className="modal-dialog modal-dialog-centered ad-ae34c1"
+              className="modal-dialog modal-dialog-centered ui-box-maxw-420"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
                 <div className="modal-body p-4 text-center">
                   <div
-                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs ad-4daa3a"
+                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs ui-box-size-64-bg"
                   >
                     <i className="bi bi-exclamation-triangle-fill fs-2"></i>
                   </div>
                   <h5 className="modal-title fw-bold text-dark mb-2">Delete Permanently?</h5>
-                  <p className="text-muted small mb-0 px-2 ad-fa996b">
+                  <p className="text-muted small mb-0 px-2 ui-text-2">
                     Are you sure you want to permanently delete lead <strong>&quot;{permanentDeleteTarget.name}&quot;</strong>? This record will be deleted forever and <strong>cannot be restored</strong>. All associated follow-ups and quotations will also be permanently removed.
                   </p>
                 </div>
@@ -4127,16 +4127,16 @@ export default function LeadsPage() {
             DUPLICATE PHONE NUMBER CONFIRMATION POPUP MODAL
             ------------------------------------------------------------------ */}
         {duplicateLeadInfo && (
-          <div className="modal-backdrop-custom ad-fa90be">
+          <div className="modal-backdrop-custom leads-box-13">
             <div
-              className="modal-dialog-custom bg-white rounded-4 shadow-lg border overflow-hidden ad-7c241f"
+              className="modal-dialog-custom bg-white rounded-4 shadow-lg border overflow-hidden leads-box-14"
               onClick={(e) => e.stopPropagation()}
             >
               <div
-                className="modal-header-custom d-flex justify-content-between align-items-center ad-9ab333"
+                className="modal-header-custom d-flex justify-content-between align-items-center leads-box-15"
               >
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-6 fw-bold">
-                  <i className="bi bi-exclamation-triangle-fill fs-5 ad-a27972"></i>
+                  <i className="bi bi-exclamation-triangle-fill fs-5 ui-text-color"></i>
                   <span>{duplicateLeadInfo.in_trash ? "Lead Already Exists in Trash" : "Lead Already Exists"}</span>
                 </h5>
                 <button
@@ -4163,7 +4163,7 @@ export default function LeadsPage() {
                 </p>
 
                 <div
-                  className="rounded-3 p-3 mb-3 border ad-aed3fa"
+                  className="rounded-3 p-3 mb-3 border leads-box-16"
                 >
                   <div className="row g-2 small">
                     <div className="col-4 text-muted fw-semibold">Name :</div>
@@ -4180,7 +4180,7 @@ export default function LeadsPage() {
                     </div>
 
                     <div className="col-4 text-muted fw-semibold">Assign To :</div>
-                    <div className="col-8 fw-bold ad-24b46a">
+                    <div className="col-8 fw-bold leads-box-17">
                       {duplicateLeadInfo.assigned_to_name || "Unassigned"}
                     </div>
                   </div>
@@ -4188,13 +4188,13 @@ export default function LeadsPage() {
 
                 {duplicateLeadInfo.in_trash ? (
                   <div
-                    className="text-center fw-semibold py-2 px-3 rounded-3 border small ad-50a38c"
+                    className="text-center fw-semibold py-2 px-3 rounded-3 border small leads-box-18"
                   >
                     Please restore this lead or permanently delete it from Trash before adding this number again.
                   </div>
                 ) : (
                   <div
-                    className="text-center fw-bold py-2 px-3 rounded-3 border small ad-c43c06"
+                    className="text-center fw-bold py-2 px-3 rounded-3 border small leads-box-19"
                   >
                     Do you still want to create this lead?
                   </div>

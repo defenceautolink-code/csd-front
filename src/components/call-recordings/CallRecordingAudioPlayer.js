@@ -115,7 +115,7 @@ export default function CallRecordingAudioPlayer({ recordingId, fileName = "Reco
 
   return (
     <div className="d-flex align-items-center gap-2 flex-wrap">
-      <audio className="ad-805cd7"
+      <audio className="call-recording-audio-player-audio"
         ref={audioRef}
         controls
         autoPlay
@@ -139,7 +139,7 @@ export default function CallRecordingAudioPlayer({ recordingId, fileName = "Reco
       />
       <button
         type="button"
-        className="btn btn-sm btn-outline-secondary px-2 py-0 ad-3a7da7"
+        className="btn btn-sm btn-outline-secondary px-2 py-0 call-recording-audio-player-btn"
         onClick={cycleSpeed}
         title="Change playback speed"
       >

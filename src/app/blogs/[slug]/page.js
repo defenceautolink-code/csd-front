@@ -75,11 +75,11 @@ export default function SingleBlogPage() {
     <div className="visitor-page single-blog-page">
       <VisitorNavbar onOpenSearch={() => setIsModalOpen(true)} />
 
-      <main className="vs-67c2f0">
+      <main className="blog-detail-el">
         {/* Banner */}
-        <section className="blogs-banner vs-89c1de">
+        <section className="blogs-banner ui-section">
           <div className="container">
-            <h1 className="blogs-banner-title vs-bf0fc9">
+            <h1 className="blogs-banner-title blog-detail-title-2">
               {blog ? blog.title : "Blog Details"}
             </h1>
             <nav className="blogs-breadcrumb" aria-label="breadcrumb">
@@ -94,7 +94,7 @@ export default function SingleBlogPage() {
 
         {/* Content Section */}
         <section className="py-5 bg-white">
-          <div className="container vs-fb97f8">
+          <div className="container blog-detail-box">
             {isLoading ? (
               <div className="text-center py-5 csd-loading-block">
                 <CustomLoader />
@@ -127,14 +127,14 @@ export default function SingleBlogPage() {
                     <img
                       src={getFullImageUrl(blog.image)}
                       alt={blog.title}
-                      className="img-fluid rounded-3 shadow-sm vs-db0c8a"
+                      className="img-fluid rounded-3 shadow-sm blog-detail-img"
                     />
                   </div>
                 )}
 
                 {/* Rich HTML Content from CKEditor */}
                 <div
-                  className="blog-rich-content lh-lg vs-5f10eb"
+                  className="blog-rich-content lh-lg blog-detail-box-2"
                   dangerouslySetInnerHTML={{ __html: blog.details }}
                 />
 

@@ -3332,9 +3332,9 @@ h1.page-title.text-white {
 
 /* ==========================================================================
    INSURANCE COMPANIES PAGE MODALS (moved from scoped <style jsx>)
-   Elements carry .ins-co-scope (replaces the styled-jsx hash class, same specificity).
+   Elements carry .insurance-modal (replaces the styled-jsx hash class, same specificity).
    ========================================================================== */
-.modal-backdrop-custom.ins-co-scope {
+.modal-backdrop-custom.insurance-modal {
   position: fixed;
   top: 0;
   left: 0;
@@ -3348,27 +3348,27 @@ h1.page-title.text-white {
   z-index: 1060;
   padding: 1rem;
 }
-.modal-dialog-custom.ins-co-scope {
+.modal-dialog-custom.insurance-modal {
   background: #ffffff;
   border-radius: 12px;
   overflow: hidden;
   width: 100%;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  animation: insCoModalSlideIn 0.2s ease-out;
+  animation: insuranceModalSlideIn 0.2s ease-out;
 }
-.modal-header-custom.ins-co-scope {
+.modal-header-custom.insurance-modal {
   background: #3f4912;
   padding: 1rem 1.25rem;
 }
-.btn-outline-custom.ins-co-scope {
+.btn-outline-custom.insurance-modal {
   border: 1px solid #cbd5e1;
   color: #475569;
   background: #ffffff;
 }
-.btn-outline-custom.ins-co-scope:hover {
+.btn-outline-custom.insurance-modal:hover {
   background: #f1f5f9;
 }
-@keyframes insCoModalSlideIn {
+@keyframes insuranceModalSlideIn {
   from {
     transform: translateY(-20px);
     opacity: 0;
@@ -3995,12 +3995,14 @@ h1.page-title.text-white {
 
 /* ==========================================================================
    COMPONENT STYLES MIGRATED FROM INLINE style={{}} PROPS
-   Generated class names; identical declaration sets share one class (comment lists the users).
+   Naming: <page>-<element>[-n] for page-specific styles (e.g. leads-title, brand-icon-2);
+   ui-<element>-<what it does> for styles shared by several pages (e.g. ui-head-cell-w-120).
+   Identical styles share one class; the comment above each rule lists the files that use it.
    :where() = zero specificity and !important = the exact precedence an inline style had:
    they beat every normal rule and lose to every !important rule (e.g. Bootstrap utilities).
    ========================================================================== */
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-012d35) {
+:where(.ui-text-fs-13-bg-bordered) {
   background-color: #F3F4F6 !important;
   border-color: #E5E7EB !important;
   border-radius: 20px !important;
@@ -4008,29 +4010,29 @@ h1.page-title.text-white {
 }
 
 /* app/admin/brand/page.js, app/admin/model/page.js, app/admin/variant/page.js */
-:where(.ad-015630) {
+:where(.ui-box-bg-color) {
   background-color: #FEF2F2 !important;
   color: #991B1B !important;
 }
 
 /* app/sales-executive/leads/page.js */
-:where(.ad-01a7de) {
+:where(.sales-executive-leads-box-2) {
   border-left: 4px solid var(--secondary) !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-023769) {
+:where(.ui-text-fs-11-2) {
   font-size: 0.68rem !important;
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-027c0e) {
+:where(.ui-text-fs-13-color) {
   font-size: 0.8rem !important;
   color: #16A34A !important;
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-05d078) {
+:where(.sales-manager-dashboard-box-7) {
   width: 56px !important;
   height: 56px !important;
   background-color: #FEE2E2 !important;
@@ -4041,18 +4043,18 @@ h1.page-title.text-white {
 }
 
 /* app/admin/invoice/page.js */
-:where(.ad-069142) {
+:where(.invoice-text-2) {
   color: #131C27 !important;
   letter-spacing: 0.5px !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-06acda) {
+:where(.leads-label-3) {
   color: #38BDF8 !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-072588) {
+:where(.quotation-detail-box-10) {
   font-size: 0.86rem !important;
   font-weight: 700 !important;
   color: #991b1b !important;
@@ -4060,113 +4062,113 @@ h1.page-title.text-white {
 }
 
 /* app/admin/blogs/page.js */
-:where(.ad-07d1e1) {
+:where(.blogs-img) {
   width: 56px !important;
   height: 38px !important;
   object-fit: cover !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-0841ba) {
+:where(.logs-box-5) {
   width: 30px !important;
   height: 30px !important;
   font-size: 12px !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-084863) {
+:where(.receptionist-dashboard-box-10) {
   background-color: #FFFFFF !important;
   border: 1px solid #E2E8F0 !important;
   box-shadow: 0 2px 6px rgba(0,0,0,0.03) !important;
 }
 
 /* app/admin/deals/page.js, app/admin/leads/[id]/page.js, components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-0862f4) {
+:where(.ui-box-bg-5) {
   background-color: rgba(0,0,0,0.65) !important;
   z-index: 1060 !important;
 }
 
 /* app/admin/quotation/[id]/edit/page.js */
-:where(.ad-08fa11) {
+:where(.quotation-detail-edit-head-cell-4) {
   width: 5% !important;
 }
 
 /* app/admin/update-price/page.js */
-:where(.ad-097c2c) {
+:where(.update-price-head-cell-2) {
   min-width: 155px !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-0a3d59) {
+:where(.leads-select) {
   width: 145px !important;
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-0a4bb9) {
+:where(.sales-manager-dashboard-text) {
   font-size: 0.76rem !important;
   letter-spacing: 0.8px !important;
 }
 
 /* components/common/Table.js */
-:where(.ad-0b0443) {
+:where(.table-box) {
   background: rgba(19, 28, 39, 0.45) !important;
   backdrop-filter: blur(2px) !important;
   z-index: 5 !important;
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-0b0b86) {
+:where(.sales-manager-dashboard-box-9) {
   border-color: #F1F5F9 !important;
   font-size: 0.76rem !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-0b4f8c) {
+:where(.accountant-dashboard-box-20) {
   max-width: 500px !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-0c6dcf) {
+:where(.header-box-5) {
   background-color: transparent !important;
   border: 1px solid transparent !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-0d1bcd) {
+:where(.accountant-dashboard-box-14) {
   background-color: #F8FAFC !important;
 }
 
 /* app/admin/expense-detail/page.js */
-:where(.ad-0d3142) {
+:where(.expense-detail-cell-2) {
   white-space: normal !important;
   max-width: 220px !important;
   word-break: break-word !important;
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-0d4823) {
+:where(.lead-dates-input) {
   width: 2.4em !important;
   height: 1.25em !important;
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-0d9271) {
+:where(.lead-dates-text-2) {
   font-size: 11px !important;
   max-width: 160px !important;
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-0dc2f7) {
+:where(.lead-dates-link) {
   max-width: 90% !important;
 }
 
 /* components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-0df95c) {
+:where(.staff-call-recordings-box-3) {
   height: 10px !important;
 }
 
 /* app/components/Sidebar.js */
-:where(.ad-0ea24a) {
+:where(.sidebar-box) {
   width: 38px !important;
   height: 38px !important;
   border-radius: 50% !important;
@@ -4180,26 +4182,26 @@ h1.page-title.text-white {
 }
 
 /* app/components/SalesExecutiveLayout.js */
-:where(.ad-0f3e4a) {
+:where(.sales-executive-layout-box-3) {
   background: rgba(255, 255, 255, 0.08) !important;
   border: 1px solid rgba(217, 221, 204, 0.2) !important;
 }
 
 /* app/admin/deals/page.js, app/admin/follow-up/page.js, app/admin/invoice/page.js, app/admin/leads/page.js, app/admin/quotation/page.js, components/insurance/InsuranceManager.js, components/insurance/InsuranceRecordsManager.js */
-:where(.ad-0f55b9) {
+:where(.ui-btn-size-32-clickable) {
   width: 32px !important;
   height: 32px !important;
   cursor: pointer !important;
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-0fa3b4) {
+:where(.deals-box-10) {
   background-color: rgba(0,0,0,0.75) !important;
   z-index: 1070 !important;
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-100ca8) {
+:where(.ui-box-size-54-fs-18-bg-2) {
   width: 54px !important;
   height: 54px !important;
   background-color: #FEF3C7 !important;
@@ -4210,29 +4212,29 @@ h1.page-title.text-white {
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-10c09c) {
+:where(.quotation-detail-box-3) {
   position: relative !important;
   z-index: 1 !important;
 }
 
 /* app/admin/brand/page.js */
-:where(.ad-11642e) {
+:where(.brand-box-2) {
   max-width: 540px !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js */
-:where(.ad-120462) {
+:where(.ui-box-maxw-280) {
   max-width: 280px !important;
 }
 
 /* app/admin/leads/LeadImportModal.js, app/admin/leads/page.js */
-:where(.ad-13c3c0) {
+:where(.ui-text-fs-11-5) {
   font-size: 11px !important;
   padding: 3px 8px !important;
 }
 
 /* app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-13f7b7) {
+:where(.super-admin-dashboard-link-3) {
   border-color: #E5E7EB !important;
   border-radius: 14px !important;
   min-width: 125px !important;
@@ -4241,20 +4243,20 @@ h1.page-title.text-white {
 }
 
 /* app/admin/settings/page.js */
-:where(.ad-14162b) {
+:where(.settings-box) {
   background: #181a1b !important;
   border: 1px solid var(--border-color) !important;
   color: #FFFFFF !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-14fca8) {
+:where(.quotation-detail-cell) {
   border: 1px solid #334155 !important;
   padding: 8px 12px !important;
 }
 
 /* app/admin/invoice/page.js */
-:where(.ad-154026) {
+:where(.invoice-box-3) {
   min-width: 185px !important;
   z-index: 1055 !important;
   top: 100% !important;
@@ -4262,7 +4264,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-161c94) {
+:where(.receptionist-dashboard-btn) {
   border-color: #E5E7EB !important;
   color: #4D5D25 !important;
   border-radius: 8px !important;
@@ -4270,18 +4272,18 @@ h1.page-title.text-white {
 }
 
 /* components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-16500e) {
+:where(.ui-box-bordered-3) {
   border-left: 4px solid #2563eb !important;
 }
 
 /* app/admin/invoice/page.js */
-:where(.ad-172e81) {
+:where(.invoice-img) {
   height: 60px !important;
   object-fit: contain !important;
 }
 
 /* components/common/Input.js */
-:where(.ad-17c12a) {
+:where(.input-icon-2) {
   left: 12px !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
@@ -4290,7 +4292,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-180224) {
+:where(.sales-manager-dashboard-text-4) {
   background-color: #F1F5F9 !important;
   color: #475569 !important;
   font-size: 0.7rem !important;
@@ -4298,13 +4300,13 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-187cf2) {
+:where(.lead-dates-box-8) {
   width: 100% !important;
   min-height: 360px !important;
 }
 
 /* app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-1958e0) {
+:where(.super-admin-dashboard-box) {
   width: 54px !important;
   height: 54px !important;
   background-color: #0D1554 !important;
@@ -4313,40 +4315,40 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-1979d7) {
+:where(.receptionist-dashboard-row) {
   border-bottom: 1px solid #F1F5F9 !important;
   font-size: 0.75rem !important;
 }
 
 /* app/admin/leads/ConvertDealModal.js */
-:where(.ad-1ab252) {
+:where(.convert-deal-modal-box-2) {
   max-width: 780px !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-1ab544) {
+:where(.quotation-detail-box) {
   max-width: 850px !important;
 }
 
 /* app/admin/follow-up/page.js */
-:where(.ad-1b4be0) {
+:where(.follow-up-box) {
   cursor: pointer !important;
   transition: transform 0.15s ease, box-shadow 0.15s ease !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-1b8ff1) {
+:where(.accountant-dashboard-link) {
   min-height: 115px !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-1cecac) {
+:where(.leads-box-7) {
   background: #f8fafc !important;
   border: 1px dashed #cbd5e1 !important;
 }
 
 /* components/common/Input.js */
-:where(.ad-1d2826) {
+:where(.input-btn) {
   right: 12px !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
@@ -4355,7 +4357,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-1d69b0) {
+:where(.receptionist-dashboard-box-9) {
   width: 22px !important;
   height: 22px !important;
   border-color: #4D5D25 !important;
@@ -4365,12 +4367,12 @@ h1.page-title.text-white {
 }
 
 /* app/admin/logs/page.js, app/admin/users/page.js */
-:where(.ad-1dcd18) {
+:where(.ui-note-fs-12-2) {
   font-size: 11.5px !important;
 }
 
 /* app/admin/invoice/page.js */
-:where(.ad-205d21) {
+:where(.invoice-box-6) {
   width: 42px !important;
   height: 42px !important;
   background: rgba(220, 233, 162, 0.2) !important;
@@ -4378,86 +4380,86 @@ h1.page-title.text-white {
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-207e22) {
+:where(.deals-box-5) {
   font-size: 11px !important;
   color: #64748b !important;
   line-height: 1.4 !important;
 }
 
 /* app/admin/expense-detail/page.js */
-:where(.ad-234cf4) {
+:where(.expense-detail-btn) {
   width: 30px !important;
   height: 30px !important;
   cursor: pointer !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-23aba1) {
+:where(.quotation-detail-box-5) {
   width: 34% !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-241b65) {
+:where(.accountant-dashboard-box-12) {
   background-color: #FFF1F2 !important;
   border: 1px solid #FECDD3 !important;
 }
 
 /* components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-2456f1) {
+:where(.ui-box-bg-11) {
   background-color: rgba(0,0,0,0.6) !important;
   z-index: 1055 !important;
 }
 
 /* app/admin/crm/page.js, app/admin/insurance-companies/page.js, app/admin/km-logs/page.js, app/admin/model/page.js */
-:where(.ad-249544) {
+:where(.ui-head-cell-w-140) {
   width: 140px !important;
 }
 
 /* components/insurance/InsuranceManager.js, components/insurance/InsuranceRecordsManager.js */
-:where(.ad-24aebd) {
+:where(.ui-table-minw-1050) {
   min-width: 1050px !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-24b46a) {
+:where(.leads-box-17) {
   color: #3F4912 !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-25021c) {
+:where(.logs-title) {
   color: #ffffff !important;
   font-size: 15px !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/km-logs/[userId]/page.js, app/admin/model/page.js, app/admin/variant/page.js */
-:where(.ad-2578a1) {
+:where(.ui-head-cell-w-180) {
   width: 180px !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js, app/admin/profile/page.js */
-:where(.ad-259044) {
+:where(.ui-btn-bg-bordered) {
   background-color: var(--primary, #58632A) !important;
   border-color: var(--primary, #58632A) !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-25ac42) {
+:where(.accountant-dashboard-head-cell-2) {
   font-size: 0.68rem !important;
   width: 42% !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-268f8a) {
+:where(.accountant-dashboard-text-5) {
   color: #E11D48 !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-280b57) {
+:where(.header-box-7) {
   background: linear-gradient(135deg, #58632A, #3F4912) !important;
 }
 
 /* components/insurance/InsuranceRecordsManager.js */
-:where(.ad-29cdfb) {
+:where(.insurance-records-box) {
   min-width: 175px !important;
   z-index: 1050 !important;
   top: 100% !important;
@@ -4465,13 +4467,13 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/LeadImportModal.js */
-:where(.ad-29ff18) {
+:where(.lead-import-modal-box-4) {
   width: 42px !important;
   height: 42px !important;
 }
 
 /* app/admin/brand/page.js */
-:where(.ad-2ae906) {
+:where(.brand-box) {
   width: 28px !important;
   height: 28px !important;
   border-radius: 4px !important;
@@ -4485,18 +4487,18 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/BookingKpiCards.js, app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-2b188d) {
+:where(.ui-link-clickable) {
   transition: transform 0.15s ease, box-shadow 0.15s ease !important;
   cursor: pointer !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/crm/page.js, app/admin/deals/page.js, app/admin/leads/ConvertDealModal.js, app/admin/leads/LeadImportModal.js, app/admin/leads/dates/page.js, app/admin/quotation/create/page.js, app/admin/quotation/page.js, app/components/Header.js, components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-2bd33e) {
+:where(.ui-box-clickable) {
   cursor: pointer !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-2bdabf) {
+:where(.receptionist-dashboard-box-8) {
   width: 22px !important;
   height: 22px !important;
   border-color: #E2E8F0 !important;
@@ -4506,7 +4508,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js */
-:where(.ad-2c1eea) {
+:where(.sales-executive-dashboard-btn-2) {
   border-color: #4D5D25 !important;
   color: #4D5D25 !important;
   border-radius: 10px !important;
@@ -4514,35 +4516,35 @@ h1.page-title.text-white {
 }
 
 /* app/admin/follow-up/page.js */
-:where(.ad-2c2c77) {
+:where(.follow-up-box-2) {
   width: auto !important;
   min-width: 205px !important;
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-2e0206) {
+:where(.deals-btn-3) {
   font-size: 10px !important;
   height: 22px !important;
 }
 
 /* app/admin/update-price/page.js */
-:where(.ad-2e2bf4) {
+:where(.update-price-select) {
   border-color: var(--border-color, #D9DDCC) !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js */
-:where(.ad-2e3cfb) {
+:where(.ui-head-cell-w-35) {
   width: 35px !important;
 }
 
 /* app/admin/settings/page.js */
-:where(.ad-2ef90d) {
+:where(.settings-box-2) {
   background: #181a1b !important;
   border: 1px solid var(--border-color) !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-2fa9bf) {
+:where(.header-box-6) {
   width: 36px !important;
   height: 36px !important;
   border-radius: 50% !important;
@@ -4556,36 +4558,36 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/[id]/page.js */
-:where(.ad-2faa7f) {
+:where(.lead-detail-text) {
   font-size: 12px !important;
   padding: 4px 10px !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/crm/page.js */
-:where(.ad-303990) {
+:where(.ui-btn-fs-11) {
   font-size: 11px !important;
   border-radius: 20px !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-30664e) {
+:where(.leads-box-5) {
   background: #FFFFFF !important;
   padding: 0.85rem 1.5rem !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/contacts/page.js, app/admin/crm/page.js, app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-307820) {
+:where(.ui-box-bg-2) {
   background-color: rgba(0,0,0,0.5) !important;
   z-index: 1060 !important;
 }
 
 /* app/admin/invoice/page.js */
-:where(.ad-30fb32) {
+:where(.invoice-btn-2) {
   border-bottom: 3px solid var(--primary, #58632A) !important;
 }
 
 /* app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-31daee) {
+:where(.super-admin-dashboard-btn-2) {
   border-color: #E5E7EB !important;
   color: #DC2626 !important;
   border-radius: 10px !important;
@@ -4593,7 +4595,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-322fa3) {
+:where(.accountant-dashboard-box-4) {
   width: 32px !important;
   height: 32px !important;
   background-color: #F5F3FF !important;
@@ -4601,18 +4603,18 @@ h1.page-title.text-white {
 }
 
 /* components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-328799) {
+:where(.staff-call-recordings-box-4) {
   max-height: 300px !important;
   overflow-y: auto !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js, app/admin/expense-detail/page.js */
-:where(.ad-330710) {
+:where(.ui-box-fs-13) {
   font-size: 0.84rem !important;
 }
 
 /* components/common/EmptyState.js */
-:where(.ad-331e65) {
+:where(.empty-state-box) {
   width: 64px !important;
   height: 64px !important;
   background: rgba(217, 221, 204, 0.1) !important;
@@ -4620,12 +4622,12 @@ h1.page-title.text-white {
 }
 
 /* app/admin/blogs/page.js, app/admin/crm/page.js, app/admin/quotation/create/page.js, app/admin/quotation/page.js */
-:where(.ad-332b66) {
+:where(.ui-box-maxw-340) {
   max-width: 340px !important;
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-33dc69) {
+:where(.deals-box-9) {
   width: 42px !important;
   height: 42px !important;
   background-color: rgba(220, 38, 38, 0.3) !important;
@@ -4633,42 +4635,42 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-349c97) {
+:where(.lead-dates-head-cell) {
   width: 55px !important;
   min-width: 55px !important;
 }
 
 /* app/admin/follow-up/page.js */
-:where(.ad-34fbe0) {
+:where(.follow-up-icon) {
   font-size: 0.95rem !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js */
-:where(.ad-35144e) {
+:where(.ui-box-bg-3) {
   background-color: rgba(19, 28, 39, 0.65) !important;
   z-index: 1050 !important;
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js */
-:where(.ad-35cee9) {
+:where(.sales-executive-dashboard-box) {
   font-size: 0.72rem !important;
   letter-spacing: 0.8px !important;
 }
 
 /* app/admin/users/page.js */
-:where(.ad-3674fb) {
+:where(.users-box-2) {
   max-width: 520px !important;
   max-height: 90vh !important;
   overflow-y: auto !important;
 }
 
 /* app/admin/quotation/[id]/edit/page.js */
-:where(.ad-36a17f) {
+:where(.quotation-detail-edit-head-cell) {
   width: 35% !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-3877dc) {
+:where(.logs-box) {
   position: absolute !important;
   top: 100% !important;
   left: 0 !important;
@@ -4681,18 +4683,18 @@ h1.page-title.text-white {
 }
 
 /* app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js, app/admin/logs/page.js */
-:where(.ad-389b8e) {
+:where(.ui-box-6) {
   border-radius: 12px !important;
 }
 
 /* app/admin/quotation/[id]/edit/page.js */
-:where(.ad-39086f) {
+:where(.quotation-detail-edit-box-2) {
   background: rgba(59, 130, 246, 0.1) !important;
   border: 1px solid rgba(59, 130, 246, 0.3) !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-3a221e) {
+:where(.logs-text-11) {
   background-color: #fffde7 !important;
   color: #b45309 !important;
   border: 1px solid #fde68a !important;
@@ -4701,24 +4703,24 @@ h1.page-title.text-white {
 }
 
 /* components/call-recordings/CallRecordingAudioPlayer.js */
-:where(.ad-3a7da7) {
+:where(.call-recording-audio-player-btn) {
   font-size: 0.75rem !important;
   height: 28px !important;
 }
 
 /* app/admin/update-price/page.js */
-:where(.ad-3ab9ce) {
+:where(.update-price-head-cell-4) {
   width: 165px !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-3c520f) {
+:where(.logs-text-18) {
   font-size: 12px !important;
   line-height: 1.4 !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-3d4f43) {
+:where(.accountant-dashboard-box-5) {
   width: 32px !important;
   height: 32px !important;
   background-color: #FFF1F2 !important;
@@ -4726,33 +4728,33 @@ h1.page-title.text-white {
 }
 
 /* app/admin/deals/page.js, app/admin/expense-detail/page.js, app/admin/follow-up/page.js, app/admin/invoice/page.js, app/admin/leads/page.js, app/admin/quotation/page.js */
-:where(.ad-3d6e37) {
+:where(.ui-box-minw-185) {
   width: auto !important;
   min-width: 185px !important;
 }
 
 /* app/sales-executive/leads/page.js */
-:where(.ad-3dd980) {
+:where(.sales-executive-leads-box-7) {
   background: #F7F7F5 !important;
   border: 1px solid var(--border-color) !important;
 }
 
 /* app/admin/insurance-companies/page.js */
-:where(.ad-3e06fd) {
+:where(.insurance-companies-box-2) {
   width: 48px !important;
   height: 48px !important;
   background: rgba(13, 110, 253, 0.1) !important;
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-3f90fb) {
+:where(.sales-manager-dashboard-box) {
   color: #DC2626 !important;
   font-size: 0.75rem !important;
   letter-spacing: 0.8px !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-404944) {
+:where(.logs-text-5) {
   background-color: #fef2f2 !important;
   color: #dc2626 !important;
   border: 1px solid #fecaca !important;
@@ -4761,7 +4763,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-406359) {
+:where(.quotation-detail-box-12) {
   border-top: 1.5px solid #475569 !important;
   font-size: 0.76rem !important;
   line-height: 1.55 !important;
@@ -4769,7 +4771,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-408c22) {
+:where(.logs-box-8) {
   background-color: #131C27 !important;
   border-top-left-radius: 12px !important;
   border-top-right-radius: 12px !important;
@@ -4777,7 +4779,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/variant/page.js */
-:where(.ad-40aae8) {
+:where(.variant-text) {
   background: #181A1B !important;
   border-color: #33383B !important;
   color: #A3E635 !important;
@@ -4785,51 +4787,51 @@ h1.page-title.text-white {
 }
 
 /* app/admin/quotation/page.js */
-:where(.ad-40ec7f) {
+:where(.quotation-box-2) {
   max-width: 250px !important;
 }
 
 /* app/admin/leads/[id]/page.js */
-:where(.ad-411e30) {
+:where(.lead-detail-box-3) {
   background-color: #F1F3ED !important;
   cursor: pointer !important;
   user-select: none !important;
 }
 
 /* app/admin/quotation/create/page.js, app/admin/quotation/page.js */
-:where(.ad-413df4) {
+:where(.ui-box-maxh-250) {
   z-index: 1050 !important;
   max-height: 250px !important;
   overflow-y: auto !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-427377) {
+:where(.header-box-2) {
   border-color: rgba(255, 255, 255, 0.08) !important;
 }
 
 /* app/admin/contacts/page.js, app/admin/update-price/page.js */
-:where(.ad-432a71) {
+:where(.ui-head-cell-minw-200) {
   min-width: 200px !important;
 }
 
 /* app/admin/quotation/[id]/edit/page.js */
-:where(.ad-436246) {
+:where(.quotation-detail-edit-head-cell-2) {
   width: 13% !important;
 }
 
 /* app/admin/follow-up/page.js, app/admin/leads/[id]/page.js */
-:where(.ad-43748c) {
+:where(.ui-box-5) {
   white-space: pre-wrap !important;
 }
 
 /* app/admin/users/page.js */
-:where(.ad-439933) {
+:where(.users-select) {
   width: 170px !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-43b88c) {
+:where(.quotation-detail-img-3) {
   height: 78px !important;
   width: auto !important;
   max-width: 100% !important;
@@ -4837,30 +4839,30 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/LeadImportModal.js */
-:where(.ad-43f1a8) {
+:where(.lead-import-modal-box-2) {
   overflow-y: auto !important;
   flex: 1 1 auto !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-44b660) {
+:where(.ui-box-fs-30-color-2) {
   font-size: 1.9rem !important;
   line-height: 1 !important;
   color: #16A34A !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-454edb) {
+:where(.quotation-detail-text) {
   background-color: #6366f1 !important;
 }
 
 /* app/admin/expense-detail/page.js, app/admin/km-logs/[userId]/page.js, app/admin/leads/page.js */
-:where(.ad-454f15) {
+:where(.ui-head-cell-w-45) {
   width: 45px !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-4593a1) {
+:where(.header-box-9) {
   position: absolute !important;
   top: 100% !important;
   right: 0 !important;
@@ -4873,23 +4875,23 @@ h1.page-title.text-white {
 }
 
 /* app/admin/reports/page.js */
-:where(.ad-45e341) {
+:where(.reports-box) {
   height: 14px !important;
   background: #E2E8F0 !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/crm/page.js, app/admin/km-logs/page.js, app/admin/logs/page.js */
-:where(.ad-45f2b7) {
+:where(.ui-head-cell-w-130) {
   width: 130px !important;
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-45fde0) {
+:where(.deals-btn-2) {
   background-color: rgba(220, 38, 38, 0.05) !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-46faf6) {
+:where(.quotation-detail-table) {
   --bs-table-bg: transparent !important;
   --bs-table-accent-bg: transparent !important;
   background-color: transparent !important;
@@ -4899,12 +4901,12 @@ h1.page-title.text-white {
 }
 
 /* app/admin/contacts/page.js, app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-472382) {
+:where(.ui-text-maxw-160) {
   max-width: 160px !important;
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js */
-:where(.ad-47b9d8) {
+:where(.sales-executive-dashboard-box-3) {
   width: 54px !important;
   height: 54px !important;
   background-color: #4D5D25 !important;
@@ -4913,19 +4915,19 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-47bf90) {
+:where(.accountant-dashboard-box-11) {
   border-top: 1px dashed #E2E8F0 !important;
   margin: 8px 0 !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js */
-:where(.ad-4809e2) {
+:where(.ui-box-minw-225) {
   width: auto !important;
   min-width: 225px !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-483cd6) {
+:where(.logs-text-15) {
   background-color: #eff6ff !important;
   color: #2563eb !important;
   border: 1px solid #bfdbfe !important;
@@ -4934,20 +4936,20 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/BookingKpiCards.js */
-:where(.ad-48be20) {
+:where(.booking-kpi-cards-text-2) {
   background-color: #EEF2FF !important;
   color: #4F46E5 !important;
   font-size: 0.7rem !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-49e5b1) {
+:where(.accountant-dashboard-box-13) {
   font-size: 0.7rem !important;
   max-width: 160px !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-4a99a9) {
+:where(.logs-text-2) {
   background-color: #fffde7 !important;
   color: #b45309 !important;
   border: 1px solid #fde68a !important;
@@ -4956,7 +4958,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-4aa99c) {
+:where(.quotation-detail-img-2) {
   height: 86px !important;
   width: auto !important;
   max-width: 100% !important;
@@ -4964,23 +4966,23 @@ h1.page-title.text-white {
 }
 
 /* app/admin/expense-detail/page.js */
-:where(.ad-4ad4ca) {
+:where(.expense-detail-head-cell-2) {
   width: 105px !important;
 }
 
 /* app/sales-executive/leads/page.js */
-:where(.ad-4b0c67) {
+:where(.sales-executive-leads-box-3) {
   border-left: 4px solid #DC2626 !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js */
-:where(.ad-4b2f93) {
+:where(.ui-box-bg-bordered-2) {
   background: #F8F9FA !important;
   border: 1px solid #E5E7EB !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-4b5129) {
+:where(.receptionist-dashboard-box-4) {
   width: 46px !important;
   height: 46px !important;
   background-color: #F1F5F9 !important;
@@ -4989,12 +4991,12 @@ h1.page-title.text-white {
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-4beda1) {
+:where(.quotation-detail-box-14) {
   letter-spacing: 0.3px !important;
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-4c1280) {
+:where(.ui-box-size-54-fs-18-bg-3) {
   width: 54px !important;
   height: 54px !important;
   background-color: #FEE2E2 !important;
@@ -5005,7 +5007,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-4c57f6) {
+:where(.quotation-detail-head-cell) {
   width: 55% !important;
   border: 1px solid #334155 !important;
   padding: 10px 12px !important;
@@ -5015,21 +5017,21 @@ h1.page-title.text-white {
 }
 
 /* app/admin/blogs/page.js */
-:where(.ad-4c5990) {
+:where(.blogs-img-2) {
   width: 100px !important;
   height: 60px !important;
   object-fit: cover !important;
 }
 
 /* app/admin/deals/page.js, app/admin/follow-up/page.js */
-:where(.ad-4c5e8d) {
+:where(.ui-box-minw-210-bg) {
   min-width: 210px !important;
   z-index: 1050 !important;
   background-color: #FFFFFF !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-4d121f) {
+:where(.accountant-dashboard-box-19) {
   width: 42px !important;
   height: 42px !important;
   background-color: #F0F9FF !important;
@@ -5037,14 +5039,14 @@ h1.page-title.text-white {
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-4d27d2) {
+:where(.deals-text) {
   background-color: var(--primary, #58632A) !important;
   letter-spacing: 1px !important;
   font-size: 14px !important;
 }
 
 /* app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/quotation/page.js, app/admin/users/page.js */
-:where(.ad-4daa3a) {
+:where(.ui-box-size-64-bg) {
   width: 64px !important;
   height: 64px !important;
   background: #FEE2E2 !important;
@@ -5052,73 +5054,73 @@ h1.page-title.text-white {
 }
 
 /* app/admin/expense-detail/page.js, app/admin/insurance-companies/page.js, app/admin/lead-source/page.js, app/admin/leads/[id]/page.js, app/admin/model/page.js, app/admin/quotation/create/page.js, app/admin/quotation/page.js, app/admin/variant/page.js */
-:where(.ad-4decc7) {
+:where(.ui-box-maxw-520) {
   max-width: 520px !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-4e6352) {
+:where(.quotation-detail-box-7) {
   font-size: 0.78rem !important;
   color: #0f172a !important;
   line-height: 1.45 !important;
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-4e7618) {
+:where(.lead-dates-head-cell-3) {
   width: 30% !important;
   min-width: 220px !important;
 }
 
 /* app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/quotation/page.js, app/admin/users/page.js */
-:where(.ad-4e7ff7) {
+:where(.ui-box-bg-8) {
   background-color: rgba(15, 23, 42, 0.65) !important;
   backdrop-filter: blur(4px) !important;
   z-index: 1080 !important;
 }
 
 /* app/admin/reports/page.js */
-:where(.ad-4eaf59) {
+:where(.reports-text) {
   width: 28px !important;
   height: 28px !important;
   font-size: 0.75rem !important;
 }
 
 /* app/admin/expense-master/page.js, app/admin/leads/page.js */
-:where(.ad-4f514a) {
+:where(.ui-box-maxw-480) {
   max-width: 480px !important;
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-4fb2f8) {
+:where(.lead-dates-box-3) {
   cursor: pointer !important;
   transition: all 0.2s ease !important;
   background-color: #FFFFFF !important;
 }
 
 /* app/admin/settings/page.js */
-:where(.ad-4fb307) {
+:where(.settings-input) {
   cursor: pointer !important;
   width: 42px !important;
   height: 22px !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/contacts/page.js, app/admin/crm/page.js, app/admin/deals/page.js, app/admin/expense-detail/page.js, app/admin/invoice/page.js, app/admin/km-logs/page.js, app/admin/leads/[id]/page.js, app/admin/model/page.js, app/admin/update-price/page.js, app/admin/variant/page.js */
-:where(.ad-4ff061) {
+:where(.ui-head-cell-w-160) {
   width: 160px !important;
 }
 
 /* app/admin/leads/ConvertDealModal.js */
-:where(.ad-500c33) {
+:where(.convert-deal-modal-box) {
   z-index: 1060 !important;
 }
 
 /* app/admin/lead-source/page.js */
-:where(.ad-5060f6) {
+:where(.lead-source-box) {
   max-width: 260px !important;
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-507ff9) {
+:where(.ui-box-size-54-fs-18-bg-4) {
   width: 54px !important;
   height: 54px !important;
   background-color: #DCFCE7 !important;
@@ -5129,32 +5131,32 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-50a38c) {
+:where(.leads-box-18) {
   background-color: #FEF2F2 !important;
   border-color: #FCA5A5 !important;
   color: #991B1B !important;
 }
 
 /* app/admin/lead-source/page.js, app/admin/leads/[id]/page.js, app/admin/leads/page.js, app/admin/users/page.js, components/common/ErrorState.js */
-:where(.ad-50ef7c) {
+:where(.ui-box-maxw-450) {
   max-width: 450px !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-50fad7) {
+:where(.ui-text-fs-11-bg-4) {
   background-color: #FFF7ED !important;
   color: #C2410C !important;
   font-size: 0.7rem !important;
 }
 
 /* app/admin/follow-up/page.js, app/admin/leads/page.js */
-:where(.ad-519d79) {
+:where(.ui-text-fs-10-2) {
   font-size: 10px !important;
   padding: 2px 6px !important;
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-51e572) {
+:where(.ui-box-size-54-fs-18-bg) {
   width: 54px !important;
   height: 54px !important;
   background-color: #F3F4F6 !important;
@@ -5165,7 +5167,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-525ae0) {
+:where(.sales-manager-dashboard-box-5) {
   width: 56px !important;
   height: 56px !important;
   background-color: #F3F4F6 !important;
@@ -5176,32 +5178,32 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-52b1c6) {
+:where(.lead-dates-box-9) {
   font-size: 11px !important;
   max-width: 90% !important;
 }
 
 /* app/admin/leads/page.js, app/admin/profile/page.js, components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-5397c1) {
+:where(.ui-box-11) {
   cursor: not-allowed !important;
 }
 
 /* app/admin/invoice/page.js */
-:where(.ad-53d868) {
+:where(.invoice-box-5) {
   max-height: 260px !important;
   overflow-y: auto !important;
   z-index: 1100 !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-53f871) {
+:where(.ui-text-fs-11-bg) {
   background-color: #DCFCE7 !important;
   color: #16A34A !important;
   font-size: 0.7rem !important;
 }
 
 /* app/components/SalesExecutiveLayout.js */
-:where(.ad-54018d) {
+:where(.sales-executive-layout-box-2) {
   width: 38px !important;
   height: 38px !important;
   border-radius: 10px !important;
@@ -5213,34 +5215,34 @@ h1.page-title.text-white {
 }
 
 /* app/admin/deals/page.js, app/admin/leads/[id]/page.js */
-:where(.ad-545c17) {
+:where(.ui-box-bg-6) {
   background-color: #2A3816 !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-546bc4) {
+:where(.accountant-dashboard-text-4) {
   color: #E11D48 !important;
   letter-spacing: 0.6px !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-54d1ba) {
+:where(.header-divider) {
   border-color: var(--border-color) !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-54de4e) {
+:where(.quotation-detail-box-13) {
   color: #991b1b !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-54fd75) {
+:where(.receptionist-dashboard-link) {
   color: #4D5D25 !important;
   font-size: 0.84rem !important;
 }
 
 /* components/common/ErrorState.js */
-:where(.ad-565fa4) {
+:where(.error-state-box) {
   width: 64px !important;
   height: 64px !important;
   background: rgba(220, 38, 38, 0.12) !important;
@@ -5248,56 +5250,56 @@ h1.page-title.text-white {
 }
 
 /* app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/profile/page.js */
-:where(.ad-5682e8) {
+:where(.ui-btn-fs-14) {
   font-size: 0.85rem !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js, app/admin/update-price/page.js */
-:where(.ad-5765ea) {
+:where(.ui-head-cell-w-40) {
   width: 40px !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/contacts/page.js, app/admin/crm/page.js */
-:where(.ad-58ae73) {
+:where(.ui-btn-fs-12-bordered) {
   font-size: 12px !important;
   border: none !important;
 }
 
 /* app/admin/invoice/page.js */
-:where(.ad-59848f) {
+:where(.invoice-box-2) {
   min-height: 320px !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-59d1ff) {
+:where(.logs-cell-3) {
   padding: 0.75rem 0.75rem !important;
   white-space: normal !important;
   word-break: break-word !important;
 }
 
 /* app/admin/brand/page.js, app/admin/deals/page.js, app/admin/km-logs/page.js, app/admin/leads/LeadImportModal.js, app/admin/leads/[id]/page.js, app/admin/leads/page.js, app/admin/logs/page.js, app/admin/users/page.js, app/components/Header.js, components/insurance/InsuranceManager.js, components/insurance/InsuranceRecordsManager.js */
-:where(.ad-5a23e8) {
+:where(.ui-note-fs-12) {
   font-size: 12px !important;
 }
 
 /* app/admin/leads/page.js, components/common/Modal.js */
-:where(.ad-5a5c19) {
+:where(.ui-box-10) {
   overflow-y: auto !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-5b00dc) {
+:where(.leads-box-2) {
   width: 185px !important;
 }
 
 /* components/common/CKEditorComponent.js */
-:where(.ad-5b331a) {
+:where(.ckeditor-textarea) {
   resize: vertical !important;
   font-size: 14px !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-5b3d9c) {
+:where(.logs-text-10) {
   background-color: #e8f5e9 !important;
   color: #2e7d32 !important;
   border: 1px solid #c8e6c9 !important;
@@ -5306,31 +5308,31 @@ h1.page-title.text-white {
 }
 
 /* components/insurance/InsuranceManager.js */
-:where(.ad-5ba741) {
+:where(.insurance-box-3) {
   background-color: rgba(0,0,0,0.55) !important;
   z-index: 1055 !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-5c1c74) {
+:where(.logs-cell) {
   text-align: center !important;
   padding: 0.75rem 0.5rem !important;
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-5c267a) {
+:where(.ui-box-bg-bordered-3) {
   background-color: #F9FAFB !important;
   border: 1px solid #F3F4F6 !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-5c2a98) {
+:where(.logs-box-10) {
   background-color: #fef2f2 !important;
   border-color: #fecaca !important;
 }
 
 /* app/admin/leads/LeadImportModal.js */
-:where(.ad-5ca32d) {
+:where(.lead-import-modal-box) {
   max-width: 1000px !important;
   max-height: 92vh !important;
   display: flex !important;
@@ -5338,7 +5340,7 @@ h1.page-title.text-white {
 }
 
 /* components/common/Search.js */
-:where(.ad-5d50f5) {
+:where(.search-icon) {
   left: 12px !important;
   z-index: 3 !important;
   pointer-events: none !important;
@@ -5346,68 +5348,68 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/[id]/page.js */
-:where(.ad-5e1b22) {
+:where(.lead-detail-box) {
   background: #ffffff !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-5e1dae) {
+:where(.leads-strong) {
   color: #FBBF24 !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-5e77e6) {
+:where(.accountant-dashboard-box-15) {
   font-size: 0.62rem !important;
 }
 
 /* app/sales-executive/leads/page.js */
-:where(.ad-5e9e8e) {
+:where(.sales-executive-leads-box-4) {
   border-left: 4px solid #15803D !important;
 }
 
 /* app/admin/crm/page.js, app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/page.js, components/insurance/InsuranceManager.js, components/insurance/InsuranceRecordsManager.js */
-:where(.ad-5ea64b) {
+:where(.ui-head-cell-w-70) {
   width: 70px !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-5ec570) {
+:where(.ui-text-fs-11-bg-3) {
   background-color: #FEF3C7 !important;
   color: #D97706 !important;
   font-size: 0.7rem !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js */
-:where(.ad-5f01a2) {
+:where(.ui-btn-bg) {
   background-color: #4D5D25 !important;
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-5f1c3c) {
+:where(.deals-btn-4) {
   font-size: 12px !important;
   line-height: 1 !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/brand/page.js, app/admin/contacts/page.js, app/admin/crm/page.js, app/admin/deals/page.js, app/admin/follow-up/page.js, app/admin/invoice/page.js, app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js, app/admin/leads/ConvertDealModal.js, app/admin/leads/LeadImportModal.js, app/admin/leads/[id]/page.js, app/admin/leads/dates/page.js, app/admin/leads/page.js, app/admin/logs/page.js, app/admin/quotation/create/page.js, app/admin/quotation/page.js, app/admin/users/page.js, components/insurance/InsuranceManager.js, components/insurance/InsuranceRecordsManager.js */
-:where(.ad-5f69c7) {
+:where(.ui-text-fs-11) {
   font-size: 11px !important;
 }
 
 /* app/admin/quotation/page.js */
-:where(.ad-5fab7f) {
+:where(.quotation-box) {
   min-width: 195px !important;
   z-index: 1050 !important;
   background-color: #FFFFFF !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js */
-:where(.ad-5fd558) {
+:where(.ui-list-fs-12) {
   font-size: 0.72rem !important;
   line-height: 1.4 !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-5ff3e9) {
+:where(.accountant-dashboard-box) {
   width: 32px !important;
   height: 32px !important;
   background-color: #EFF6FF !important;
@@ -5415,7 +5417,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-602c3e) {
+:where(.sales-manager-dashboard-box-4) {
   width: 56px !important;
   height: 56px !important;
   background-color: #0D1527 !important;
@@ -5424,78 +5426,78 @@ h1.page-title.text-white {
 }
 
 /* app/admin/crm/page.js */
-:where(.ad-60651f) {
+:where(.crm-img-2) {
   width: 80px !important;
   height: 50px !important;
   object-fit: cover !important;
 }
 
 /* components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-60d97e) {
+:where(.ui-note-color) {
   color: #cbd5e1 !important;
 }
 
 /* app/admin/leads/ConvertDealModal.js */
-:where(.ad-610b2d) {
+:where(.convert-deal-modal-box-4) {
   max-height: 78vh !important;
   overflow-y: auto !important;
 }
 
 /* app/admin/follow-up/page.js */
-:where(.ad-611af5) {
+:where(.follow-up-btn) {
   gap: 6px !important;
   font-size: 0.82rem !important;
 }
 
 /* app/admin/leads/LeadImportModal.js, app/admin/quotation/[id]/edit/page.js */
-:where(.ad-618dfe) {
+:where(.ui-head-cell-4) {
   width: 10% !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js, app/admin/follow-up/page.js */
-:where(.ad-62c8d3) {
+:where(.ui-text-fs-12-2) {
   font-size: 0.74rem !important;
 }
 
 /* app/admin/expense-detail/page.js, app/admin/expense-master/page.js */
-:where(.ad-63f124) {
+:where(.ui-box-maxw-440) {
   max-width: 440px !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/insurance-companies/page.js, app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js */
-:where(.ad-63facf) {
+:where(.ui-head-cell-w-110) {
   width: 110px !important;
 }
 
 /* app/admin/leads/dates/page.js, app/admin/leads/page.js */
-:where(.ad-642acd) {
+:where(.ui-btn-fs-12-bg-bordered) {
   font-size: 12px !important;
   border: none !important;
   background: transparent !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-644594) {
+:where(.leads-box-9) {
   border-color: #f1f5f9 !important;
 }
 
 /* app/admin/contacts/page.js, app/admin/expense-detail/page.js */
-:where(.ad-6483dd) {
+:where(.ui-head-cell-minw-160) {
   min-width: 160px !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js, app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js */
-:where(.ad-64a455) {
+:where(.ui-tbody-fs-14) {
   font-size: 0.88rem !important;
 }
 
 /* app/admin/brand/page.js, app/admin/expense-master/page.js, app/admin/lead-source/page.js, app/admin/model/page.js, app/admin/users/page.js, app/admin/variant/page.js */
-:where(.ad-64a90d) {
+:where(.ui-head-cell-w-90) {
   width: 90px !important;
 }
 
 /* app/admin/leads/ConvertDealModal.js */
-:where(.ad-64e147) {
+:where(.convert-deal-modal-box-7) {
   width: 34px !important;
   height: 34px !important;
   border-radius: 50% !important;
@@ -5506,52 +5508,52 @@ h1.page-title.text-white {
 }
 
 /* app/admin/deals/page.js, app/admin/leads/LeadImportModal.js */
-:where(.ad-66470d) {
+:where(.ui-text) {
   cursor: default !important;
 }
 
 /* app/admin/reports/ReportsNav.js */
-:where(.ad-66aa10) {
+:where(.reports-nav-link) {
   font-size: 0.875rem !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-671e1f) {
+:where(.receptionist-dashboard-row-2) {
   border-bottom: 1px solid #F8FAFC !important;
 }
 
 /* app/admin/update-price/page.js */
-:where(.ad-674dd4) {
+:where(.update-price-text) {
   border-color: #eab308 !important;
 }
 
 /* app/admin/invoice/page.js, app/admin/profile/page.js */
-:where(.ad-685951) {
+:where(.ui-box-bg-9) {
   background-color: #F7F7F5 !important;
   min-height: 100vh !important;
 }
 
 /* app/admin/reports/page.js */
-:where(.ad-68c06b) {
+:where(.reports-box-3) {
   height: 6px !important;
   width: 80px !important;
   background: #E2E8F0 !important;
 }
 
 /* app/admin/follow-up/page.js */
-:where(.ad-68fb20) {
+:where(.follow-up-text) {
   font-size: 10px !important;
   padding: 3px 7px !important;
 }
 
 /* app/admin/update-price/page.js */
-:where(.ad-69004e) {
+:where(.update-price-box-3) {
   background: linear-gradient(90deg, rgba(88, 99, 42, 0.12), rgba(19, 28, 39, 0.08)) !important;
   border-color: var(--primary, #58632A) !important;
 }
 
 /* app/admin/brand/page.js */
-:where(.ad-69f3e8) {
+:where(.brand-img) {
   width: 28px !important;
   height: 28px !important;
   object-fit: contain !important;
@@ -5559,7 +5561,7 @@ h1.page-title.text-white {
 }
 
 /* app/components/Toast.js */
-:where(.ad-6a8e98) {
+:where(.toast-box) {
   position: fixed !important;
   top: 20px !important;
   right: 20px !important;
@@ -5570,44 +5572,44 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/LeadImportModal.js, components/call-recordings/AdminCallRecordingsAudit.js */
-:where(.ad-6a9521) {
+:where(.ui-box-maxw-220) {
   max-width: 220px !important;
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-6ab0ef) {
+:where(.deals-box-2) {
   flex: 1 !important;
 }
 
 /* app/admin/follow-up/page.js */
-:where(.ad-6ca1f0) {
+:where(.follow-up-box-4) {
   font-size: 0.75rem !important;
   max-width: 220px !important;
 }
 
 /* app/admin/leads/dates/page.js, app/components/Header.js, app/components/Sidebar.js */
-:where(.ad-6d24f2) {
+:where(.ui-box-9) {
   min-width: 0 !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js, app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-6d4f6d) {
+:where(.ui-divider-bordered) {
   border-color: #F1F5F9 !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-6decdf) {
+:where(.accountant-dashboard-link-2) {
   font-size: 0.75rem !important;
   letter-spacing: 0.5px !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-6e60fb) {
+:where(.accountant-dashboard-row) {
   border-color: #F8FAFC !important;
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-6ef1d9) {
+:where(.sales-manager-dashboard-box-8) {
   width: 56px !important;
   height: 56px !important;
   background-color: #DCFCE7 !important;
@@ -5618,12 +5620,12 @@ h1.page-title.text-white {
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-6eff16) {
+:where(.deals-box-7) {
   max-width: 60% !important;
 }
 
 /* app/admin/expense-master/page.js */
-:where(.ad-6f660d) {
+:where(.expense-master-box) {
   width: 32px !important;
   height: 32px !important;
   border-radius: 8px !important;
@@ -5637,41 +5639,41 @@ h1.page-title.text-white {
 }
 
 /* app/admin/expense-detail/page.js */
-:where(.ad-6f7a15) {
+:where(.expense-detail-box) {
   min-height: 220px !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-6fb357) {
+:where(.leads-box-12) {
   font-size: 11px !important;
   border-color: #f1f5f9 !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-70207c) {
+:where(.logs-head-cell-5) {
   min-width: 160px !important;
   padding: 0.75rem 0.75rem !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-70333f) {
+:where(.leads-btn) {
   font-size: 0.8rem !important;
   padding: 4px 9px !important;
 }
 
 /* app/admin/reports/page.js, app/admin/update-price/page.js */
-:where(.ad-7078e4) {
+:where(.ui-select) {
   width: auto !important;
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-70f5d6) {
+:where(.sales-manager-dashboard-box-3) {
   border-left: 1px solid #E5E7EB !important;
   height: 24px !important;
 }
 
 /* app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-7144da) {
+:where(.super-admin-dashboard-link-2) {
   border-color: #E5E7EB !important;
   border-radius: 14px !important;
   min-width: 105px !important;
@@ -5680,70 +5682,70 @@ h1.page-title.text-white {
 }
 
 /* app/admin/contacts/page.js */
-:where(.ad-71a3cd) {
+:where(.contacts-box-3) {
   min-height: 120px !important;
   white-space: pre-wrap !important;
   line-height: 1.6 !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-724f72) {
+:where(.header-icon) {
   font-size: 16px !important;
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-733662) {
+:where(.lead-dates-box-2) {
   min-height: 18px !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-7376e9) {
+:where(.header-text-3) {
   color: #94A3B8 !important;
   font-size: 11px !important;
 }
 
 /* app/admin/contacts/page.js */
-:where(.ad-73b318) {
+:where(.contacts-head-cell) {
   min-width: 180px !important;
 }
 
 /* app/admin/deals/page.js, app/admin/leads/[id]/page.js */
-:where(.ad-73e9c4) {
+:where(.ui-title-color) {
   color: var(--primary, #58632A) !important;
 }
 
 /* app/admin/leads/[id]/page.js */
-:where(.ad-746981) {
+:where(.lead-detail-box-5) {
   transition: all 0.15s ease !important;
   border-color: #e2e8f0 !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-7489ab) {
+:where(.header-icon-2) {
   color: #64748B !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-75bdab) {
+:where(.ui-text-fs-11-bg-2) {
   background-color: #EFF6FF !important;
   color: #2563EB !important;
   font-size: 0.7rem !important;
 }
 
 /* app/components/Sidebar.js */
-:where(.ad-75c3f7) {
+:where(.sidebar-link) {
   min-width: 0 !important;
   flex: 1 !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-76343d) {
+:where(.header-box-4) {
   background-color: rgba(220, 233, 162, 0.15) !important;
   border: 1px solid rgba(220, 233, 162, 0.3) !important;
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-76bcca) {
+:where(.sales-manager-dashboard-btn) {
   border-color: #E5E7EB !important;
   color: #DC2626 !important;
   border-radius: 10px !important;
@@ -5751,20 +5753,20 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-77323b) {
+:where(.leads-box-4) {
   max-width: 680px !important;
   max-height: 90vh !important;
   overflow: hidden !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-7757b6) {
+:where(.leads-box-8) {
   background: #ffffff !important;
   border: 1px solid #e2e8f0 !important;
 }
 
 /* app/admin/expense-detail/page.js */
-:where(.ad-77a990) {
+:where(.expense-detail-box-2) {
   min-width: 165px !important;
   z-index: 1060 !important;
   top: 100% !important;
@@ -5773,7 +5775,7 @@ h1.page-title.text-white {
 }
 
 /* app/components/Header.js */
-:where(.ad-77cbf0) {
+:where(.header-text-4) {
   background: rgba(255, 255, 255, 0.06) !important;
   color: #94A3B8 !important;
   font-size: 10px !important;
@@ -5782,36 +5784,36 @@ h1.page-title.text-white {
 }
 
 /* app/admin/settings/page.js, components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-77f599) {
+:where(.ui-select-maxw-200) {
   max-width: 200px !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-77f80d) {
+:where(.header-text-2) {
   color: #E2E8F0 !important;
 }
 
 /* app/admin/crm/page.js */
-:where(.ad-785e9f) {
+:where(.crm-img) {
   width: 45px !important;
   height: 32px !important;
   object-fit: cover !important;
 }
 
 /* app/admin/follow-up/page.js */
-:where(.ad-7877a5) {
+:where(.follow-up-box-3) {
   width: 190px !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-78a15b) {
+:where(.ui-box-fs-30-color) {
   font-size: 1.9rem !important;
   line-height: 1 !important;
   color: #2563EB !important;
 }
 
 /* app/admin/reports/page.js */
-:where(.ad-79b461) {
+:where(.reports-img) {
   width: 36px !important;
   height: 36px !important;
   min-width: 36px !important;
@@ -5820,53 +5822,53 @@ h1.page-title.text-white {
 }
 
 /* app/admin/update-price/page.js */
-:where(.ad-79ca0c) {
+:where(.update-price-box-2) {
   background: linear-gradient(135deg, rgba(88, 99, 42, 0.05), rgba(19, 28, 39, 0.02)) !important;
   border: 1px solid var(--border-color, #D9DDCC) !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-7a80a2) {
+:where(.leads-box-6) {
   max-width: 560px !important;
 }
 
 /* app/sales-executive/leads/page.js */
-:where(.ad-7b78c6) {
+:where(.sales-executive-leads-box) {
   border-left: 4px solid var(--primary) !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-7c241f) {
+:where(.leads-box-14) {
   max-width: 460px !important;
   width: 92% !important;
 }
 
 /* app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js */
-:where(.ad-7cc9fd) {
+:where(.ui-box-bg-10) {
   background-color: rgba(19, 28, 39, 0.65) !important;
   z-index: 1065 !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/contacts/page.js, app/admin/crm/page.js, app/admin/deals/page.js, app/admin/follow-up/page.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js, app/admin/quotation/page.js, app/admin/update-price/page.js, components/insurance/InsuranceManager.js, components/insurance/InsuranceRecordsManager.js */
-:where(.ad-7d5d6b) {
+:where(.ui-head-cell-w-50) {
   width: 50px !important;
 }
 
 /* app/admin/leads/[id]/page.js */
-:where(.ad-7d7914) {
+:where(.lead-detail-btn) {
   width: 32px !important;
   height: 32px !important;
   background: rgba(0,0,0,0.05) !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-7da005) {
+:where(.logs-head-cell-3) {
   width: 130px !important;
   padding: 0.75rem 0.75rem !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-7f5654) {
+:where(.accountant-dashboard-box-3) {
   width: 32px !important;
   height: 32px !important;
   background-color: #F0F9FF !important;
@@ -5874,35 +5876,35 @@ h1.page-title.text-white {
 }
 
 /* app/admin/brand/page.js, app/admin/expense-master/page.js, app/admin/insurance-companies/page.js, app/admin/lead-source/page.js, app/admin/model/page.js, app/admin/users/page.js, app/admin/variant/page.js */
-:where(.ad-8059a9) {
+:where(.ui-head-cell-w-60) {
   width: 60px !important;
 }
 
 /* components/call-recordings/CallRecordingAudioPlayer.js */
-:where(.ad-805cd7) {
+:where(.call-recording-audio-player-audio) {
   height: 32px !important;
   max-width: 240px !important;
 }
 
 /* components/insurance/InsuranceRecordsManager.js */
-:where(.ad-806085) {
+:where(.insurance-records-box-3) {
   background-color: rgba(0,0,0,0.55) !important;
   z-index: 1060 !important;
 }
 
 /* components/call-recordings/AdminCallRecordingsAudit.js */
-:where(.ad-822548) {
+:where(.admin-call-recordings-audit-box-2) {
   background-color: rgba(0,0,0,0.65) !important;
   z-index: 1065 !important;
 }
 
 /* components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-83d88f) {
+:where(.ui-head-cell-w-56) {
   width: 56px !important;
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js */
-:where(.ad-8497b0) {
+:where(.sales-executive-dashboard-box-6) {
   width: 38px !important;
   height: 38px !important;
   background-color: #ECFDF5 !important;
@@ -5910,7 +5912,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-84b1a4) {
+:where(.logs-text-7) {
   background-color: #f3f4f6 !important;
   color: #4b5563 !important;
   border: 1px solid #e5e7eb !important;
@@ -5919,7 +5921,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-84f3b5) {
+:where(.leads-text) {
   font-size: 11px !important;
   padding: 3px 8px !important;
   background-color: #FFF7ED !important;
@@ -5928,14 +5930,14 @@ h1.page-title.text-white {
 }
 
 /* app/components/SalesExecutiveLayout.js */
-:where(.ad-864edd) {
+:where(.sales-executive-layout-box) {
   min-height: 100vh !important;
   background-color: var(--body-bg) !important;
   color: var(--text-primary) !important;
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-868952) {
+:where(.deals-box-11) {
   border-top: 1px dashed #666 !important;
   width: 200px !important;
   margin: 0 auto !important;
@@ -5943,23 +5945,23 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js, app/admin/dashboard/components/BookingKpiCards.js, app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js, app/admin/deals/page.js, app/admin/follow-up/page.js, app/admin/profile/page.js, app/admin/quotation/[id]/edit/page.js, app/admin/quotation/create/page.js, app/admin/quotation/page.js, app/admin/reports/insurance-renewals/page.js, app/admin/reports/page.js, app/admin/reports/payment-collection/page.js, app/admin/reports/sales-register/page.js, app/sales-executive/leads/page.js, components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js, components/common/Input.js, components/common/Select.js, components/common/Textarea.js */
-:where(.ad-86a87b) {
+:where(.ui-box-fs-12) {
   font-size: 0.75rem !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js */
-:where(.ad-86dfc5) {
+:where(.ui-tbody-fs-14-2) {
   font-size: 0.9rem !important;
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-87992b) {
+:where(.lead-dates-table) {
   width: 100% !important;
   min-width: 820px !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-889205) {
+:where(.leads-input) {
   background-color: #f1f5f9 !important;
   color: #131C27 !important;
   pointer-events: none !important;
@@ -5967,7 +5969,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-89416e) {
+:where(.logs-cell-4) {
   width: 185px !important;
   min-width: 185px !important;
   padding: 0.75rem 1rem !important;
@@ -5975,7 +5977,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-89fe40) {
+:where(.logs-text-14) {
   background-color: #fef2f2 !important;
   color: #dc2626 !important;
   border: 1px solid #fecaca !important;
@@ -5984,18 +5986,18 @@ h1.page-title.text-white {
 }
 
 /* app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js */
-:where(.ad-8b09fe) {
+:where(.ui-head-cell-w-55) {
   width: 55px !important;
 }
 
 /* app/admin/brand/page.js, app/admin/leads/page.js, app/admin/model/page.js */
-:where(.ad-8b0a11) {
+:where(.ui-box-bg-bordered) {
   background: #181A1B !important;
   border: 1px solid #33383B !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-8b4421) {
+:where(.logs-text-4) {
   background-color: #f0fdf4 !important;
   color: #16a34a !important;
   border: 1px solid #bbf7d0 !important;
@@ -6004,19 +6006,19 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-8b562e) {
+:where(.lead-dates-box-5) {
   flex: 1 1 360px !important;
   min-width: 0 !important;
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-8ce8d2) {
+:where(.lead-dates-head-cell-2) {
   width: 27% !important;
   min-width: 215px !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-8e0604) {
+:where(.logs-text-6) {
   background-color: #eff6ff !important;
   color: #2563eb !important;
   border: 1px solid #bfdbfe !important;
@@ -6025,12 +6027,12 @@ h1.page-title.text-white {
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-8ea31c) {
+:where(.logs-cell-2) {
   padding: 0.75rem 0.75rem !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-8eb7da) {
+:where(.accountant-dashboard-box-18) {
   width: 42px !important;
   height: 42px !important;
   background-color: #FFF1F2 !important;
@@ -6038,58 +6040,58 @@ h1.page-title.text-white {
 }
 
 /* app/admin/contacts/page.js */
-:where(.ad-8f2994) {
+:where(.contacts-box-2) {
   max-width: 280px !important;
   cursor: pointer !important;
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-8f7fb6) {
+:where(.sales-manager-dashboard-text-3) {
   font-size: 0.74rem !important;
   letter-spacing: 0.8px !important;
 }
 
 /* app/components/SalesExecutiveLayout.js */
-:where(.ad-90431e) {
+:where(.sales-executive-layout-text) {
   font-size: 0.72rem !important;
   letter-spacing: 0.5px !important;
   color: var(--header-title-color) !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/contacts/page.js, app/admin/crm/page.js, app/admin/deals/page.js, app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/quotation/page.js */
-:where(.ad-904c82) {
+:where(.ui-box) {
   min-height: 360px !important;
 }
 
 /* app/admin/update-price/page.js */
-:where(.ad-908d0d) {
+:where(.update-price-row) {
   transition: background-color 0.15s ease !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js, app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js, app/reset-password/page.js, components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-909846) {
+:where(.ui-box-fs-12-2) {
   font-size: 0.78rem !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-91a027) {
+:where(.leads-text-2) {
   color: #111827 !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-91cab2) {
+:where(.accountant-dashboard-text-2) {
   font-size: 0.68rem !important;
   letter-spacing: 0.6px !important;
   color: #94A3B8 !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js, app/admin/quotation/[id]/page.js */
-:where(.ad-923a34) {
+:where(.ui-box-fs-13-2) {
   font-size: 0.82rem !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-92656f) {
+:where(.accountant-dashboard-box-9) {
   width: 32px !important;
   height: 32px !important;
   background-color: rgba(255,255,255,0.15) !important;
@@ -6097,13 +6099,13 @@ h1.page-title.text-white {
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js */
-:where(.ad-92a486) {
+:where(.ui-box-4) {
   border-radius: 14px !important;
   overflow: hidden !important;
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js */
-:where(.ad-930206) {
+:where(.sales-executive-dashboard-box-4) {
   width: 40px !important;
   height: 40px !important;
   background-color: #F1F5F9 !important;
@@ -6111,7 +6113,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js */
-:where(.ad-93228f) {
+:where(.sales-executive-dashboard-btn) {
   background-color: #4D5D25 !important;
   color: #ffffff !important;
   border-radius: 10px !important;
@@ -6120,26 +6122,26 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/BookingKpiCards.js */
-:where(.ad-9379ff) {
+:where(.booking-kpi-cards-box) {
   font-size: 1.9rem !important;
   line-height: 1 !important;
   color: #0284C7 !important;
 }
 
 /* app/admin/contacts/page.js */
-:where(.ad-9412e7) {
+:where(.contacts-head-cell-2) {
   min-width: 250px !important;
 }
 
 /* app/admin/dashboard/components/BookingKpiCards.js */
-:where(.ad-94d057) {
+:where(.booking-kpi-cards-box-2) {
   font-size: 1.9rem !important;
   line-height: 1 !important;
   color: #4F46E5 !important;
 }
 
 /* app/components/SalesExecutiveLayout.js */
-:where(.ad-94e1fc) {
+:where(.sales-executive-layout-box-4) {
   width: 30px !important;
   height: 30px !important;
   border-radius: 50% !important;
@@ -6153,7 +6155,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-954843) {
+:where(.super-admin-dashboard-box-2) {
   width: 2px !important;
   background-color: #E2E8F0 !important;
   left: -14px !important;
@@ -6162,12 +6164,12 @@ h1.page-title.text-white {
 }
 
 /* app/admin/reports/insurance-renewals/page.js, app/admin/reports/payment-collection/page.js */
-:where(.ad-95c7ea) {
+:where(.ui-box-bordered-2) {
   border-left: 4px solid #dc3545 !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-95f386) {
+:where(.receptionist-dashboard-box-2) {
   width: 42px !important;
   height: 42px !important;
   background-color: #ECFDF5 !important;
@@ -6175,49 +6177,49 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-9610b2) {
+:where(.lead-dates-text) {
   font-size: 11px !important;
   max-width: 100% !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-96405a) {
+:where(.leads-btn-2) {
   background-color: #4D5D25 !important;
   border-color: #4D5D25 !important;
 }
 
 /* components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-967177) {
+:where(.staff-call-recordings-box) {
   border: 2px dashed !important;
   transition: all 0.2s ease !important;
 }
 
 /* app/admin/deals/page.js, app/admin/expense-detail/page.js, app/admin/users/page.js */
-:where(.ad-968e43) {
+:where(.ui-box-w-200) {
   width: 200px !important;
 }
 
 /* app/admin/leads/[id]/page.js, app/admin/users/page.js */
-:where(.ad-96a6de) {
+:where(.ui-text-fs-11-4) {
   font-size: 10.5px !important;
 }
 
 /* app/admin/insurance-companies/page.js */
-:where(.ad-96d27d) {
+:where(.insurance-companies-box-4) {
   width: 48px !important;
   height: 48px !important;
   background: rgba(108, 117, 125, 0.1) !important;
 }
 
 /* app/admin/leads/ConvertDealModal.js */
-:where(.ad-96f4f9) {
+:where(.convert-deal-modal-box-5) {
   line-height: 1.4 !important;
   word-break: break-word !important;
   white-space: normal !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-972339) {
+:where(.quotation-detail-cell-6) {
   border: 1px solid #334155 !important;
   padding: 7px 12px !important;
   text-align: center !important;
@@ -6229,7 +6231,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-972689) {
+:where(.super-admin-dashboard-text-2) {
   width: 10px !important;
   height: 10px !important;
   left: -18px !important;
@@ -6237,29 +6239,29 @@ h1.page-title.text-white {
 }
 
 /* app/admin/blogs/page.js, app/admin/contacts/page.js, app/admin/crm/page.js, app/admin/expense-detail/page.js, app/admin/logs/page.js */
-:where(.ad-979cb9) {
+:where(.ui-table) {
   width: 100% !important;
 }
 
 /* app/admin/update-price/page.js */
-:where(.ad-981787) {
+:where(.update-price-box-4) {
   max-width: 180px !important;
   font-size: 11px !important;
 }
 
 /* components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-982e02) {
+:where(.staff-call-recordings-box-2) {
   background-color: rgba(37, 99, 235, 0.06) !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/crm/page.js */
-:where(.ad-98ee81) {
+:where(.ui-box-2) {
   max-height: 75vh !important;
   overflow-y: auto !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-9971cc) {
+:where(.quotation-detail-cell-2) {
   border: 1px solid #334155 !important;
   padding: 8px 12px !important;
   text-align: center !important;
@@ -6267,29 +6269,29 @@ h1.page-title.text-white {
 }
 
 /* app/admin/quotation/create/page.js, app/admin/quotation/page.js */
-:where(.ad-9981a1) {
+:where(.ui-box-maxh-700) {
   max-height: 700px !important;
   overflow-y: auto !important;
 }
 
 /* app/admin/quotation/page.js, app/admin/reports/page.js */
-:where(.ad-99fa5e) {
+:where(.ui-box-w-220) {
   width: 220px !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-9ab333) {
+:where(.leads-box-15) {
   background-color: #131C27 !important;
   border-bottom: 2px solid #58632A !important;
 }
 
 /* app/admin/follow-up/page.js */
-:where(.ad-9b45bb) {
+:where(.follow-up-btn-4) {
   background-color: rgba(13, 110, 253, 0.08) !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-9b66c6) {
+:where(.accountant-dashboard-box-6) {
   width: 32px !important;
   height: 32px !important;
   background-color: #FFF7ED !important;
@@ -6297,12 +6299,12 @@ h1.page-title.text-white {
 }
 
 /* components/call-recordings/AdminCallRecordingsAudit.js */
-:where(.ad-9c469a) {
+:where(.admin-call-recordings-audit-box) {
   border-left: 4px solid #ef4444 !important;
 }
 
 /* components/common/Modal.js */
-:where(.ad-9c814a) {
+:where(.modal-box) {
   max-height: 90vh !important;
   display: flex !important;
   flex-direction: column !important;
@@ -6310,86 +6312,86 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-9cac91) {
+:where(.leads-label-2) {
   color: #F59E0B !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js */
-:where(.ad-9ce51e) {
+:where(.ui-box-bg-color-3) {
   background-color: #131C27 !important;
   color: #DCE9A2 !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-9cf369) {
+:where(.accountant-dashboard-box-10) {
   width: 34px !important;
   height: 34px !important;
 }
 
 /* app/admin/leads/[id]/page.js */
-:where(.ad-9cfcc4) {
+:where(.lead-detail-box-7) {
   max-width: 180px !important;
 }
 
 /* components/insurance/InsuranceManager.js */
-:where(.ad-9d17e9) {
+:where(.insurance-box-2) {
   background-color: rgba(0, 0, 0, 0.55) !important;
   z-index: 1055 !important;
 }
 
 /* app/admin/follow-up/page.js */
-:where(.ad-9d7ee8) {
+:where(.follow-up-btn-3) {
   border-color: #e2e8f0 !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-9df923) {
+:where(.ui-box-fs-30-color-3) {
   font-size: 1.9rem !important;
   line-height: 1 !important;
   color: #C2410C !important;
 }
 
 /* app/admin/reports/page.js */
-:where(.ad-9e250b) {
+:where(.reports-box-2) {
   border-radius: 4px !important;
 }
 
 /* app/admin/expense-detail/page.js, app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/quotation/page.js */
-:where(.ad-9e3ac6) {
+:where(.ui-btn-h-31-fs-13) {
   font-size: 0.8rem !important;
   height: 31px !important;
 }
 
 /* app/admin/quotation/[id]/edit/page.js */
-:where(.ad-9ebdb1) {
+:where(.quotation-detail-edit-box) {
   border-top: 3px solid #3b82f6 !important;
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-9f29b9) {
+:where(.deals-title) {
   letter-spacing: 0.5px !important;
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-9f8d51) {
+:where(.deals-input) {
   font-size: 11px !important;
   height: 24px !important;
 }
 
 /* app/admin/update-price/page.js */
-:where(.ad-9f9ec9) {
+:where(.update-price-head-cell-3) {
   min-width: 110px !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-a05150) {
+:where(.logs-head-cell-6) {
   width: 120px !important;
   text-align: center !important;
   padding: 0.75rem 0.5rem !important;
 }
 
 /* app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-a11626) {
+:where(.super-admin-dashboard-btn) {
   background-color: #0D1554 !important;
   border-radius: 10px !important;
   font-size: 0.88rem !important;
@@ -6397,18 +6399,18 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-a2218d) {
+:where(.ui-title-fs-30-spaced) {
   font-size: 1.85rem !important;
   letter-spacing: -0.5px !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js, app/admin/leads/page.js, app/components/Header.js */
-:where(.ad-a27972) {
+:where(.ui-text-color) {
   color: #DCE9A2 !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-a2a899) {
+:where(.logs-text-12) {
   background-color: #fff8e1 !important;
   color: #b45309 !important;
   border: 1px solid #fcd34d !important;
@@ -6417,32 +6419,32 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js */
-:where(.ad-a2da07) {
+:where(.ui-box-bg-color-2) {
   background-color: #4D5D25 !important;
   color: #fff !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-a2fcb0) {
+:where(.accountant-dashboard-text) {
   font-size: 0.68rem !important;
   letter-spacing: 0.6px !important;
 }
 
 /* app/admin/expense-detail/page.js, app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/quotation/page.js */
-:where(.ad-a3ce14) {
+:where(.ui-box-minw-175) {
   width: auto !important;
   min-width: 175px !important;
 }
 
 /* app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-a49ce0) {
+:where(.super-admin-dashboard-text) {
   background-color: #DCFCE7 !important;
   color: #15803D !important;
   font-size: 0.68rem !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-a4a441) {
+:where(.quotation-detail-img) {
   position: absolute !important;
   top: 43% !important;
   left: 50% !important;
@@ -6457,7 +6459,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/profile/page.js */
-:where(.ad-a4cb34) {
+:where(.profile-box) {
   width: 72px !important;
   height: 72px !important;
   font-size: 2rem !important;
@@ -6467,29 +6469,29 @@ h1.page-title.text-white {
 }
 
 /* app/components/Header.js */
-:where(.ad-a4f376) {
+:where(.header-box-8) {
   background: linear-gradient(135deg, #000080, #131C27) !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-a59eee) {
+:where(.quotation-detail-box-4) {
   border-bottom: 1.5px solid #475569 !important;
 }
 
 /* app/admin/expense-detail/page.js, app/admin/km-logs/page.js, app/admin/leads/page.js */
-:where(.ad-a5cb28) {
+:where(.ui-head-cell-w-125) {
   width: 125px !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-a812cc) {
+:where(.ui-text-fs-11-bg-5) {
   background-color: #FEE2E2 !important;
   color: #DC2626 !important;
   font-size: 0.7rem !important;
 }
 
 /* app/admin/follow-up/page.js */
-:where(.ad-a82a7e) {
+:where(.follow-up-img) {
   width: 36px !important;
   height: 36px !important;
   border-radius: 50% !important;
@@ -6497,64 +6499,64 @@ h1.page-title.text-white {
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-a8731a) {
+:where(.quotation-detail-cell-3) {
   border: 1px solid #334155 !important;
   padding: 8px 12px !important;
   text-align: center !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-a88a6f) {
+:where(.quotation-detail-row-3) {
   background: rgba(255, 247, 237, 0.78) !important;
 }
 
 /* components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-a89b4a) {
+:where(.ui-box-bordered-5) {
   border-left: 4px solid #f59e0b !important;
 }
 
 /* app/admin/follow-up/page.js */
-:where(.ad-a9dadf) {
+:where(.follow-up-btn-2) {
   border-color: var(--primary) !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/reports/insurance-renewals/page.js, app/admin/reports/payment-collection/page.js, app/admin/reports/sales-register/page.js */
-:where(.ad-aa2ae1) {
+:where(.ui-head-cell-w-80) {
   width: 80px !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js */
-:where(.ad-aa8329) {
+:where(.ui-box-h-5) {
   height: 5px !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-aacd21) {
+:where(.leads-box-10) {
   max-height: 200px !important;
   overflow-y: auto !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-ac6453) {
+:where(.ui-text-fs-12-bg) {
   background-color: #FEE2E2 !important;
   color: #DC2626 !important;
   font-size: 0.75rem !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-acf8a3) {
+:where(.logs-box-4) {
   overflow-x: auto !important;
 }
 
 /* app/components/SalesExecutiveLayout.js */
-:where(.ad-ad1343) {
+:where(.sales-executive-layout-nav) {
   background-color: var(--header-bg) !important;
   border-color: rgba(217, 221, 204, 0.15) !important;
   backdrop-filter: blur(12px) !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-ad5bec) {
+:where(.logs-text-13) {
   background-color: #f0fdf4 !important;
   color: #16a34a !important;
   border: 1px solid #bbf7d0 !important;
@@ -6563,7 +6565,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-ad9eaf) {
+:where(.accountant-dashboard-box-7) {
   width: 32px !important;
   height: 32px !important;
   background-color: #F1F5F9 !important;
@@ -6571,12 +6573,12 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-ada000) {
+:where(.leads-form) {
   min-height: 0 !important;
 }
 
 /* components/insurance/InsuranceManager.js */
-:where(.ad-adb076) {
+:where(.insurance-box) {
   min-width: 160px !important;
   z-index: 1050 !important;
   top: 100% !important;
@@ -6584,38 +6586,38 @@ h1.page-title.text-white {
 }
 
 /* app/admin/deals/page.js, app/admin/leads/page.js */
-:where(.ad-adf23a) {
+:where(.ui-icon-fs-9) {
   font-size: 9px !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-ae253f) {
+:where(.quotation-detail-row-2) {
   background: rgba(254, 243, 199, 0.78) !important;
 }
 
 /* app/admin/brand/page.js, app/admin/deals/page.js, app/admin/follow-up/page.js, app/admin/insurance-companies/page.js, app/admin/leads/page.js, app/admin/quotation/page.js, app/admin/users/page.js, components/common/EmptyState.js, components/insurance/InsuranceRecordsManager.js */
-:where(.ad-ae34c1) {
+:where(.ui-box-maxw-420) {
   max-width: 420px !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-aed3fa) {
+:where(.leads-box-16) {
   background-color: #F8FAFC !important;
   border-color: #E2E8F0 !important;
 }
 
 /* app/admin/brand/page.js, app/admin/logs/page.js, app/admin/model/page.js, app/admin/variant/page.js */
-:where(.ad-af6edb) {
+:where(.ui-box-maxw-460) {
   max-width: 460px !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/crm/page.js, app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/ConvertDealModal.js, app/admin/leads/LeadImportModal.js, app/admin/leads/dates/page.js, app/admin/leads/page.js, app/admin/logs/page.js, app/admin/quotation/create/page.js, app/admin/quotation/page.js, app/components/Header.js, app/sales-executive/leads/page.js, components/insurance/InsuranceManager.js, components/insurance/InsuranceRecordsManager.js */
-:where(.ad-b0551a) {
+:where(.ui-text-fs-10) {
   font-size: 10px !important;
 }
 
 /* components/common/Search.js */
-:where(.ad-b06e26) {
+:where(.search-btn) {
   right: 10px !important;
   z-index: 3 !important;
   text-decoration: none !important;
@@ -6623,81 +6625,81 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/LeadImportModal.js, app/admin/leads/[id]/page.js, app/admin/leads/page.js, app/components/Header.js */
-:where(.ad-b0fd99) {
+:where(.ui-box-fs-13-3) {
   font-size: 13px !important;
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-b34666) {
+:where(.lead-dates-row) {
   transition: background-color 0.2s !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-b48aab) {
+:where(.receptionist-dashboard-box-3) {
   border-color: #E5E7EB !important;
 }
 
 /* components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-b4945c) {
+:where(.ui-box-bordered-4) {
   border-left: 4px solid #10b981 !important;
 }
 
 /* components/common/CKEditorComponent.js */
-:where(.ad-b55d25) {
+:where(.ckeditor-box) {
   margin: 0 !important;
   padding: 0 !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-b5cf88) {
+:where(.logs-text-9) {
   font-size: 11px !important;
   border-radius: 5px !important;
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-b5da2b) {
+:where(.lead-dates-box-6) {
   flex: 1 1 135px !important;
   min-width: 0 !important;
 }
 
 /* app/admin/contacts/page.js */
-:where(.ad-b620b1) {
+:where(.contacts-box) {
   width: 280px !important;
 }
 
 /* app/admin/quotation/create/page.js, app/admin/quotation/page.js */
-:where(.ad-b71c56) {
+:where(.ui-box-size-64-bg-2) {
   width: 64px !important;
   height: 64px !important;
   background-color: #EFF6FF !important;
 }
 
 /* components/insurance/InsuranceRecordsManager.js */
-:where(.ad-b7a22e) {
+:where(.insurance-records-box-2) {
   background-color: rgba(0,0,0,0.55) !important;
   z-index: 1050 !important;
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-b84a6e) {
+:where(.lead-dates-box-4) {
   width: 100% !important;
   max-width: 100% !important;
   overflow: hidden !important;
 }
 
 /* app/admin/update-price/page.js */
-:where(.ad-b85123) {
+:where(.update-price-select-2) {
   width: 175px !important;
 }
 
 /* app/sales-executive/leads/page.js */
-:where(.ad-b8d103) {
+:where(.sales-executive-leads-box-6) {
   max-width: 160px !important;
   font-size: 0.72rem !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-b8f39f) {
+:where(.leads-box-3) {
   min-width: 205px !important;
   z-index: 1050 !important;
   background-color: #FFFFFF !important;
@@ -6705,14 +6707,14 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/[id]/page.js */
-:where(.ad-ba2638) {
+:where(.lead-detail-box-2) {
   border-radius: 16px !important;
   overflow: hidden !important;
   background: #ffffff !important;
 }
 
 /* app/sales-executive/leads/page.js */
-:where(.ad-ba36bc) {
+:where(.sales-executive-leads-box-5) {
   width: 64px !important;
   height: 64px !important;
   border-radius: 50% !important;
@@ -6726,18 +6728,18 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-ba49e0) {
+:where(.accountant-dashboard-text-3) {
   font-size: 0.72rem !important;
   color: #94A3B8 !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-ba6c82) {
+:where(.quotation-detail-item) {
   color: #dc2626 !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-ba75e4) {
+:where(.logs-text-16) {
   background-color: #ecfeff !important;
   color: #0891b2 !important;
   border: 1px solid #a5f3fc !important;
@@ -6746,22 +6748,22 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/SuperAdminDashboard.js, app/admin/expense-detail/page.js */
-:where(.ad-ba76ca) {
+:where(.ui-cell-nowrap) {
   white-space: nowrap !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/quotation/[id]/edit/page.js */
-:where(.ad-bab089) {
+:where(.ui-head-cell-2) {
   width: 18% !important;
 }
 
 /* app/admin/leads/[id]/page.js */
-:where(.ad-bb6af3) {
+:where(.lead-detail-box-4) {
   border-bottom: 1px solid #DFE2D6 !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-bb711a) {
+:where(.logs-text-3) {
   background-color: #fff8e1 !important;
   color: #b45309 !important;
   border: 1px solid #fcd34d !important;
@@ -6770,57 +6772,57 @@ h1.page-title.text-white {
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-bbc9ae) {
+:where(.deals-box-3) {
   max-width: 600px !important;
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-bc1dcc) {
+:where(.lead-dates-box) {
   max-width: 100% !important;
 }
 
 /* app/admin/quotation/create/page.js */
-:where(.ad-bd173e) {
+:where(.quotation-create-btn) {
   color: #facc15 !important;
   border-color: rgba(234, 179, 8, 0.4) !important;
 }
 
 /* app/admin/leads/LeadImportModal.js */
-:where(.ad-be76c7) {
+:where(.lead-import-modal-box-3) {
   cursor: pointer !important;
   transition: all 0.2s ease !important;
 }
 
 /* app/admin/leads/LeadImportModal.js, app/admin/quotation/[id]/page.js */
-:where(.ad-be9e05) {
+:where(.ui-head-cell-3) {
   width: 24% !important;
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js */
-:where(.ad-bea425) {
+:where(.sales-executive-dashboard-text) {
   font-size: 0.68rem !important;
   letter-spacing: 0.5px !important;
 }
 
 /* app/admin/brand/page.js, app/admin/model/page.js, app/admin/variant/page.js */
-:where(.ad-bedd66) {
+:where(.ui-box-3) {
   line-height: 1.45 !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-beee5f) {
+:where(.logs-head-cell-2) {
   width: 190px !important;
   padding: 0.75rem 0.75rem !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/contacts/page.js, app/admin/crm/page.js */
-:where(.ad-bf3e1e) {
+:where(.ui-box-bg) {
   background-color: rgba(0,0,0,0.5) !important;
   z-index: 1055 !important;
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-bfcdfa) {
+:where(.sales-manager-dashboard-text-2) {
   background-color: #FEE2E2 !important;
   color: #DC2626 !important;
   font-size: 0.7rem !important;
@@ -6828,29 +6830,29 @@ h1.page-title.text-white {
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-c0246d) {
+:where(.quotation-detail-box-9) {
   width: 38% !important;
   font-size: 0.92rem !important;
   color: #0f172a !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-c140ad) {
+:where(.receptionist-dashboard-box-6) {
   font-size: 0.76rem !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-c174d1) {
+:where(.quotation-detail-box-6) {
   width: 66% !important;
 }
 
 /* app/admin/brand/page.js, app/admin/dashboard/page.js, app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/quotation/create/page.js, app/admin/quotation/page.js, app/admin/settings/page.js, app/components/AdminLayout.js, app/components/Header.js, app/sales-executive/dashboard/page.js */
-:where(.ad-c1aac3) {
+:where(.ui-label-color) {
   color: #FFFFFF !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-c1bd1a) {
+:where(.quotation-detail-cell-5) {
   border: 1px solid #334155 !important;
   padding: 10px 12px !important;
   text-align: center !important;
@@ -6861,7 +6863,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-c1f2e0) {
+:where(.logs-btn) {
   cursor: pointer !important;
   background-color: #fff !important;
   font-size: 12.5px !important;
@@ -6869,45 +6871,45 @@ h1.page-title.text-white {
 }
 
 /* app/admin/expense-detail/page.js */
-:where(.ad-c236e2) {
+:where(.expense-detail-head-cell-3) {
   width: 115px !important;
 }
 
 /* app/admin/quotation/create/page.js, app/admin/quotation/page.js */
-:where(.ad-c23f4c) {
+:where(.ui-box-13) {
   transition: all 0.15s ease !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-c268c3) {
+:where(.ui-box-fs-30-color-4) {
   font-size: 1.9rem !important;
   line-height: 1 !important;
   color: #DC2626 !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-c280e9) {
+:where(.logs-btn-2) {
   font-size: 12.5px !important;
 }
 
 /* app/admin/invoice/page.js */
-:where(.ad-c28193) {
+:where(.invoice-box) {
   width: 230px !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-c2c6dc) {
+:where(.receptionist-dashboard-head-cell) {
   width: 22% !important;
 }
 
 /* app/components/Toast.js */
-:where(.ad-c31d58) {
+:where(.toast-box-2) {
   display: block !important;
   min-width: 300px !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-c33d41) {
+:where(.quotation-detail-head-cell-2) {
   width: 45% !important;
   border: 1px solid #334155 !important;
   padding: 10px 12px !important;
@@ -6918,7 +6920,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-c3d743) {
+:where(.accountant-dashboard-box-8) {
   background-color: #0B1320 !important;
   background: #0B1320 !important;
   color: #FFFFFF !important;
@@ -6926,25 +6928,25 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-c43c06) {
+:where(.leads-box-19) {
   background-color: #F4F8E8 !important;
   border-color: #C5D882 !important;
   color: #3F4912 !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-c4e8bb) {
+:where(.leads-label) {
   color: #EF4444 !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js, app/admin/km-logs/page.js, app/admin/profile/page.js */
-:where(.ad-c52848) {
+:where(.ui-box-size-36) {
   width: 36px !important;
   height: 36px !important;
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js */
-:where(.ad-c56840) {
+:where(.sales-executive-dashboard-box-2) {
   width: 48px !important;
   height: 48px !important;
   background-color: #F4F8E8 !important;
@@ -6952,41 +6954,41 @@ h1.page-title.text-white {
 }
 
 /* app/admin/quotation/create/page.js, app/admin/quotation/page.js */
-:where(.ad-c71449) {
+:where(.ui-text-fs-17) {
   font-size: 1.05rem !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-c79486) {
+:where(.header-text-5) {
   font-size: 0.75rem !important;
   color: var(--header-title-color) !important;
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-c7b118) {
+:where(.deals-box) {
   min-width: 225px !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-c83cab) {
+:where(.receptionist-dashboard-table) {
   min-width: 540px !important;
 }
 
 /* app/admin/leads/ConvertDealModal.js */
-:where(.ad-c897be) {
+:where(.convert-deal-modal-box-6) {
   background-color: rgba(0, 0, 0, 0.7) !important;
   z-index: 1075 !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-c91bd1) {
+:where(.logs-head-cell) {
   width: 45px !important;
   text-align: center !important;
   padding: 0.75rem 0.5rem !important;
 }
 
 /* app/admin/leads/ConvertDealModal.js */
-:where(.ad-ca53f8) {
+:where(.convert-deal-modal-box-3) {
   width: 36px !important;
   height: 36px !important;
   border-radius: 50% !important;
@@ -6999,36 +7001,36 @@ h1.page-title.text-white {
 }
 
 /* app/admin/brand/page.js, app/admin/km-logs/page.js, app/admin/logs/page.js */
-:where(.ad-cac04b) {
+:where(.ui-select-w-150) {
   width: 150px !important;
 }
 
 /* app/admin/expense-detail/page.js */
-:where(.ad-cb0824) {
+:where(.expense-detail-cell) {
   white-space: normal !important;
   max-width: 180px !important;
 }
 
 /* app/admin/insurance-companies/page.js */
-:where(.ad-cb3ed8) {
+:where(.insurance-companies-box-3) {
   width: 48px !important;
   height: 48px !important;
   background: rgba(25, 135, 84, 0.1) !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-cbb05a) {
+:where(.accountant-dashboard-head-cell) {
   font-size: 0.68rem !important;
   width: 28% !important;
 }
 
 /* app/admin/update-price/page.js */
-:where(.ad-cbc93a) {
+:where(.update-price-box) {
   min-width: 125px !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-cbcac9) {
+:where(.logs-text-8) {
   background-color: #ecfeff !important;
   color: #0891b2 !important;
   border: 1px solid #a5f3fc !important;
@@ -7037,18 +7039,18 @@ h1.page-title.text-white {
 }
 
 /* app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js */
-:where(.ad-cc72b0) {
+:where(.ui-box-7) {
   border-radius: 12px !important;
   overflow: hidden !important;
 }
 
 /* app/admin/leads/page.js, components/common/Table.js */
-:where(.ad-cca0ca) {
+:where(.ui-head-cell-w-42) {
   width: 42px !important;
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-cd829a) {
+:where(.deals-box-4) {
   font-size: 24px !important;
   font-weight: 800 !important;
   color: #131C27 !important;
@@ -7056,7 +7058,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-cdef82) {
+:where(.accountant-dashboard-box-16) {
   width: 42px !important;
   height: 42px !important;
   background-color: #EFF6FF !important;
@@ -7064,7 +7066,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-ce234f) {
+:where(.logs-text) {
   background-color: #e8f5e9 !important;
   color: #2e7d32 !important;
   border: 1px solid #c8e6c9 !important;
@@ -7073,20 +7075,20 @@ h1.page-title.text-white {
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-ce253f) {
+:where(.quotation-detail-box-11) {
   background-color: transparent !important;
   font-size: 0.76rem !important;
   line-height: 1.5 !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js */
-:where(.ad-ce311e) {
+:where(.ui-box-bg-4) {
   background-color: rgba(19, 28, 39, 0.75) !important;
   z-index: 1060 !important;
 }
 
 /* app/admin/invoice/page.js */
-:where(.ad-ce5fc3) {
+:where(.invoice-text) {
   background: #F7F7F5 !important;
   color: #131C27 !important;
   border: 1px solid #D9DDCC !important;
@@ -7095,7 +7097,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-ce600e) {
+:where(.quotation-detail-cell-4) {
   border: 1px solid #334155 !important;
   padding: 10px 12px !important;
   font-weight: 800 !important;
@@ -7104,7 +7106,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-ce96c1) {
+:where(.logs-box-9) {
   width: 34px !important;
   height: 34px !important;
   font-size: 15px !important;
@@ -7113,35 +7115,35 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/LeadImportModal.js */
-:where(.ad-ceb066) {
+:where(.lead-import-modal-head-cell) {
   width: 36% !important;
 }
 
 /* components/call-recordings/AdminCallRecordingsAudit.js */
-:where(.ad-cf08ed) {
+:where(.admin-call-recordings-audit-box-3) {
   background-color: rgba(0,0,0,0.65) !important;
   z-index: 1070 !important;
 }
 
 /* app/admin/leads/ConvertDealModal.js */
-:where(.ad-cf3bdc) {
+:where(.convert-deal-modal-box-8) {
   max-height: 72vh !important;
   overflow-y: auto !important;
 }
 
 /* app/admin/leads/page.js, components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-d071c7) {
+:where(.ui-box-maxh-180) {
   max-height: 180px !important;
   overflow-y: auto !important;
 }
 
 /* app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js */
-:where(.ad-d0aae5) {
+:where(.ui-box-8) {
   border-radius: 14px !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-d0f15b) {
+:where(.header-box) {
   position: absolute !important;
   top: calc(100% + 8px) !important;
   left: 0 !important;
@@ -7158,7 +7160,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-d11d6f) {
+:where(.logs-box-3) {
   background-color: #ffffff !important;
   border-radius: 10px !important;
   border: 1px solid #e5e7eb !important;
@@ -7168,18 +7170,18 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js */
-:where(.ad-d11fb8) {
+:where(.sales-executive-dashboard-title) {
   font-size: 1.75rem !important;
   letter-spacing: -0.5px !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-d12e33) {
+:where(.header-icon-3) {
   color: var(--header-title-color) !important;
 }
 
 /* app/reset-password/page.js */
-:where(.ad-d1f623) {
+:where(.reset-password-box) {
   width: 56px !important;
   height: 56px !important;
   font-size: 1.6rem !important;
@@ -7188,7 +7190,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-d27d76) {
+:where(.receptionist-dashboard-box-5) {
   width: 42px !important;
   height: 42px !important;
   background-color: #F4F8E8 !important;
@@ -7196,48 +7198,48 @@ h1.page-title.text-white {
 }
 
 /* components/common/Pagination.js */
-:where(.ad-d303a7) {
+:where(.pagination-select) {
   width: 72px !important;
   padding: 2px 8px !important;
   font-size: 0.8rem !important;
 }
 
 /* app/admin/quotation/create/page.js, app/admin/quotation/page.js */
-:where(.ad-d3e057) {
+:where(.ui-box-12) {
   min-height: 750px !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-d54f12) {
+:where(.receptionist-dashboard-box-11) {
   background-color: #F8FAFC !important;
   border: 1px solid transparent !important;
   box-shadow: none !important;
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js, app/admin/leads/[id]/page.js, app/admin/quotation/[id]/page.js */
-:where(.ad-d570b3) {
+:where(.ui-text-fs-13) {
   font-size: 0.8rem !important;
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-d5a4de) {
+:where(.lead-dates-label) {
   cursor: wait !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js */
-:where(.ad-d5e552) {
+:where(.ui-box-minw-200) {
   width: auto !important;
   min-width: 200px !important;
 }
 
 /* components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-d5f5a7) {
+:where(.ui-box-maxh-420) {
   max-height: 420px !important;
   overflow-y: auto !important;
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-d634f2) {
+:where(.deals-box-6) {
   margin-top: 8px !important;
   font-size: 14px !important;
   font-weight: 700 !important;
@@ -7248,35 +7250,35 @@ h1.page-title.text-white {
 }
 
 /* app/admin/settings/page.js */
-:where(.ad-d69466) {
+:where(.settings-text) {
   color: #94A3B8 !important;
 }
 
 /* app/admin/model/page.js, app/admin/variant/page.js */
-:where(.ad-d7184d) {
+:where(.ui-box-maxw-550) {
   max-width: 550px !important;
 }
 
 /* app/admin/crm/page.js, app/admin/expense-master/page.js */
-:where(.ad-d75b74) {
+:where(.ui-head-cell-minw-260) {
   min-width: 260px !important;
 }
 
 /* app/admin/insurance-companies/page.js */
-:where(.ad-d7c780) {
+:where(.insurance-companies-box-5) {
   border-radius: 12px !important;
   background: #ffffff !important;
 }
 
 /* app/admin/leads/LeadImportModal.js */
-:where(.ad-d87542) {
+:where(.lead-import-modal-box-6) {
   background-color: #F7F7F5 !important;
   border-bottom: 1px solid #EBEFE3 !important;
   font-size: 14px !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-d97fce) {
+:where(.quotation-detail-box-8) {
   width: 38% !important;
   font-size: 0.86rem !important;
   color: #0f172a !important;
@@ -7284,17 +7286,17 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/[id]/page.js */
-:where(.ad-d9f9b7) {
+:where(.lead-detail-head-cell) {
   width: 95px !important;
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js */
-:where(.ad-da49ac) {
+:where(.sales-executive-dashboard-link) {
   min-height: 88px !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-db7181) {
+:where(.quotation-detail-text-2) {
   border: 2px solid #0f172a !important;
   color: #b91c1c !important;
   font-weight: 700 !important;
@@ -7303,7 +7305,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/invoice/page.js */
-:where(.ad-dcb0bd) {
+:where(.invoice-box-4) {
   min-width: 170px !important;
   z-index: 1055 !important;
   top: 100% !important;
@@ -7311,30 +7313,30 @@ h1.page-title.text-white {
 }
 
 /* app/admin/expense-detail/page.js */
-:where(.ad-dd14b6) {
+:where(.expense-detail-head-cell) {
   width: 135px !important;
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-dd54ae) {
+:where(.lead-dates-select) {
   flex: 1 1 170px !important;
   max-width: 220px !important;
   min-width: 0 !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js, app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js, app/admin/follow-up/page.js, app/admin/quotation/[id]/page.js */
-:where(.ad-dde278) {
+:where(.ui-text-fs-12) {
   font-size: 0.72rem !important;
 }
 
 /* app/admin/contacts/page.js */
-:where(.ad-dded11) {
+:where(.contacts-link) {
   max-width: 200px !important;
   font-size: 11px !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-de75ba) {
+:where(.header-text) {
   color: #FFFFFF !important;
   font-size: 11px !important;
   letter-spacing: 0.5px !important;
@@ -7342,18 +7344,18 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-de8470) {
+:where(.lead-dates-head-cell-4) {
   width: 100px !important;
   min-width: 100px !important;
 }
 
 /* app/admin/invoice/page.js */
-:where(.ad-df3a30) {
+:where(.invoice-btn) {
   background-color: transparent !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-df7d15) {
+:where(.header-el) {
   padding: 1px 4px !important;
   font-size: 10px !important;
   background: rgba(255,255,255,0.1) !important;
@@ -7362,47 +7364,47 @@ h1.page-title.text-white {
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-e11a30) {
+:where(.logs-box-7) {
   background-color: rgba(0, 0, 0, 0.5) !important;
   z-index: 1060 !important;
 }
 
 /* app/admin/contacts/page.js, app/admin/crm/page.js, app/admin/invoice/page.js, app/admin/km-logs/[userId]/page.js, app/admin/km-logs/page.js */
-:where(.ad-e18faf) {
+:where(.ui-head-cell-w-120) {
   width: 120px !important;
 }
 
 /* app/admin/expense-detail/page.js */
-:where(.ad-e1f572) {
+:where(.expense-detail-box-4) {
   max-width: 620px !important;
 }
 
 /* app/admin/quotation/page.js */
-:where(.ad-e1fe9c) {
+:where(.quotation-head-cell) {
   width: 85px !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-e23dda) {
+:where(.receptionist-dashboard-text) {
   background-color: #DCFCE7 !important;
   color: #16A34A !important;
   font-size: 0.75rem !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-e24a86) {
+:where(.receptionist-dashboard-box-7) {
   min-width: 48px !important;
   font-size: 0.82rem !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-e2ad54) {
+:where(.ui-text-fs-11-spaced) {
   font-size: 0.7rem !important;
   letter-spacing: 0.5px !important;
 }
 
 /* app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-e2e01a) {
+:where(.super-admin-dashboard-link) {
   background-color: #0D1554 !important;
   border-radius: 14px !important;
   min-width: 105px !important;
@@ -7412,46 +7414,46 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js */
-:where(.ad-e358ca) {
+:where(.receptionist-dashboard-box) {
   border-left: 5px solid #DC2626 !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/leads/LeadImportModal.js */
-:where(.ad-e3fad1) {
+:where(.ui-head-cell) {
   width: 30% !important;
 }
 
 /* app/admin/dashboard/components/BookingKpiCards.js */
-:where(.ad-e442fa) {
+:where(.booking-kpi-cards-text) {
   background-color: #E0F2FE !important;
   color: #0284C7 !important;
   font-size: 0.7rem !important;
 }
 
 /* app/admin/dashboard/components/SalesExecutiveDashboard.js */
-:where(.ad-e6df8e) {
+:where(.sales-executive-dashboard-box-5) {
   border-left: 4px solid #4D5D25 !important;
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-e6eb0c) {
+:where(.lead-dates-select-2) {
   flex: 0 1 115px !important;
   min-width: 105px !important;
   font-size: 12px !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/follow-up/page.js, app/admin/invoice/page.js, app/admin/leads/dates/page.js, app/admin/leads/page.js, app/admin/profile/page.js, app/admin/reports/ReportsNav.js, app/admin/reports/page.js, components/call-recordings/AdminCallRecordingsAudit.js, components/call-recordings/StaffCallRecordingsManager.js, components/insurance/InsuranceRecordsManager.js */
-:where(.ad-e71033) {
+:where(.ui-text-fs-11-3) {
   font-size: 0.7rem !important;
 }
 
 /* app/admin/leads/LeadImportModal.js, components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-e84928) {
+:where(.ui-box-h-8) {
   height: 8px !important;
 }
 
 /* app/admin/users/page.js */
-:where(.ad-e863ab) {
+:where(.users-box) {
   width: 32px !important;
   height: 32px !important;
   border-radius: 50% !important;
@@ -7465,12 +7467,12 @@ h1.page-title.text-white {
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-e87efb) {
+:where(.logs-box-6) {
   max-width: 150px !important;
 }
 
 /* app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-e90de6) {
+:where(.super-admin-dashboard-link-4) {
   border-color: #E5E7EB !important;
   border-radius: 14px !important;
   min-width: 115px !important;
@@ -7479,7 +7481,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/users/page.js */
-:where(.ad-e9b609) {
+:where(.users-img) {
   width: 32px !important;
   height: 32px !important;
   object-fit: cover !important;
@@ -7487,35 +7489,35 @@ h1.page-title.text-white {
 }
 
 /* app/admin/follow-up/page.js */
-:where(.ad-e9c3e9) {
+:where(.follow-up-box-5) {
   max-height: 70vh !important;
   overflow-y: auto !important;
 }
 
 /* app/admin/dashboard/components/BookingKpiCards.js, app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-e9db27) {
+:where(.ui-text-fs-12-spaced) {
   font-size: 0.72rem !important;
   letter-spacing: 0.5px !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-eb859e) {
+:where(.quotation-detail-box-2) {
   min-height: 680px !important;
 }
 
 /* app/components/Header.js */
-:where(.ad-ebd145) {
+:where(.header-box-3) {
   cursor: pointer !important;
   transition: all 0.15s ease !important;
 }
 
 /* app/admin/expense-detail/page.js, app/admin/follow-up/page.js */
-:where(.ad-ec2806) {
+:where(.ui-head-cell-w-65) {
   width: 65px !important;
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-eca8ad) {
+:where(.sales-manager-dashboard-btn-2) {
   background-color: #0D1527 !important;
   border-radius: 10px !important;
   font-size: 0.85rem !important;
@@ -7523,29 +7525,29 @@ h1.page-title.text-white {
 }
 
 /* app/admin/deals/page.js, app/admin/expense-detail/page.js, app/admin/follow-up/page.js, app/admin/invoice/page.js, app/admin/leads/dates/page.js, app/admin/leads/page.js, app/admin/quotation/page.js */
-:where(.ad-edd2f5) {
+:where(.ui-text-fs-11-fw-600) {
   font-size: 11px !important;
   font-weight: 600 !important;
 }
 
 /* app/admin/update-price/page.js */
-:where(.ad-edec54) {
+:where(.update-price-head-cell) {
   min-width: 165px !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js, app/admin/follow-up/page.js */
-:where(.ad-ee375c) {
+:where(.ui-text-size-32) {
   width: 32px !important;
   height: 32px !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js */
-:where(.ad-ee5271) {
+:where(.ui-box-bordered) {
   border-bottom: none !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-eeb3ea) {
+:where(.logs-text-17) {
   background-color: #f3f4f6 !important;
   color: #4b5563 !important;
   border: 1px solid #e5e7eb !important;
@@ -7554,7 +7556,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/settings/page.js */
-:where(.ad-eeedb4) {
+:where(.settings-text-2) {
   width: 10px !important;
   height: 10px !important;
   background: #22c55e !important;
@@ -7562,25 +7564,25 @@ h1.page-title.text-white {
 }
 
 /* app/admin/expense-detail/page.js */
-:where(.ad-ef6357) {
+:where(.expense-detail-box-3) {
   max-width: 120px !important;
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-efc296) {
+:where(.deals-box-8) {
   border-radius: 16px !important;
   overflow: hidden !important;
 }
 
 /* components/insurance/InsuranceManager.js */
-:where(.ad-efe122) {
+:where(.insurance-box-4) {
   background-color: rgba(0, 0, 0, 0.55) !important;
   backdrop-filter: blur(2px) !important;
   z-index: 1055 !important;
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-f0951d) {
+:where(.sales-manager-dashboard-box-6) {
   width: 56px !important;
   height: 56px !important;
   background-color: #FEF3C7 !important;
@@ -7591,12 +7593,12 @@ h1.page-title.text-white {
 }
 
 /* app/admin/expense-detail/page.js */
-:where(.ad-f0dacc) {
+:where(.expense-detail-text) {
   max-width: 105px !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-f13ec8) {
+:where(.accountant-dashboard-box-2) {
   width: 32px !important;
   height: 32px !important;
   background-color: #ECFDF5 !important;
@@ -7604,69 +7606,69 @@ h1.page-title.text-white {
 }
 
 /* app/admin/invoice/page.js */
-:where(.ad-f1c237) {
+:where(.invoice-box-7) {
   line-height: 1.4 !important;
 }
 
 /* app/components/SalesExecutiveLayout.js */
-:where(.ad-f2020b) {
+:where(.sales-executive-layout-box-5) {
   font-size: 0.68rem !important;
   color: var(--header-title-color) !important;
 }
 
 /* app/admin/leads/[id]/page.js */
-:where(.ad-f22ccd) {
+:where(.lead-detail-btn-2) {
   width: 28px !important;
   height: 28px !important;
 }
 
 /* app/admin/leads/LeadImportModal.js */
-:where(.ad-f28ad9) {
+:where(.lead-import-modal-box-5) {
   background-color: rgba(13, 110, 253, 0.08) !important;
   border-color: rgba(13, 110, 253, 0.2) !important;
 }
 
 /* app/admin/deals/page.js, app/admin/leads/[id]/page.js */
-:where(.ad-f2a5d9) {
+:where(.ui-box-bg-7) {
   border-radius: 16px !important;
   overflow: hidden !important;
   background-color: #FFFFFF !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-f319ce) {
+:where(.logs-box-2) {
   max-height: 230px !important;
 }
 
 /* app/admin/users/page.js */
-:where(.ad-f3cf9d) {
+:where(.users-btn) {
   font-size: 0.8rem !important;
   padding: 4px 10px !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/crm/page.js, app/admin/expense-master/page.js */
-:where(.ad-f3eea1) {
+:where(.ui-box-w-260) {
   width: 260px !important;
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js, app/admin/dashboard/components/SalesManagerDashboard.js, app/admin/dashboard/components/SuperAdminDashboard.js */
-:where(.ad-f403a4) {
+:where(.ui-box-fs-30) {
   font-size: 1.9rem !important;
   line-height: 1 !important;
 }
 
 /* app/admin/leads/[id]/page.js */
-:where(.ad-f4291b) {
+:where(.lead-detail-box-6) {
   border-left: 4px solid #10B981 !important;
 }
 
 /* app/components/Header.js, app/sales-executive/leads/page.js */
-:where(.ad-f44a68) {
+:where(.ui-box-color) {
   color: var(--text-primary) !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-f44b8f) {
+:where(.accountant-dashboard-box-17) {
   width: 42px !important;
   height: 42px !important;
   background-color: #ECFDF5 !important;
@@ -7674,35 +7676,35 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/dates/page.js */
-:where(.ad-f512d9) {
+:where(.lead-dates-box-7) {
   min-width: 0 !important;
   max-width: 280px !important;
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-f51b0d) {
+:where(.sales-manager-dashboard-link) {
   min-height: 85px !important;
 }
 
 /* app/admin/insurance-companies/page.js */
-:where(.ad-f568a9) {
+:where(.insurance-companies-box) {
   background: #ffffff !important;
   border-radius: 12px !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js */
-:where(.ad-f574cd) {
+:where(.ui-box-maxw-170) {
   max-width: 170px !important;
 }
 
 /* app/admin/quotation/[id]/page.js */
-:where(.ad-f75d93) {
+:where(.quotation-detail-row) {
   background: rgba(148, 163, 184, 0.9) !important;
   color: #0f172a !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-f7d713) {
+:where(.leads-box-11) {
   font-size: 12px !important;
   background: #f8fafc !important;
   color: #1e293b !important;
@@ -7710,54 +7712,54 @@ h1.page-title.text-white {
 }
 
 /* app/admin/insurance-companies/page.js */
-:where(.ad-f7f3ae) {
+:where(.insurance-companies-box-6) {
   border-radius: 12px !important;
   background: #ffffff !important;
   overflow: hidden !important;
 }
 
 /* app/admin/dashboard/components/AccountantDashboard.js */
-:where(.ad-f81028) {
+:where(.accountant-dashboard-head-cell-3) {
   font-size: 0.68rem !important;
   width: 30% !important;
 }
 
 /* app/admin/deals/page.js, app/admin/km-logs/[userId]/page.js */
-:where(.ad-f8442b) {
+:where(.ui-head-cell-w-100) {
   width: 100px !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-f93072) {
+:where(.leads-icon) {
   width: 18px !important;
   font-size: 0.95rem !important;
 }
 
 /* app/admin/blogs/page.js */
-:where(.ad-f96eaf) {
+:where(.blogs-head-cell) {
   min-width: 280px !important;
 }
 
 /* app/admin/profile/page.js */
-:where(.ad-f99eb5) {
+:where(.profile-title) {
   font-size: 1.35rem !important;
 }
 
 /* app/admin/blogs/page.js, app/admin/crm/page.js */
-:where(.ad-f99f86) {
+:where(.ui-box-maxw-340-fs-11) {
   max-width: 340px !important;
   font-size: 11px !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-f9be71) {
+:where(.logs-head-cell-4) {
   width: 95px !important;
   text-align: center !important;
   padding: 0.75rem 0.5rem !important;
 }
 
 /* app/admin/deals/page.js, app/admin/invoice/page.js, app/admin/leads/[id]/page.js */
-:where(.ad-fa47c5) {
+:where(.ui-box-fs-12-fw-700-bordered) {
   border: 2px dashed #58632A !important;
   color: #58632A !important;
   font-weight: 700 !important;
@@ -7765,22 +7767,22 @@ h1.page-title.text-white {
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-fa90be) {
+:where(.leads-box-13) {
   z-index: 1090 !important;
 }
 
 /* components/call-recordings/StaffCallRecordingsManager.js */
-:where(.ad-fa9863) {
+:where(.staff-call-recordings-text) {
   min-width: 28px !important;
 }
 
 /* app/admin/follow-up/page.js, app/admin/leads/page.js, app/admin/quotation/page.js, app/admin/users/page.js */
-:where(.ad-fa996b) {
+:where(.ui-text-2) {
   line-height: 1.5 !important;
 }
 
 /* app/admin/leads/page.js */
-:where(.ad-fab55c) {
+:where(.leads-box) {
   position: absolute !important;
   right: 0 !important;
   top: calc(100% + 6px) !important;
@@ -7788,14 +7790,14 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/ReceptionistDashboard.js, app/admin/dashboard/components/SalesExecutiveDashboard.js */
-:where(.ad-fb183a) {
+:where(.ui-text-fs-12-bg-2) {
   background-color: #FEE2E2 !important;
   color: #DC2626 !important;
   font-size: 0.72rem !important;
 }
 
 /* app/admin/logs/page.js */
-:where(.ad-fbbcdb) {
+:where(.logs-head-cell-7) {
   width: 185px !important;
   min-width: 185px !important;
   padding: 0.75rem 1rem !important;
@@ -7803,27 +7805,27 @@ h1.page-title.text-white {
 }
 
 /* app/admin/dashboard/components/SalesManagerDashboard.js */
-:where(.ad-fc4bda) {
+:where(.sales-manager-dashboard-box-2) {
   border: 1.5px solid #FCA5A5 !important;
 }
 
 /* app/admin/quotation/[id]/edit/page.js */
-:where(.ad-fd677b) {
+:where(.quotation-detail-edit-head-cell-3) {
   width: 14% !important;
 }
 
 /* app/admin/deals/page.js */
-:where(.ad-fd9f8f) {
+:where(.deals-btn) {
   background-color: rgba(21, 128, 61, 0.08) !important;
 }
 
 /* app/admin/update-price/page.js */
-:where(.ad-fe5215) {
+:where(.update-price-text-2) {
   border-color: #ced4da !important;
 }
 
 /* app/admin/leads/[id]/page.js */
-:where(.ad-ff0a73) {
+:where(.lead-detail-text-2) {
   font-size: 12px !important;
   padding: 4px 10px !important;
   background-color: #FFF7ED !important;
@@ -7832,7 +7834,7 @@ h1.page-title.text-white {
 }
 
 /* app/admin/invoice/page.js */
-:where(.ad-ff4d66) {
+:where(.invoice-text-3) {
   background-color: var(--primary, #58632A) !important;
   color: #FFFFFF !important;
   font-size: 0.85rem !important;

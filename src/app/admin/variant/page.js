@@ -381,9 +381,9 @@ export default function VariantPage() {
                 {filteredVariants.length} Variants
               </span>
             </div>
-            <div className="d-flex flex-wrap gap-2 ad-d7184d">
+            <div className="d-flex flex-wrap gap-2 ui-box-maxw-550">
               <select
-                className="form-select form-select-sm ad-4ff061"
+                className="form-select form-select-sm ui-head-cell-w-160"
                 value={brandFilter}
                 onChange={(e) => {
                   setBrandFilter(e.target.value);
@@ -399,7 +399,7 @@ export default function VariantPage() {
               </select>
 
               <select
-                className="form-select form-select-sm ad-4ff061"
+                className="form-select form-select-sm ui-head-cell-w-160"
                 value={modelFilter}
                 onChange={(e) => setModelFilter(e.target.value)}
               >
@@ -416,7 +416,7 @@ export default function VariantPage() {
 
               <input
                 type="text"
-                className="form-control form-control-sm ad-2578a1"
+                className="form-control form-control-sm ui-head-cell-w-180"
                 placeholder="Search variant..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -428,8 +428,8 @@ export default function VariantPage() {
             <table className="table table-custom">
               <thead>
                 <tr>
-                  <th className="ad-8059a9">No</th>
-                  <th className="text-center ad-64a90d">Actions</th>
+                  <th className="ui-head-cell-w-60">No</th>
+                  <th className="text-center ui-head-cell-w-90">Actions</th>
                   <th>Variant Name</th>
                   <th>Model</th>
                   <th>Brand</th>
@@ -541,7 +541,7 @@ export default function VariantPage() {
             ------------------------------------------------------------------ */}
         {showAddModal && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom ui-box-maxw-520" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-tag-fill text-info"></i> Add Vehicle Variant
@@ -625,7 +625,7 @@ export default function VariantPage() {
                     </label>
                     <div className="input-group">
                       <span
-                        className="input-group-text ad-40aae8 dark-surface"
+                        className="input-group-text variant-text dark-surface"
                       >
                         ₹
                       </span>
@@ -683,7 +683,7 @@ export default function VariantPage() {
             ------------------------------------------------------------------ */}
         {editVariant && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom ui-box-maxw-520" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-pencil-square text-info"></i> Edit Vehicle Variant
@@ -767,7 +767,7 @@ export default function VariantPage() {
                     </label>
                     <div className="input-group">
                       <span
-                        className="input-group-text ad-40aae8 dark-surface"
+                        className="input-group-text variant-text dark-surface"
                       >
                         ₹
                       </span>
@@ -825,7 +825,7 @@ export default function VariantPage() {
             ------------------------------------------------------------------ */}
         {deleteTarget && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-af6edb" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom ui-box-maxw-460" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger d-flex align-items-center gap-2">
                   <i className="bi bi-exclamation-triangle-fill text-danger"></i> Delete Variant
@@ -839,11 +839,11 @@ export default function VariantPage() {
 
               <div className="modal-body-custom">
                 {deleteError ? (
-                  <div className="alert alert-danger d-flex align-items-start gap-3 mb-0 py-3 px-3 border-0 rounded-3 shadow-sm ad-015630">
+                  <div className="alert alert-danger d-flex align-items-start gap-3 mb-0 py-3 px-3 border-0 rounded-3 shadow-sm ui-box-bg-color">
                     <i className="bi bi-shield-slash-fill text-danger fs-4 mt-0 flex-shrink-0"></i>
                     <div>
                       <div className="fw-bolder mb-1 fs-6">Deletion Restricted</div>
-                      <div className="small ad-bedd66">{deleteError}</div>
+                      <div className="small ui-box-3">{deleteError}</div>
                     </div>
                   </div>
                 ) : (

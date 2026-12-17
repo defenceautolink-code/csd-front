@@ -141,7 +141,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
       <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
         <div>
           <h1
-            className="fw-bolder mb-1 text-dark ad-a2218d"
+            className="fw-bolder mb-1 text-dark ui-title-fs-30-spaced"
           >
             Business Overview
           </h1>
@@ -151,7 +151,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
         {/* Dynamic Date Pill */}
         <div>
           <span
-            className="badge fw-semibold px-3 py-2 border text-dark ad-012d35"
+            className="badge fw-semibold px-3 py-2 border text-dark ui-text-fs-13-bg-bordered"
           >
             {currentDateDisplay}
           </span>
@@ -161,11 +161,11 @@ export default function SuperAdminDashboard({ onAddLead }) {
       {/* ----------------------------------------------------
           2. QUICK ACTION BUTTONS ROW (Direct Page Navigation)
           ---------------------------------------------------- */}
-      <div className="d-flex align-items-center gap-2 overflow-auto pb-2 mb-4 ad-ba76ca">
+      <div className="d-flex align-items-center gap-2 overflow-auto pb-2 mb-4 ui-cell-nowrap">
         {/* Lead (Solid Navy Button) - Redirects to Leads Page */}
         <Link
           href="/admin/leads"
-          className="btn text-white d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold shadow-sm text-decoration-none ad-e2e01a"
+          className="btn text-white d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold shadow-sm text-decoration-none super-admin-dashboard-link"
         >
           <i className="bi bi-funnel fs-6"></i>
           <span>Lead</span>
@@ -174,7 +174,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
         {/* Quote - Redirects to Quotation Page */}
         <Link
           href="/admin/quotation"
-          className="btn bg-white border d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold text-dark shadow-sm text-decoration-none ad-7144da"
+          className="btn bg-white border d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold text-dark shadow-sm text-decoration-none super-admin-dashboard-link-2"
         >
           <i className="bi bi-file-earmark-text text-secondary fs-6"></i>
           <span>Quote</span>
@@ -183,7 +183,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
         {/* Follow-Ups Hub - Redirects to Follow-Up Page */}
         <Link
           href="/admin/follow-up"
-          className="btn bg-white border d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold text-dark shadow-sm text-decoration-none ad-13f7b7"
+          className="btn bg-white border d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold text-dark shadow-sm text-decoration-none super-admin-dashboard-link-3"
         >
           <i className="bi bi-telephone-outbound text-secondary fs-6"></i>
           <span>Follow-Ups</span>
@@ -192,7 +192,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
         {/* Booking & Deals - Redirects to Booking & Deals Page */}
         <Link
           href="/admin/deals"
-          className="btn bg-white border d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold text-dark shadow-sm text-decoration-none ad-e90de6"
+          className="btn bg-white border d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold text-dark shadow-sm text-decoration-none super-admin-dashboard-link-4"
         >
           <i className="bi bi-car-front text-secondary fs-6"></i>
           <span>Bookings</span>
@@ -207,25 +207,25 @@ export default function SuperAdminDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href="/admin/leads?status=all"
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
             title="Click to view all leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small ad-e9db27"
+                className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
               >
                 TOTAL LEADS
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill ad-53f871"
+                className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg"
               >
                 {kpis.lead_growth || "↑ 0%"}
               </span>
             </div>
-            <div className="fw-bolder text-dark ad-f403a4">
+            <div className="fw-bolder text-dark ui-box-fs-30">
               {isLoadingStats ? "..." : (kpis.total_leads ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
               <i className="bi bi-funnel text-primary"></i> All Inquiries
             </div>
           </Link>
@@ -235,25 +235,25 @@ export default function SuperAdminDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href={"/admin/leads?status=New"}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
             title="Click to view new leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small ad-e9db27"
+                className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
               >
                 NEW LEADS
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill ad-75bdab"
+                className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg-2"
               >
                 New
               </span>
             </div>
-            <div className="fw-bolder ad-78a15b">
+            <div className="fw-bolder ui-box-fs-30-color">
               {isLoadingStats ? "..." : (kpis.new_leads ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
               <i className="bi bi-person-plus text-primary"></i> Fresh Inquiries
             </div>
           </Link>
@@ -263,25 +263,25 @@ export default function SuperAdminDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href="/admin/leads?status=Follow-up"
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
             title="Click to view leads in follow-up"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small ad-e9db27"
+                className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
               >
                 TOTAL FOLLOW-UP
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill ad-5ec570"
+                className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg-3"
               >
                 Active
               </span>
             </div>
-            <div className="fw-bolder text-dark ad-f403a4">
+            <div className="fw-bolder text-dark ui-box-fs-30">
               {isLoadingStats ? "..." : (kpis.total_follow_up ?? kpis.in_follow_up ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
               <i className="bi bi-telephone text-warning"></i> Call Pipeline
             </div>
           </Link>
@@ -291,25 +291,25 @@ export default function SuperAdminDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href="/admin/leads?status=Booking Done"
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
             title="Click to view booking done leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small ad-e9db27"
+                className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
               >
                 BOOKING DONE
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill ad-53f871"
+                className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg"
               >
                 Done
               </span>
             </div>
-            <div className="fw-bolder ad-44b660">
+            <div className="fw-bolder ui-box-fs-30-color-2">
               {isLoadingStats ? "..." : (kpis.total_deal_booking ?? kpis.confirmed ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
               <i className="bi bi-trophy text-success"></i> Booked
             </div>
           </Link>
@@ -319,25 +319,25 @@ export default function SuperAdminDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href="/admin/leads?status=Drop"
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
             title="Click to view dropped leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small ad-e9db27"
+                className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
               >
                 TOTAL DROP
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill ad-50fad7"
+                className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg-4"
               >
                 Drop
               </span>
             </div>
-            <div className="fw-bolder ad-9df923">
+            <div className="fw-bolder ui-box-fs-30-color-3">
               {isLoadingStats ? "..." : (kpis.total_drop ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
               <i className="bi bi-slash-circle text-warning"></i> Dropped
             </div>
           </Link>
@@ -347,25 +347,25 @@ export default function SuperAdminDashboard({ onAddLead }) {
         <div className="col">
           <Link
             href="/admin/leads?status=Lost"
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ad-2b188d"
+            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
             title="Click to view lost leads"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
-                className="text-muted fw-bold text-uppercase small ad-e9db27"
+                className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
               >
                 TOTAL LOST
               </span>
               <span
-                className="badge fw-bold px-2 py-1 rounded-pill ad-a812cc"
+                className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg-5"
               >
                 Lost
               </span>
             </div>
-            <div className="fw-bolder ad-c268c3">
+            <div className="fw-bolder ui-box-fs-30-color-4">
               {isLoadingStats ? "..." : (kpis.total_lost ?? 0)}
             </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ad-86a87b">
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
               <i className="bi bi-x-circle text-danger"></i> Closed
             </div>
           </Link>
@@ -401,11 +401,11 @@ export default function SuperAdminDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href="/admin/follow-up?outcome=Interested" className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 text-white fw-bold shadow-sm ad-1958e0"
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 text-white fw-bold shadow-sm super-admin-dashboard-box"
                   >
                     {isLoadingStats ? "..." : (pipeline.interested ?? 0)}
                   </div>
-                  <span className="fw-bold small text-dark d-block text-truncate ad-d570b3" title="Interested / Call Back">
+                  <span className="fw-bold small text-dark d-block text-truncate ui-text-fs-13" title="Interested / Call Back">
                     Interested
                   </span>
                 </Link>
@@ -415,11 +415,11 @@ export default function SuperAdminDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href="/admin/follow-up?outcome=Delivered" className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-51e572"
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ui-box-size-54-fs-18-bg"
                   >
                     {isLoadingStats ? "..." : (pipeline.quotation_requested ?? 0)}
                   </div>
-                  <span className="fw-bold small text-secondary d-block text-truncate ad-d570b3" title="Delivered">
+                  <span className="fw-bold small text-secondary d-block text-truncate ui-text-fs-13" title="Delivered">
                     Delivered
                   </span>
                 </Link>
@@ -429,11 +429,11 @@ export default function SuperAdminDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href="/admin/follow-up?outcome=Negotiation" className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-51e572"
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ui-box-size-54-fs-18-bg"
                   >
                     {isLoadingStats ? "..." : (pipeline.negotiation ?? 0)}
                   </div>
-                  <span className="fw-bold small text-secondary d-block text-truncate ad-d570b3" title="Negotiation / Price Discussion">
+                  <span className="fw-bold small text-secondary d-block text-truncate ui-text-fs-13" title="Negotiation / Price Discussion">
                     Negotiation
                   </span>
                 </Link>
@@ -443,11 +443,11 @@ export default function SuperAdminDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href="/admin/follow-up?outcome=Not Reachable" className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-100ca8"
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ui-box-size-54-fs-18-bg-2"
                   >
                     {isLoadingStats ? "..." : (pipeline.not_reachable ?? 0)}
                   </div>
-                  <span className="fw-bold small text-secondary d-block text-truncate ad-d570b3" title="Not Reachable / Busy">
+                  <span className="fw-bold small text-secondary d-block text-truncate ui-text-fs-13" title="Not Reachable / Busy">
                     Not Reachable
                   </span>
                 </Link>
@@ -457,11 +457,11 @@ export default function SuperAdminDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href="/admin/follow-up?outcome=Lost" className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-4c1280"
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ui-box-size-54-fs-18-bg-3"
                   >
                     {isLoadingStats ? "..." : (pipeline.lost ?? 0)}
                   </div>
-                  <span className="fw-bold small text-danger d-block text-truncate ad-d570b3" title="Lost to Competitor / Lost of Lead">
+                  <span className="fw-bold small text-danger d-block text-truncate ui-text-fs-13" title="Lost to Competitor / Lost of Lead">
                     Lost Lead
                   </span>
                 </Link>
@@ -471,11 +471,11 @@ export default function SuperAdminDashboard({ onAddLead }) {
               <div className="col-4 col-sm-4 col-md-2">
                 <Link href="/admin/follow-up?outcome=Booking Done" className="text-decoration-none text-dark d-block">
                   <div
-                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ad-507ff9"
+                    className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ui-box-size-54-fs-18-bg-4"
                   >
                     {isLoadingStats ? "..." : (pipeline.deal_won ?? 0)}
                   </div>
-                  <span className="fw-bold small d-block text-truncate ad-027c0e" title="Booking Done">
+                  <span className="fw-bold small d-block text-truncate ui-text-fs-13-color" title="Booking Done">
                     Booking Done
                   </span>
                 </Link>
@@ -492,7 +492,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
               </div>
               {approvals.length > 0 && (
                 <span
-                  className="badge fw-bold px-2 py-1 rounded-2 ad-ac6453"
+                  className="badge fw-bold px-2 py-1 rounded-2 ui-text-fs-12-bg"
                 >
                   {approvals.length} Action Req
                 </span>
@@ -524,7 +524,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
                         {app.manager_action_by_name && (
                           <div className="mt-1">
                             <span
-                              className="badge fw-semibold px-2 py-1 rounded-pill ad-a49ce0"
+                              className="badge fw-semibold px-2 py-1 rounded-pill super-admin-dashboard-text"
                             >
                               <i className="bi bi-check2-all me-1"></i>
                               Manager Approved: {app.manager_action_by_name}
@@ -533,27 +533,27 @@ export default function SuperAdminDashboard({ onAddLead }) {
                         )}
                       </div>
                       <span
-                        className="badge fw-bold px-2 py-1 rounded-1 ad-e9db27"
+                        className="badge fw-bold px-2 py-1 rounded-1 ui-text-fs-12-spaced"
                         style={{ backgroundColor: app.badgeBg, color: app.badgeColor }}
                       >
                         {app.badge}
                       </span>
                     </div>
 
-                    <div className="text-secondary small mb-3 ad-923a34">
+                    <div className="text-secondary small mb-3 ui-box-fs-13-2">
                       {(app.cash_discount > 0 || hasAccessoriesValue(app.accessories_discount) || app.other_discount > 0) ? (
-                        <div className="rounded-3 p-2 mt-1 ad-5c267a">
+                        <div className="rounded-3 p-2 mt-1 ui-box-bg-bordered-3">
                           <div className="row g-2 text-center mb-1">
                             <div className="col-4">
-                              <span className="text-muted d-block ad-023769">Cash Disc.</span>
+                              <span className="text-muted d-block ui-text-fs-11-2">Cash Disc.</span>
                               <span className="fw-bold text-dark">₹{Number(app.cash_discount || 0).toLocaleString("en-IN")}</span>
                             </div>
                             <div className="col-4 border-start border-end">
-                              <span className="text-muted d-block ad-023769">Accessories Disc.</span>
+                              <span className="text-muted d-block ui-text-fs-11-2">Accessories Disc.</span>
                               <span className="fw-bold text-dark">{formatAccessoriesDisplay(app.accessories_discount)}</span>
                             </div>
                             <div className="col-4">
-                              <span className="text-muted d-block ad-023769">Other Disc.</span>
+                              <span className="text-muted d-block ui-text-fs-11-2">Other Disc.</span>
                               <span className="fw-bold text-dark">₹{Number(app.other_discount || 0).toLocaleString("en-IN")}</span>
                             </div>
                           </div>
@@ -574,7 +574,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
                       <button
                         disabled={isPending(`approve-${app.id}`) || isPending(`reject-${app.id}`)}
                         type="button"
-                        className="btn flex-fill text-white py-2 fw-semibold shadow-sm ad-a11626"
+                        className="btn flex-fill text-white py-2 fw-semibold shadow-sm super-admin-dashboard-btn"
                         onClick={() => run(`approve-${app.id}`, () => handleApprovalAction(app.id, "Approve"))}
                       >
                       {isPending(`approve-${app.id}`) && <CustomLoader variant="inline" className="me-1" />}
@@ -583,7 +583,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
                       <button
                         disabled={isPending(`reject-${app.id}`) || isPending(`approve-${app.id}`)}
                         type="button"
-                        className="btn flex-fill bg-white border py-2 fw-semibold shadow-sm ad-31daee"
+                        className="btn flex-fill bg-white border py-2 fw-semibold shadow-sm super-admin-dashboard-btn-2"
                         onClick={() => run(`reject-${app.id}`, () => handleApprovalAction(app.id, "Reject"))}
                       >
                       {isPending(`reject-${app.id}`) && <CustomLoader variant="inline" className="me-1" />}
@@ -622,19 +622,19 @@ export default function SuperAdminDashboard({ onAddLead }) {
                     <div className="py-2 d-flex align-items-center justify-content-between">
                       <div>
                         <h6 className="fw-bold text-dark mb-0 small">{item.customer_name}</h6>
-                        <span className="text-secondary small ad-909846">
+                        <span className="text-secondary small ui-box-fs-12-2">
                           {item.detail} {item.vehicle ? `• ${item.vehicle}` : ""}
                         </span>
                       </div>
                       <span
-                        className="badge fw-bold px-2 py-1 rounded-2 ad-dde278"
+                        className="badge fw-bold px-2 py-1 rounded-2 ui-text-fs-12"
                         style={{ backgroundColor: item.badge_bg || "#DCFCE7", color: item.badge_color || "#16A34A" }}
                       >
                         {item.status_label || "Scheduled"}
                       </span>
                     </div>
                     {idx < upcomingDeliveries.length - 1 && (
-                      <hr className="my-2 ad-6d4f6d" />
+                      <hr className="my-2 ui-divider-bordered" />
                     )}
                   </React.Fragment>
                 ))
@@ -663,19 +663,19 @@ export default function SuperAdminDashboard({ onAddLead }) {
                   <div key={act.id || idx} className={`position-relative ${idx < recentActivities.length - 1 ? "mb-4" : ""}`}>
                     {/* Circle Bullet */}
                     <span
-                      className="position-absolute rounded-circle ad-972689"
+                      className="position-absolute rounded-circle super-admin-dashboard-text-2"
                       style={{ backgroundColor: act.dot_color || "#2563EB" }}
                     ></span>
 
                     {/* Connecting Line */}
                     {idx < recentActivities.length - 1 && (
                       <div
-                        className="position-absolute ad-954843"
+                        className="position-absolute super-admin-dashboard-box-2"
                       ></div>
                     )}
 
                     <div className="fw-semibold text-dark small">{act.text}</div>
-                    <span className="text-muted ad-62c8d3">
+                    <span className="text-muted ui-text-fs-12-2">
                       {act.time_ago}
                     </span>
                   </div>

@@ -319,7 +319,7 @@ export default function InsuranceRenewalsReportPage() {
           </div>
 
           <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card h-100 ad-95c7ea">
+            <div className="card stat-card h-100 ui-box-bordered-2">
               <div className="stat-card-header">
                 <span className="stat-card-title text-danger">Due in Next 15 Days</span>
                 <div className="stat-icon-box danger">
@@ -513,7 +513,7 @@ export default function InsuranceRenewalsReportPage() {
             <table className="table table-custom table-hover align-middle mb-0">
               <thead className="table-light">
                 <tr>
-                  <th className="ad-aa2ae1">Policy #</th>
+                  <th className="ui-head-cell-w-80">Policy #</th>
                   <th>Customer Information</th>
                   <th>Vehicle Model & Reg. No.</th>
                   <th>Delivery Date</th>
@@ -565,7 +565,7 @@ export default function InsuranceRenewalsReportPage() {
                           <div className="fw-semibold text-dark small">
                             {policy.vehicle_model || "Vehicle"}
                           </div>
-                          <span className="font-monospace text-muted ad-86a87b">
+                          <span className="font-monospace text-muted ui-box-fs-12">
                             {policy.vehicle_reg_no || "Registration N/A"}
                           </span>
                         </td>

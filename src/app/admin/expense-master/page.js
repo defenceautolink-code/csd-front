@@ -234,7 +234,7 @@ export default function ExpenseMasterPage() {
             </div>
 
             {/* Search Bar */}
-            <div className="ad-d75b74">
+            <div className="ui-head-cell-minw-260">
               <div className="input-group input-group-sm">
                 <span className="input-group-text bg-light border-end-0">
                   <i className="bi bi-search text-muted"></i>
@@ -263,9 +263,9 @@ export default function ExpenseMasterPage() {
             <table className="table table-custom mb-0">
               <thead>
                 <tr>
-                  <th className="ad-8059a9">No</th>
-                  <th className="text-center ad-64a90d">Actions</th>
-                  <th className="ad-f3eea1">Expense Title</th>
+                  <th className="ui-head-cell-w-60">No</th>
+                  <th className="text-center ui-head-cell-w-90">Actions</th>
+                  <th className="ui-box-w-260">Expense Title</th>
                   <th>Description</th>
                 </tr>
               </thead>
@@ -333,7 +333,7 @@ export default function ExpenseMasterPage() {
                         </td>
                         <td>
                           <div className="d-flex align-items-center gap-2">
-                            <div className="ad-6f660d"
+                            <div className="expense-master-box"
                             >
                               <i className="bi bi-tag-fill"></i>
                             </div>
@@ -383,7 +383,7 @@ export default function ExpenseMasterPage() {
         {showAddModal && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom ad-4f514a"
+              className="modal-dialog-custom ui-box-maxw-480"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
@@ -457,7 +457,7 @@ export default function ExpenseMasterPage() {
         {editItem && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom ad-4f514a"
+              className="modal-dialog-custom ui-box-maxw-480"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
@@ -534,7 +534,7 @@ export default function ExpenseMasterPage() {
         {deleteTarget && (
           <div className="modal-backdrop-custom">
             <div
-              className="modal-dialog-custom ad-63f124"
+              className="modal-dialog-custom ui-box-maxw-440"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-header-custom">

@@ -173,7 +173,7 @@ export default function AccountantDashboard() {
         <div className="d-flex align-items-center gap-2">
           {/* Live Date Pill */}
           <div
-            className="btn btn-sm btn-light bg-white border rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2 shadow-sm text-dark ad-330710"
+            className="btn btn-sm btn-light bg-white border rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2 shadow-sm text-dark ui-box-fs-13"
           >
             <i className="bi bi-calendar3 text-primary"></i>
             <span>{stats?.date_display || new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</span>
@@ -182,7 +182,7 @@ export default function AccountantDashboard() {
           {/* Refresh Button */}
           <button
             type="button"
-            className="btn btn-sm btn-white bg-white border rounded-circle shadow-sm d-flex align-items-center justify-content-center ad-c52848"
+            className="btn btn-sm btn-white bg-white border rounded-circle shadow-sm d-flex align-items-center justify-content-center ui-box-size-36"
             onClick={() => fetchDashboardStats(true)}
             title="Refresh Live Data"
             disabled={isRefreshing || isLoading}
@@ -199,10 +199,10 @@ export default function AccountantDashboard() {
         <div className="row g-3 mb-4">
           {[...Array(8)].map((_, i) => (
             <div key={i} className="col-6 col-md-3">
-              <div className="card h-100 border rounded-4 p-3 bg-white shadow-sm ad-1b8ff1">
+              <div className="card h-100 border rounded-4 p-3 bg-white shadow-sm accountant-dashboard-link">
                 <div className="d-flex justify-content-between align-items-center mb-3">
                   <div className="placeholder-glow w-50"><span className="placeholder col-10"></span></div>
-                  <div className="placeholder-glow"><span className="placeholder rounded-3 ad-ee375c"></span></div>
+                  <div className="placeholder-glow"><span className="placeholder rounded-3 ui-text-size-32"></span></div>
                 </div>
                 <div className="placeholder-glow"><span className="placeholder col-8 fs-3"></span></div>
               </div>
@@ -215,17 +215,17 @@ export default function AccountantDashboard() {
           <div className="col-6 col-md-3">
             <div className="card h-100 border rounded-4 p-3 bg-white shadow-sm">
               <div className="d-flex align-items-start justify-content-between mb-2">
-                <span className="text-muted fw-bold text-uppercase small ad-a2fcb0">
+                <span className="text-muted fw-bold text-uppercase small accountant-dashboard-text">
                   TOTAL RECEIVABLES
                 </span>
                 <div
-                  className="d-flex align-items-center justify-content-center rounded-3 ad-5ff3e9"
+                  className="d-flex align-items-center justify-content-center rounded-3 accountant-dashboard-box"
                 >
                   <i className="bi bi-file-earmark-text fs-6"></i>
                 </div>
               </div>
               <div className="fw-bolder fs-3 text-dark">{kpis.total_receivables_formatted || "₹0"}</div>
-              <span className="text-muted ad-dde278">
+              <span className="text-muted ui-text-fs-12">
                 From {formatINR(kpis.total_deals_value)} total booked deals
               </span>
             </div>
@@ -235,17 +235,17 @@ export default function AccountantDashboard() {
           <div className="col-6 col-md-3">
             <div className="card h-100 border rounded-4 p-3 bg-white shadow-sm">
               <div className="d-flex align-items-start justify-content-between mb-2">
-                <span className="text-muted fw-bold text-uppercase small ad-a2fcb0">
+                <span className="text-muted fw-bold text-uppercase small accountant-dashboard-text">
                   TOTAL COLLECTED
                 </span>
                 <div
-                  className="d-flex align-items-center justify-content-center rounded-3 ad-f13ec8"
+                  className="d-flex align-items-center justify-content-center rounded-3 accountant-dashboard-box-2"
                 >
                   <i className="bi bi-cash-stack fs-6"></i>
                 </div>
               </div>
               <div className="fw-bolder fs-3 text-success">{kpis.total_collected_formatted || "₹0"}</div>
-              <span className="text-muted ad-dde278">
+              <span className="text-muted ui-text-fs-12">
                 Cleared customer collections
               </span>
             </div>
@@ -255,17 +255,17 @@ export default function AccountantDashboard() {
           <div className="col-6 col-md-3">
             <div className="card h-100 border rounded-4 p-3 bg-white shadow-sm">
               <div className="d-flex align-items-start justify-content-between mb-2">
-                <span className="text-muted fw-bold text-uppercase small ad-a2fcb0">
+                <span className="text-muted fw-bold text-uppercase small accountant-dashboard-text">
                   TODAY&apos;S COLLEC.
                 </span>
                 <div
-                  className="d-flex align-items-center justify-content-center rounded-3 ad-7f5654"
+                  className="d-flex align-items-center justify-content-center rounded-3 accountant-dashboard-box-3"
                 >
                   <i className="bi bi-calendar2-check fs-6"></i>
                 </div>
               </div>
               <div className="fw-bolder fs-3 text-dark">{kpis.today_collection_formatted || "₹0"}</div>
-              <span className="text-muted ad-dde278">
+              <span className="text-muted ui-text-fs-12">
                 Recorded today
               </span>
             </div>
@@ -275,17 +275,17 @@ export default function AccountantDashboard() {
           <div className="col-6 col-md-3">
             <div className="card h-100 border rounded-4 p-3 bg-white shadow-sm">
               <div className="d-flex align-items-start justify-content-between mb-2">
-                <span className="text-muted fw-bold text-uppercase small ad-a2fcb0">
+                <span className="text-muted fw-bold text-uppercase small accountant-dashboard-text">
                   MONTHLY COLLEC.
                 </span>
                 <div
-                  className="d-flex align-items-center justify-content-center rounded-3 ad-322fa3"
+                  className="d-flex align-items-center justify-content-center rounded-3 accountant-dashboard-box-4"
                 >
                   <i className="bi bi-graph-up-arrow fs-6"></i>
                 </div>
               </div>
               <div className="fw-bolder fs-3 text-dark">{kpis.month_collection_formatted || "₹0"}</div>
-              <span className="text-muted ad-dde278">
+              <span className="text-muted ui-text-fs-12">
                 Current month inflow
               </span>
             </div>
@@ -295,17 +295,17 @@ export default function AccountantDashboard() {
           <div className="col-6 col-md-3">
             <div className="card h-100 border rounded-4 p-3 bg-white shadow-sm">
               <div className="d-flex align-items-start justify-content-between mb-2">
-                <span className="text-muted fw-bold text-uppercase small ad-a2fcb0">
+                <span className="text-muted fw-bold text-uppercase small accountant-dashboard-text">
                   TOTAL EXPENSES
                 </span>
                 <div
-                  className="d-flex align-items-center justify-content-center rounded-3 ad-3d4f43"
+                  className="d-flex align-items-center justify-content-center rounded-3 accountant-dashboard-box-5"
                 >
                   <i className="bi bi-receipt-cutoff fs-6"></i>
                 </div>
               </div>
               <div className="fw-bolder fs-3 text-danger">{kpis.total_expenses_formatted || "₹0"}</div>
-              <span className="text-muted ad-dde278">
+              <span className="text-muted ui-text-fs-12">
                 Total showroom operational cost
               </span>
             </div>
@@ -315,17 +315,17 @@ export default function AccountantDashboard() {
           <div className="col-6 col-md-3">
             <div className="card h-100 border rounded-4 p-3 bg-white shadow-sm">
               <div className="d-flex align-items-start justify-content-between mb-2">
-                <span className="text-muted fw-bold text-uppercase small ad-a2fcb0">
+                <span className="text-muted fw-bold text-uppercase small accountant-dashboard-text">
                   MONTH&apos;S EXPENSES
                 </span>
                 <div
-                  className="d-flex align-items-center justify-content-center rounded-3 ad-9b66c6"
+                  className="d-flex align-items-center justify-content-center rounded-3 accountant-dashboard-box-6"
                 >
                   <i className="bi bi-hourglass-split fs-6"></i>
                 </div>
               </div>
               <div className="fw-bolder fs-3 text-dark">{kpis.month_expenses_formatted || "₹0"}</div>
-              <span className="text-muted ad-dde278">
+              <span className="text-muted ui-text-fs-12">
                 Operational burn this month
               </span>
             </div>
@@ -335,17 +335,17 @@ export default function AccountantDashboard() {
           <div className="col-6 col-md-3">
             <div className="card h-100 border rounded-4 p-3 bg-white shadow-sm">
               <div className="d-flex align-items-start justify-content-between mb-2">
-                <span className="text-muted fw-bold text-uppercase small ad-a2fcb0">
+                <span className="text-muted fw-bold text-uppercase small accountant-dashboard-text">
                   ACTIVE INVOICES
                 </span>
                 <div
-                  className="d-flex align-items-center justify-content-center rounded-3 ad-ad9eaf"
+                  className="d-flex align-items-center justify-content-center rounded-3 accountant-dashboard-box-7"
                 >
                   <i className="bi bi-journal-check fs-6"></i>
                 </div>
               </div>
               <div className="fw-bolder fs-3 text-dark">{kpis.active_tokens_count ?? 0}</div>
-              <span className="text-muted ad-dde278">
+              <span className="text-muted ui-text-fs-12">
                 Active customer billing ledgers
               </span>
             </div>
@@ -354,14 +354,14 @@ export default function AccountantDashboard() {
           {/* Card 8: Net Operating Cash Flow (Signature Dark Navy Card) */}
           <div className="col-6 col-md-3">
             <div
-              className="h-100 rounded-4 p-3 shadow-sm d-flex flex-column justify-content-between ad-c3d743"
+              className="h-100 rounded-4 p-3 shadow-sm d-flex flex-column justify-content-between accountant-dashboard-box-8"
             >
               <div className="d-flex align-items-start justify-content-between mb-2">
-                <span className="fw-bold text-uppercase small ad-91cab2">
+                <span className="fw-bold text-uppercase small accountant-dashboard-text-2">
                   NET CASH FLOW
                 </span>
                 <div
-                  className="d-flex align-items-center justify-content-center rounded-3 ad-92656f"
+                  className="d-flex align-items-center justify-content-center rounded-3 accountant-dashboard-box-9"
                 >
                   <i className="bi bi-wallet2 fs-6 text-white"></i>
                 </div>
@@ -369,7 +369,7 @@ export default function AccountantDashboard() {
               <div className="fw-bolder fs-3 text-white">
                 {kpis.net_cash_flow_formatted || "₹0"}
               </div>
-              <span className="ad-ba49e0">
+              <span className="accountant-dashboard-text-3">
                 Total Inflow minus Expenses
               </span>
             </div>
@@ -388,11 +388,11 @@ export default function AccountantDashboard() {
             <div className="d-flex align-items-center justify-content-between mb-3">
               <div>
                 <h5 className="fw-bold text-dark mb-0 fs-6">Showroom Expense Breakdown</h5>
-                <small className="text-muted ad-86a87b">Categorized Operational Overhead</small>
+                <small className="text-muted ui-box-fs-12">Categorized Operational Overhead</small>
               </div>
               <Link
                 href={`${basePath}/expense-detail`}
-                className="btn btn-sm btn-light border rounded-pill px-3 py-1 fw-semibold text-secondary ad-86a87b"
+                className="btn btn-sm btn-light border rounded-pill px-3 py-1 fw-semibold text-secondary ui-box-fs-12"
               >
                 <span>Manage</span>
                 <i className="bi bi-arrow-right ms-1 small"></i>
@@ -418,7 +418,7 @@ export default function AccountantDashboard() {
                     <div key={item.category_id || idx} className="d-flex align-items-center justify-content-between">
                       <div className="d-flex align-items-center gap-3">
                         <div
-                          className="d-flex align-items-center justify-content-center rounded-circle ad-9cf369"
+                          className="d-flex align-items-center justify-content-center rounded-circle accountant-dashboard-box-10"
                           style={{ backgroundColor: bg, color: color }}
                         >
                           <i className={`bi ${icon} small`}></i>
@@ -432,16 +432,16 @@ export default function AccountantDashboard() {
                   );
                 })}
 
-                <div className="ad-47bf90"></div>
+                <div className="accountant-dashboard-box-11"></div>
 
                 {/* Total Expense Banner */}
                 <div
-                  className="rounded-4 p-3 d-flex align-items-center justify-content-between ad-241b65"
+                  className="rounded-4 p-3 d-flex align-items-center justify-content-between accountant-dashboard-box-12"
                 >
-                  <span className="fw-bold small text-uppercase ad-546bc4">
+                  <span className="fw-bold small text-uppercase accountant-dashboard-text-4">
                     TOTAL EXPENSES
                   </span>
-                  <span className="fw-bolder fs-5 ad-268f8a">
+                  <span className="fw-bolder fs-5 accountant-dashboard-text-5">
                     {formatINR(kpis.total_expenses)}
                   </span>
                 </div>
@@ -454,11 +454,11 @@ export default function AccountantDashboard() {
             <div className="d-flex align-items-center justify-content-between mb-3">
               <div>
                 <h5 className="fw-bold text-dark mb-0 fs-6">Recent Cash Flow Journal</h5>
-                <small className="text-muted ad-86a87b">Live customer receipts & expense disbursements</small>
+                <small className="text-muted ui-box-fs-12">Live customer receipts & expense disbursements</small>
               </div>
               <Link
                 href={`${basePath}/reports/payment-collection`}
-                className="btn btn-link text-decoration-none text-secondary p-0 fw-bold small ad-6decdf"
+                className="btn btn-link text-decoration-none text-secondary p-0 fw-bold small accountant-dashboard-link-2"
               >
                 VIEW ALL
               </Link>
@@ -467,14 +467,14 @@ export default function AccountantDashboard() {
             <div className="table-responsive">
               <table className="table table-borderless align-middle mb-0 w-100">
                 <thead>
-                  <tr className="border-bottom ad-6d4f6d">
-                    <th className="text-muted fw-bold small text-uppercase ps-2 py-2 ad-cbb05a">
+                  <tr className="border-bottom ui-divider-bordered">
+                    <th className="text-muted fw-bold small text-uppercase ps-2 py-2 accountant-dashboard-head-cell">
                       DATE
                     </th>
-                    <th className="text-muted fw-bold small text-uppercase px-2 py-2 ad-25ac42">
+                    <th className="text-muted fw-bold small text-uppercase px-2 py-2 accountant-dashboard-head-cell-2">
                       PARTY / REF
                     </th>
-                    <th className="text-muted fw-bold small text-uppercase text-end pe-2 py-2 ad-f81028">
+                    <th className="text-muted fw-bold small text-uppercase text-end pe-2 py-2 accountant-dashboard-head-cell-3">
                       AMOUNT
                     </th>
                   </tr>
@@ -488,15 +488,15 @@ export default function AccountantDashboard() {
                     </tr>
                   ) : (
                     recentTransactions.map((tx) => (
-                      <tr key={tx.id} className="border-bottom ad-6e60fb">
+                      <tr key={tx.id} className="border-bottom accountant-dashboard-row">
                         <td className="small text-secondary ps-2 py-3 text-nowrap">
                           {tx.date}
                         </td>
                         <td className="px-2 py-3">
-                          <div className="fw-bold text-dark small text-truncate ad-472382">
+                          <div className="fw-bold text-dark small text-truncate ui-text-maxw-160">
                             {tx.title}
                           </div>
-                          <div className="text-muted text-truncate ad-49e5b1">
+                          <div className="text-muted text-truncate accountant-dashboard-box-13">
                             {tx.party_type} • <span className="badge bg-light text-secondary border py-0 px-1">{tx.mode}</span>
                           </div>
                         </td>
@@ -506,7 +506,7 @@ export default function AccountantDashboard() {
                           >
                             {tx.type === "income" ? "+" : "-"}{formatINR(tx.amount)}
                           </div>
-                          <div className="text-muted ad-023769">
+                          <div className="text-muted ui-text-fs-11-2">
                             {tx.ref}
                           </div>
                         </td>
@@ -526,11 +526,11 @@ export default function AccountantDashboard() {
             <div className="d-flex align-items-center justify-content-between mb-2">
               <div>
                 <h5 className="fw-bold text-dark mb-0 fs-6">Pending Customer Balances</h5>
-                <small className="text-muted ad-86a87b">Active vehicle deals with outstanding dues</small>
+                <small className="text-muted ui-box-fs-12">Active vehicle deals with outstanding dues</small>
               </div>
               <Link
                 href={`${basePath}/invoice`}
-                className="btn btn-sm btn-light border rounded-pill px-3 py-1 fw-semibold text-secondary ad-86a87b"
+                className="btn btn-sm btn-light border rounded-pill px-3 py-1 fw-semibold text-secondary ui-box-fs-12"
               >
                 Invoicing Hub &rarr;
               </Link>
@@ -549,42 +549,42 @@ export default function AccountantDashboard() {
                     <div className="d-flex align-items-start justify-content-between mb-2">
                       <div>
                         <div className="d-flex align-items-center gap-2">
-                          <span className="badge bg-primary-subtle text-primary fw-bold font-monospace px-2 py-1 ad-e71033">
+                          <span className="badge bg-primary-subtle text-primary fw-bold font-monospace px-2 py-1 ui-text-fs-11-3">
                             {deal.deal_number}
                           </span>
-                          <span className="badge bg-secondary-subtle text-secondary small ad-023769">
+                          <span className="badge bg-secondary-subtle text-secondary small ui-text-fs-11-2">
                             {deal.brand_name || "Vehicle Deal"}
                           </span>
                         </div>
                         <div className="fw-bold text-dark fs-6 mt-1">{deal.customer_name}</div>
-                        <div className="text-muted small ad-86a87b">
+                        <div className="text-muted small ui-box-fs-12">
                           {deal.model_variant} • {deal.customer_phone}
                         </div>
                       </div>
 
                       <div className="text-end">
-                        <span className="badge rounded-pill bg-danger-subtle text-danger px-3 py-1 fw-bold text-uppercase ad-023769">
+                        <span className="badge rounded-pill bg-danger-subtle text-danger px-3 py-1 fw-bold text-uppercase ui-text-fs-11-2">
                           DUE: {formatINR(deal.balance_due)}
                         </span>
                       </div>
                     </div>
 
                     {/* 3 Stats in Light Box */}
-                    <div className="row g-2 p-2 rounded-3 mb-2 text-center ad-0d1bcd">
+                    <div className="row g-2 p-2 rounded-3 mb-2 text-center accountant-dashboard-box-14">
                       <div className="col-4 text-start ps-3">
-                        <div className="text-muted text-uppercase fw-bold ad-5e77e6">
+                        <div className="text-muted text-uppercase fw-bold accountant-dashboard-box-15">
                           SALE VALUE
                         </div>
                         <div className="fw-bold text-dark small">{formatINR(deal.net_amount)}</div>
                       </div>
                       <div className="col-4 text-center">
-                        <div className="text-muted text-uppercase fw-bold ad-5e77e6">
+                        <div className="text-muted text-uppercase fw-bold accountant-dashboard-box-15">
                           PAID
                         </div>
                         <div className="fw-bold text-success small">{formatINR(deal.total_paid)}</div>
                       </div>
                       <div className="col-4 text-end pe-3">
-                        <div className="text-muted text-uppercase fw-bold ad-5e77e6">
+                        <div className="text-muted text-uppercase fw-bold accountant-dashboard-box-15">
                           BALANCE DUE
                         </div>
                         <div className="fw-bold text-danger small">{formatINR(deal.balance_due)}</div>
@@ -594,7 +594,7 @@ export default function AccountantDashboard() {
                     <div className="d-flex justify-content-end gap-2">
                       <Link
                         href={`${basePath}/invoice`}
-                        className="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-semibold ad-909846"
+                        className="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-semibold ui-box-fs-12-2"
                       >
                         <i className="bi bi-receipt me-1"></i>
                         Open Invoice Ledger
@@ -614,17 +614,17 @@ export default function AccountantDashboard() {
               <div className="col-6 col-md-6">
                 <Link
                   href={`${basePath}/invoice`}
-                  className="btn btn-light bg-white w-100 h-100 border rounded-4 p-3 shadow-sm d-flex flex-column align-items-center justify-content-center text-center text-decoration-none ad-1b8ff1"
+                  className="btn btn-light bg-white w-100 h-100 border rounded-4 p-3 shadow-sm d-flex flex-column align-items-center justify-content-center text-center text-decoration-none accountant-dashboard-link"
                 >
                   <div
-                    className="rounded-circle d-flex align-items-center justify-content-center mb-2 ad-cdef82"
+                    className="rounded-circle d-flex align-items-center justify-content-center mb-2 accountant-dashboard-box-16"
                   >
                     <i className="bi bi-receipt-cutoff fs-5"></i>
                   </div>
-                  <span className="fw-bold text-dark mb-1 ad-64a455">
+                  <span className="fw-bold text-dark mb-1 ui-tbody-fs-14">
                     Generate Invoice
                   </span>
-                  <span className="text-muted ad-dde278">
+                  <span className="text-muted ui-text-fs-12">
                     Create customer tokens & bills
                   </span>
                 </Link>
@@ -634,17 +634,17 @@ export default function AccountantDashboard() {
               <div className="col-6 col-md-6">
                 <Link
                   href={`${basePath}/expense-master`}
-                  className="btn btn-light bg-white w-100 h-100 border rounded-4 p-3 shadow-sm d-flex flex-column align-items-center justify-content-center text-center text-decoration-none ad-1b8ff1"
+                  className="btn btn-light bg-white w-100 h-100 border rounded-4 p-3 shadow-sm d-flex flex-column align-items-center justify-content-center text-center text-decoration-none accountant-dashboard-link"
                 >
                   <div
-                    className="rounded-circle d-flex align-items-center justify-content-center mb-2 ad-f44b8f"
+                    className="rounded-circle d-flex align-items-center justify-content-center mb-2 accountant-dashboard-box-17"
                   >
                     <i className="bi bi-wallet2 fs-5"></i>
                   </div>
-                  <span className="fw-bold text-dark mb-1 ad-64a455">
+                  <span className="fw-bold text-dark mb-1 ui-tbody-fs-14">
                     Expense Master
                   </span>
-                  <span className="text-muted ad-dde278">
+                  <span className="text-muted ui-text-fs-12">
                     Showroom expense categories
                   </span>
                 </Link>
@@ -654,17 +654,17 @@ export default function AccountantDashboard() {
               <div className="col-6 col-md-6">
                 <Link
                   href={`${basePath}/expense-detail`}
-                  className="btn btn-light bg-white w-100 h-100 border rounded-4 p-3 shadow-sm d-flex flex-column align-items-center justify-content-center text-center text-decoration-none ad-1b8ff1"
+                  className="btn btn-light bg-white w-100 h-100 border rounded-4 p-3 shadow-sm d-flex flex-column align-items-center justify-content-center text-center text-decoration-none accountant-dashboard-link"
                 >
                   <div
-                    className="rounded-circle d-flex align-items-center justify-content-center mb-2 ad-8eb7da"
+                    className="rounded-circle d-flex align-items-center justify-content-center mb-2 accountant-dashboard-box-18"
                   >
                     <i className="bi bi-journal-text fs-5"></i>
                   </div>
-                  <span className="fw-bold text-dark mb-1 ad-64a455">
+                  <span className="fw-bold text-dark mb-1 ui-tbody-fs-14">
                     Expense Details
                   </span>
-                  <span className="text-muted ad-dde278">
+                  <span className="text-muted ui-text-fs-12">
                     Track expenses & disbursements
                   </span>
                 </Link>
@@ -674,17 +674,17 @@ export default function AccountantDashboard() {
               <div className="col-6 col-md-6">
                 <Link
                   href="/admin/profile"
-                  className="btn btn-light bg-white w-100 h-100 border rounded-4 p-3 shadow-sm d-flex flex-column align-items-center justify-content-center text-center text-decoration-none ad-1b8ff1"
+                  className="btn btn-light bg-white w-100 h-100 border rounded-4 p-3 shadow-sm d-flex flex-column align-items-center justify-content-center text-center text-decoration-none accountant-dashboard-link"
                 >
                   <div
-                    className="rounded-circle d-flex align-items-center justify-content-center mb-2 ad-4d121f"
+                    className="rounded-circle d-flex align-items-center justify-content-center mb-2 accountant-dashboard-box-19"
                   >
                     <i className="bi bi-person-badge fs-5"></i>
                   </div>
-                  <span className="fw-bold text-dark mb-1 ad-64a455">
+                  <span className="fw-bold text-dark mb-1 ui-tbody-fs-14">
                     My Profile
                   </span>
-                  <span className="text-muted ad-dde278">
+                  <span className="text-muted ui-text-fs-12">
                     View & manage account profile
                   </span>
                 </Link>
@@ -699,10 +699,10 @@ export default function AccountantDashboard() {
           ---------------------------------------------------- */}
       {showAddExpenseModal && (
         <div
-          className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3 ad-307820"
+          className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3 ui-box-bg-2"
           onClick={() => setShowAddExpenseModal(false)}
         >
-          <div className="card rounded-4 border shadow-lg w-100 ad-0b4f8c" onClick={(e) => e.stopPropagation()}>
+          <div className="card rounded-4 border shadow-lg w-100 accountant-dashboard-box-20" onClick={(e) => e.stopPropagation()}>
             <div className="card-header bg-white border-bottom p-3 d-flex align-items-center justify-content-between">
               <h6 className="fw-bold mb-0 text-dark">
                 <i className="bi bi-receipt me-2 text-primary"></i>

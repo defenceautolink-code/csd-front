@@ -198,7 +198,7 @@ export default function AdminContactsPage() {
               </div>
 
               <div className="d-flex align-items-center gap-2 ms-auto">
-                <div className="position-relative ad-b620b1">
+                <div className="position-relative contacts-box">
                   <input
                     type="text"
                     className="form-control form-control-sm pe-4"
@@ -212,7 +212,7 @@ export default function AdminContactsPage() {
                   {searchTerm && (
                     <button
                       type="button"
-                      className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted ad-58ae73"
+                      className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted ui-btn-fs-12-bordered"
                       onClick={() => setSearchTerm("")}
                     >
                       <i className="bi bi-x-circle-fill"></i>
@@ -234,17 +234,17 @@ export default function AdminContactsPage() {
           </div>
 
           {/* Table */}
-          <div className="table-responsive ad-904c82">
-            <table className="table table-custom align-middle mb-0 ad-979cb9">
+          <div className="table-responsive ui-box">
+            <table className="table table-custom align-middle mb-0 ui-table">
               <thead className="table-light">
                 <tr>
-                  <th className="text-center ad-7d5d6b">NO.</th>
-                  <th className="ad-4ff061">DATE &amp; TIME</th>
-                  <th className="ad-73b318">CUSTOMER NAME</th>
-                  <th className="ad-432a71">CONTACT INFO</th>
-                  <th className="ad-6483dd">SUBJECT</th>
-                  <th className="ad-9412e7">MESSAGE PREVIEW</th>
-                  <th className="text-center ad-e18faf">ACTION</th>
+                  <th className="text-center ui-head-cell-w-50">NO.</th>
+                  <th className="ui-head-cell-w-160">DATE &amp; TIME</th>
+                  <th className="contacts-head-cell">CUSTOMER NAME</th>
+                  <th className="ui-head-cell-minw-200">CONTACT INFO</th>
+                  <th className="ui-head-cell-minw-160">SUBJECT</th>
+                  <th className="contacts-head-cell-2">MESSAGE PREVIEW</th>
+                  <th className="text-center ui-head-cell-w-120">ACTION</th>
                 </tr>
               </thead>
               <tbody>
@@ -281,7 +281,7 @@ export default function AdminContactsPage() {
                               year: "numeric",
                             })}
                           </div>
-                          <div className="extra-small text-muted ad-5f69c7">
+                          <div className="extra-small text-muted ui-text-fs-11">
                             {new Date(item.created_at).toLocaleTimeString([], {
                               hour: "2-digit",
                               minute: "2-digit",
@@ -304,14 +304,14 @@ export default function AdminContactsPage() {
                               href={`tel:${item.phone}`}
                               className="text-decoration-none small text-dark d-flex align-items-center gap-1"
                             >
-                              <i className="bi bi-telephone text-primary ad-5f69c7"></i>
+                              <i className="bi bi-telephone text-primary ui-text-fs-11"></i>
                               <span>{item.phone}</span>
                             </a>
                           </div>
                           <div>
                             <a
                               href={`mailto:${item.email}`}
-                              className="text-decoration-none text-muted small d-flex align-items-center gap-1 text-truncate ad-dded11"
+                              className="text-decoration-none text-muted small d-flex align-items-center gap-1 text-truncate contacts-link"
                             >
                               <i className="bi bi-envelope text-secondary"></i>
                               <span>{item.email}</span>
@@ -321,7 +321,7 @@ export default function AdminContactsPage() {
 
                         {/* 5. Subject */}
                         <td className="small">
-                          <span className="badge bg-light text-dark border text-truncate ad-472382">
+                          <span className="badge bg-light text-dark border text-truncate ui-text-maxw-160">
                             {item.subject || "General Inquiry"}
                           </span>
                         </td>
@@ -329,7 +329,7 @@ export default function AdminContactsPage() {
                         {/* 6. Message Preview */}
                         <td>
                           <div
-                            className="text-muted small text-truncate ad-8f2994"
+                            className="text-muted small text-truncate contacts-box-2"
                             onClick={() => handleOpenView(item)}
                             title="Click to view full message"
                           >
@@ -390,7 +390,7 @@ export default function AdminContactsPage() {
             =================================================================== */}
         {selectedInquiry && (
           <div
-            className="modal fade show d-block ad-bf3e1e"
+            className="modal fade show d-block ui-box-bg"
             tabIndex="-1"
           >
             <div className="modal-dialog modal-dialog-centered modal-lg">
@@ -449,7 +449,7 @@ export default function AdminContactsPage() {
                   <div className="mb-3">
                     <label className="fw-semibold small text-muted mb-1">Message Content:</label>
                     <div
-                      className="p-3 bg-white border rounded-3 text-dark ad-71a3cd"
+                      className="p-3 bg-white border rounded-3 text-dark contacts-box-3"
                     >
                       {selectedInquiry.message}
                     </div>
@@ -496,7 +496,7 @@ export default function AdminContactsPage() {
         {/* Delete Confirmation */}
         {deletingInquiry && (
           <div
-            className="modal fade show d-block ad-307820"
+            className="modal fade show d-block ui-box-bg-2"
             tabIndex="-1"
           >
             <div className="modal-dialog modal-dialog-centered">

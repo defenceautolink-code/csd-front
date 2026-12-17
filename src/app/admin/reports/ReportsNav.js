@@ -52,7 +52,7 @@ export default function ReportsNav() {
                     isActive
                       ? "active bg-primary text-white shadow-sm fw-semibold"
                       : "text-dark bg-light hover-bg-secondary border"
-                  } ad-66aa10`}
+                  } reports-nav-link`}
                 >
                   <span className="d-inline-flex align-items-center gap-2">
                     <i className={`bi ${item.icon}`}></i>
@@ -61,7 +61,7 @@ export default function ReportsNav() {
                   <span
                     className={`badge rounded-pill text-xs px-2 py-1 ${
                       isActive ? "bg-white text-primary" : "bg-white text-muted border"
-                    } ad-e71033`}
+                    } ui-text-fs-11-3`}
                   >
                     {item.badge}
                   </span>

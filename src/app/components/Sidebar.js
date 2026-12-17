@@ -118,7 +118,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
           <div className="brand-logo-badge">
             <img src="/image/logo.png" alt="Defence Autolink Logo" />
           </div>
-          <div className="brand-text d-flex flex-column ad-6d24f2">
+          <div className="brand-text d-flex flex-column ui-box-9">
             <span className="brand-title text-truncate">Defence Autolink</span>
             <span className="brand-subtitle text-truncate">
               {displayRoleName} Workspace
@@ -969,16 +969,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
         <div className="sidebar-user-card">
           <Link
             href="/admin/profile"
-            className="d-flex align-items-center gap-2 text-decoration-none ad-75c3f7"
+            className="d-flex align-items-center gap-2 text-decoration-none sidebar-link"
             onClick={onCloseMobile}
             title="View & Manage Profile"
           >
-            <div className="ad-0ea24a"
+            <div className="sidebar-box"
               style={{ background: getRoleBadgeGradient() }}
             >
               {currentUser?.name ? currentUser.name.charAt(0).toUpperCase() : "A"}
             </div>
-            <div className="sidebar-user-info ad-6d24f2">
+            <div className="sidebar-user-info ui-box-9">
               <h6 className="sidebar-user-name text-truncate mb-0">{currentUser?.name || "Alexander Vance"}</h6>
               <p className="sidebar-user-role text-truncate mb-0">{displayRoleName}</p>
             </div>

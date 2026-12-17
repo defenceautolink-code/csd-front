@@ -69,7 +69,7 @@ function SearchableSelect({
       <button
         type="button"
         className={`form-select form-select-sm text-start d-flex align-items-center justify-content-between text-truncate ${isOpen ? "border-primary shadow-sm" : ""
-          } ad-c1f2e0`}
+          } logs-btn`}
         onClick={() => setIsOpen((prev) => !prev)}
         title={selectedOption ? selectedOption.label : placeholder}
       >
@@ -82,7 +82,7 @@ function SearchableSelect({
       {/* Dropdown Menu */}
       {isOpen && (
         <div
-          className="dropdown-menu show shadow-lg border p-2 ad-3877dc"
+          className="dropdown-menu show shadow-lg border p-2 logs-box"
           style={{ minWidth: width === "100%" ? "100%" : Math.max(parseInt(width, 10) || 200, 240) + "px" }}
         >
           {/* Search Input */}
@@ -117,7 +117,7 @@ function SearchableSelect({
           </div>
 
           {/* Options List */}
-          <div className="overflow-auto flex-grow-1 ad-f319ce">
+          <div className="overflow-auto flex-grow-1 logs-box-2">
             {filteredOptions.length === 0 ? (
               <div className="text-muted small text-center py-3">No matching results</div>
             ) : (
@@ -128,7 +128,7 @@ function SearchableSelect({
                     key={opt.value}
                     type="button"
                     className={`dropdown-item text-wrap rounded py-1 px-2 d-flex flex-column mb-1 ${isSelected ? "active bg-primary text-white" : ""
-                      } ad-c280e9`}
+                      } logs-btn-2`}
                     onClick={() => handleSelect(opt.value)}
                   >
                     <div className="d-flex align-items-center justify-content-between w-100">
@@ -136,7 +136,7 @@ function SearchableSelect({
                       {opt.badge && (
                         <span
                           className={`badge ${isSelected ? "bg-white text-primary" : "bg-light text-muted border"
-                            } ms-1 small ad-b0551a`}
+                            } ms-1 small ui-text-fs-10`}
                         >
                           {opt.badge}
                         </span>
@@ -144,7 +144,7 @@ function SearchableSelect({
                     </div>
                     {opt.sublabel && (
                       <span
-                        className={`small text-truncate ${isSelected ? "text-white-50" : "text-muted"} ad-5f69c7`}
+                        className={`small text-truncate ${isSelected ? "text-white-50" : "text-muted"} ui-text-fs-11`}
                       >
                         {opt.sublabel}
                       </span>
@@ -348,7 +348,7 @@ export default function ActivityLogsPage() {
       case "post":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-ce234f"
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center logs-text"
           >
             <i className="bi bi-plus-circle me-1"></i>ADD
           </span>
@@ -359,7 +359,7 @@ export default function ActivityLogsPage() {
       case "patch":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-4a99a9"
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center logs-text-2"
           >
             <i className="bi bi-pencil-square me-1"></i>EDIT
           </span>
@@ -368,7 +368,7 @@ export default function ActivityLogsPage() {
       case "soft_delete":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-bb711a"
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center logs-text-3"
           >
             <i className="bi bi-trash me-1"></i>TRASH
           </span>
@@ -376,7 +376,7 @@ export default function ActivityLogsPage() {
       case "restore":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-8b4421"
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center logs-text-4"
           >
             <i className="bi bi-arrow-counterclockwise me-1"></i>RESTORE
           </span>
@@ -384,7 +384,7 @@ export default function ActivityLogsPage() {
       case "delete":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-404944"
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center logs-text-5"
           >
             <i className="bi bi-trash3 me-1"></i>DELETE
           </span>
@@ -393,7 +393,7 @@ export default function ActivityLogsPage() {
       case "email":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-8e0604"
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center logs-text-6"
           >
             <i className="bi bi-send-fill me-1"></i>SEND
           </span>
@@ -402,7 +402,7 @@ export default function ActivityLogsPage() {
       case "printed":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-84b1a4"
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center logs-text-7"
           >
             <i className="bi bi-printer-fill me-1"></i>PRINT
           </span>
@@ -410,7 +410,7 @@ export default function ActivityLogsPage() {
       case "login":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-8e0604"
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center logs-text-6"
           >
             <i className="bi bi-box-arrow-in-right me-1"></i>LOGIN
           </span>
@@ -418,7 +418,7 @@ export default function ActivityLogsPage() {
       case "logout":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-84b1a4"
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center logs-text-7"
           >
             <i className="bi bi-box-arrow-right me-1"></i>LOGOUT
           </span>
@@ -426,7 +426,7 @@ export default function ActivityLogsPage() {
       case "export":
         return (
           <span
-            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center ad-cbcac9"
+            className="badge px-2 py-1 fw-semibold d-inline-flex align-items-center logs-text-8"
           >
             <i className="bi bi-file-earmark-arrow-down me-1"></i>EXPORT
           </span>
@@ -434,7 +434,7 @@ export default function ActivityLogsPage() {
       default:
         return (
           <span
-            className="badge bg-light text-dark border px-2 py-1 fw-semibold ad-b5cf88"
+            className="badge bg-light text-dark border px-2 py-1 fw-semibold logs-text-9"
           >
             {action ? action.toUpperCase() : "ACTION"}
           </span>
@@ -562,57 +562,57 @@ export default function ActivityLogsPage() {
 
         {/* Action Color Guide Note */}
         <div
-          className="card shadow-sm ad-d11d6f"
+          className="card shadow-sm logs-box-3"
         >
           <div className="d-flex flex-wrap align-items-center gap-2">
-            <span className="text-dark small fw-bold d-flex align-items-center gap-1.5 me-1 ad-5a23e8">
+            <span className="text-dark small fw-bold d-flex align-items-center gap-1.5 me-1 ui-note-fs-12">
               <i className="bi bi-info-circle-fill text-primary"></i>
               <span>Action Color Guide:</span>
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-5b3d9c"
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center logs-text-10"
               title="Record Created / Added"
             >
               <i className="bi bi-plus-circle me-1"></i>Green: ADD (Create)
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-3a221e"
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center logs-text-11"
               title="Record Edited / Updated"
             >
               <i className="bi bi-pencil-square me-1"></i>Yellow: EDIT (Update)
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-a2a899"
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center logs-text-12"
               title="Record moved to Trash"
             >
               <i className="bi bi-trash me-1"></i>Amber: TRASH (Archive)
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-ad5bec"
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center logs-text-13"
               title="Record Restored"
             >
               <i className="bi bi-arrow-counterclockwise me-1"></i>Light Green: RESTORE
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-89fe40"
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center logs-text-14"
               title="Record Permanently Deleted"
             >
               <i className="bi bi-trash3 me-1"></i>Red: DELETE
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-483cd6"
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center logs-text-15"
               title="Quotation / Email Sent or Login"
             >
               <i className="bi bi-send-fill me-1"></i>Blue: SEND / LOGIN
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-ba75e4"
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center logs-text-16"
               title="Data Exported"
             >
               <i className="bi bi-file-earmark-arrow-down me-1"></i>Cyan: EXPORT
             </span>
             <span
-              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center ad-eeb3ea"
+              className="badge px-2.5 py-1 fw-semibold d-inline-flex align-items-center logs-text-17"
               title="Logout or Print"
             >
               <i className="bi bi-box-arrow-right me-1"></i>Gray: LOGOUT / PRINT
@@ -678,7 +678,7 @@ export default function ActivityLogsPage() {
               {/* 4. Start Date */}
               <input
                 type="date"
-                className="form-control form-control-sm ad-45f2b7"
+                className="form-control form-control-sm ui-head-cell-w-130"
                 value={startDate}
                 onChange={(e) => {
                   setStartDate(e.target.value);
@@ -690,7 +690,7 @@ export default function ActivityLogsPage() {
               {/* 5. End Date */}
               <input
                 type="date"
-                className="form-control form-control-sm ad-45f2b7"
+                className="form-control form-control-sm ui-head-cell-w-130"
                 value={endDate}
                 onChange={(e) => {
                   setEndDate(e.target.value);
@@ -702,7 +702,7 @@ export default function ActivityLogsPage() {
               {/* 6. Search Box */}
               <input
                 type="text"
-                className="form-control form-control-sm ad-cac04b"
+                className="form-control form-control-sm ui-select-w-150"
                 placeholder="Search detail, IP..."
                 value={searchTerm}
                 onChange={(e) => {
@@ -725,17 +725,17 @@ export default function ActivityLogsPage() {
           </div>
 
           {/* Table: No, User (ID, Name, Mobile), Module, Action, Detail, IP Address, Time (IST) */}
-          <div className="table-responsive ad-acf8a3">
-            <table className="table table-custom mb-0 ad-979cb9">
+          <div className="table-responsive logs-box-4">
+            <table className="table table-custom mb-0 ui-table">
               <thead>
                 <tr>
-                  <th className="ad-c91bd1">No</th>
-                  <th className="ad-beee5f">User</th>
-                  <th className="ad-7da005">Module</th>
-                  <th className="ad-f9be71">Action</th>
-                  <th className="ad-70207c">Detail</th>
-                  <th className="ad-a05150">IP Address</th>
-                  <th className="ad-fbbcdb">Date & Time (IST)</th>
+                  <th className="logs-head-cell">No</th>
+                  <th className="logs-head-cell-2">User</th>
+                  <th className="logs-head-cell-3">Module</th>
+                  <th className="logs-head-cell-4">Action</th>
+                  <th className="logs-head-cell-5">Detail</th>
+                  <th className="logs-head-cell-6">IP Address</th>
+                  <th className="logs-head-cell-7">Date & Time (IST)</th>
                 </tr>
               </thead>
               <tbody>
@@ -756,30 +756,30 @@ export default function ActivityLogsPage() {
                   logs.map((log, index) => (
                     <tr key={log.id}>
                       {/* No / Index */}
-                      <td className="ad-5c1c74">
+                      <td className="logs-cell">
                         <span className="text-muted small">
                           {(currentPage - 1) * perPage + index + 1}
                         </span>
                       </td>
 
                       {/* User: Name, ID, Mobile */}
-                      <td className="ad-8ea31c">
+                      <td className="logs-cell-2">
                         {log.user ? (
                           <div className="d-flex align-items-center gap-2">
                             <div
-                              className="rounded-circle bg-primary-subtle text-primary fw-bold d-flex align-items-center justify-content-center flex-shrink-0 ad-0841ba"
+                              className="rounded-circle bg-primary-subtle text-primary fw-bold d-flex align-items-center justify-content-center flex-shrink-0 logs-box-5"
                             >
                               {log.user.name?.charAt(0).toUpperCase() || "U"}
                             </div>
-                            <div className="d-flex flex-column text-truncate ad-e87efb">
-                              <div className="fw-semibold text-dark lh-sm text-truncate ad-c280e9">
+                            <div className="d-flex flex-column text-truncate logs-box-6">
+                              <div className="fw-semibold text-dark lh-sm text-truncate logs-btn-2">
                                 {log.user.name}{" "}
-                                <span className="badge bg-light text-muted border ms-1 small ad-b0551a">
+                                <span className="badge bg-light text-muted border ms-1 small ui-text-fs-10">
                                   #{log.user.id}
                                 </span>
                               </div>
-                              <div className="text-muted d-flex align-items-center gap-1 mt-0.5 small ad-5f69c7">
-                                <i className="bi bi-telephone text-secondary ad-b0551a"></i>
+                              <div className="text-muted d-flex align-items-center gap-1 mt-0.5 small ui-text-fs-11">
+                                <i className="bi bi-telephone text-secondary ui-text-fs-10"></i>
                                 <span>{log.user.phone || log.user_phone || "No Mobile"}</span>
                               </div>
                             </div>
@@ -787,7 +787,7 @@ export default function ActivityLogsPage() {
                         ) : log.user_id ? (
                           <div>
                             <span className="fw-medium text-dark small">User #{log.user_id}</span>
-                            <div className="text-muted small ad-5f69c7">
+                            <div className="text-muted small ui-text-fs-11">
                               {log.user_phone && log.user_phone !== "-" ? `📞 ${log.user_phone}` : "Deleted User"}
                             </div>
                           </div>
@@ -799,36 +799,36 @@ export default function ActivityLogsPage() {
                       </td>
 
                       {/* Module */}
-                      <td className="ad-8ea31c">
-                        <span className="badge bg-light text-dark border px-2 py-1 fw-medium ad-1dcd18">
+                      <td className="logs-cell-2">
+                        <span className="badge bg-light text-dark border px-2 py-1 fw-medium ui-note-fs-12-2">
                           <i className="bi bi-folder2 me-1 text-primary"></i>
                           {log.module}
                         </span>
                       </td>
 
                       {/* Action */}
-                      <td className="ad-5c1c74">
+                      <td className="logs-cell">
                         {getActionBadge(log.action)}
                       </td>
 
                       {/* Detail */}
-                      <td className="ad-59d1ff">
-                        <span className="text-dark fw-medium ad-c280e9">
+                      <td className="logs-cell-3">
+                        <span className="text-dark fw-medium logs-btn-2">
                           {log.detail || "-"}
                         </span>
                       </td>
 
                       {/* IP Address (IPv4) */}
-                      <td className="ad-5c1c74">
-                        <span className="badge bg-light text-secondary border font-monospace px-2 py-1 ad-5f69c7">
+                      <td className="logs-cell">
+                        <span className="badge bg-light text-secondary border font-monospace px-2 py-1 ui-text-fs-11">
                           <i className="bi bi-hdd-network me-1 text-muted"></i>
                           {log.ip_address || "127.0.0.1"}
                         </span>
                       </td>
 
                       {/* Date & Time (IST) */}
-                      <td className="ad-89416e">
-                        <div className="d-flex align-items-center gap-1.5 text-secondary ad-5a23e8">
+                      <td className="logs-cell-4">
+                        <div className="d-flex align-items-center gap-1.5 text-secondary ui-note-fs-12">
                           <i className="bi bi-clock me-1 text-primary"></i>
                           <span>{formatISTDateTime(log.raw_time, log.created_at)}</span>
                         </div>
@@ -862,24 +862,24 @@ export default function ActivityLogsPage() {
       {/* Delete 2 Months Old Confirmation Modal */}
       {showDeleteModal && (
         <div
-          className="modal fade show d-block ad-e11a30"
+          className="modal fade show d-block logs-box-7"
           tabIndex="-1"
           role="dialog"
           aria-modal="true"
         >
-          <div className="modal-dialog modal-dialog-centered ad-af6edb">
-            <div className="modal-content shadow-lg border-0 ad-389b8e">
+          <div className="modal-dialog modal-dialog-centered ui-box-maxw-460">
+            <div className="modal-content shadow-lg border-0 ui-box-6">
               <div
-                className="modal-header d-flex justify-content-between align-items-center px-3 py-3 ad-408c22"
+                className="modal-header d-flex justify-content-between align-items-center px-3 py-3 logs-box-8"
               >
                 <div className="d-flex align-items-center gap-2">
                   <div
-                    className="rounded-circle d-flex align-items-center justify-content-center ad-ce96c1"
+                    className="rounded-circle d-flex align-items-center justify-content-center logs-box-9"
                   >
                     <i className="bi bi-exclamation-triangle-fill"></i>
                   </div>
                   <h5
-                    className="mb-0 fw-bold ad-25021c"
+                    className="mb-0 fw-bold logs-title"
                   >
                     Delete Old Activity Logs?
                   </h5>
@@ -899,13 +899,13 @@ export default function ActivityLogsPage() {
                 </p>
 
                 <div
-                  className="p-3 rounded-3 border mb-2.5 ad-5c2a98"
+                  className="p-3 rounded-3 border mb-2.5 logs-box-10"
                 >
                   <div className="d-flex align-items-center gap-2 text-danger fw-semibold small mb-1">
                     <i className="bi bi-calendar-x-fill"></i>
                     <span>Cut-off Date: {getTwoMonthCutoffDate()}</span>
                   </div>
-                  <p className="small text-muted mb-0 ad-3c520f">
+                  <p className="small text-muted mb-0 logs-text-18">
                     All activity log records created <strong>before {getTwoMonthCutoffDate()}</strong> will be permanently deleted. Data from the last 2 months will remain safe and intact.
                   </p>
                 </div>

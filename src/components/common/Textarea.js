@@ -55,7 +55,7 @@ export default function Textarea({
 
       {error && <div className="invalid-feedback d-block small mt-1">{error}</div>}
       {!error && helperText && (
-        <small className="text-muted d-block mt-1 ad-86a87b">
+        <small className="text-muted d-block mt-1 ui-box-fs-12">
           {helperText}
         </small>
       )}

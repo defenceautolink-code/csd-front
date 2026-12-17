@@ -388,9 +388,9 @@ export default function ModelPage() {
                 {filteredModels.length} Models
               </span>
             </div>
-            <div className="d-flex flex-wrap gap-2 ad-d7184d">
+            <div className="d-flex flex-wrap gap-2 ui-box-maxw-550">
               <select
-                className="form-select form-select-sm ad-249544"
+                className="form-select form-select-sm ui-head-cell-w-140"
                 value={segmentFilter}
                 onChange={(e) => setSegmentFilter(e.target.value)}
               >
@@ -400,7 +400,7 @@ export default function ModelPage() {
               </select>
 
               <select
-                className="form-select form-select-sm ad-4ff061"
+                className="form-select form-select-sm ui-head-cell-w-160"
                 value={brandFilter}
                 onChange={(e) => setBrandFilter(e.target.value)}
               >
@@ -414,7 +414,7 @@ export default function ModelPage() {
 
               <input
                 type="text"
-                className="form-control form-control-sm ad-2578a1"
+                className="form-control form-control-sm ui-head-cell-w-180"
                 placeholder="Search model name..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -426,8 +426,8 @@ export default function ModelPage() {
             <table className="table table-custom">
               <thead>
                 <tr>
-                  <th className="ad-8059a9">No</th>
-                  <th className="text-center ad-64a90d">Actions</th>
+                  <th className="ui-head-cell-w-60">No</th>
+                  <th className="text-center ui-head-cell-w-90">Actions</th>
                   <th>Model Name</th>
                   <th>Brand</th>
                   <th>Segment</th>
@@ -547,7 +547,7 @@ export default function ModelPage() {
             ------------------------------------------------------------------ */}
         {showAddModal && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom ui-box-maxw-520" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-car-front-fill text-info"></i> Add Model
@@ -567,7 +567,7 @@ export default function ModelPage() {
                       Vehicle Segment <span className="text-danger">*</span>
                     </label>
                     <div
-                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ad-8b0a11 dark-surface"
+                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ui-box-bg-bordered dark-surface"
                     >
                       <div className="form-check mb-0">
                         <input
@@ -705,7 +705,7 @@ export default function ModelPage() {
             ------------------------------------------------------------------ */}
         {editModel && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom ui-box-maxw-520" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-pencil-square text-info"></i> Edit Model
@@ -725,7 +725,7 @@ export default function ModelPage() {
                       Vehicle Segment <span className="text-danger">*</span>
                     </label>
                     <div
-                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ad-8b0a11 dark-surface"
+                      className="p-2 rounded-2 d-flex align-items-center gap-4 dark-selection-box ui-box-bg-bordered dark-surface"
                     >
                       <div className="form-check mb-0">
                         <input
@@ -860,7 +860,7 @@ export default function ModelPage() {
             ------------------------------------------------------------------ */}
         {deleteTarget && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-af6edb" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom ui-box-maxw-460" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger d-flex align-items-center gap-2">
                   <i className="bi bi-exclamation-triangle-fill text-danger"></i> Delete Model
@@ -874,11 +874,11 @@ export default function ModelPage() {
 
               <div className="modal-body-custom">
                 {deleteError ? (
-                  <div className="alert alert-danger d-flex align-items-start gap-3 mb-0 py-3 px-3 border-0 rounded-3 shadow-sm ad-015630">
+                  <div className="alert alert-danger d-flex align-items-start gap-3 mb-0 py-3 px-3 border-0 rounded-3 shadow-sm ui-box-bg-color">
                     <i className="bi bi-shield-slash-fill text-danger fs-4 mt-0 flex-shrink-0"></i>
                     <div>
                       <div className="fw-bolder mb-1 fs-6">Deletion Restricted</div>
-                      <div className="small ad-bedd66">{deleteError}</div>
+                      <div className="small ui-box-3">{deleteError}</div>
                     </div>
                   </div>
                 ) : (

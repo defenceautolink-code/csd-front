@@ -72,7 +72,7 @@ export default function Search({
       style={{ width }}
     >
       <i
-        className="bi bi-search position-absolute text-muted ad-5d50f5"
+        className="bi bi-search position-absolute text-muted search-icon"
       ></i>
 
       <input
@@ -88,7 +88,7 @@ export default function Search({
       {internalValue && (
         <button
           type="button"
-          className="btn btn-link position-absolute text-muted p-0 border-0 ad-b06e26"
+          className="btn btn-link position-absolute text-muted p-0 border-0 search-btn"
           onClick={handleClear}
           title="Clear search"
           aria-label="Clear search"

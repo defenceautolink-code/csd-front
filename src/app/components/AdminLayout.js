@@ -191,7 +191,7 @@ function AdminLayoutInner({ children }) {
         <div className="modal-backdrop-custom">
           <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header-custom">
-              <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold ad-c1aac3">
+              <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold ui-label-color">
                 <i className="bi bi-person-plus-fill text-primary"></i> Quick Add New Lead
               </h5>
               <button

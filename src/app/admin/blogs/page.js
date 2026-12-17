@@ -310,7 +310,7 @@ export default function AdminBlogsPage() {
         <div className="row g-3 mb-4">
           <div className="col-xl-4 col-sm-6">
             <div
-              className={`card stat-card h-100 ${statusFilter === "all" ? "border-primary shadow" : ""} ad-2bd33e`}
+              className={`card stat-card h-100 ${statusFilter === "all" ? "border-primary shadow" : ""} ui-box-clickable`}
               onClick={() => {
                 setStatusFilter("all");
                 setCurrentPage(1);
@@ -329,7 +329,7 @@ export default function AdminBlogsPage() {
 
           <div className="col-xl-4 col-sm-6">
             <div
-              className={`card stat-card h-100 ${statusFilter === "active" ? "border-success shadow" : ""} ad-2bd33e`}
+              className={`card stat-card h-100 ${statusFilter === "active" ? "border-success shadow" : ""} ui-box-clickable`}
               onClick={() => {
                 setStatusFilter("active");
                 setCurrentPage(1);
@@ -348,7 +348,7 @@ export default function AdminBlogsPage() {
 
           <div className="col-xl-4 col-sm-6">
             <div
-              className={`card stat-card h-100 ${statusFilter === "inactive" ? "border-secondary shadow" : ""} ad-2bd33e`}
+              className={`card stat-card h-100 ${statusFilter === "inactive" ? "border-secondary shadow" : ""} ui-box-clickable`}
               onClick={() => {
                 setStatusFilter("inactive");
                 setCurrentPage(1);
@@ -377,7 +377,7 @@ export default function AdminBlogsPage() {
                   <i className="bi bi-funnel-fill text-primary"></i> Status:
                 </span>
                 <select
-                  className="form-select form-select-sm fw-semibold shadow-sm ad-4ff061"
+                  className="form-select form-select-sm fw-semibold shadow-sm ui-head-cell-w-160"
                   value={statusFilter}
                   onChange={(e) => {
                     setStatusFilter(e.target.value);
@@ -396,7 +396,7 @@ export default function AdminBlogsPage() {
 
               {/* Right Side: Search Bar & Refresh */}
               <div className="d-flex align-items-center gap-2 ms-auto">
-                <div className="position-relative ad-f3eea1">
+                <div className="position-relative ui-box-w-260">
                   <input
                     type="text"
                     className="form-control form-control-sm pe-4"
@@ -410,7 +410,7 @@ export default function AdminBlogsPage() {
                   {searchTerm && (
                     <button
                       type="button"
-                      className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted ad-58ae73"
+                      className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted ui-btn-fs-12-bordered"
                       onClick={() => setSearchTerm("")}
                     >
                       <i className="bi bi-x-circle-fill"></i>
@@ -432,16 +432,16 @@ export default function AdminBlogsPage() {
           </div>
 
           {/* Table */}
-          <div className="table-responsive ad-904c82">
-            <table className="table table-custom align-middle mb-0 ad-979cb9">
+          <div className="table-responsive ui-box">
+            <table className="table table-custom align-middle mb-0 ui-table">
               <thead className="table-light">
                 <tr>
-                  <th className="text-center ad-7d5d6b">NO.</th>
-                  <th className="text-center ad-aa2ae1">IMAGE</th>
-                  <th className="ad-f96eaf">BLOG TITLE &amp; SLUG</th>
-                  <th className="ad-4ff061">PUBLISH DATE</th>
-                  <th className="text-center ad-45f2b7">STATUS</th>
-                  <th className="text-center ad-63facf">ACTION</th>
+                  <th className="text-center ui-head-cell-w-50">NO.</th>
+                  <th className="text-center ui-head-cell-w-80">IMAGE</th>
+                  <th className="blogs-head-cell">BLOG TITLE &amp; SLUG</th>
+                  <th className="ui-head-cell-w-160">PUBLISH DATE</th>
+                  <th className="text-center ui-head-cell-w-130">STATUS</th>
+                  <th className="text-center ui-head-cell-w-110">ACTION</th>
                 </tr>
               </thead>
               <tbody>
@@ -477,7 +477,7 @@ export default function AdminBlogsPage() {
                           <img
                             src={getFullImageUrl(blog.img)}
                             alt={blog.title}
-                            className="rounded border ad-07d1e1"
+                            className="rounded border blogs-img"
                             onError={(e) => {
                               e.currentTarget.src = "/visitor/home/1775506047_Tata-Safari-Facelift-1160x653.webp";
                             }}
@@ -486,10 +486,10 @@ export default function AdminBlogsPage() {
 
                         {/* 3. Title & Slug */}
                         <td>
-                          <div className="fw-bold text-dark text-truncate ad-332b66">
+                          <div className="fw-bold text-dark text-truncate ui-box-maxw-340">
                             {blog.title}
                           </div>
-                          <div className="text-muted small text-truncate ad-f99f86">
+                          <div className="text-muted small text-truncate ui-box-maxw-340-fs-11">
                             <i className="bi bi-link-45deg me-1"></i>/blogs/{blog.slug}
                           </div>
                         </td>
@@ -509,11 +509,11 @@ export default function AdminBlogsPage() {
                             </span>
                           </div>
                           {isFuture ? (
-                            <span className="badge bg-warning-subtle text-dark border border-warning ad-b0551a">
+                            <span className="badge bg-warning-subtle text-dark border border-warning ui-text-fs-10">
                               <i className="bi bi-clock me-1"></i> Scheduled
                             </span>
                           ) : (
-                            <span className="text-success extra-small ad-b0551a">
+                            <span className="text-success extra-small ui-text-fs-10">
                               ✓ Live on website
                             </span>
                           )}
@@ -528,7 +528,7 @@ export default function AdminBlogsPage() {
                               blog.status === "active"
                                 ? "btn-success-subtle text-success border border-success"
                                 : "btn-secondary-subtle text-secondary border"
-                            } px-2 py-0 fw-semibold ad-303990`}
+                            } px-2 py-0 fw-semibold ui-btn-fs-11`}
                             onClick={() => run(`toggle-${blog.id}`, () => handleToggleStatus(blog))}
                             title="Click to toggle Active / Inactive"
                           >
@@ -605,7 +605,7 @@ export default function AdminBlogsPage() {
             =================================================================== */}
         {modalMode && (
           <div
-            className="modal fade show d-block ad-bf3e1e"
+            className="modal fade show d-block ui-box-bg"
             tabIndex="-1"
           >
             <div className="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
@@ -624,7 +624,7 @@ export default function AdminBlogsPage() {
                 </div>
 
                 <form onSubmit={handleSubmit}>
-                  <div className="modal-body p-4 ad-98ee81">
+                  <div className="modal-body p-4 ui-box-2">
                     <div className="row g-3">
                       {/* Title */}
                       <div className="col-12 col-md-8">
@@ -647,7 +647,7 @@ export default function AdminBlogsPage() {
                           URL Slug <span className="text-danger">*</span>
                         </label>
                         <div className="input-group">
-                          <span className="input-group-text bg-light text-muted small ad-5f69c7">
+                          <span className="input-group-text bg-light text-muted small ui-text-fs-11">
                             /blogs/
                           </span>
                           <input
@@ -706,7 +706,7 @@ export default function AdminBlogsPage() {
                             <img
                               src={formData.previewImg}
                               alt="Preview"
-                              className="rounded border ad-4c5990"
+                              className="rounded border blogs-img-2"
                             />
                             <span className="badge bg-dark-subtle text-dark border ms-2 small">Image Selected</span>
                           </div>
@@ -764,7 +764,7 @@ export default function AdminBlogsPage() {
             =================================================================== */}
         {deletingBlog && (
           <div
-            className="modal fade show d-block ad-307820"
+            className="modal fade show d-block ui-box-bg-2"
             tabIndex="-1"
           >
             <div className="modal-dialog modal-dialog-centered">

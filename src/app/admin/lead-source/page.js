@@ -333,7 +333,7 @@ export default function LeadSourcePage() {
                 {totalSources} Sources
               </span>
             </div>
-            <div className="ad-5060f6">
+            <div className="lead-source-box">
               <input
                 type="text"
                 className="form-control form-control-sm"
@@ -351,8 +351,8 @@ export default function LeadSourcePage() {
             <table className="table table-custom">
               <thead>
                 <tr>
-                  <th className="ad-8059a9">No</th>
-                  <th className="text-center ad-64a90d">Actions</th>
+                  <th className="ui-head-cell-w-60">No</th>
+                  <th className="text-center ui-head-cell-w-90">Actions</th>
                   <th>Source Title</th>
                   <th>Status</th>
                 </tr>
@@ -449,7 +449,7 @@ export default function LeadSourcePage() {
             ------------------------------------------------------------------ */}
         {showAddModal && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom ui-box-maxw-520" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-diagram-3 text-info"></i> Add Lead Source
@@ -522,7 +522,7 @@ export default function LeadSourcePage() {
             ------------------------------------------------------------------ */}
         {editSource && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom ui-box-maxw-520" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
                   <i className="bi bi-pencil-square text-info"></i> Edit Lead Source
@@ -595,7 +595,7 @@ export default function LeadSourcePage() {
             ------------------------------------------------------------------ */}
         {deleteTarget && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-50ef7c" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom ui-box-maxw-450" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger">
                   <i className="bi bi-exclamation-triangle-fill text-danger me-1"></i> Delete Lead Source

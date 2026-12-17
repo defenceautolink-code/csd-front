@@ -188,7 +188,7 @@ export default function ReportsPage() {
           <div className="page-header-actions d-flex flex-wrap align-items-center gap-2">
             {/* Period Dropdown */}
             <select
-              className="form-select form-select-sm ad-7078e4"
+              className="form-select form-select-sm ui-select"
               value={selectedPeriod}
               onChange={(e) => setSelectedPeriod(e.target.value)}
             >
@@ -206,7 +206,7 @@ export default function ReportsPage() {
 
             {/* Segment Filter */}
             <select
-              className="form-select form-select-sm ad-7078e4"
+              className="form-select form-select-sm ui-select"
               value={selectedSegment}
               onChange={(e) => setSelectedSegment(e.target.value)}
             >
@@ -395,9 +395,9 @@ export default function ReportsPage() {
                                 {stage.percentage}%)
                               </span>
                             </div>
-                            <div className="progress ad-45e341">
+                            <div className="progress reports-box">
                               <div
-                                className="progress-bar ad-9e250b"
+                                className="progress-bar reports-box-2"
                                 style={{ width: `${Math.min(stage.percentage, 100)}%`, background: getFunnelColor(idx) }}
                               ></div>
                             </div>
@@ -475,7 +475,7 @@ export default function ReportsPage() {
                 </div>
                 <div className="d-flex flex-wrap align-items-center gap-2">
                   {/* Search Staff */}
-                  <div className="input-group input-group-sm ad-99fa5e">
+                  <div className="input-group input-group-sm ui-box-w-220">
                     <span className="input-group-text bg-light border-end-0">
                       <i className="bi bi-search text-muted"></i>
                     </span>
@@ -576,14 +576,14 @@ export default function ReportsPage() {
                             <td>
                               <div className="d-flex align-items-center gap-2">
                                 <span
-                                  className={`badge ${rankColor} fw-bold rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0 ad-4eaf59`}
+                                  className={`badge ${rankColor} fw-bold rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0 reports-text`}
                                 >
                                   #{rep.rank}
                                 </span>
                                 <img
                                   src={avatarSrc}
                                   alt={rep.rep_name || "Sales Rep"}
-                                  className="avatar rounded-circle flex-shrink-0 border ad-79b461"
+                                  className="avatar rounded-circle flex-shrink-0 border reports-img"
                                   onError={(e) => {
                                     e.target.src = "/image/avatar-1.svg";
                                   }}
@@ -595,9 +595,9 @@ export default function ReportsPage() {
                                     title="Click to view assigned customer leads"
                                   >
                                     {rep.rep_name}
-                                    <i className="bi bi-box-arrow-up-right ms-1 text-muted ad-e71033"></i>
+                                    <i className="bi bi-box-arrow-up-right ms-1 text-muted ui-text-fs-11-3"></i>
                                   </Link>
-                                  <span className="text-muted d-block ad-86a87b">
+                                  <span className="text-muted d-block ui-box-fs-12">
                                     {rep.designation || "Sales Consultant"}
                                   </span>
                                 </div>
@@ -630,7 +630,7 @@ export default function ReportsPage() {
                             <td>
                               <div className="d-flex align-items-center gap-2">
                                 <div
-                                  className="progress flex-grow-1 ad-68c06b"
+                                  className="progress flex-grow-1 reports-box-3"
                                 >
                                   <div
                                     className="progress-bar bg-success"

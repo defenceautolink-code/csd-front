@@ -280,7 +280,7 @@ export default function QuotationEditPage() {
                 ---------------------------------------------------- */}
             <div className="col-xl-4 col-lg-5">
               {/* Customer Information Card */}
-              <div className="card mb-4 ad-9ebdb1">
+              <div className="card mb-4 quotation-detail-edit-box">
                 <div className="card-header">
                   <h5 className="card-title mb-0 d-flex align-items-center gap-2">
                     <i className="bi bi-person-badge-fill text-primary"></i>
@@ -459,13 +459,13 @@ export default function QuotationEditPage() {
                     <table className="table table-custom align-middle mb-0">
                       <thead className="border-bottom border-secondary border-opacity-25 text-secondary small text-uppercase">
                         <tr>
-                          <th className="py-3 px-3 ad-36a17f">Item Particulars</th>
-                          <th className="py-3 px-2 text-center ad-618dfe">Qty</th>
-                          <th className="py-3 px-2 text-end ad-bab089">Unit Price (₹)</th>
-                          <th className="py-3 px-2 text-end ad-436246">Discount (₹)</th>
-                          <th className="py-3 px-2 text-center ad-618dfe">Tax %</th>
-                          <th className="py-3 px-3 text-end ad-fd677b">Total (₹)</th>
-                          <th className="py-3 px-2 text-center ad-08fa11"></th>
+                          <th className="py-3 px-3 quotation-detail-edit-head-cell">Item Particulars</th>
+                          <th className="py-3 px-2 text-center ui-head-cell-4">Qty</th>
+                          <th className="py-3 px-2 text-end ui-head-cell-2">Unit Price (₹)</th>
+                          <th className="py-3 px-2 text-end quotation-detail-edit-head-cell-2">Discount (₹)</th>
+                          <th className="py-3 px-2 text-center ui-head-cell-4">Tax %</th>
+                          <th className="py-3 px-3 text-end quotation-detail-edit-head-cell-3">Total (₹)</th>
+                          <th className="py-3 px-2 text-center quotation-detail-edit-head-cell-4"></th>
                         </tr>
                       </thead>
                       <tbody>
@@ -484,7 +484,7 @@ export default function QuotationEditPage() {
                                 />
                                 <input
                                   type="text"
-                                  className="form-control form-control-sm text-secondary ad-86a87b"
+                                  className="form-control form-control-sm text-secondary ui-box-fs-12"
                                   placeholder="Item details..."
                                   value={item.description}
                                   onChange={(e) => handleItemChange(index, "description", e.target.value)}
@@ -595,7 +595,7 @@ export default function QuotationEditPage() {
 
                     <div className="col-md-6">
                       <div
-                        className="p-3 rounded-2 h-100 d-flex flex-column justify-content-center ad-39086f"
+                        className="p-3 rounded-2 h-100 d-flex flex-column justify-content-center quotation-detail-edit-box-2"
                       >
                         <span className="text-secondary small text-uppercase fw-bold">Updated Grand Total</span>
                         <div className="fs-3 fw-bold text-primary mt-1">

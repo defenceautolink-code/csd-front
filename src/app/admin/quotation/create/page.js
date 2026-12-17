@@ -747,7 +747,7 @@ function SendQuotationPageContent() {
 
             {can("quotation.email") && <button
               type="button"
-              className="btn btn-outline-custom d-flex align-items-center gap-1 ad-bd173e"
+              className="btn btn-outline-custom d-flex align-items-center gap-1 quotation-create-btn"
               onClick={handleOpenEmailModal}
             >
               <i className="bi bi-envelope-fill"></i>
@@ -815,7 +815,7 @@ function SendQuotationPageContent() {
 
                     {showLeadDropdown && (
                       <div
-                        className="position-absolute start-0 end-0 mt-1 shadow-lg border rounded-3 p-1 bg-white ad-413df4"
+                        className="position-absolute start-0 end-0 mt-1 shadow-lg border rounded-3 p-1 bg-white ui-box-maxh-250"
                       >
                         {(() => {
                           const q = (leadSearchText || "").toLowerCase().trim();
@@ -842,7 +842,7 @@ function SendQuotationPageContent() {
                                 key={l.id}
                                 className={`p-2 rounded-2 d-flex align-items-center justify-content-between border-bottom border-light ${
                                   isSelected ? "bg-primary-subtle" : ""
-                                } ad-2bd33e`}
+                                } ui-box-clickable`}
                                 onClick={() => {
                                   setLeadSearchText(`${l.name || "Lead"} (${l.phone || "-"})`);
                                   setShowLeadDropdown(false);
@@ -851,7 +851,7 @@ function SendQuotationPageContent() {
                               >
                                 <div>
                                   <div className="fw-bold text-dark small">{l.name || "Customer"}</div>
-                                  <div className="text-muted ad-86a87b">
+                                  <div className="text-muted ui-box-fs-12">
                                     <i className="bi bi-telephone me-1"></i>
                                     {l.phone || "-"} • {l.model_variant || l.brand_name || "Vehicle"}
                                   </div>
@@ -1218,14 +1218,14 @@ function SendQuotationPageContent() {
               ---------------------------------------------------- */}
           <div className="col-xl-7 col-lg-7">
             <div
-              className="card h-100 border shadow-sm rounded-3 p-4 bg-white ad-d3e057"
+              className="card h-100 border shadow-sm rounded-3 p-4 bg-white ui-box-12"
             >
               <div className="d-flex align-items-center justify-content-between pb-3 border-bottom mb-3 flex-wrap gap-2">
                 <div>
                   <h5 className="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
                     <i className="bi bi-shuffle text-primary"></i>
                     <span>Comparable & Alternative Models</span>
-                    <span className="badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold rounded-pill px-2 py-0.5 ad-5f69c7">
+                    <span className="badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold rounded-pill px-2 py-0.5 ui-text-fs-11">
                       ± ₹1,00,000 Range
                     </span>
                   </h5>
@@ -1257,12 +1257,12 @@ function SendQuotationPageContent() {
               ) : !csdPrice || Number(csdPrice) <= 0 ? (
                 <div className="text-center py-5 my-auto">
                   <div
-                    className="mx-auto rounded-circle d-flex align-items-center justify-content-center mb-3 ad-b71c56"
+                    className="mx-auto rounded-circle d-flex align-items-center justify-content-center mb-3 ui-box-size-64-bg-2"
                   >
                     <i className="bi bi-car-front fs-2 text-primary"></i>
                   </div>
                   <h6 className="fw-bold text-dark">No Vehicle Variant Selected</h6>
-                  <p className="text-muted small mx-auto ad-332b66">
+                  <p className="text-muted small mx-auto ui-box-maxw-340">
                     Choose Brand, Model and Variant from the left form to automatically view all matching alternative vehicle models within <strong>± ₹1,00,000</strong> price range.
                   </p>
                 </div>
@@ -1275,7 +1275,7 @@ function SendQuotationPageContent() {
                   </p>
                 </div>
               ) : (
-                <div className="row g-3 ad-9981a1">
+                <div className="row g-3 ui-box-maxh-700">
                   {comparableVariants.map((v) => {
                     const vPrice = Number(v.price || 0);
                     const currentP = Number(csdPrice);
@@ -1287,20 +1287,20 @@ function SendQuotationPageContent() {
                         <div
                           className={`card h-100 p-3 rounded-3 border ${
                             isCurrentlySelected ? "border-primary bg-primary-subtle shadow-sm" : "hover-shadow-sm bg-light"
-                          } ad-c23f4c`}
+                          } ui-box-13`}
                         >
                           <div className="d-flex align-items-center justify-content-between mb-2">
-                            <span className="badge bg-dark text-white text-uppercase px-2 py-0.5 rounded ad-b0551a">
+                            <span className="badge bg-dark text-white text-uppercase px-2 py-0.5 rounded ui-text-fs-10">
                               {v.brand?.name || "Brand"}
                             </span>
                             {diff === 0 ? (
-                              <span className="badge bg-secondary text-white ad-b0551a">Current Match</span>
+                              <span className="badge bg-secondary text-white ui-text-fs-10">Current Match</span>
                             ) : diff > 0 ? (
-                              <span className="badge bg-danger-subtle text-danger border border-danger-subtle fw-bold ad-b0551a">
+                              <span className="badge bg-danger-subtle text-danger border border-danger-subtle fw-bold ui-text-fs-10">
                                 + ₹{diff.toLocaleString("en-IN")}
                               </span>
                             ) : (
-                              <span className="badge bg-success-subtle text-success border border-success-subtle fw-bold ad-b0551a">
+                              <span className="badge bg-success-subtle text-success border border-success-subtle fw-bold ui-text-fs-10">
                                 - ₹{Math.abs(diff).toLocaleString("en-IN")}
                               </span>
                             )}
@@ -1309,14 +1309,14 @@ function SendQuotationPageContent() {
                           <div className="fw-bold text-dark text-truncate" title={v.name}>
                             {v.name}
                           </div>
-                          <div className="text-muted small text-truncate mb-2 ad-86a87b">
+                          <div className="text-muted small text-truncate mb-2 ui-box-fs-12">
                             Model: {v.model?.name || "-"}
                           </div>
 
                           <div className="d-flex align-items-center justify-content-between mt-auto pt-2 border-top">
                             <div>
-                              <span className="text-muted small d-block ad-b0551a">CSD PRICE</span>
-                              <span className="fw-bolder text-success ad-c71449">
+                              <span className="text-muted small d-block ui-text-fs-10">CSD PRICE</span>
+                              <span className="fw-bolder text-success ui-text-fs-17">
                                 ₹{vPrice.toLocaleString("en-IN")}
                               </span>
                             </div>
@@ -1357,11 +1357,11 @@ function SendQuotationPageContent() {
             =================================================================== */}
         {showEmailModal && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom ui-box-maxw-520" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
-                <h5 className="modal-title-custom text-white d-flex align-items-center gap-2 mb-0 ad-c1aac3">
+                <h5 className="modal-title-custom text-white d-flex align-items-center gap-2 mb-0 ui-label-color">
                   <i className="bi bi-envelope-fill text-warning"></i>
-                  <span className="ad-c1aac3">Email Quotation to Client</span>
+                  <span className="ui-label-color">Email Quotation to Client</span>
                 </h5>
                 <button
                   type="button"

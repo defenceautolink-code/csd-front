@@ -207,10 +207,10 @@ export default function ProfilePage() {
 
   return (
     <AdminLayout>
-      <div className="container-fluid px-3 px-md-4 py-4 ad-685951">
+      <div className="container-fluid px-3 px-md-4 py-4 ui-box-bg-9">
         {/* Breadcrumb Navigation */}
         <div className="mb-3">
-          <ul className="breadcrumb-custom mb-1 ad-5682e8">
+          <ul className="breadcrumb-custom mb-1 ui-btn-fs-14">
             <li className="breadcrumb-item">
               <Link href={getRoleDashboardPath(user?.role)} className="text-decoration-none text-muted">Home</Link>
             </li>
@@ -237,7 +237,7 @@ export default function ProfilePage() {
               {/* Left: Avatar + User Details */}
               <div className="d-flex align-items-center gap-3">
                 <div
-                  className="rounded-circle shadow-sm d-flex align-items-center justify-content-center text-white fw-bold ad-a4cb34"
+                  className="rounded-circle shadow-sm d-flex align-items-center justify-content-center text-white fw-bold profile-box"
                   style={{ background: getRoleGradient() }}
                 >
                   {user?.name ? user.name.charAt(0).toUpperCase() : "U"}
@@ -245,11 +245,11 @@ export default function ProfilePage() {
 
                 <div>
                   <div className="d-flex align-items-center gap-2 flex-wrap mb-1">
-                    <h4 className="fw-bold text-dark mb-0 ad-f99eb5">
+                    <h4 className="fw-bold text-dark mb-0 profile-title">
                       {user?.name || "Admin User"}
                     </h4>
                     <span
-                      className="badge px-2.5 py-1 fw-bold text-white shadow-none ad-86a87b"
+                      className="badge px-2.5 py-1 fw-bold text-white shadow-none ui-box-fs-12"
                       style={{ background: getRoleGradient() }}
                     >
                       {roleName}
@@ -295,7 +295,7 @@ export default function ProfilePage() {
                 <div className="d-flex align-items-center justify-content-between">
                   <div className="d-flex align-items-center gap-2">
                     <div
-                      className="rounded-circle d-flex align-items-center justify-content-center bg-primary-subtle text-primary ad-c52848"
+                      className="rounded-circle d-flex align-items-center justify-content-center bg-primary-subtle text-primary ui-box-size-36"
                     >
                       <i className="bi bi-person-lines-fill fs-5"></i>
                     </div>
@@ -324,7 +324,7 @@ export default function ProfilePage() {
                       </span>
                       <input
                         type="text"
-                        className="form-control bg-light text-dark fw-bold border-start-0 border-end-0 ad-5397c1"
+                        className="form-control bg-light text-dark fw-bold border-start-0 border-end-0 ui-box-11"
                         value={user?.name || "Admin User"}
                         readOnly
                       />
@@ -346,7 +346,7 @@ export default function ProfilePage() {
                       </span>
                       <input
                         type="text"
-                        className="form-control bg-light text-dark fw-semibold border-start-0 border-end-0 ad-5397c1"
+                        className="form-control bg-light text-dark fw-semibold border-start-0 border-end-0 ui-box-11"
                         value={roleName}
                         readOnly
                       />
@@ -362,7 +362,7 @@ export default function ProfilePage() {
                       <span>
                         Email Address <span className="text-danger">*</span>
                       </span>
-                      <span className="badge bg-success-subtle text-success border border-success-subtle px-1.5 py-0 ad-e71033">
+                      <span className="badge bg-success-subtle text-success border border-success-subtle px-1.5 py-0 ui-text-fs-11-3">
                         <i className="bi bi-pencil-fill me-1"></i>Editable
                       </span>
                     </label>
@@ -388,7 +388,7 @@ export default function ProfilePage() {
                       <span>
                         Mobile / Phone Number <span className="text-danger">*</span>
                       </span>
-                      <span className="badge bg-success-subtle text-success border border-success-subtle px-1.5 py-0 ad-e71033">
+                      <span className="badge bg-success-subtle text-success border border-success-subtle px-1.5 py-0 ui-text-fs-11-3">
                         <i className="bi bi-pencil-fill me-1"></i>Editable
                       </span>
                     </label>
@@ -412,7 +412,7 @@ export default function ProfilePage() {
                 <div className="border-top pt-3 d-flex justify-content-end">
                   <button
                     type="submit"
-                    className="btn text-white fw-bold px-4 py-2 d-flex align-items-center gap-2 shadow-sm ad-259044"
+                    className="btn text-white fw-bold px-4 py-2 d-flex align-items-center gap-2 shadow-sm ui-btn-bg-bordered"
                     disabled={isUpdatingProfile}
                   >
                     {isUpdatingProfile ? (
@@ -440,7 +440,7 @@ export default function ProfilePage() {
               <div className="card-header bg-white border-bottom py-3 px-4">
                 <div className="d-flex align-items-center gap-2">
                   <div
-                    className="rounded-circle d-flex align-items-center justify-content-center bg-danger-subtle text-danger ad-c52848"
+                    className="rounded-circle d-flex align-items-center justify-content-center bg-danger-subtle text-danger ui-box-size-36"
                   >
                     <i className="bi bi-key-fill fs-5"></i>
                   </div>
@@ -541,7 +541,7 @@ export default function ProfilePage() {
                       </button>
                     </div>
                     {confirmPassword && newPassword !== confirmPassword && (
-                      <small className="text-danger d-block mt-1 ad-86a87b">
+                      <small className="text-danger d-block mt-1 ui-box-fs-12">
                         <i className="bi bi-exclamation-triangle-fill me-1"></i>Passwords do not match.
                       </small>
                     )}

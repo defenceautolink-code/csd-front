@@ -502,7 +502,7 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
           <span className="badge bg-danger text-white px-2 py-1">
             <i className="bi bi-x-circle me-1"></i>Expired
           </span>
-          <div className="text-danger extra-small fw-semibold mt-1 ad-5f69c7">
+          <div className="text-danger extra-small fw-semibold mt-1 ui-text-fs-11">
             {Math.abs(daysLeft)}d overdue
           </div>
         </div>
@@ -515,7 +515,7 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
           <span className="badge bg-warning text-dark px-2 py-1 fw-bold">
             <i className="bi bi-clock-history me-1"></i>Due Soon
           </span>
-          <div className="text-warning-emphasis extra-small fw-bold mt-1 ad-5f69c7">
+          <div className="text-warning-emphasis extra-small fw-bold mt-1 ui-text-fs-11">
             {daysLeft === 0 ? "Expires Today" : `${daysLeft} days left`}
           </div>
         </div>
@@ -721,11 +721,11 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
         {/* Table Card (Same fields as Insurance Records) */}
         <div className="card border-0 shadow-sm rounded-3 overflow-hidden">
           <div className="table-responsive">
-            <table className="table table-hover align-middle mb-0 ad-24aebd">
+            <table className="table table-hover align-middle mb-0 ui-table-minw-1050">
               <thead className="table-light">
                 <tr className="small text-uppercase text-muted fw-semibold">
-                  <th className="text-center ad-7d5d6b">No</th>
-                  <th className="text-center ad-5ea64b">Actions</th>
+                  <th className="text-center ui-head-cell-w-50">No</th>
+                  <th className="text-center ui-head-cell-w-70">Actions</th>
                   <th>Customer Info</th>
                   <th>Vehicle Details</th>
                   <th>Insurance Details</th>
@@ -773,7 +773,7 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                           <div className="dropdown position-relative d-inline-block">
                             <button
                               type="button"
-                              className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ad-0f55b9"
+                              className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ui-btn-size-32-clickable"
                               title="Actions"
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -785,7 +785,7 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
 
                             {activeActionMenuId === item.id && (
                               <div
-                                className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start ad-adb076"
+                                className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start insurance-box"
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <button
@@ -846,7 +846,7 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                             </a>
                           </div>
                           {item.customer_city && (
-                            <div className="text-muted extra-small ad-5f69c7">
+                            <div className="text-muted extra-small ui-text-fs-11">
                               <i className="bi bi-geo-alt"></i> {item.customer_city}
                             </div>
                           )}
@@ -877,7 +877,7 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                             <code>{item.policy_number || "No Policy #"}</code>
                           </div>
                           {item.insurance_type ? (
-                            <span className="badge bg-secondary-subtle text-secondary extra-small mt-1 ad-b0551a">
+                            <span className="badge bg-secondary-subtle text-secondary extra-small mt-1 ui-text-fs-10">
                               {item.insurance_type}
                             </span>
                           ) : null}
@@ -889,7 +889,7 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                             <i className="bi bi-calendar-event text-muted me-1"></i>
                             {expiryDate ? new Date(expiryDate).toLocaleDateString("en-IN") : "-"}
                           </div>
-                          <div className="text-muted extra-small ad-5f69c7">
+                          <div className="text-muted extra-small ui-text-fs-11">
                             Start: {startDate ? new Date(startDate).toLocaleDateString("en-IN") : "-"}
                           </div>
                         </td>
@@ -907,7 +907,7 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                             {item.policy_expiry_date && item.reminder_date ? new Date(item.reminder_date).toLocaleDateString("en-IN") : "-"}
                           </div>
                           {item.policy_expiry_date && item.reminder_days_before ? (
-                            <div className="text-muted extra-small ad-b0551a">
+                            <div className="text-muted extra-small ui-text-fs-10">
                               {item.reminder_days_before} days before
                             </div>
                           ) : null}
@@ -946,7 +946,7 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
             =================================================================== */}
         {showRenewModal && (
           <div
-            className="modal fade show d-block ad-9d17e9"
+            className="modal fade show d-block insurance-box-2"
             tabIndex="-1"
           >
             <div className="modal-dialog modal-lg modal-dialog-centered">
@@ -1257,7 +1257,7 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
             =================================================================== */}
         {showEditModal && (
           <div
-            className="modal fade show d-block ad-5ba741"
+            className="modal fade show d-block insurance-box-3"
             tabIndex="-1"
           >
             <div className="modal-dialog modal-lg modal-dialog-centered">
@@ -1442,7 +1442,7 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
             =================================================================== */}
         {showAddModal && (
           <div
-            className="modal fade show d-block ad-efe122"
+            className="modal fade show d-block insurance-box-4"
             tabIndex="-1"
           >
             <div className="modal-dialog modal-lg modal-dialog-centered">
@@ -1636,7 +1636,7 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
             =================================================================== */}
         {showDetailModal && selectedInsurance && (
           <div
-            className="modal fade show d-block ad-9d17e9"
+            className="modal fade show d-block insurance-box-2"
             tabIndex="-1"
           >
             <div className="modal-dialog modal-lg modal-dialog-centered">
@@ -1762,16 +1762,16 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                             <i className="bi bi-clock-history text-primary"></i>
                             <span>Previous Policies & Renewal History</span>
                           </div>
-                          <span className="badge bg-primary-subtle text-primary border px-2 py-1 ad-5f69c7">
+                          <span className="badge bg-primary-subtle text-primary border px-2 py-1 ui-text-fs-11">
                             {selectedInsurance.renewal_history?.length || 0} Previous Policy Record(s)
                           </span>
                         </div>
 
                         {selectedInsurance.renewal_history && selectedInsurance.renewal_history.length > 0 ? (
                           <div className="table-responsive border rounded bg-white">
-                            <table className="table table-sm table-hover align-middle mb-0 ad-5a23e8">
+                            <table className="table table-sm table-hover align-middle mb-0 ui-note-fs-12">
                               <thead className="table-light">
-                                <tr className="text-muted text-uppercase ad-5f69c7">
+                                <tr className="text-muted text-uppercase ui-text-fs-11">
                                   <th>#</th>
                                   <th>Company</th>
                                   <th>Policy Number</th>

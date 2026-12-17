@@ -296,7 +296,7 @@ export default function AdminCrmPages() {
         <div className="row g-3 mb-4">
           <div className="col-md-4">
             <div
-              className={`card stat-card h-100 ${statusFilter === "all" ? "border-primary shadow" : ""} ad-2bd33e`}
+              className={`card stat-card h-100 ${statusFilter === "all" ? "border-primary shadow" : ""} ui-box-clickable`}
               onClick={() => {
                 setStatusFilter("all");
                 setCurrentPage(1);
@@ -315,7 +315,7 @@ export default function AdminCrmPages() {
 
           <div className="col-md-4">
             <div
-              className={`card stat-card h-100 ${statusFilter === "active" ? "border-success shadow" : ""} ad-2bd33e`}
+              className={`card stat-card h-100 ${statusFilter === "active" ? "border-success shadow" : ""} ui-box-clickable`}
               onClick={() => {
                 setStatusFilter("active");
                 setCurrentPage(1);
@@ -334,7 +334,7 @@ export default function AdminCrmPages() {
 
           <div className="col-md-4">
             <div
-              className={`card stat-card h-100 ${statusFilter === "inactive" ? "border-secondary shadow" : ""} ad-2bd33e`}
+              className={`card stat-card h-100 ${statusFilter === "inactive" ? "border-secondary shadow" : ""} ui-box-clickable`}
               onClick={() => {
                 setStatusFilter("inactive");
                 setCurrentPage(1);
@@ -362,7 +362,7 @@ export default function AdminCrmPages() {
                   <i className="bi bi-funnel-fill text-primary"></i> Status:
                 </span>
                 <select
-                  className="form-select form-select-sm fw-semibold shadow-sm ad-4ff061"
+                  className="form-select form-select-sm fw-semibold shadow-sm ui-head-cell-w-160"
                   value={statusFilter}
                   onChange={(e) => {
                     setStatusFilter(e.target.value);
@@ -380,7 +380,7 @@ export default function AdminCrmPages() {
               </div>
 
               <div className="d-flex align-items-center gap-2 ms-auto">
-                <div className="position-relative ad-f3eea1">
+                <div className="position-relative ui-box-w-260">
                   <input
                     type="text"
                     className="form-control form-control-sm pe-4"
@@ -394,7 +394,7 @@ export default function AdminCrmPages() {
                   {searchTerm && (
                     <button
                       type="button"
-                      className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted ad-58ae73"
+                      className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted ui-btn-fs-12-bordered"
                       onClick={() => setSearchTerm("")}
                     >
                       <i className="bi bi-x-circle-fill"></i>
@@ -416,16 +416,16 @@ export default function AdminCrmPages() {
           </div>
 
           {/* Table */}
-          <div className="table-responsive ad-904c82">
-            <table className="table table-custom align-middle mb-0 ad-979cb9">
+          <div className="table-responsive ui-box">
+            <table className="table table-custom align-middle mb-0 ui-table">
               <thead className="table-light">
                 <tr>
-                  <th className="text-center ad-7d5d6b">NO.</th>
-                  <th className="text-center ad-5ea64b">IMG</th>
-                  <th className="ad-d75b74">PAGE TITLE &amp; SLUG</th>
-                  <th className="text-center ad-45f2b7">POSITION</th>
-                  <th className="text-center ad-e18faf">STATUS</th>
-                  <th className="text-center ad-249544">ACTION</th>
+                  <th className="text-center ui-head-cell-w-50">NO.</th>
+                  <th className="text-center ui-head-cell-w-70">IMG</th>
+                  <th className="ui-head-cell-minw-260">PAGE TITLE &amp; SLUG</th>
+                  <th className="text-center ui-head-cell-w-130">POSITION</th>
+                  <th className="text-center ui-head-cell-w-120">STATUS</th>
+                  <th className="text-center ui-head-cell-w-140">ACTION</th>
                 </tr>
               </thead>
               <tbody>
@@ -462,10 +462,10 @@ export default function AdminCrmPages() {
                             <img
                               src={imgUrl}
                               alt={page.title}
-                              className="rounded border ad-785e9f"
+                              className="rounded border crm-img"
                             />
                           ) : (
-                            <span className="badge bg-light text-muted border ad-b0551a">
+                            <span className="badge bg-light text-muted border ui-text-fs-10">
                               No Img
                             </span>
                           )}
@@ -473,10 +473,10 @@ export default function AdminCrmPages() {
 
                         {/* 3. Title & Slug */}
                         <td>
-                          <div className="fw-bold text-dark text-truncate ad-332b66">
+                          <div className="fw-bold text-dark text-truncate ui-box-maxw-340">
                             {page.title}
                           </div>
-                          <div className="text-muted small text-truncate ad-f99f86">
+                          <div className="text-muted small text-truncate ui-box-maxw-340-fs-11">
                             <i className="bi bi-link-45deg me-1"></i>/page/{page.slug}
                           </div>
                         </td>
@@ -497,7 +497,7 @@ export default function AdminCrmPages() {
                               page.status === "active"
                                 ? "btn-success-subtle text-success border border-success"
                                 : "btn-secondary-subtle text-secondary border"
-                            } px-2 py-0 fw-semibold ad-303990`}
+                            } px-2 py-0 fw-semibold ui-btn-fs-11`}
                             onClick={() => run(`toggle-${page.id}`, () => handleToggleStatus(page))}
                             title="Click to toggle Active / Inactive"
                           >
@@ -576,7 +576,7 @@ export default function AdminCrmPages() {
             =================================================================== */}
         {modalMode && (
           <div
-            className="modal fade show d-block ad-bf3e1e"
+            className="modal fade show d-block ui-box-bg"
             tabIndex="-1"
           >
             <div className="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
@@ -595,7 +595,7 @@ export default function AdminCrmPages() {
                 </div>
 
                 <form onSubmit={handleSubmit}>
-                  <div className="modal-body p-4 ad-98ee81">
+                  <div className="modal-body p-4 ui-box-2">
                     <div className="row g-3">
                       {/* Title */}
                       <div className="col-12 col-md-8">
@@ -618,7 +618,7 @@ export default function AdminCrmPages() {
                           URL Slug <span className="text-danger">*</span>
                         </label>
                         <div className="input-group">
-                          <span className="input-group-text bg-light text-muted small ad-5f69c7">
+                          <span className="input-group-text bg-light text-muted small ui-text-fs-11">
                             /page/
                           </span>
                           <input
@@ -681,7 +681,7 @@ export default function AdminCrmPages() {
                             <img
                               src={formData.previewImg}
                               alt="Preview"
-                              className="rounded border ad-60651f"
+                              className="rounded border crm-img-2"
                             />
                             <span className="badge bg-dark-subtle text-dark border ms-2 small">Selected</span>
                           </div>
@@ -737,7 +737,7 @@ export default function AdminCrmPages() {
         {/* Delete Confirmation */}
         {deletingPage && (
           <div
-            className="modal fade show d-block ad-307820"
+            className="modal fade show d-block ui-box-bg-2"
             tabIndex="-1"
           >
             <div className="modal-dialog modal-dialog-centered">

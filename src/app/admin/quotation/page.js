@@ -1121,7 +1121,7 @@ export default function QuotationMainPage() {
 
                       {showLeadDropdown && (
                         <div
-                          className="position-absolute start-0 end-0 mt-1 shadow-lg border rounded-3 p-1 bg-white ad-413df4"
+                          className="position-absolute start-0 end-0 mt-1 shadow-lg border rounded-3 p-1 bg-white ui-box-maxh-250"
                         >
                           {(() => {
                             const q = (leadSearchText || "").toLowerCase().trim();
@@ -1147,7 +1147,7 @@ export default function QuotationMainPage() {
                                 <div
                                   key={l.id}
                                   className={`p-2 rounded-2 d-flex align-items-center justify-content-between border-bottom border-light ${isSelected ? "bg-primary-subtle" : ""
-                                    } ad-2bd33e`}
+                                    } ui-box-clickable`}
                                   onClick={() => {
                                     setLeadSearchText(`${l.name || "Lead"} (${l.phone || "-"})`);
                                     setShowLeadDropdown(false);
@@ -1156,7 +1156,7 @@ export default function QuotationMainPage() {
                                 >
                                   <div>
                                     <div className="fw-bold text-dark small">{l.name || "Customer"}</div>
-                                    <div className="text-muted ad-86a87b">
+                                    <div className="text-muted ui-box-fs-12">
                                       <i className="bi bi-telephone me-1"></i>
                                       {l.phone || "-"} • {l.model_variant || l.brand_name || "Vehicle"}
                                     </div>
@@ -1524,14 +1524,14 @@ export default function QuotationMainPage() {
                 ---------------------------------------------------- */}
             <div className="col-xl-7 col-lg-7">
               <div
-                className="card h-100 border shadow-sm rounded-3 p-4 bg-white ad-d3e057"
+                className="card h-100 border shadow-sm rounded-3 p-4 bg-white ui-box-12"
               >
                 <div className="d-flex align-items-center justify-content-between pb-3 border-bottom mb-3 flex-wrap gap-2">
                   <div>
                     <h5 className="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
                       <i className="bi bi-shuffle text-primary"></i>
                       <span>Comparable & Alternative Models</span>
-                      <span className="badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold rounded-pill px-2 py-0.5 ad-5f69c7">
+                      <span className="badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold rounded-pill px-2 py-0.5 ui-text-fs-11">
                         ± ₹1,00,000 Range
                       </span>
                     </h5>
@@ -1541,7 +1541,7 @@ export default function QuotationMainPage() {
                           {isUsingLeadBudget ? (
                             <>
                               Lead Budget: <strong>₹{comparableTargetPrice.toLocaleString("en-IN")}</strong>{" "}
-                              <span className="badge bg-success-subtle text-success border border-success-subtle me-1 ad-b0551a">
+                              <span className="badge bg-success-subtle text-success border border-success-subtle me-1 ui-text-fs-10">
                                 From Lead
                               </span>
                               •{" "}
@@ -1575,12 +1575,12 @@ export default function QuotationMainPage() {
                 ) : comparableTargetPrice <= 0 ? (
                   <div className="text-center py-5 my-auto">
                     <div
-                      className="mx-auto rounded-circle d-flex align-items-center justify-content-center mb-3 ad-b71c56"
+                      className="mx-auto rounded-circle d-flex align-items-center justify-content-center mb-3 ui-box-size-64-bg-2"
                     >
                       <i className="bi bi-car-front fs-2 text-primary"></i>
                     </div>
                     <h6 className="fw-bold text-dark">No Vehicle Variant or Budget Selected</h6>
-                    <p className="text-muted small mx-auto ad-332b66">
+                    <p className="text-muted small mx-auto ui-box-maxw-340">
                       Select a Lead with Customer Budget or choose Brand, Model and Variant from the left form to automatically view all matching vehicle models within <strong>± ₹1,00,000</strong> price range.
                     </p>
                   </div>
@@ -1593,7 +1593,7 @@ export default function QuotationMainPage() {
                     </p>
                   </div>
                 ) : (
-                  <div className="row g-3 ad-9981a1">
+                  <div className="row g-3 ui-box-maxh-700">
                     {comparableVariants.map((v) => {
                       const vPrice = Number(v.price || 0);
                       const currentP = comparableTargetPrice;
@@ -1604,20 +1604,20 @@ export default function QuotationMainPage() {
                         <div key={v.id} className="col-12 col-md-6">
                           <div
                             className={`card h-100 p-3 rounded-3 border ${isCurrentlySelected ? "border-primary bg-primary-subtle shadow-sm" : "hover-shadow-sm bg-light"
-                              } ad-c23f4c`}
+                              } ui-box-13`}
                           >
                             <div className="d-flex align-items-center justify-content-between mb-2">
-                              <span className="badge bg-dark text-white text-uppercase px-2 py-0.5 rounded ad-b0551a">
+                              <span className="badge bg-dark text-white text-uppercase px-2 py-0.5 rounded ui-text-fs-10">
                                 {v.brand?.name || "Brand"}
                               </span>
                               {diff === 0 ? (
-                                <span className="badge bg-secondary text-white ad-b0551a">Current Match</span>
+                                <span className="badge bg-secondary text-white ui-text-fs-10">Current Match</span>
                               ) : diff > 0 ? (
-                                <span className="badge bg-danger-subtle text-danger border border-danger-subtle fw-bold ad-b0551a">
+                                <span className="badge bg-danger-subtle text-danger border border-danger-subtle fw-bold ui-text-fs-10">
                                   + ₹{diff.toLocaleString("en-IN")}
                                 </span>
                               ) : (
-                                <span className="badge bg-success-subtle text-success border border-success-subtle fw-bold ad-b0551a">
+                                <span className="badge bg-success-subtle text-success border border-success-subtle fw-bold ui-text-fs-10">
                                   - ₹{Math.abs(diff).toLocaleString("en-IN")}
                                 </span>
                               )}
@@ -1626,14 +1626,14 @@ export default function QuotationMainPage() {
                             <div className="fw-bold text-dark text-truncate" title={v.name}>
                               {v.name}
                             </div>
-                            <div className="text-muted small text-truncate mb-2 ad-86a87b">
+                            <div className="text-muted small text-truncate mb-2 ui-box-fs-12">
                               Model: {v.model?.name || "-"}
                             </div>
 
                             <div className="d-flex align-items-center justify-content-between mt-auto pt-2 border-top">
                               <div>
-                                <span className="text-muted small d-block ad-b0551a">CSD PRICE</span>
-                                <span className="fw-bolder text-success ad-c71449">
+                                <span className="text-muted small d-block ui-text-fs-10">CSD PRICE</span>
+                                <span className="fw-bolder text-success ui-text-fs-17">
                                   ₹{vPrice.toLocaleString("en-IN")}
                                 </span>
                               </div>
@@ -1693,10 +1693,10 @@ export default function QuotationMainPage() {
               </div>
               <div className="d-flex align-items-center gap-2 flex-wrap">
                 {/* Start Date */}
-                <div className="input-group input-group-sm ad-3d6e37">
+                <div className="input-group input-group-sm ui-box-minw-185">
                   <span className="input-group-text bg-light text-muted px-2" title="Start Date">
                     <i className="bi bi-calendar-event me-1"></i>
-                    <span className="ad-edd2f5">From</span>
+                    <span className="ui-text-fs-11-fw-600">From</span>
                   </span>
                   <input
                     type="date"
@@ -1708,10 +1708,10 @@ export default function QuotationMainPage() {
                 </div>
 
                 {/* End Date */}
-                <div className="input-group input-group-sm ad-a3ce14">
+                <div className="input-group input-group-sm ui-box-minw-175">
                   <span className="input-group-text bg-light text-muted px-2" title="End Date">
                     <i className="bi bi-calendar-check me-1"></i>
-                    <span className="ad-edd2f5">To</span>
+                    <span className="ui-text-fs-11-fw-600">To</span>
                   </span>
                   <input
                     type="date"
@@ -1723,10 +1723,10 @@ export default function QuotationMainPage() {
                 </div>
 
                 {/* Status Filter */}
-                <div className="input-group input-group-sm ad-3d6e37">
+                <div className="input-group input-group-sm ui-box-minw-185">
                   <span className="input-group-text bg-light text-muted px-2" title="Filter by Status">
                     <i className="bi bi-funnel me-1"></i>
-                    <span className="ad-edd2f5">Status</span>
+                    <span className="ui-text-fs-11-fw-600">Status</span>
                   </span>
                   <select
                     className="form-select form-select-sm"
@@ -1745,7 +1745,7 @@ export default function QuotationMainPage() {
                 {(startDate || endDate || statusFilter || searchTerm) && (
                   <button
                     type="button"
-                    className="btn btn-sm btn-outline-secondary px-2 d-flex align-items-center gap-1 ad-9e3ac6"
+                    className="btn btn-sm btn-outline-secondary px-2 d-flex align-items-center gap-1 ui-btn-h-31-fs-13"
                     onClick={() => {
                       setStartDate("");
                       setEndDate("");
@@ -1760,7 +1760,7 @@ export default function QuotationMainPage() {
                 )}
 
                 {/* Search Box */}
-                <div className="input-group input-group-sm ad-99fa5e">
+                <div className="input-group input-group-sm ui-box-w-220">
                   <input
                     type="text"
                     className="form-control form-control-sm"
@@ -1797,12 +1797,12 @@ export default function QuotationMainPage() {
               </div>
             </div>
 
-            <div className="table-responsive ad-904c82">
+            <div className="table-responsive ui-box">
               <table className="table table-custom align-middle mb-0">
                 <thead className="border-bottom border-secondary border-opacity-25 text-secondary small text-uppercase">
                   <tr>
-                    <th className="py-3 px-3 text-center ad-7d5d6b">No</th>
-                    <th className="py-3 px-3 text-center ad-e1fe9c">Actions</th>
+                    <th className="py-3 px-3 text-center ui-head-cell-w-50">No</th>
+                    <th className="py-3 px-3 text-center quotation-head-cell">Actions</th>
                     <th className="py-3 px-3">Quotation No</th>
                     <th className="py-3 px-3">Customer</th>
                     <th className="py-3 px-3">Subject / Vehicle</th>
@@ -1863,7 +1863,7 @@ export default function QuotationMainPage() {
                             <div className="dropdown position-relative d-inline-block">
                               <button
                                 type="button"
-                                className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ad-0f55b9"
+                                className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ui-btn-size-32-clickable"
                                 title="Quotation Actions"
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -1875,7 +1875,7 @@ export default function QuotationMainPage() {
 
                               {activeActionMenuId === quote.id && (
                                 <div
-                                  className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start ad-5fab7f"
+                                  className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start quotation-box"
                                   style={{ top: index >= Math.max(1, quotations.length - 4) ? "auto" : "100%", bottom: index >= Math.max(1, quotations.length - 4) ? "calc(100% + 4px)" : "auto" }}
                                   onClick={(e) => e.stopPropagation()}
                                 >
@@ -1942,7 +1942,7 @@ export default function QuotationMainPage() {
                               title="View Customer 360 Profile"
                             >
                               <span>{quote.customer_name}</span>
-                              <i className="bi bi-box-arrow-up-right ad-b0551a"></i>
+                              <i className="bi bi-box-arrow-up-right ui-text-fs-10"></i>
                             </Link>
                           ) : (
                             <Link
@@ -1951,7 +1951,7 @@ export default function QuotationMainPage() {
                               title="Search Customer in Leads Pipeline"
                             >
                               <span>{quote.customer_name}</span>
-                              <i className="bi bi-box-arrow-up-right ad-b0551a"></i>
+                              <i className="bi bi-box-arrow-up-right ui-text-fs-10"></i>
                             </Link>
                           )}
                           <div className="text-secondary small">{quote.customer_phone || quote.customer_email || "-"}</div>
@@ -1959,7 +1959,7 @@ export default function QuotationMainPage() {
 
                         {/* 4. Subject / Vehicle */}
                         <td className="py-3 px-3">
-                          <div className="text-dark small fw-medium text-truncate ad-40ec7f">
+                          <div className="text-dark small fw-medium text-truncate quotation-box-2">
                             {quote.subject}
                           </div>
                         </td>
@@ -2009,11 +2009,11 @@ export default function QuotationMainPage() {
             =================================================================== */}
         {showEmailModal && (
           <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ad-4decc7" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-dialog-custom ui-box-maxw-520" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
-                <h5 className="modal-title-custom text-white d-flex align-items-center gap-2 mb-0 ad-c1aac3">
+                <h5 className="modal-title-custom text-white d-flex align-items-center gap-2 mb-0 ui-label-color">
                   <i className="bi bi-envelope-fill text-warning"></i>
-                  <span className="ad-c1aac3">Email Quotation to Client</span>
+                  <span className="ui-label-color">Email Quotation to Client</span>
                 </h5>
                 <button
                   type="button"
@@ -2091,22 +2091,22 @@ export default function QuotationMainPage() {
         {/* Sweet Alert Confirmation Modal for Permanent Delete */}
         {permanentDeleteTarget && (
           <div
-            className="modal fade show d-block ad-4e7ff7"
+            className="modal fade show d-block ui-box-bg-8"
             onClick={() => !isDeletingPermanent && setPermanentDeleteTarget(null)}
           >
             <div
-              className="modal-dialog modal-dialog-centered ad-ae34c1"
+              className="modal-dialog modal-dialog-centered ui-box-maxw-420"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
                 <div className="modal-body p-4 text-center">
                   <div
-                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs ad-4daa3a"
+                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs ui-box-size-64-bg"
                   >
                     <i className="bi bi-exclamation-triangle-fill fs-2"></i>
                   </div>
                   <h5 className="modal-title fw-bold text-dark mb-2">Delete Permanently?</h5>
-                  <p className="text-muted small mb-0 px-2 ad-fa996b">
+                  <p className="text-muted small mb-0 px-2 ui-text-2">
                     Are you sure you want to permanently delete quotation <strong>&quot;{permanentDeleteTarget.quote_no || `#${permanentDeleteTarget.id}`}&quot;</strong> for <strong>{permanentDeleteTarget.customer_name || "this customer"}</strong>? This record will be deleted forever and <strong>cannot be restored</strong>.
                   </p>
                 </div>

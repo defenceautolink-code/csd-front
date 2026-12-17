@@ -593,7 +593,7 @@ export default function LeadDatesPage() {
   const renderDateEditor = (lead, field, value, isToday) => {
     const isBirth = field === "birth_date";
     return (
-      <div className="d-flex flex-column gap-1 ad-bc1dcc">
+      <div className="d-flex flex-column gap-1 lead-dates-box">
         <div className="input-group input-group-sm">
           <input
             type="date"
@@ -620,13 +620,13 @@ export default function LeadDatesPage() {
           )}
         </div>
 
-        <div className="d-flex align-items-center gap-1 ad-733662">
+        <div className="d-flex align-items-center gap-1 lead-dates-box-2">
           {isToday ? (
-            <span className={`badge small ${isBirth ? "bg-danger text-white" : "bg-info text-white"} ad-b0551a`}>
+            <span className={`badge small ${isBirth ? "bg-danger text-white" : "bg-info text-white"} ui-text-fs-10`}>
               {isBirth ? "🎉 Birthday Today!" : "💍 Anniversary Today!"}
             </span>
           ) : value ? (
-            <span className="text-muted small ad-5f69c7">
+            <span className="text-muted small ui-text-fs-11">
               <i className={`bi ${isBirth ? "bi-calendar2-check text-success" : "bi-heart text-danger"} me-1`}></i>
               {formatDisplayDate(value)}
             </span>
@@ -635,7 +635,7 @@ export default function LeadDatesPage() {
               className={`badge ${isBirth
                   ? "bg-danger-subtle text-danger border border-danger-subtle"
                   : "bg-secondary-subtle text-muted border"
-                } ad-b0551a`}
+                } ui-text-fs-10`}
             >
               <i className={`bi ${isBirth ? "bi-exclamation-circle" : "bi-dash-circle"} me-1`}></i>
               Not Set
@@ -754,7 +754,7 @@ export default function LeadDatesPage() {
                       <div className="d-flex align-items-center gap-2">
                         <i className={`bi ${item.icon}`}></i>
                         <label
-                          className={`form-check-label small fw-semibold mb-0 ${isBusy ? "ad-d5a4de" : "ad-2bd33e"}`}
+                          className={`form-check-label small fw-semibold mb-0 ${isBusy ? "lead-dates-label" : "ui-box-clickable"}`}
                           htmlFor={item.id}
                         >
                           {item.label}
@@ -763,7 +763,7 @@ export default function LeadDatesPage() {
                       <div className="d-flex align-items-center gap-2">
                         <div className="form-check form-switch mb-0">
                           <input
-                            className={`form-check-input ad-0d4823 ${isBusy ? "ad-d5a4de" : "ad-2bd33e"}`}
+                            className={`form-check-input lead-dates-input ${isBusy ? "lead-dates-label" : "ui-box-clickable"}`}
                             type="checkbox"
                             role="switch"
                             id={item.id}
@@ -794,7 +794,7 @@ export default function LeadDatesPage() {
           {/* 1. All Leads */}
           <div className="col-xl-3 col-sm-6">
             <div
-              className={`card stat-card h-100 ${dateFilter === "all" ? "border-primary shadow" : ""} ad-4fb2f8`}
+              className={`card stat-card h-100 ${dateFilter === "all" ? "border-primary shadow" : ""} lead-dates-box-3`}
               style={{ border: dateFilter === "all" ? "2px solid #58632A !important" : undefined }}
               onClick={() => setDateFilter("all")}
               title="Click to view all leads"
@@ -815,7 +815,7 @@ export default function LeadDatesPage() {
           {/* 2. Missing Birth Date */}
           <div className="col-xl-3 col-sm-6">
             <div
-              className={`card stat-card h-100 ${dateFilter === "missing_birth_date" ? "border-danger shadow" : ""} ad-4fb2f8`}
+              className={`card stat-card h-100 ${dateFilter === "missing_birth_date" ? "border-danger shadow" : ""} lead-dates-box-3`}
               style={{ border: dateFilter === "missing_birth_date" ? "2px solid #dc3545 !important" : undefined }}
               onClick={() => setDateFilter("missing_birth_date")}
               title="Click to view leads missing Birth Date"
@@ -836,7 +836,7 @@ export default function LeadDatesPage() {
           {/* 3. Missing Anniversary Date */}
           <div className="col-xl-3 col-sm-6">
             <div
-              className={`card stat-card h-100 ${dateFilter === "missing_anniversary_date" ? "border-info shadow" : ""} ad-4fb2f8`}
+              className={`card stat-card h-100 ${dateFilter === "missing_anniversary_date" ? "border-info shadow" : ""} lead-dates-box-3`}
               style={{ border: dateFilter === "missing_anniversary_date" ? "2px solid #0dcaf0 !important" : undefined }}
               onClick={() => setDateFilter("missing_anniversary_date")}
               title="Click to view leads missing Anniversary Date"
@@ -857,7 +857,7 @@ export default function LeadDatesPage() {
           {/* 4. Missing Both Dates */}
           <div className="col-xl-3 col-sm-6">
             <div
-              className={`card stat-card h-100 ${dateFilter === "missing_both" ? "border-dark shadow" : ""} ad-4fb2f8`}
+              className={`card stat-card h-100 ${dateFilter === "missing_both" ? "border-dark shadow" : ""} lead-dates-box-3`}
               style={{ border: dateFilter === "missing_both" ? "2px solid #212529 !important" : undefined }}
               onClick={() => setDateFilter("missing_both")}
               title="Click to view leads missing Both Dates"
@@ -877,7 +877,7 @@ export default function LeadDatesPage() {
         </div>
 
         {/* Main Records Table Card - Contained & Never Overflows */}
-        <div className="card shadow-sm border ad-b84a6e">
+        <div className="card shadow-sm border lead-dates-box-4">
           {/* Card Header Toolbar - Responsive Filter & Search Layout */}
           <div className="card-header bg-white border-bottom py-2 px-2 px-sm-3">
             <div className="d-flex flex-column flex-xl-row align-items-stretch align-items-xl-center justify-content-between gap-2">
@@ -887,7 +887,7 @@ export default function LeadDatesPage() {
                   <i className="bi bi-funnel-fill text-primary"></i> Filter:
                 </span>
                 <select
-                  className="form-select form-select-sm fw-semibold shadow-sm ad-dd54ae"
+                  className="form-select form-select-sm fw-semibold shadow-sm lead-dates-select"
                   value={dateFilter}
                   onChange={(e) => setDateFilter(e.target.value)}
                 >
@@ -899,9 +899,9 @@ export default function LeadDatesPage() {
                 </select>
 
                 {/* Date Range: From & To */}
-                <div className="d-flex align-items-center gap-1 flex-wrap ad-8b562e">
-                  <div className="input-group input-group-sm ad-b5da2b">
-                    <span className="input-group-text bg-light text-muted px-2 py-0 ad-edd2f5">
+                <div className="d-flex align-items-center gap-1 flex-wrap lead-dates-box-5">
+                  <div className="input-group input-group-sm lead-dates-box-6">
+                    <span className="input-group-text bg-light text-muted px-2 py-0 ui-text-fs-11-fw-600">
                       From
                     </span>
                     <input
@@ -913,8 +913,8 @@ export default function LeadDatesPage() {
                     />
                   </div>
 
-                  <div className="input-group input-group-sm ad-b5da2b">
-                    <span className="input-group-text bg-light text-muted px-2 py-0 ad-edd2f5">
+                  <div className="input-group input-group-sm lead-dates-box-6">
+                    <span className="input-group-text bg-light text-muted px-2 py-0 ui-text-fs-11-fw-600">
                       To
                     </span>
                     <input
@@ -927,7 +927,7 @@ export default function LeadDatesPage() {
                   </div>
 
                   <select
-                    className="form-select form-select-sm shadow-sm ad-e6eb0c"
+                    className="form-select form-select-sm shadow-sm lead-dates-select-2"
                     value={dateRangeTarget}
                     onChange={(e) => setDateRangeTarget(e.target.value)}
                     title="Choose date target to filter (Any Date / Birth Date / Anniversary)"
@@ -946,7 +946,7 @@ export default function LeadDatesPage() {
               {/* Right Side: Search Bar & Reset */}
               <div className="d-flex align-items-center gap-2 ms-xl-auto">
                 {/* Search Bar */}
-                <div className="position-relative flex-grow-1 ad-f512d9">
+                <div className="position-relative flex-grow-1 lead-dates-box-7">
                   <input
                     type="text"
                     className="form-control form-control-sm pe-4"
@@ -958,7 +958,7 @@ export default function LeadDatesPage() {
                   {searchTerm && (
                     <button
                       type="button"
-                      className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted text-decoration-none ad-642acd"
+                      className="btn btn-link p-0 position-absolute end-0 top-50 translate-middle-y me-2 text-muted text-decoration-none ui-btn-fs-12-bg-bordered"
                       onClick={() => setSearchTerm("")}
                       title="Clear search"
                     >
@@ -1022,33 +1022,33 @@ export default function LeadDatesPage() {
                       className={`p-3 border-bottom ${edit.isDirty ? "bg-warning bg-opacity-10" : "bg-white"}`}
                     >
                       <div className="d-flex align-items-start justify-content-between gap-2 mb-2">
-                        <div className="ad-6d24f2">
+                        <div className="ui-box-9">
                           <div className="d-flex align-items-center gap-2">
                             <span className="badge bg-light text-muted border">#{rowNumber}</span>
                             <Link
                               href={`/admin/leads/${lead.id}`}
-                              className="customer-name-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 text-truncate ad-bc1dcc"
+                              className="customer-name-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 text-truncate lead-dates-box"
                             >
                               <span className="text-truncate">{lead.name || "Unnamed Prospect"}</span>
-                              <i className="bi bi-box-arrow-up-right flex-shrink-0 ad-e71033"></i>
+                              <i className="bi bi-box-arrow-up-right flex-shrink-0 ui-text-fs-11-3"></i>
                             </Link>
                           </div>
                           <div className="d-flex align-items-center gap-2 mt-1 flex-wrap small text-muted">
                             {lead.phone && (
                               <a href={`tel:${lead.phone}`} className="text-muted text-decoration-none d-flex align-items-center gap-1">
-                                <i className="bi bi-telephone text-primary ad-5f69c7"></i>
+                                <i className="bi bi-telephone text-primary ui-text-fs-11"></i>
                                 <span>{lead.phone}</span>
                               </a>
                             )}
                             {(lead.city || lead.posting) && (
-                              <span className="text-truncate ad-9610b2">
+                              <span className="text-truncate lead-dates-text">
                                 <i className="bi bi-geo-alt me-1 text-secondary"></i>
                                 {lead.posting || lead.city}
                               </span>
                             )}
                           </div>
                           {(lead.model_variant || lead.brand_name) && (
-                            <div className="text-muted mt-1 small text-truncate ad-5f69c7">
+                            <div className="text-muted mt-1 small text-truncate ui-text-fs-11">
                               <i className="bi bi-car-front text-secondary me-1"></i>
                               {lead.brand_name ? `${lead.brand_name} ` : ""}{lead.model_variant || ""}
                             </div>
@@ -1081,25 +1081,25 @@ export default function LeadDatesPage() {
           </div>
 
           {/* Desktop & Tablet Table View (>= 768px) */}
-          <div className="d-none d-md-block table-responsive ad-187cf2">
-            <table className="table table-custom align-middle mb-0 ad-87992b">
+          <div className="d-none d-md-block table-responsive lead-dates-box-8">
+            <table className="table table-custom align-middle mb-0 lead-dates-table">
               <thead className="table-light">
                 <tr>
-                  <th className="text-center ad-349c97">NO.</th>
-                  <th className="ad-8ce8d2">CUSTOMER DETAILS</th>
-                  <th className="ad-4e7618">
+                  <th className="text-center lead-dates-head-cell">NO.</th>
+                  <th className="lead-dates-head-cell-2">CUSTOMER DETAILS</th>
+                  <th className="lead-dates-head-cell-3">
                     <div className="d-flex align-items-center gap-1 text-danger text-nowrap">
                       <i className="bi bi-cake2"></i>
                       <span>BIRTH DATE (DOB)</span>
                     </div>
                   </th>
-                  <th className="ad-4e7618">
+                  <th className="lead-dates-head-cell-3">
                     <div className="d-flex align-items-center gap-1 text-info text-nowrap">
                       <i className="bi bi-heart-fill"></i>
                       <span>ANNIVERSARY DATE</span>
                     </div>
                   </th>
-                  <th className="text-center ad-de8470">ACTION</th>
+                  <th className="text-center lead-dates-head-cell-4">ACTION</th>
                 </tr>
               </thead>
               <tbody>
@@ -1138,7 +1138,7 @@ export default function LeadDatesPage() {
                     return (
                       <tr
                         key={lead.id}
-                        className={`${edit.isDirty ? "table-warning bg-opacity-25" : ""} ad-b34666`}
+                        className={`${edit.isDirty ? "table-warning bg-opacity-25" : ""} lead-dates-row`}
                       >
                         {/* 1. Row Index */}
                         <td className="text-center text-muted fw-semibold small">
@@ -1150,11 +1150,11 @@ export default function LeadDatesPage() {
                           <div className="lh-sm">
                             <Link
                               href={`/admin/leads/${lead.id}`}
-                              className="customer-name-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 hover-underline text-truncate ad-0dc2f7"
+                              className="customer-name-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 hover-underline text-truncate lead-dates-link"
                               title="Click to view full lead details"
                             >
                               <span>{lead.name || "Unnamed Prospect"}</span>
-                              <i className="bi bi-box-arrow-up-right ad-e71033"></i>
+                              <i className="bi bi-box-arrow-up-right ui-text-fs-11-3"></i>
                             </Link>
                             <div className="d-flex align-items-center gap-2 mt-1 flex-wrap">
                               {lead.phone && (
@@ -1163,19 +1163,19 @@ export default function LeadDatesPage() {
                                   className="text-muted text-decoration-none small d-flex align-items-center gap-1"
                                   title="Call Customer"
                                 >
-                                  <i className="bi bi-telephone text-primary ad-5f69c7"></i>
+                                  <i className="bi bi-telephone text-primary ui-text-fs-11"></i>
                                   <span>{lead.phone}</span>
                                 </a>
                               )}
                               {(lead.city || lead.posting) && (
-                                <span className="text-muted small text-truncate ad-0d9271">
+                                <span className="text-muted small text-truncate lead-dates-text-2">
                                   <i className="bi bi-geo-alt me-1 text-secondary"></i>
                                   {lead.posting || lead.city}
                                 </span>
                               )}
                             </div>
                             {(lead.model_variant || lead.brand_name) && (
-                              <div className="text-muted mt-1 small text-truncate ad-52b1c6">
+                              <div className="text-muted mt-1 small text-truncate lead-dates-box-9">
                                 <i className="bi bi-car-front text-secondary me-1"></i>
                                 <span>{lead.brand_name ? `${lead.brand_name} ` : ""}{lead.model_variant || ""}</span>
                               </div>

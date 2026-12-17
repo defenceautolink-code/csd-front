@@ -175,12 +175,12 @@ export default function CKEditorComponent({
   };
 
   return (
-    <div className="ckeditor-root-wrapper ad-b55d25">
+    <div className="ckeditor-root-wrapper ckeditor-box">
       {/* 
         Source DOM element for CKEditor 5.
         Has 0 height/margin so it never leaves an empty gap above the editor.
       */}
-      <div className="ad-b55d25" ref={containerRef} />
+      <div className="ckeditor-box" ref={containerRef} />
 
       {/* Fallback Editor if CDN failed to load */}
       {loadFailed && !isEditorReady && (
@@ -246,7 +246,7 @@ export default function CKEditorComponent({
           </div>
           <textarea
             id="ckeditor-fallback-textarea"
-            className="form-control border-0 shadow-none font-monospace ad-5b331a"
+            className="form-control border-0 shadow-none font-monospace ckeditor-textarea"
             rows="8"
             placeholder={placeholder}
             value={value || ""}

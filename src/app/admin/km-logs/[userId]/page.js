@@ -307,7 +307,7 @@ export default function ExecutiveKmLogsDetailPage() {
         </div>
 
         {/* Filters Card */}
-        <div className="card border-0 shadow-sm mb-3 ad-389b8e">
+        <div className="card border-0 shadow-sm mb-3 ui-box-6">
           <div className="card-body p-3">
             <div className="row g-2 align-items-end">
               <div className="col-md-4">
@@ -370,7 +370,7 @@ export default function ExecutiveKmLogsDetailPage() {
 
         {/* Admin Payment Box */}
         {isAdmin && Number(summary.unpaid_count || 0) > 0 && (
-          <div className="card border-0 shadow-sm mb-3 ad-389b8e">
+          <div className="card border-0 shadow-sm mb-3 ui-box-6">
             <div className="card-body p-3">
               <form onSubmit={handleCompletePayment}>
                 <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 border-bottom pb-2">
@@ -500,13 +500,13 @@ export default function ExecutiveKmLogsDetailPage() {
         )}
 
         {/* Server-Paginated Records Table */}
-        <div className="table-card card border-0 shadow-sm ad-cc72b0">
+        <div className="table-card card border-0 shadow-sm ui-box-7">
           <div className="table-responsive">
             <table className="table table-hover align-middle mb-0">
               <thead className="table-light small text-uppercase">
                 <tr>
                   {isAdmin && (
-                    <th className="text-center ad-454f15">
+                    <th className="text-center ui-head-cell-w-45">
                       <input
                         type="checkbox"
                         className="form-check-input"
@@ -520,14 +520,14 @@ export default function ExecutiveKmLogsDetailPage() {
                       />
                     </th>
                   )}
-                  <th className="text-center ad-8b09fe">#</th>
-                  <th className="ad-e18faf">Date</th>
-                  <th className="text-end ad-63facf">KM</th>
-                  <th className="text-end ad-63facf">Rate (₹)</th>
-                  <th className="text-end ad-e18faf">Amount (₹)</th>
+                  <th className="text-center ui-head-cell-w-55">#</th>
+                  <th className="ui-head-cell-w-120">Date</th>
+                  <th className="text-end ui-head-cell-w-110">KM</th>
+                  <th className="text-end ui-head-cell-w-110">Rate (₹)</th>
+                  <th className="text-end ui-head-cell-w-120">Amount (₹)</th>
                   <th>Remark</th>
-                  <th className="text-center ad-2578a1">Status / Payment</th>
-                  {isAdmin && <th className="text-center ad-f8442b">Actions</th>}
+                  <th className="text-center ui-head-cell-w-180">Status / Payment</th>
+                  {isAdmin && <th className="text-center ui-head-cell-w-100">Actions</th>}
                 </tr>
               </thead>
               <tbody>
@@ -579,7 +579,7 @@ export default function ExecutiveKmLogsDetailPage() {
                                 <i className="bi bi-check-circle-fill me-1"></i>Paid
                               </span>
                               {item.payment && (
-                                <div className="text-muted mt-1 ad-5f69c7">
+                                <div className="text-muted mt-1 ui-text-fs-11">
                                   {item.payment.payment_type}
                                   {item.payment.payment_date
                                     ? ` • ${item.payment.payment_date}`
@@ -652,11 +652,11 @@ export default function ExecutiveKmLogsDetailPage() {
       {/* Edit Unpaid KM Entry Modal (Admin) */}
       {editingItem && (
         <div
-          className="modal fade show d-block ad-7cc9fd"
+          className="modal fade show d-block ui-box-bg-10"
           tabIndex="-1"
         >
           <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content border-0 shadow-lg ad-d0aae5">
+            <div className="modal-content border-0 shadow-lg ui-box-8">
               <div className="modal-header border-bottom px-4 py-3">
                 <h5 className="modal-title fw-bold text-white mb-0">
                   <i className="bi bi-speedometer2 me-2 text-warning"></i>

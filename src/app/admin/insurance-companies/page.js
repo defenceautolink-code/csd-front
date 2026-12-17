@@ -244,10 +244,10 @@ export default function InsuranceCompanyMasterPage() {
         {/* Stats Row */}
         <div className="row g-3 mb-4">
           <div className="col-sm-6 col-lg-4">
-            <div className="card shadow-sm border-0 h-100 ad-f568a9">
+            <div className="card shadow-sm border-0 h-100 insurance-companies-box">
               <div className="card-body d-flex align-items-center gap-3">
                 <div
-                  className="rounded-3 d-flex align-items-center justify-content-center text-primary ad-3e06fd"
+                  className="rounded-3 d-flex align-items-center justify-content-center text-primary insurance-companies-box-2"
                 >
                   <i className="bi bi-shield-shaded fs-4"></i>
                 </div>
@@ -259,10 +259,10 @@ export default function InsuranceCompanyMasterPage() {
             </div>
           </div>
           <div className="col-sm-6 col-lg-4">
-            <div className="card shadow-sm border-0 h-100 ad-f568a9">
+            <div className="card shadow-sm border-0 h-100 insurance-companies-box">
               <div className="card-body d-flex align-items-center gap-3">
                 <div
-                  className="rounded-3 d-flex align-items-center justify-content-center text-success ad-cb3ed8"
+                  className="rounded-3 d-flex align-items-center justify-content-center text-success insurance-companies-box-3"
                 >
                   <i className="bi bi-check-circle-fill fs-4"></i>
                 </div>
@@ -274,10 +274,10 @@ export default function InsuranceCompanyMasterPage() {
             </div>
           </div>
           <div className="col-sm-6 col-lg-4">
-            <div className="card shadow-sm border-0 h-100 ad-f568a9">
+            <div className="card shadow-sm border-0 h-100 insurance-companies-box">
               <div className="card-body d-flex align-items-center gap-3">
                 <div
-                  className="rounded-3 d-flex align-items-center justify-content-center text-secondary ad-96d27d"
+                  className="rounded-3 d-flex align-items-center justify-content-center text-secondary insurance-companies-box-4"
                 >
                   <i className="bi bi-pause-circle fs-4"></i>
                 </div>
@@ -291,7 +291,7 @@ export default function InsuranceCompanyMasterPage() {
         </div>
 
         {/* Filters & Search Card */}
-        <div className="card border-0 shadow-sm mb-4 ad-d7c780">
+        <div className="card border-0 shadow-sm mb-4 insurance-companies-box-5">
           <div className="card-body p-3">
             <div className="row g-2 align-items-center">
               <div className="col-md-6 col-lg-4">
@@ -353,15 +353,15 @@ export default function InsuranceCompanyMasterPage() {
         </div>
 
         {/* Main Data Table Card */}
-        <div className="card border-0 shadow-sm ad-f7f3ae">
+        <div className="card border-0 shadow-sm insurance-companies-box-6">
           <div className="table-responsive">
             <table className="table table-hover align-middle mb-0">
               <thead className="table-light border-bottom">
                 <tr>
-                  <th className="text-center ad-8059a9">#</th>
+                  <th className="text-center ui-head-cell-w-60">#</th>
                   <th>Company Name</th>
-                  <th className="text-center ad-249544">Status</th>
-                  <th className="text-center ad-63facf">Actions</th>
+                  <th className="text-center ui-head-cell-w-140">Status</th>
+                  <th className="text-center ui-head-cell-w-110">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -445,9 +445,9 @@ export default function InsuranceCompanyMasterPage() {
 
         {/* Modal: Add Insurance Company */}
         {showAddModal && (
-          <div className="modal-backdrop-custom ins-co-scope">
-            <div className="modal-dialog-custom ad-4decc7 ins-co-scope" onClick={(e) => e.stopPropagation()}>
-              <div className="modal-header-custom d-flex justify-content-between align-items-center ins-co-scope">
+          <div className="modal-backdrop-custom insurance-modal">
+            <div className="modal-dialog-custom ui-box-maxw-520 insurance-modal" onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header-custom d-flex justify-content-between align-items-center insurance-modal">
                 <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold d-flex align-items-center gap-2">
                   <i className="bi bi-building-add"></i>
                   Add Insurance Company
@@ -488,7 +488,7 @@ export default function InsuranceCompanyMasterPage() {
                   </div>
                 </div>
                 <div className="modal-footer-custom d-flex justify-content-between p-3 border-top">
-                  <button type="button" className="btn btn-outline-custom ins-co-scope" onClick={() => setShowAddModal(false)}>
+                  <button type="button" className="btn btn-outline-custom insurance-modal" onClick={() => setShowAddModal(false)}>
                     Cancel
                   </button>
                   <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
@@ -502,9 +502,9 @@ export default function InsuranceCompanyMasterPage() {
 
         {/* Modal: Edit Insurance Company */}
         {editCompany && (
-          <div className="modal-backdrop-custom ins-co-scope">
-            <div className="modal-dialog-custom ad-4decc7 ins-co-scope" onClick={(e) => e.stopPropagation()}>
-              <div className="modal-header-custom d-flex justify-content-between align-items-center ins-co-scope">
+          <div className="modal-backdrop-custom insurance-modal">
+            <div className="modal-dialog-custom ui-box-maxw-520 insurance-modal" onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header-custom d-flex justify-content-between align-items-center insurance-modal">
                 <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold d-flex align-items-center gap-2">
                   <i className="bi bi-pencil-square"></i>
                   Edit Insurance Company
@@ -544,7 +544,7 @@ export default function InsuranceCompanyMasterPage() {
                   </div>
                 </div>
                 <div className="modal-footer-custom d-flex justify-content-between p-3 border-top">
-                  <button type="button" className="btn btn-outline-custom ins-co-scope" onClick={() => setEditCompany(null)}>
+                  <button type="button" className="btn btn-outline-custom insurance-modal" onClick={() => setEditCompany(null)}>
                     Cancel
                   </button>
                   <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
@@ -558,9 +558,9 @@ export default function InsuranceCompanyMasterPage() {
 
         {/* Modal: Delete Confirmation */}
         {deleteTarget && (
-          <div className="modal-backdrop-custom ins-co-scope">
-            <div className="modal-dialog-custom ad-ae34c1 ins-co-scope" onClick={(e) => e.stopPropagation()}>
-              <div className="modal-header-custom d-flex justify-content-between align-items-center bg-danger text-white ins-co-scope">
+          <div className="modal-backdrop-custom insurance-modal">
+            <div className="modal-dialog-custom ui-box-maxw-420 insurance-modal" onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header-custom d-flex justify-content-between align-items-center bg-danger text-white insurance-modal">
                 <h5 className="modal-title-custom mb-0 fs-6 fw-bold">
                   <i className="bi bi-trash3-fill me-2"></i>
                   Delete Insurance Company

@@ -187,7 +187,7 @@ export default function SalesExecutiveLeadsPage() {
         {/* KPI Counter Cards */}
         <div className="row g-3 mb-4">
           <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card ad-7b78c6">
+            <div className="card stat-card sales-executive-leads-box">
               <div className="stat-card-header">
                 <span className="stat-card-title">Total Assigned</span>
                 <div className="stat-icon-box primary">
@@ -200,7 +200,7 @@ export default function SalesExecutiveLeadsPage() {
           </div>
 
           <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card ad-01a7de">
+            <div className="card stat-card sales-executive-leads-box-2">
               <div className="stat-card-header">
                 <span className="stat-card-title">In Follow-Up</span>
                 <div className="stat-icon-box info">
@@ -213,7 +213,7 @@ export default function SalesExecutiveLeadsPage() {
           </div>
 
           <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card ad-4b0c67">
+            <div className="card stat-card sales-executive-leads-box-3">
               <div className="stat-card-header">
                 <span className="stat-card-title">Hot Priority</span>
                 <div className="stat-icon-box danger">
@@ -226,7 +226,7 @@ export default function SalesExecutiveLeadsPage() {
           </div>
 
           <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card ad-5e9e8e">
+            <div className="card stat-card sales-executive-leads-box-4">
               <div className="stat-card-header">
                 <span className="stat-card-title">Deals Won</span>
                 <div className="stat-icon-box success">
@@ -320,11 +320,11 @@ export default function SalesExecutiveLeadsPage() {
         {/* Empty State */}
         {!isLoading && leads.length === 0 && (
           <div className="card p-5 text-center rounded-3 my-4">
-            <div className="ad-ba36bc"
+            <div className="sales-executive-leads-box-5"
             >
               <i className="bi bi-inbox-fill"></i>
             </div>
-            <h4 className="fw-bold ad-f44a68">No leads assigned to you</h4>
+            <h4 className="fw-bold ui-box-color">No leads assigned to you</h4>
             <p className="text-secondary small mb-3">
               {searchTerm || statusFilter || priorityFilter
                 ? "No leads matched your search/filter criteria. Try resetting the filters."
@@ -374,32 +374,32 @@ export default function SalesExecutiveLeadsPage() {
                               {lead.name}
                             </Link>
                             {lead.is_birthday_today && (
-                              <span className="badge bg-danger-subtle text-danger px-2 py-0 ad-b0551a">
+                              <span className="badge bg-danger-subtle text-danger px-2 py-0 ui-text-fs-10">
                                 🎂 Birthday Today
                               </span>
                             )}
                             {lead.is_anniversary_today && (
-                              <span className="badge bg-primary-subtle text-primary px-2 py-0 ad-b0551a">
+                              <span className="badge bg-primary-subtle text-primary px-2 py-0 ui-text-fs-10">
                                 💐 Anniversary Today
                               </span>
                             )}
                           </div>
                           <div className="text-secondary small mt-1">
                             <i className="bi bi-telephone-fill me-1"></i>
-                            <a href={`tel:${lead.phone}`} className="text-decoration-none ad-f44a68">
+                            <a href={`tel:${lead.phone}`} className="text-decoration-none ui-box-color">
                               {lead.phone}
                             </a>
                             {lead.email && <span className="ms-2">• {lead.email}</span>}
                           </div>
                           {(lead.city || lead.home_town) && (
-                            <div className="text-muted small ad-86a87b">
+                            <div className="text-muted small ui-box-fs-12">
                               <i className="bi bi-house-door-fill me-1 text-primary"></i>
                               {lead.city || lead.home_town}
                               {lead.state ? `, ${lead.state}` : ""}
                             </div>
                           )}
                           {lead.posting && (
-                            <div className="text-muted small mt-0.5 ad-86a87b">
+                            <div className="text-muted small mt-0.5 ui-box-fs-12">
                               <i className="bi bi-geo-alt-fill me-1 text-danger"></i>
                               Posting: {lead.posting}
                             </div>
@@ -408,7 +408,7 @@ export default function SalesExecutiveLeadsPage() {
 
                         {/* Vehicle Requirement */}
                         <td className="py-3 px-3">
-                          <div className="fw-bold ad-f44a68">
+                          <div className="fw-bold ui-box-color">
                             🚗 {lead.model_variant || "Model Not Specified"}
                           </div>
                           <div className="text-muted small">
@@ -445,12 +445,12 @@ export default function SalesExecutiveLeadsPage() {
                                 {lead.latest_follow_up.next_follow_up_date}
                               </div>
                               {lead.latest_follow_up.next_follow_up_time && (
-                                <div className="text-muted ad-86a87b">
+                                <div className="text-muted ui-box-fs-12">
                                   at {lead.latest_follow_up.next_follow_up_time}
                                 </div>
                               )}
                               {lead.latest_follow_up.notes && (
-                                <div className="text-muted text-truncate ad-b8d103" title={lead.latest_follow_up.notes}>
+                                <div className="text-muted text-truncate sales-executive-leads-box-6" title={lead.latest_follow_up.notes}>
                                   &quot;{lead.latest_follow_up.notes}&quot;
                                 </div>
                               )}
@@ -526,7 +526,7 @@ export default function SalesExecutiveLeadsPage() {
                     </div>
 
                     {/* Phone & Vehicle */}
-                    <div className="p-2 rounded-2 mb-2 ad-3dd980">
+                    <div className="p-2 rounded-2 mb-2 sales-executive-leads-box-7">
                       <div className="d-flex align-items-center justify-content-between">
                         <a
                           href={`tel:${lead.phone}`}
@@ -539,7 +539,7 @@ export default function SalesExecutiveLeadsPage() {
                           {lead.status_name || "New"}
                         </span>
                       </div>
-                      <div className="small fw-semibold mt-1 ad-f44a68">
+                      <div className="small fw-semibold mt-1 ui-box-color">
                         🚗 {lead.model_variant} {lead.brand_name ? `(${lead.brand_name})` : ""}
                       </div>
                     </div>

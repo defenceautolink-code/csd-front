@@ -60,18 +60,18 @@ function SalesExecutiveLayoutInner({ children }) {
   }
 
   return (
-    <div className="se-portal-root ad-864edd">
+    <div className="se-portal-root sales-executive-layout-box">
       {/* Top Navigation Bar */}
-      <nav className="navbar navbar-expand-lg navbar-dark border-bottom px-3 px-md-4 py-2 ad-ad1343">
+      <nav className="navbar navbar-expand-lg navbar-dark border-bottom px-3 px-md-4 py-2 sales-executive-layout-nav">
         <div className="container-fluid px-0 d-flex align-items-center justify-content-between">
           {/* Brand Logo & Title */}
           <Link href="/sales-executive/leads" className="navbar-brand d-flex align-items-center gap-2 text-decoration-none">
-            <div className="ad-54018d">
+            <div className="sales-executive-layout-box-2">
               <i className="bi bi-shield-check text-white fs-5"></i>
             </div>
             <div className="d-flex flex-column">
               <span className="fw-bold text-white fs-6 lh-sm">Defence Autolink</span>
-              <span className="small fw-semibold ad-90431e">
+              <span className="small fw-semibold sales-executive-layout-text">
                 SALES EXECUTIVE PORTAL
               </span>
             </div>
@@ -94,14 +94,14 @@ function SalesExecutiveLayoutInner({ children }) {
 
           {/* Right User Card & Logout */}
           <div className="d-flex align-items-center gap-3">
-            <div className="d-flex align-items-center gap-2 px-3 py-1 rounded-pill ad-0f3e4a">
-              <div className="ad-94e1fc"
+            <div className="d-flex align-items-center gap-2 px-3 py-1 rounded-pill sales-executive-layout-box-3">
+              <div className="sales-executive-layout-box-4"
               >
                 {currentUser?.name ? currentUser.name.charAt(0).toUpperCase() : "S"}
               </div>
               <div className="d-none d-sm-block text-start">
                 <div className="fw-bold text-white small lh-1">{currentUser?.name || "Sales Executive"}</div>
-                <div className="ad-f2020b">
+                <div className="sales-executive-layout-box-5">
                   ● Active
                 </div>
               </div>

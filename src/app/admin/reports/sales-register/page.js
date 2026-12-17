@@ -506,7 +506,7 @@ export default function SalesRegisterReportPage() {
             <table className="table table-custom table-hover align-middle mb-0">
               <thead className="table-light">
                 <tr>
-                  <th className="ad-aa2ae1">Deal #</th>
+                  <th className="ui-head-cell-w-80">Deal #</th>
                   <th>Delivery / Booking Date</th>
                   <th>Customer Information</th>
                   <th>Defence Rank & Force</th>
@@ -546,7 +546,7 @@ export default function SalesRegisterReportPage() {
                           <div className="small fw-semibold text-dark">
                             {deal.delivery_date || deal.booking_date || "-"}
                           </div>
-                          <span className="text-muted ad-86a87b">
+                          <span className="text-muted ui-box-fs-12">
                             {isDelivered ? "Delivered" : "Booked"}
                           </span>
                         </td>
@@ -571,7 +571,7 @@ export default function SalesRegisterReportPage() {
                           <div className="fw-bold text-dark small">
                             {deal.brand_name || ""} {deal.model_name || "Vehicle"}
                           </div>
-                          <span className="text-muted ad-86a87b">
+                          <span className="text-muted ui-box-fs-12">
                             {deal.variant_name || "Base"}
                           </span>
                         </td>

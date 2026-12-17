@@ -444,16 +444,16 @@ export default function UpdatePricePage() {
           const fieldChanged = toNumericAmount(inputVal) !== storedVal;
 
           return (
-            <div className="input-group input-group-sm flex-nowrap ad-cbc93a">
+            <div className="input-group input-group-sm flex-nowrap update-price-box">
               <span
-                className={`input-group-text bg-light text-muted fw-bold px-2 flex-shrink-0 ${fieldChanged ? "ad-674dd4" : "ad-fe5215"}`}
+                className={`input-group-text bg-light text-muted fw-bold px-2 flex-shrink-0 ${fieldChanged ? "update-price-text" : "update-price-text-2"}`}
               >
                 ₹
               </span>
               <input
                 type="number"
                 className={`form-control font-monospace fw-semibold text-dark ${fieldChanged ? "border-warning bg-warning-subtle text-dark" : ""
-                  } ${fieldChanged ? "ad-674dd4" : "ad-fe5215"}`}
+                  } ${fieldChanged ? "update-price-text" : "update-price-text-2"}`}
                 style={{ minWidth: minInputWidth }}
                 value={inputVal}
                 onChange={(e) => handleFieldChange(variant.id, field.key, e.target.value)}
@@ -706,7 +706,7 @@ export default function UpdatePricePage() {
             TOP FILTER & SEARCH TOOLBAR (CASCADING BRAND -> MODEL -> SEARCH)
             ========================================================================= */}
               <div
-                className="card border-0 shadow-sm mb-3 ad-79ca0c"
+                className="card border-0 shadow-sm mb-3 update-price-box-2"
               >
                 <div className="card-body p-3">
                   <div className="row g-2 align-items-center">
@@ -738,7 +738,7 @@ export default function UpdatePricePage() {
                     {/* Brand Filter */}
                     <div className="col-12 col-sm-6 col-md-3 col-lg-2">
                       <select
-                        className="form-select fw-semibold ad-2e2bf4"
+                        className="form-select fw-semibold update-price-select"
                         value={selectedBrandId}
                         onChange={(e) => handleBrandFilterChange(e.target.value)}
                       >
@@ -754,7 +754,7 @@ export default function UpdatePricePage() {
                     {/* Model Filter (Cascading) */}
                     <div className="col-12 col-sm-6 col-md-3 col-lg-2">
                       <select
-                        className="form-select fw-semibold ad-2e2bf4"
+                        className="form-select fw-semibold update-price-select"
                         value={selectedModelId}
                         onChange={(e) => handleModelFilterChange(e.target.value)}
                         disabled={Boolean(selectedBrandId && filteredModelsForDropdown.length === 0)}
@@ -775,7 +775,7 @@ export default function UpdatePricePage() {
                     {/* Variant Filter (Cascading after Model) */}
                     <div className="col-12 col-sm-6 col-md-3 col-lg-3">
                       <select
-                        className="form-select fw-semibold ad-2e2bf4"
+                        className="form-select fw-semibold update-price-select"
                         value={selectedVariantId}
                         onChange={(e) => setSelectedVariantId(e.target.value)}
                         disabled={Boolean(selectedModelId && filteredVariantsForDropdown.length === 0)}
@@ -825,7 +825,7 @@ export default function UpdatePricePage() {
             ========================================================================= */}
               {selectedIds.length > 0 && (
                 <div
-                  className="alert alert-primary d-flex flex-wrap align-items-center justify-content-between p-2.5 mb-3 rounded-3 shadow-sm border border-primary animate__animated animate__fadeIn ad-69004e"
+                  className="alert alert-primary d-flex flex-wrap align-items-center justify-content-between p-2.5 mb-3 rounded-3 shadow-sm border border-primary animate__animated animate__fadeIn update-price-box-3"
                 >
                   <div className="d-flex align-items-center gap-2">
                     <span className="badge bg-primary fs-6 px-2.5 py-1.5">
@@ -840,7 +840,7 @@ export default function UpdatePricePage() {
                   {/* Bulk Field Selector, Amount Input & Save Button */}
                   <div className="d-flex flex-wrap align-items-center gap-2 mt-2 mt-md-0">
                     <select
-                      className="form-select form-select-sm fw-semibold ad-b85123"
+                      className="form-select form-select-sm fw-semibold update-price-select-2"
                       value={bulkField}
                       onChange={(e) => setBulkField(e.target.value)}
                       title="Select charge field to bulk update"
@@ -852,7 +852,7 @@ export default function UpdatePricePage() {
                       ))}
                     </select>
 
-                    <div className="input-group input-group-sm ad-b85123">
+                    <div className="input-group input-group-sm update-price-select-2">
                       <span className="input-group-text bg-white fw-bold text-muted border-end-0">₹</span>
                       <input
                         type="number"
@@ -939,12 +939,12 @@ export default function UpdatePricePage() {
                         <span>Save All Changed ({changedVariantsList.length})</span>
                       </button>
                     )}
-                  <div className="input-group input-group-sm ad-7078e4">
+                  <div className="input-group input-group-sm ui-select">
                     <span className="input-group-text bg-light text-muted fw-semibold">
                       Quick Column
                     </span>
                     <select
-                      className="form-select form-select-sm fw-semibold ad-4ff061"
+                      className="form-select form-select-sm fw-semibold ui-head-cell-w-160"
                       value={focusFieldKey}
                       onChange={(e) => setFocusFieldKey(e.target.value)}
                       title="Show one extra charge column inline next to CSD Price"
@@ -973,7 +973,7 @@ export default function UpdatePricePage() {
                     <table className="table table-custom align-middle mb-0">
                       <thead className="table-light">
                         <tr>
-                          <th className="text-center ad-5765ea">
+                          <th className="text-center ui-head-cell-w-40">
                             <input
                               type="checkbox"
                               className="form-check-input cursor-pointer"
@@ -982,18 +982,18 @@ export default function UpdatePricePage() {
                               title="Select all on this page"
                             />
                           </th>
-                          <th className="ad-7d5d6b">No</th>
-                          <th className="ad-edec54">Brand &amp; Model</th>
-                          <th className="ad-097c2c">Variant Name</th>
-                          <th className="text-end ad-9f9ec9">
+                          <th className="ui-head-cell-w-50">No</th>
+                          <th className="update-price-head-cell">Brand &amp; Model</th>
+                          <th className="update-price-head-cell-2">Variant Name</th>
+                          <th className="text-end update-price-head-cell-3">
                             Prev. CSD
                           </th>
-                          <th className="ad-097c2c">CSD Price (₹)</th>
+                          <th className="update-price-head-cell-2">CSD Price (₹)</th>
                           {activeFocusField && (
-                            <th className="ad-097c2c">{activeFocusField.label} (₹)</th>
+                            <th className="update-price-head-cell-2">{activeFocusField.label} (₹)</th>
                           )}
-                          <th className="ad-432a71">Other Charges (10)</th>
-                          <th className="text-center ad-3ab9ce">
+                          <th className="ui-head-cell-minw-200">Other Charges (10)</th>
+                          <th className="text-center update-price-head-cell-4">
                             Action
                           </th>
                         </tr>
@@ -1038,7 +1038,7 @@ export default function UpdatePricePage() {
                             return (
                               <React.Fragment key={variant.id}>
                                 <tr
-                                  className={`${isSelected ? "table-active" : hasRowChanged ? "bg-warning-subtle" : ""} ad-908d0d`}
+                                  className={`${isSelected ? "table-active" : hasRowChanged ? "bg-warning-subtle" : ""} update-price-row`}
                                 >
                                   <td className="text-center">
                                     <input
@@ -1086,7 +1086,7 @@ export default function UpdatePricePage() {
                                       onClick={() => toggleExpandedVariant(variant.id)}
                                       title="Click to edit all 11 price fields"
                                     >
-                                      <div className="text-truncate ad-981787">
+                                      <div className="text-truncate update-price-box-4">
                                         {nonZeroExtraFields.length === 0 ? (
                                           <span className={isExpanded ? "text-white-50" : "text-muted"}>
                                             All ₹0 • Click to edit

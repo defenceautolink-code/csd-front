@@ -458,7 +458,7 @@ export default function StaffCallRecordingsManager() {
         {/* Summary KPI Cards */}
         <div className="row g-3 mb-4 row-cols-2 row-cols-md-4">
           <div className="col">
-            <div className="card h-100 border-0 shadow-sm ad-16500e">
+            <div className="card h-100 border-0 shadow-sm ui-box-bordered-3">
               <div className="card-body">
                 <div className="text-muted small fw-semibold">Call Follow-Ups Taken</div>
                 <div className="fs-3 fw-bold mt-1 text-primary">{summary.call_follow_ups}</div>
@@ -470,7 +470,7 @@ export default function StaffCallRecordingsManager() {
           </div>
 
           <div className="col">
-            <div className="card h-100 border-0 shadow-sm ad-b4945c">
+            <div className="card h-100 border-0 shadow-sm ui-box-bordered-4">
               <div className="card-body">
                 <div className="text-muted small fw-semibold">Recordings Uploaded</div>
                 <div className="fs-3 fw-bold mt-1 text-success">{summary.recordings_uploaded}</div>
@@ -504,7 +504,7 @@ export default function StaffCallRecordingsManager() {
           </div>
 
           <div className="col">
-            <div className="card h-100 border-0 shadow-sm ad-a89b4a">
+            <div className="card h-100 border-0 shadow-sm ui-box-bordered-5">
               <div className="card-body">
                 <div className="text-muted small fw-semibold">Manager Verification</div>
                 <div className="fs-5 fw-bold mt-2 d-flex align-items-center gap-2 flex-wrap">
@@ -559,7 +559,7 @@ export default function StaffCallRecordingsManager() {
               }}
               onClick={() => !isUploading && fileInputRef.current?.click()}
               className={`rounded-3 p-4 text-center mb-3 ${isDragging ? "border-primary bg-primary-subtle" : "border-secondary-subtle"
-                } ad-967177 ${isUploading ? "ad-5397c1" : "ad-2bd33e"}`}
+                } staff-call-recordings-box ${isUploading ? "ui-box-11" : "ui-box-clickable"}`}
             >
               <input
                 ref={fileInputRef}
@@ -604,14 +604,14 @@ export default function StaffCallRecordingsManager() {
                   </button>
                 </div>
 
-                <div className="d-flex flex-wrap gap-2 mb-3 ad-d071c7">
+                <div className="d-flex flex-wrap gap-2 mb-3 ui-box-maxh-180">
                   {selectedFiles.map((file, idx) => {
                     const isTooLarge = file.size > MAX_FILE_BYTES;
                     return (
                       <div
                         key={`${file.name}_${idx}`}
                         className={`d-flex align-items-center gap-2 px-2 py-1 rounded border small ${isTooLarge ? "border-danger bg-danger-subtle" : ""
-                          } ${!isTooLarge ? "ad-982e02" : ""}`}
+                          } ${!isTooLarge ? "staff-call-recordings-box-2" : ""}`}
                       >
                         <i
                           className={`bi ${isTooLarge
@@ -619,11 +619,11 @@ export default function StaffCallRecordingsManager() {
                               : "bi-file-earmark-music-fill text-primary"
                             }`}
                         ></i>
-                        <span className="text-truncate ad-77f599" title={file.name}>
+                        <span className="text-truncate ui-select-maxw-200" title={file.name}>
                           {file.name}
                         </span>
                         <span
-                          className={`${isTooLarge ? "text-danger fw-semibold" : "text-muted"} ad-86a87b`}
+                          className={`${isTooLarge ? "text-danger fw-semibold" : "text-muted"} ui-box-fs-12`}
                         >
                           ({formatBytes(file.size)}{isTooLarge ? ` > ${MAX_FILE_SIZE_MB}MB` : ""})
                         </span>
@@ -679,7 +679,7 @@ export default function StaffCallRecordingsManager() {
                 </div>
 
                 {isUploading && (
-                  <div className="progress mt-3 ad-e84928">
+                  <div className="progress mt-3 ui-box-h-8">
                     <div
                       className="progress-bar progress-bar-striped progress-bar-animated"
                       role="progressbar"
@@ -801,7 +801,7 @@ export default function StaffCallRecordingsManager() {
                 <table className="table table-hover align-middle mb-0">
                   <thead className="table-light">
                     <tr>
-                      <th className="text-center ad-83d88f">No</th>
+                      <th className="text-center ui-head-cell-w-56">No</th>
                       <th>Action</th>
                       <th>Date</th>
                       <th className="text-center">Call Follow-Ups</th>
@@ -888,7 +888,7 @@ export default function StaffCallRecordingsManager() {
       {/* Day Detail Modal: Follow-Ups + Uploaded Recordings side-by-side */}
       {detailModalOpen && (
         <div
-          className="modal fade show d-block ad-2456f1"
+          className="modal fade show d-block ui-box-bg-11"
           tabIndex="-1"
         >
           <div className="modal-dialog modal-xl modal-dialog-scrollable">
@@ -930,18 +930,18 @@ export default function StaffCallRecordingsManager() {
                         {dayDetail.follow_ups.length === 0 ? (
                           <p className="text-muted small mb-0">No follow-ups logged on this date.</p>
                         ) : (
-                          <div className="list-group list-group-flush ad-d5f5a7">
+                          <div className="list-group list-group-flush ui-box-maxh-420">
                             {dayDetail.follow_ups.map((fu) => (
                               <div key={fu.id} className="list-group-item px-0 py-2">
                                 <div className="d-flex justify-content-between align-items-start gap-2">
                                   <div>
                                     <div className="fw-semibold small">{fu.lead?.name || "Unknown Lead"}</div>
-                                    <div className="text-muted ad-909846">
+                                    <div className="text-muted ui-box-fs-12-2">
                                       {fu.lead?.phone || "-"} • {fu.type || "Call"}
                                       {fu.follow_up_time ? ` • ${fu.follow_up_time}` : ""}
                                     </div>
                                   </div>
-                                  <span className="badge bg-light text-dark border ad-e71033">
+                                  <span className="badge bg-light text-dark border ui-text-fs-11-3">
                                     {fu.status}
                                   </span>
                                 </div>
@@ -968,13 +968,13 @@ export default function StaffCallRecordingsManager() {
                             No recordings uploaded on this date.
                           </div>
                         ) : (
-                          <div className="d-flex flex-column gap-3 ad-d5f5a7">
+                          <div className="d-flex flex-column gap-3 ui-box-maxh-420">
                             {dayDetail.recordings.map((rec) => (
                               <div key={rec.id} className="border rounded-3 p-2 px-3">
                                 <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-2">
                                   <div>
                                     <div className="fw-semibold small">{rec.original_name}</div>
-                                    <div className="text-muted ad-86a87b">
+                                    <div className="text-muted ui-box-fs-12">
                                       {formatBytes(rec.file_size)}
                                       {rec.phone_number ? ` • ${rec.phone_number}` : ""}
                                     </div>
@@ -1032,7 +1032,7 @@ export default function StaffCallRecordingsManager() {
       {/* Sequential Bulk Upload Progress & Summary Popup */}
       {uploadModal.open && (
         <div
-          className="modal fade show d-block ad-0862f4"
+          className="modal fade show d-block ui-box-bg-5"
           tabIndex="-1"
         >
           <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
@@ -1052,7 +1052,7 @@ export default function StaffCallRecordingsManager() {
                         ? "Upload Summary"
                         : `Uploading Recordings (${uploadModal.completedEligible} / ${uploadModal.totalEligible})`}
                     </h5>
-                    <small className="d-block ad-60d97e">
+                    <small className="d-block ui-note-color">
                       {uploadModal.isComplete
                         ? "All eligible files have been processed (1 file at a time)."
                         : `Uploading 1 by 1 — currently: ${uploadModal.currentFileName || "..."}`}
@@ -1084,7 +1084,7 @@ export default function StaffCallRecordingsManager() {
                         %
                       </span>
                     </div>
-                    <div className="progress ad-0df95c">
+                    <div className="progress staff-call-recordings-box-3">
                       <div
                         className={`progress-bar ${!uploadModal.isComplete
                             ? "progress-bar-striped progress-bar-animated"
@@ -1160,20 +1160,20 @@ export default function StaffCallRecordingsManager() {
                 )}
 
                 {/* Per-File Live Status List */}
-                <div className="list-group ad-328799">
+                <div className="list-group staff-call-recordings-box-4">
                   {uploadModal.items.map((item, idx) => (
                     <div
                       key={item.key}
                       className="list-group-item d-flex justify-content-between align-items-center gap-2 py-2"
                     >
                       <div className="d-flex align-items-center gap-2 text-truncate">
-                        <span className="text-muted small fw-semibold ad-fa9863">
+                        <span className="text-muted small fw-semibold staff-call-recordings-text">
                           #{idx + 1}
                         </span>
                         <span className="small fw-medium text-truncate" title={item.name}>
                           {item.name}
                         </span>
-                        <span className="text-muted ad-86a87b">
+                        <span className="text-muted ui-box-fs-12">
                           ({formatBytes(item.size)})
                         </span>
                       </div>

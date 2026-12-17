@@ -971,7 +971,7 @@ export default function FollowUpPage() {
             return (
               <div key={c.id} className="col">
                 <div
-                  className={`card stat-card h-100 ${isSelected ? "shadow-sm border-2" : ""} ad-1b4be0`}
+                  className={`card stat-card h-100 ${isSelected ? "shadow-sm border-2" : ""} follow-up-box`}
                   style={{ borderLeft: `4px solid ${c.borderColor}`, borderColor: isSelected ? c.borderColor : undefined }}
                   onClick={() => {
                     setOutcomeFilter(c.filterVal);
@@ -980,18 +980,18 @@ export default function FollowUpPage() {
                   title={`Filter by ${c.title}`}
                 >
                   <div className="stat-card-header d-flex align-items-center justify-content-between mb-2">
-                    <span className="stat-card-title fw-bold text-dark text-truncate ad-5682e8">
+                    <span className="stat-card-title fw-bold text-dark text-truncate ui-btn-fs-14">
                       {c.title}
                     </span>
                     <div
-                      className="d-flex align-items-center justify-content-center rounded-circle ad-ee375c"
+                      className="d-flex align-items-center justify-content-center rounded-circle ui-text-size-32"
                       style={{ backgroundColor: c.bgSubtle }}
                     >
-                      <i className={`${c.icon} ${c.textColor} ad-34fbe0`}></i>
+                      <i className={`${c.icon} ${c.textColor} follow-up-icon`}></i>
                     </div>
                   </div>
                   <div className="stat-card-value fs-3 fw-bolder text-dark mb-1">{c.count}</div>
-                  <span className="small text-muted text-truncate ad-62c8d3">
+                  <span className="small text-muted text-truncate ui-text-fs-12-2">
                     {c.subtitle}
                   </span>
                 </div>
@@ -1018,7 +1018,7 @@ export default function FollowUpPage() {
                       key={tab.id}
                       type="button"
                       className={`btn btn-sm px-3 py-1.5 rounded-pill fw-medium ${isActive ? "btn-primary shadow-sm" : "btn-outline-custom"
-                        } ad-611af5 ${isActive ? "ad-a9dadf" : "ad-9d7ee8"}`}
+                        } follow-up-btn ${isActive ? "follow-up-btn-2" : "follow-up-btn-3"}`}
                       onClick={() => {
                         if (activeTab !== tab.id) {
                           setActiveTab(tab.id);
@@ -1031,7 +1031,7 @@ export default function FollowUpPage() {
                         className={`badge px-2 py-0.5 rounded-pill ${isActive
                           ? "bg-white text-dark fw-bold"
                           : "bg-light text-secondary border"
-                          } ad-dde278`}
+                          } ui-text-fs-12`}
                       >
                         {tab.count}
                       </span>
@@ -1043,10 +1043,10 @@ export default function FollowUpPage() {
               {/* Right Filter Controls: Outcome Filter + Date Range (Start & End) + Search */}
               <div className="d-flex align-items-center gap-2 flex-wrap">
                 {/* Call Outcome Filter */}
-                <div className="input-group input-group-sm ad-2c2c77">
+                <div className="input-group input-group-sm follow-up-box-2">
                   <span className="input-group-text bg-light text-muted px-2" title="Call Outcome">
                     <i className="bi bi-funnel me-1"></i>
-                    <span className="ad-edd2f5">Outcome</span>
+                    <span className="ui-text-fs-11-fw-600">Outcome</span>
                   </span>
                   <select
                     className="form-select form-select-sm"
@@ -1061,10 +1061,10 @@ export default function FollowUpPage() {
                 </div>
 
                 {/* Start Date */}
-                <div className="input-group input-group-sm ad-3d6e37">
+                <div className="input-group input-group-sm ui-box-minw-185">
                   <span className="input-group-text bg-light text-muted px-2" title="Start Date">
                     <i className="bi bi-calendar-event me-1"></i>
-                    <span className="ad-edd2f5">From</span>
+                    <span className="ui-text-fs-11-fw-600">From</span>
                   </span>
                   <input
                     type="date"
@@ -1076,10 +1076,10 @@ export default function FollowUpPage() {
                 </div>
 
                 {/* End Date */}
-                <div className="input-group input-group-sm ad-a3ce14">
+                <div className="input-group input-group-sm ui-box-minw-175">
                   <span className="input-group-text bg-light text-muted px-2" title="End Date">
                     <i className="bi bi-calendar-check me-1"></i>
-                    <span className="ad-edd2f5">To</span>
+                    <span className="ui-text-fs-11-fw-600">To</span>
                   </span>
                   <input
                     type="date"
@@ -1094,7 +1094,7 @@ export default function FollowUpPage() {
                 {(startDate || endDate || outcomeFilter || searchTerm) && (
                   <button
                     type="button"
-                    className="btn btn-sm btn-outline-secondary px-2 d-flex align-items-center gap-1 ad-9e3ac6"
+                    className="btn btn-sm btn-outline-secondary px-2 d-flex align-items-center gap-1 ui-btn-h-31-fs-13"
                     onClick={() => {
                       setStartDate("");
                       setEndDate("");
@@ -1109,7 +1109,7 @@ export default function FollowUpPage() {
                 )}
 
                 {/* Search Box */}
-                <div className="input-group input-group-sm ad-7877a5">
+                <div className="input-group input-group-sm follow-up-box-3">
                   <span className="input-group-text">
                     <i className="bi bi-search"></i>
                   </span>
@@ -1143,12 +1143,12 @@ export default function FollowUpPage() {
             <span className="text-muted small">Real-time interaction queue</span>
           </div>
 
-          <div className="table-responsive ad-904c82">
+          <div className="table-responsive ui-box">
             <table className="table table-custom align-middle mb-0">
               <thead>
                 <tr>
-                  <th className="text-center ad-7d5d6b">No</th>
-                  <th className="text-center ad-ec2806">Action</th>
+                  <th className="text-center ui-head-cell-w-50">No</th>
+                  <th className="text-center ui-head-cell-w-65">Action</th>
                   <th>Customer & Contact</th>
                   <th>Vehicle Interested</th>
                   <th>Last Call Outcome</th>
@@ -1207,7 +1207,7 @@ export default function FollowUpPage() {
                           <div className="dropdown position-relative d-inline-block">
                             <button
                               type="button"
-                              className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ad-0f55b9"
+                              className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ui-btn-size-32-clickable"
                               title="Quick Actions"
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -1219,7 +1219,7 @@ export default function FollowUpPage() {
 
                             {activeActionMenuId === item.id && (
                               <div
-                                className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start ad-4c5e8d"
+                                className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start ui-box-minw-210-bg"
                                 style={{ top: index >= Math.max(1, displayedList.length - 4) ? "auto" : "100%", bottom: index >= Math.max(1, displayedList.length - 4) ? "calc(100% + 4px)" : "auto" }}
                                 onClick={(e) => e.stopPropagation()}
                               >
@@ -1240,7 +1240,7 @@ export default function FollowUpPage() {
                                 {can("followup.call_now") && (
                                   <button
                                     type="button"
-                                    className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-primary ad-9b45bb"
+                                    className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-primary follow-up-btn-4"
                                     onClick={() => {
                                       setActiveActionMenuId(null);
                                       setSelectedLead(item.customer);
@@ -1325,7 +1325,7 @@ export default function FollowUpPage() {
                       {/* 2. Customer & Contact */}
                       <td>
                         <div className="d-flex align-items-center gap-2">
-                          <img className="ad-a82a7e"
+                          <img className="follow-up-img"
                             src={item.avatar}
                             alt={item.customer}
                           />
@@ -1338,20 +1338,20 @@ export default function FollowUpPage() {
                                   title="View Lead Details"
                                 >
                                   <span>{item.customer}</span>
-                                  <i className="bi bi-box-arrow-up-right ad-e71033"></i>
+                                  <i className="bi bi-box-arrow-up-right ui-text-fs-11-3"></i>
                                 </Link>
                               ) : (
                                 <span className="text-dark fw-bold small">{item.customer}</span>
                               )}
                               {item.followUpsCount > 0 && (
                                 <span
-                                  className="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill ms-1 ad-519d79"
+                                  className="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill ms-1 ui-text-fs-10-2"
                                 >
                                   <i className="bi bi-clock-history me-1"></i>{item.followUpsCount} Calls
                                 </span>
                               )}
                             </div>
-                            <div className="text-muted ad-86a87b">
+                            <div className="text-muted ui-box-fs-12">
                               {item.phone}{item.city ? ` • ${item.city}` : ""}
                             </div>
                           </div>
@@ -1362,7 +1362,7 @@ export default function FollowUpPage() {
                       <td>
                         <span className="text-dark fw-semibold small">{item.vehicle}</span>
                         {item.variant ? (
-                          <div className="text-muted ad-86a87b">
+                          <div className="text-muted ui-box-fs-12">
                             {item.variant}
                           </div>
                         ) : null}
@@ -1382,7 +1382,7 @@ export default function FollowUpPage() {
                             return (
                               <div className="mt-1">
                                 <span
-                                  className="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-bold ad-68fb20"
+                                  className="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-bold follow-up-text"
                                   title={`Discount ₹${discInfo.amount.toLocaleString("en-IN")} pending approval`}
                                 >
                                   <i className="bi bi-hourglass-split me-1 text-warning"></i>
@@ -1395,7 +1395,7 @@ export default function FollowUpPage() {
                             return (
                               <div className="mt-1">
                                 <span
-                                  className="badge bg-success text-white fw-bold ad-68fb20"
+                                  className="badge bg-success text-white fw-bold follow-up-text"
                                   title={`Discount ₹${discInfo.amount.toLocaleString("en-IN")} Approved`}
                                 >
                                   <i className="bi bi-patch-check-fill me-1"></i>
@@ -1408,7 +1408,7 @@ export default function FollowUpPage() {
                             return (
                               <div className="mt-1">
                                 <span
-                                  className="badge bg-danger-subtle text-danger border border-danger-subtle fw-semibold ad-68fb20"
+                                  className="badge bg-danger-subtle text-danger border border-danger-subtle fw-semibold follow-up-text"
                                   title="Discount request was rejected"
                                 >
                                   <i className="bi bi-x-circle-fill me-1"></i>
@@ -1419,7 +1419,7 @@ export default function FollowUpPage() {
                           }
                           return null;
                         })()}
-                        <div className="text-muted small mt-1 text-truncate ad-6ca1f0" title={item.outcomeDesc}>
+                        <div className="text-muted small mt-1 text-truncate follow-up-box-4" title={item.outcomeDesc}>
                           {item.outcomeDesc}
                         </div>
                       </td>
@@ -1430,7 +1430,7 @@ export default function FollowUpPage() {
                           <i className="bi bi-calendar-check text-primary"></i>
                           <span>{item.followUpDateFormatted}</span>
                           {item.follow_up_time && (
-                            <span className="text-muted fw-normal ms-1 ad-86a87b">
+                            <span className="text-muted fw-normal ms-1 ui-box-fs-12">
                               • {item.follow_up_time}
                             </span>
                           )}
@@ -1448,7 +1448,7 @@ export default function FollowUpPage() {
                               <div className="mt-1">
                                 <Link
                                   href={item.lead_id ? `/admin/quotation/create?lead_id=${item.lead_id}` : `/admin/quotation`}
-                                  className="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1 py-0 px-2 rounded-pill shadow-xs ad-edd2f5"
+                                  className="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1 py-0 px-2 rounded-pill shadow-xs ui-text-fs-11-fw-600"
                                   title="Send quotation for this customer"
                                 >
                                   <i className="bi bi-file-earmark-plus"></i>
@@ -1473,7 +1473,7 @@ export default function FollowUpPage() {
                               <div className="mt-1">
                                 <button
                                   type="button"
-                                  className="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1 py-0 px-2 rounded-pill shadow-xs ad-edd2f5"
+                                  className="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1 py-0 px-2 rounded-pill shadow-xs ui-text-fs-11-fw-600"
                                   onClick={() => handleOpenConvertDeal(item)}
                                   title="Convert to Deal"
                                 >
@@ -1487,7 +1487,7 @@ export default function FollowUpPage() {
                         })()}
 
                         {item.nextDueDateFormatted && (
-                          <div className="text-warning-emphasis small mt-1 ad-dde278">
+                          <div className="text-warning-emphasis small mt-1 ui-text-fs-12">
                             <i className="bi bi-alarm-fill text-warning me-1"></i>
                             Next: <strong>{item.nextDueDateFormatted}</strong> {item.next_follow_up_time || ""}
                           </div>
@@ -1498,7 +1498,7 @@ export default function FollowUpPage() {
                       <td>
                         <div className="d-flex flex-column align-items-start gap-1">
                           <span className="text-dark fw-semibold small">{item.rep}</span>
-                          <span className={`badge ${item.urgencyClass} px-2 py-1 rounded-pill small ad-5f69c7`}>
+                          <span className={`badge ${item.urgencyClass} px-2 py-1 rounded-pill small ui-text-fs-11`}>
                             {item.urgencyIcon && <i className={`${item.urgencyIcon} me-1`}></i>}
                             {item.urgency}
                           </span>
@@ -1531,7 +1531,7 @@ export default function FollowUpPage() {
           <div className="modal-backdrop-custom">
             <div className="modal-dialog-custom modal-lg" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
-                <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold ad-c1aac3">
+                <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold ui-label-color">
                   <i className="bi bi-telephone-outbound-fill text-primary"></i> Log Call Interaction
                 </h5>
                 <button
@@ -1550,7 +1550,7 @@ export default function FollowUpPage() {
                           Choose Existing Customer Lead (Optional)
                         </label>
                         {isCustomerLocked && (
-                          <span className="badge bg-secondary-subtle text-dark border small ad-5f69c7">
+                          <span className="badge bg-secondary-subtle text-dark border small ui-text-fs-11">
                             <i className="bi bi-lock-fill text-primary me-1"></i>
                             Locked to Current Customer Lead
                           </span>
@@ -1773,7 +1773,7 @@ export default function FollowUpPage() {
                 ></button>
               </div>
 
-              <div className="modal-body-custom p-3 ad-e9c3e9">
+              <div className="modal-body-custom p-3 follow-up-box-5">
                 {historyLoading ? (
                   <div className="text-center py-5">
                     <CustomLoader variant="inline" className="text-primary me-2" />
@@ -1786,7 +1786,7 @@ export default function FollowUpPage() {
                       <div className="card-body p-3">
                         <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-2">
                           <div className="d-flex align-items-center gap-2">
-                            <span className="badge bg-primary text-white rounded-pill px-2 py-1 ad-5f69c7">
+                            <span className="badge bg-primary text-white rounded-pill px-2 py-1 ui-text-fs-11">
                               #{(viewHistoryCustomer.allFollowUps?.length || 1) - idx}
                             </span>
                             <span className={`badge ${follow.badgeClass || "bg-info-subtle text-info"} px-2.5 py-1 rounded-pill small fw-bold`}>
@@ -1825,7 +1825,7 @@ export default function FollowUpPage() {
                           </div>
                         </div>
 
-                        <div className="p-2.5 rounded bg-light border-start border-3 border-primary mb-2 text-dark small ad-43748c">
+                        <div className="p-2.5 rounded bg-light border-start border-3 border-primary mb-2 text-dark small ui-box-5">
                           {follow.outcomeDesc || follow.notes || "No call notes recorded for this interaction."}
                         </div>
 
@@ -1878,22 +1878,22 @@ export default function FollowUpPage() {
         {/* Sweet Alert Confirmation Modal for Permanent Delete */}
         {permanentDeleteTarget && (
           <div
-            className="modal fade show d-block ad-4e7ff7"
+            className="modal fade show d-block ui-box-bg-8"
             onClick={() => !isDeletingPermanent && setPermanentDeleteTarget(null)}
           >
             <div
-              className="modal-dialog modal-dialog-centered ad-ae34c1"
+              className="modal-dialog modal-dialog-centered ui-box-maxw-420"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
                 <div className="modal-body p-4 text-center">
                   <div
-                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs ad-4daa3a"
+                    className="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 shadow-xs ui-box-size-64-bg"
                   >
                     <i className="bi bi-exclamation-triangle-fill fs-2"></i>
                   </div>
                   <h5 className="modal-title fw-bold text-dark mb-2">Delete Permanently?</h5>
-                  <p className="text-muted small mb-0 px-2 ad-fa996b">
+                  <p className="text-muted small mb-0 px-2 ui-text-2">
                     Are you sure you want to permanently delete this follow-up record for <strong>&quot;{permanentDeleteTarget.customer || "this customer"}&quot;</strong>? This record will be deleted forever and <strong>cannot be restored</strong>.
                   </p>
                 </div>

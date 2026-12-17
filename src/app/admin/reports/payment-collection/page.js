@@ -318,7 +318,7 @@ export default function PaymentCollectionReportPage() {
           </div>
 
           <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card h-100 ad-95c7ea">
+            <div className="card stat-card h-100 ui-box-bordered-2">
               <div className="stat-card-header">
                 <span className="stat-card-title text-danger">Outstanding Balance</span>
                 <div className="stat-icon-box danger">
@@ -510,7 +510,7 @@ export default function PaymentCollectionReportPage() {
             <table className="table table-custom table-hover align-middle mb-0">
               <thead className="table-light">
                 <tr>
-                  <th className="ad-aa2ae1">Deal #</th>
+                  <th className="ui-head-cell-w-80">Deal #</th>
                   <th>Customer Information</th>
                   <th>Vehicle Details</th>
                   <th className="text-end">Total Deal Amount</th>
@@ -565,7 +565,7 @@ export default function PaymentCollectionReportPage() {
                           <div className="fw-semibold text-dark small">
                             {deal.brand_name || ""} {deal.model_name || "Vehicle"}
                           </div>
-                          <span className="text-muted ad-86a87b">
+                          <span className="text-muted ui-box-fs-12">
                             {deal.variant_name || "Base Variant"}
                           </span>
                         </td>
@@ -609,7 +609,7 @@ export default function PaymentCollectionReportPage() {
                               <div className="small text-dark fw-semibold">
                                 {lastPayment.payment_mode || "Bank Transfer"} {lastPayment.bank_name ? `• ${lastPayment.bank_name}` : ""}
                               </div>
-                              <span className="text-muted font-monospace ad-86a87b">
+                              <span className="text-muted font-monospace ui-box-fs-12">
                                 {lastPayment.transaction_reference ? `Ref: ${lastPayment.transaction_reference}` : lastPayment.payment_date || ""}
                               </span>
                             </div>

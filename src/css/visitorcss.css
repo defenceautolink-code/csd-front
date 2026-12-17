@@ -2896,74 +2896,74 @@ a.csd-contact-val:hover {
    See admincss.css for how these generated classes work.
    ========================================================================== */
 /* app/blogs/[slug]/page.js */
-:where(.vs-5f10eb) {
+:where(.blog-detail-box-2) {
   font-size: 16px !important;
   color: #333 !important;
 }
 
 /* app/blogs/[slug]/page.js */
-:where(.vs-67c2f0) {
+:where(.blog-detail-el) {
   min-height: 60vh !important;
 }
 
 /* app/blogs/[slug]/page.js, app/page/[slug]/page.js, app/privacy-policy/page.js */
-:where(.vs-89c1de) {
+:where(.ui-section) {
   padding: 60px 0 !important;
 }
 
 /* app/page/[slug]/page.js */
-:where(.vs-9f617b) {
+:where(.page-detail-img) {
   max-height: 380px !important;
   width: 100% !important;
   object-fit: cover !important;
 }
 
 /* app/blogs/[slug]/page.js */
-:where(.vs-bf0fc9) {
+:where(.blog-detail-title-2) {
   font-size: 2rem !important;
 }
 
 /* app/page/[slug]/page.js, app/privacy-policy/page.js */
-:where(.vs-c5b4e8) {
+:where(.ui-box-maxw-900) {
   max-width: 900px !important;
 }
 
 /* app/page/[slug]/page.js */
-:where(.vs-c90319) {
+:where(.page-detail-box) {
   font-size: 16px !important;
   color: #2d3748 !important;
 }
 
 /* app/blogs/[slug]/page.js */
-:where(.vs-db0c8a) {
+:where(.blog-detail-img) {
   max-height: 480px !important;
   width: 100% !important;
   object-fit: cover !important;
 }
 
 /* app/privacy-policy/page.js */
-:where(.vs-db2693) {
+:where(.privacy-policy-el) {
   font-size: 15.5px !important;
   color: #2d3748 !important;
   line-height: 1.8 !important;
 }
 
 /* app/page/[slug]/page.js, app/privacy-policy/page.js */
-:where(.vs-dbc074) {
+:where(.ui-title-fs-35) {
   font-size: 2.2rem !important;
 }
 
 /* app/page/[slug]/page.js, app/privacy-policy/page.js */
-:where(.vs-e98478) {
+:where(.ui-el) {
   min-height: 65vh !important;
 }
 
 /* components/blogs/BlogsSection.js */
-:where(.vs-ed42af) {
+:where(.blogs-box) {
   font-size: 12px !important;
 }
 
 /* app/blogs/[slug]/page.js */
-:where(.vs-fb97f8) {
+:where(.blog-detail-box) {
   max-width: 860px !important;
 }

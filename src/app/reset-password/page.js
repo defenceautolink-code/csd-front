@@ -108,7 +108,7 @@ function ResetPasswordForm() {
     return (
       <div className="reset-pass-card text-center">
         <div
-          className="forgot-modal-icon-badge mx-auto mb-3 ad-d1f623"
+          className="forgot-modal-icon-badge mx-auto mb-3 reset-password-box"
         >
           <i className="bi bi-shield-x"></i>
         </div>
@@ -160,7 +160,7 @@ function ResetPasswordForm() {
               <div className="mt-2">
                 <Link
                   href="/login"
-                  className="btn btn-sm btn-outline-danger fw-bold ad-909846"
+                  className="btn btn-sm btn-outline-danger fw-bold ui-box-fs-12-2"
                 >
                   Request a New Link
                 </Link>
