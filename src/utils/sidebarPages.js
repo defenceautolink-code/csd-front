@@ -132,6 +132,7 @@ export function getSidebarPages(currentUser) {
       { title: "Contact Inquiries", path: "/admin/contacts", icon: "bi bi-envelope-paper-fill", section: "Website & CMS", keywords: ["contact", "inquiries", "messages", "leads", "contact us"] },
       // Management
       { title: "Activity Logs", path: "/admin/logs", icon: "bi bi-clock-history", section: "Management", keywords: ["activity logs", "audit", "system logs", "history"] },
+      { title: "App Version", path: "/admin/app-version", icon: "bi bi-phone-flip", section: "Management", keywords: ["app version", "force update", "mobile app", "play store", "version"] },
       { title: "Settings", path: "/admin/settings", icon: "bi bi-gear-fill", section: "Management", keywords: ["settings", "configuration", "preferences"] },
       // Account
       { title: "My Profile", path: "/admin/profile", icon: "bi bi-person-badge-fill", section: "Account", keywords: ["profile", "my profile", "account", "password", "user"] },

@@ -944,6 +944,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   <span>Activity Logs</span>
                 </Link>
               </li>
+              <li className="nav-item">
+                <Link
+                  href="/admin/app-version"
+                  className={`nav-link ${isLinkActive("/admin/app-version") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-phone-flip"></i>
+                  <span>App Version</span>
+                </Link>
+              </li>
             </ul>
           </>
         )}
