@@ -35,6 +35,7 @@ export default function AdminAppVersionPage() {
 
   const [formData, setFormData] = useState({
     latest_version: "",
+    force_update: false,
     message: "",
   });
 
@@ -73,6 +74,7 @@ export default function AdminAppVersionPage() {
     setEditingItem(null);
     setFormData({
       latest_version: "",
+      force_update: false,
       message: "",
     });
     setShowFormModal(true);
@@ -82,6 +84,7 @@ export default function AdminAppVersionPage() {
     setEditingItem(item);
     setFormData({
       latest_version: item.latest_version || "",
+      force_update: Boolean(item.force_update),
       message: item.message || "",
     });
     setShowFormModal(true);
@@ -98,7 +101,7 @@ export default function AdminAppVersionPage() {
     try {
       const payload = {
         latest_version: formData.latest_version.trim(),
-        force_update: true,
+        force_update: Boolean(formData.force_update),
         message: formData.message.trim(),
       };
 
@@ -185,7 +188,7 @@ export default function AdminAppVersionPage() {
 
         {/* Summary Stat Cards */}
         <div className="row g-3 mb-4">
-          <div className="col-md-6 col-sm-6">
+          <div className="col-xl-4 col-sm-6">
             <div className="card stat-card shadow-sm border-0">
               <div className="stat-card-header">
                 <span className="stat-card-title">Live App Version</span>
@@ -202,7 +205,24 @@ export default function AdminAppVersionPage() {
             </div>
           </div>
 
-          <div className="col-md-6 col-sm-6">
+          <div className="col-xl-4 col-sm-6">
+            <div className="card stat-card shadow-sm border-0">
+              <div className="stat-card-header">
+                <span className="stat-card-title">Live Update Type</span>
+                <div className={`stat-icon-box ${currentLive?.force_update ? "danger" : "info"}`}>
+                  <i className={`bi ${currentLive?.force_update ? "bi-exclamation-triangle-fill" : "bi-arrow-up-circle-fill"}`}></i>
+                </div>
+              </div>
+              <div className={`stat-card-value ${currentLive?.force_update ? "text-danger" : "text-primary"}`}>
+                {currentLive?.force_update ? "Major" : "Minor"}
+              </div>
+              <span className="text-muted small fw-semibold">
+                {currentLive?.force_update ? "Force Update" : "Optional Update"}
+              </span>
+            </div>
+          </div>
+
+          <div className="col-xl-4 col-sm-12">
             <div className="card stat-card shadow-sm border-0">
               <div className="stat-card-header">
                 <span className="stat-card-title">Total Version Releases</span>
@@ -268,6 +288,7 @@ export default function AdminAppVersionPage() {
                   <th style={{ width: "60px" }}>No</th>
                   <th style={{ width: "110px" }} className="text-center">Actions</th>
                   <th style={{ width: "150px" }}>Version</th>
+                  <th style={{ width: "140px" }}>Update Type</th>
                   <th>Update Message</th>
                   <th style={{ width: "140px" }}>Created Date</th>
                 </tr>
@@ -275,7 +296,7 @@ export default function AdminAppVersionPage() {
               <tbody>
                 {versions.length === 0 ? (
                   <tr>
-                    <td colSpan="5" className="text-center py-5 text-muted">
+                    <td colSpan="6" className="text-center py-5 text-muted">
                       <i className="bi bi-phone fs-1 d-block mb-2 opacity-50"></i>
                       <p className="mb-2 fw-semibold">No app versions found.</p>
                       <button
@@ -324,6 +345,17 @@ export default function AdminAppVersionPage() {
                               </span>
                             )}
                           </div>
+                        </td>
+                        <td>
+                          {item.force_update ? (
+                            <span className="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1">
+                              Major
+                            </span>
+                          ) : (
+                            <span className="badge bg-info-subtle text-primary border border-info-subtle px-2 py-1">
+                              Minor
+                            </span>
+                          )}
                         </td>
                         <td className="small text-dark">
                           {item.message || <span className="text-muted">-</span>}
@@ -393,6 +425,52 @@ export default function AdminAppVersionPage() {
                     }
                     required
                   />
+                </div>
+
+                <div className="mb-3">
+                  <label className="form-label fw-semibold small">
+                    Update Type <span className="text-danger">*</span>
+                  </label>
+                  <div className="row g-2">
+                    <div className="col-6">
+                      <button
+                        type="button"
+                        className={`btn w-100 py-2 border text-start d-flex align-items-center justify-content-between ${
+                          !formData.force_update
+                            ? "btn-primary text-white border-primary"
+                            : "btn-light text-dark"
+                        }`}
+                        onClick={() => setFormData({ ...formData, force_update: false })}
+                      >
+                        <span>
+                          <strong className="d-block">Minor</strong>
+                          <small className={!formData.force_update ? "text-white-50" : "text-muted"}>
+                            Optional Update
+                          </small>
+                        </span>
+                        <i className={`bi ${!formData.force_update ? "bi-check-circle-fill" : "bi-circle"}`}></i>
+                      </button>
+                    </div>
+                    <div className="col-6">
+                      <button
+                        type="button"
+                        className={`btn w-100 py-2 border text-start d-flex align-items-center justify-content-between ${
+                          formData.force_update
+                            ? "btn-danger text-white border-danger"
+                            : "btn-light text-dark"
+                        }`}
+                        onClick={() => setFormData({ ...formData, force_update: true })}
+                      >
+                        <span>
+                          <strong className="d-block">Major</strong>
+                          <small className={formData.force_update ? "text-white-50" : "text-muted"}>
+                            Force Update
+                          </small>
+                        </span>
+                        <i className={`bi ${formData.force_update ? "bi-check-circle-fill" : "bi-circle"}`}></i>
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="mb-0">
