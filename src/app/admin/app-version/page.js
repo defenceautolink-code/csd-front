@@ -199,9 +199,9 @@ export default function AdminAppVersionPage() {
               <div className="stat-card-value text-dark">
                 v{currentLive?.latest_version || "1.0"}
               </div>
-              <span className="text-primary small fw-semibold">
+              {/* <span className="text-primary small fw-semibold">
                 Served on Public
-              </span>
+              </span> */}
             </div>
           </div>
 
@@ -216,9 +216,9 @@ export default function AdminAppVersionPage() {
               <div className={`stat-card-value ${currentLive?.force_update ? "text-danger" : "text-primary"}`}>
                 {currentLive?.force_update ? "Major" : "Minor"}
               </div>
-              <span className="text-muted small fw-semibold">
+              {/* <span className="text-muted small fw-semibold">
                 {currentLive?.force_update ? "Force Update" : "Optional Update"}
-              </span>
+              </span> */}
             </div>
           </div>
 
@@ -233,9 +233,7 @@ export default function AdminAppVersionPage() {
               <div className="stat-card-value text-dark">
                 {pagination.total ?? versions.length}
               </div>
-              <span className="text-muted small fw-semibold">
-                Live Database Records
-              </span>
+             
             </div>
           </div>
         </div>
