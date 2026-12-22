@@ -658,7 +658,7 @@ export default function BrandPage() {
                   {/* Status */}
                   <div className="mb-2">
                     <label className="form-label text-dark fw-bold small">
-                      Status <span className="text-danger">*</span>
+                      Status <span className="text-danger">* </span>
                     </label>
                     <select
                       className="form-select"
