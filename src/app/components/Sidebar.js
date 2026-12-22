@@ -325,6 +325,26 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
               </li>
               <li className="nav-item">
                 <Link
+                  href="/sales-manager/deals"
+                  className={`nav-link ${isLinkActive("/sales-manager/deals") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-trophy-fill"></i>
+                  <span>Deals &amp; Bookings</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  href="/sales-manager/price-approvals"
+                  className={`nav-link ${isLinkActive("/sales-manager/price-approvals") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-check2-square"></i>
+                  <span>Price Approvals</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
                   href="/sales-manager/invoice"
                   className={`nav-link ${isLinkActive("/sales-manager/invoice") ? "active" : ""}`}
                   onClick={onCloseMobile}
@@ -734,6 +754,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                 >
                   <i className="bi bi-trophy-fill"></i>
                   <span>Deals & Bookings</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  href="/admin/price-approvals"
+                  className={`nav-link ${isLinkActive("/admin/price-approvals") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-check2-square"></i>
+                  <span>Price Approvals</span>
                 </Link>
               </li>
               <li className="nav-item">

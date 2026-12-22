@@ -519,177 +519,17 @@ export default function StaffCallRecordingsManager() {
           </div>
         </div>
 
-        {/* Direct Bulk Upload Card */}
-        <div className="card border-0 shadow-sm mb-4">
-          <div className="card-header bg-transparent border-bottom py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <div>
-              <h5 className="mb-0 fw-bold">
-                <i className="bi bi-cloud-arrow-up-fill text-primary me-2"></i>
-                Bulk Upload Call Recordings
-              </h5>
-              <small className="text-muted">
-                No need to link files individually — select all recordings (e.g., 10 files) and upload together for{" "}
-                <strong>{getTodayDate()}</strong>.
-              </small>
-            </div>
-            {selectedFiles.length > 0 && (
-              <button
-                type="button"
-                className="btn btn-sm btn-outline-danger"
-                onClick={() => setSelectedFiles([])}
-                disabled={isUploading}
-              >
-                Clear All ({selectedFiles.length})
-              </button>
-            )}
+        {/* Follow-Up Linked Recording Info Banner */}
+        <div className="alert alert-info border-0 shadow-sm d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+          <div className="d-flex align-items-center gap-2">
+            <i className="bi bi-mic-fill fs-5 text-primary"></i>
+            <span className="small fw-semibold">
+              Call recordings are now uploaded directly while saving a Follow-Up interaction.
+            </span>
           </div>
-
-          <div className="card-body">
-            {/* Drag & Drop Zone */}
-            <div
-              onDragOver={(e) => {
-                e.preventDefault();
-                setIsDragging(true);
-              }}
-              onDragLeave={() => setIsDragging(false)}
-              onDrop={(e) => {
-                e.preventDefault();
-                setIsDragging(false);
-                addFilesToQueue(e.dataTransfer.files);
-              }}
-              onClick={() => !isUploading && fileInputRef.current?.click()}
-              className={`rounded-3 p-4 text-center mb-3 ${isDragging ? "border-primary bg-primary-subtle" : "border-secondary-subtle"
-                } staff-call-recordings-box ${isUploading ? "ui-box-11" : "ui-box-clickable"}`}
-            >
-              <input
-                ref={fileInputRef}
-                type="file"
-                multiple
-                accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.amr,.3gp,.3gpp,.webm,.mp4,.mpeg,.mpga,.flac,.wma"
-                className="d-none"
-                onChange={(e) => {
-                  addFilesToQueue(e.target.files);
-                  e.target.value = "";
-                }}
-              />
-              <i className="bi bi-mic-fill fs-1 text-primary d-block mb-2"></i>
-              <h6 className="fw-bold mb-1">
-                Click here or Drag &amp; Drop all today&apos;s call recordings
-              </h6>
-              <p className="text-muted small mb-0">
-                Supports multiple files at once (.mp3, .m4a, .mpeg, .wav, .aac, .ogg, .opus, .amr, .3gp, .webm — max {MAX_FILE_SIZE_MB}MB per file)
-              </p>
-            </div>
-
-            {/* Selected Files Queue */}
-            {selectedFiles.length > 0 && (
-              <div className="border rounded-3 p-3 mb-3">
-                <div className="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                  <span className="fw-semibold small">
-                    Selected Files: <span className="badge bg-primary">{selectedFiles.length}</span>{" "}
-                    <span className="text-muted ms-1">({formatBytes(totalSelectedSize)})</span>
-                    {selectedFiles.some((f) => f.size > MAX_FILE_BYTES) && (
-                      <span className="badge bg-danger-subtle text-danger border border-danger-subtle ms-2">
-                        {selectedFiles.filter((f) => f.size > MAX_FILE_BYTES).length} file(s) &gt; {MAX_FILE_SIZE_MB}MB (will skip)
-                      </span>
-                    )}
-                  </span>
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-outline-primary"
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={isUploading}
-                  >
-                    <i className="bi bi-plus-lg me-1"></i>Add More Files
-                  </button>
-                </div>
-
-                <div className="d-flex flex-wrap gap-2 mb-3 ui-box-maxh-180">
-                  {selectedFiles.map((file, idx) => {
-                    const isTooLarge = file.size > MAX_FILE_BYTES;
-                    return (
-                      <div
-                        key={`${file.name}_${idx}`}
-                        className={`d-flex align-items-center gap-2 px-2 py-1 rounded border small ${isTooLarge ? "border-danger bg-danger-subtle" : ""
-                          } ${!isTooLarge ? "staff-call-recordings-box-2" : ""}`}
-                      >
-                        <i
-                          className={`bi ${isTooLarge
-                              ? "bi-exclamation-triangle-fill text-danger"
-                              : "bi-file-earmark-music-fill text-primary"
-                            }`}
-                        ></i>
-                        <span className="text-truncate ui-select-maxw-200" title={file.name}>
-                          {file.name}
-                        </span>
-                        <span
-                          className={`${isTooLarge ? "text-danger fw-semibold" : "text-muted"} ui-box-fs-12`}
-                        >
-                          ({formatBytes(file.size)}{isTooLarge ? ` > ${MAX_FILE_SIZE_MB}MB` : ""})
-                        </span>
-                        {!isUploading && (
-                          <button
-                            type="button"
-                            className="btn btn-sm p-0 text-danger border-0 lh-1"
-                            onClick={() => handleRemoveFile(idx)}
-                            title="Remove file"
-                          >
-                            <i className="bi bi-x-circle-fill"></i>
-                          </button>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div className="row g-2 align-items-end">
-                  <div className="col-md-8">
-                    <label className="form-label small fw-semibold mb-1">
-                      Optional Note (applies to this batch)
-                    </label>
-                    <input
-                      type="text"
-                      className="form-control form-control-sm"
-                      placeholder="e.g., Evening follow-up recordings (10 calls)"
-                      value={batchNotes}
-                      onChange={(e) => setBatchNotes(e.target.value)}
-                      disabled={isUploading}
-                    />
-                  </div>
-                  <div className="col-md-4 d-grid">
-                    <button
-                      type="button"
-                      className="btn btn-primary fw-semibold"
-                      onClick={handleBulkUpload}
-                      disabled={isUploading}
-                    >
-                      {isUploading ? (
-                        <>
-                          <CustomLoader variant="inline" className="me-2" />
-                          Uploading {uploadProgress.completed}/{uploadProgress.total}...
-                        </>
-                      ) : (
-                        <>
-                          <i className="bi bi-upload me-2"></i>
-                          Upload All {selectedFiles.length} Recording{selectedFiles.length > 1 ? "s" : ""}
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </div>
-
-                {isUploading && (
-                  <div className="progress mt-3 ui-box-h-8">
-                    <div
-                      className="progress-bar progress-bar-striped progress-bar-animated"
-                      role="progressbar"
-                      style={{ width: `${uploadProgress.percent}%` }}
-                    ></div>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
+          <Link href={`${getRoleDashboardPath(currentUser?.role).replace("/dashboard", "")}/follow-up`} className="btn btn-sm btn-primary fw-semibold">
+            <i className="bi bi-telephone-plus me-1"></i> Go to Follow-Ups
+          </Link>
         </div>
 
         {/* Date Range Filter Bar */}
@@ -916,29 +756,37 @@ export default function StaffCallRecordingsManager() {
                     <p className="text-muted small mt-2 mb-0">Loading day details...</p>
                   </div>
                 ) : (
-                  <div className="row g-4">
-                    {/* Left: Follow-ups on this date */}
-                    <div className="col-lg-5">
-                      <div className="border rounded-3 p-3 h-100">
-                        <div className="d-flex justify-content-between align-items-center mb-3">
-                          <h6 className="fw-bold mb-0">
-                            <i className="bi bi-telephone-outbound-fill text-primary me-2"></i>
-                            Follow-Ups on {activeDayDate}
-                          </h6>
-                          <span className="badge bg-primary">{dayDetail.follow_ups.length}</span>
+                  <div className="d-flex flex-column gap-3">
+                    <div className="border rounded-3 p-3">
+                      <div className="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                        <h6 className="fw-bold mb-0">
+                          <i className="bi bi-telephone-outbound-fill text-primary me-2"></i>
+                          Follow-Ups &amp; Linked Recordings on {activeDayDate}
+                        </h6>
+                        <div className="d-flex gap-2">
+                          <span className="badge bg-primary">{dayDetail.follow_ups.length} Follow-Ups</span>
+                          <span className="badge bg-success">{dayDetail.recordings.length} Recordings</span>
                         </div>
-                        {dayDetail.follow_ups.length === 0 ? (
-                          <p className="text-muted small mb-0">No follow-ups logged on this date.</p>
-                        ) : (
-                          <div className="list-group list-group-flush ui-box-maxh-420">
-                            {dayDetail.follow_ups.map((fu) => (
-                              <div key={fu.id} className="list-group-item px-0 py-2">
-                                <div className="d-flex justify-content-between align-items-start gap-2">
+                      </div>
+                      {dayDetail.follow_ups.length === 0 ? (
+                        <p className="text-muted small mb-0">No follow-ups logged on this date.</p>
+                      ) : (
+                        <div className="d-flex flex-column gap-3 ui-box-maxh-420">
+                          {dayDetail.follow_ups.map((fu) => {
+                            const linkedRecs = dayDetail.recordings.filter(
+                              (r) => r.follow_up_id && String(r.follow_up_id) === String(fu.id)
+                            );
+                            return (
+                              <div key={fu.id} className="border rounded-3 p-3 bg-light-subtle">
+                                <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap">
                                   <div>
-                                    <div className="fw-semibold small">{fu.lead?.name || "Unknown Lead"}</div>
+                                    <div className="fw-bold small text-dark">
+                                      {fu.lead?.name || "Unknown Lead"}{" "}
+                                      <span className="text-muted fw-normal">({fu.lead?.phone || "-"})</span>
+                                    </div>
                                     <div className="text-muted ui-box-fs-12-2">
-                                      {fu.lead?.phone || "-"} • {fu.type || "Call"}
-                                      {fu.follow_up_time ? ` • ${fu.follow_up_time}` : ""}
+                                      {fu.follow_up_time ? `${fu.follow_up_time} • ` : ""}
+                                      {fu.lead?.model_variant || ""}
                                     </div>
                                   </div>
                                   <span className="badge bg-light text-dark border ui-text-fs-11-3">
@@ -946,30 +794,76 @@ export default function StaffCallRecordingsManager() {
                                   </span>
                                 </div>
                                 {fu.notes && <div className="small text-muted mt-1">{fu.notes}</div>}
+                                <div className="mt-2 pt-2 border-top">
+                                  {linkedRecs.length === 0 ? (
+                                    <span className="badge bg-danger-subtle text-danger border border-danger-subtle ui-text-fs-11">
+                                      <i className="bi bi-mic-mute me-1"></i>
+                                      No recording uploaded for this follow-up
+                                    </span>
+                                  ) : (
+                                    <div className="d-flex flex-column gap-2">
+                                      {linkedRecs.map((rec) => (
+                                        <div key={rec.id} className="bg-white border rounded-3 p-2 px-3">
+                                          <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-2">
+                                            <div>
+                                              <div className="fw-semibold small text-success">
+                                                <i className="bi bi-mic-fill me-1"></i>
+                                                {rec.original_name}
+                                              </div>
+                                              <div className="text-muted ui-box-fs-12">
+                                                {formatBytes(rec.file_size)}
+                                              </div>
+                                            </div>
+                                            <div>{getReviewBadge(rec.review_status)}</div>
+                                          </div>
+                                          {rec.review_remark && (
+                                            <div className="small text-danger mb-2">
+                                              Manager Remark: {rec.review_remark}
+                                            </div>
+                                          )}
+                                          <div className="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                                            <CallRecordingAudioPlayer recordingId={rec.id} fileName={rec.original_name} />
+                                            {rec.review_status !== "verified" && (
+                                              <button
+                                                disabled={isPending(`deleteRecording-${rec.id}`)}
+                                                type="button"
+                                                className="btn btn-sm btn-outline-danger"
+                                                onClick={() => run(`deleteRecording-${rec.id}`, () => handleDeleteRecording(rec))}
+                                                title="Delete recording"
+                                              >
+                                                {isPending(`deleteRecording-${rec.id}`) ? <CustomLoader variant="inline" className="me-1" /> : <i className="bi bi-trash me-1"></i>}Delete
+                                              </button>
+                                            )}
+                                          </div>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  )}
+                                </div>
                               </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
 
-                    {/* Right: Uploaded Recordings on this date */}
-                    <div className="col-lg-7">
-                      <div className="border rounded-3 p-3 h-100">
-                        <div className="d-flex justify-content-between align-items-center mb-3">
-                          <h6 className="fw-bold mb-0">
-                            <i className="bi bi-mic-fill text-success me-2"></i>
-                            Uploaded Recordings on {activeDayDate}
-                          </h6>
-                          <span className="badge bg-success">{dayDetail.recordings.length}</span>
-                        </div>
-                        {dayDetail.recordings.length === 0 ? (
-                          <div className="text-center py-4 text-muted small">
-                            No recordings uploaded on this date.
+                    {(() => {
+                      const fuIds = new Set(dayDetail.follow_ups.map((f) => String(f.id)));
+                      const unlinked = dayDetail.recordings.filter(
+                        (r) => !r.follow_up_id || !fuIds.has(String(r.follow_up_id))
+                      );
+                      if (unlinked.length === 0) return null;
+                      return (
+                        <div className="border rounded-3 p-3">
+                          <div className="d-flex justify-content-between align-items-center mb-2">
+                            <h6 className="fw-bold mb-0 small text-muted">
+                              <i className="bi bi-mic me-2"></i>
+                              Other / Unlinked Recordings on {activeDayDate}
+                            </h6>
+                            <span className="badge bg-secondary">{unlinked.length}</span>
                           </div>
-                        ) : (
-                          <div className="d-flex flex-column gap-3 ui-box-maxh-420">
-                            {dayDetail.recordings.map((rec) => (
+                          <div className="d-flex flex-column gap-2">
+                            {unlinked.map((rec) => (
                               <div key={rec.id} className="border rounded-3 p-2 px-3">
                                 <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-2">
                                   <div>
@@ -981,16 +875,7 @@ export default function StaffCallRecordingsManager() {
                                   </div>
                                   <div>{getReviewBadge(rec.review_status)}</div>
                                 </div>
-
-                                {rec.notes && (
-                                  <div className="small text-muted mb-2">Note: {rec.notes}</div>
-                                )}
-                                {rec.review_remark && (
-                                  <div className="small text-danger mb-2">
-                                    Manager Remark: {rec.review_remark}
-                                  </div>
-                                )}
-
+                                {rec.notes && <div className="small text-muted mb-2">Note: {rec.notes}</div>}
                                 <div className="d-flex justify-content-between align-items-center gap-2 flex-wrap">
                                   <CallRecordingAudioPlayer recordingId={rec.id} fileName={rec.original_name} />
                                   {rec.review_status !== "verified" && (
@@ -1008,9 +893,9 @@ export default function StaffCallRecordingsManager() {
                               </div>
                             ))}
                           </div>
-                        )}
-                      </div>
-                    </div>
+                        </div>
+                      );
+                    })()}
                   </div>
                 )}
               </div>

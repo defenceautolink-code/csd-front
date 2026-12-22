@@ -350,15 +350,6 @@ export default function AdminCallRecordingsAudit() {
             </p>
           </div>
           <div className="d-flex align-items-center gap-2 flex-wrap">
-            {isSalesManager && (
-              <Link
-                href="/sales-manager/my-call-recordings"
-                className="btn btn-primary btn-sm fw-semibold d-inline-flex align-items-center gap-1"
-              >
-                <i className="bi bi-cloud-arrow-up-fill"></i>
-                <span>Upload My Call Recordings</span>
-              </Link>
-            )}
             <button
               type="button"
               className="btn btn-outline-danger btn-sm fw-semibold"
@@ -876,28 +867,39 @@ export default function AdminCallRecordingsAudit() {
                     <p className="text-muted small mt-2 mb-0">Loading follow-ups and recordings...</p>
                   </div>
                 ) : (
-                  <div className="row g-4">
-                    {/* Left: Follow-ups Logged */}
-                    <div className="col-lg-5">
-                      <div className="border rounded-3 p-3 h-100">
-                        <div className="d-flex justify-content-between align-items-center mb-3">
-                          <h6 className="fw-bold mb-0">
-                            <i className="bi bi-telephone-outbound-fill text-primary me-2"></i>
-                            Follow-Ups Logged
-                          </h6>
-                          <span className="badge bg-primary">{staffDetail.follow_ups.length}</span>
+                  <div className="d-flex flex-column gap-3">
+                    {/* Follow-Ups with their directly linked Call Recordings */}
+                    <div className="border rounded-3 p-3">
+                      <div className="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                        <h6 className="fw-bold mb-0">
+                          <i className="bi bi-telephone-outbound-fill text-primary me-2"></i>
+                          Follow-Ups &amp; Linked Recordings
+                        </h6>
+                        <div className="d-flex gap-2">
+                          <span className="badge bg-primary">{staffDetail.follow_ups.length} Follow-Ups</span>
+                          <span className="badge bg-success">{staffDetail.recordings.length} Recordings</span>
                         </div>
-                        {staffDetail.follow_ups.length === 0 ? (
-                          <p className="text-muted small mb-0">No follow-ups logged in this period.</p>
-                        ) : (
-                          <div className="list-group list-group-flush ui-box-maxh-420">
-                            {staffDetail.follow_ups.map((fu) => (
-                              <div key={fu.id} className="list-group-item px-0 py-2">
-                                <div className="d-flex justify-content-between align-items-start">
+                      </div>
+                      {staffDetail.follow_ups.length === 0 ? (
+                        <p className="text-muted small mb-0">No follow-ups logged in this period.</p>
+                      ) : (
+                        <div className="d-flex flex-column gap-3 ui-box-maxh-420">
+                          {staffDetail.follow_ups.map((fu) => {
+                            const linkedRecs = staffDetail.recordings.filter(
+                              (r) => r.follow_up_id && String(r.follow_up_id) === String(fu.id)
+                            );
+                            return (
+                              <div key={fu.id} className="border rounded-3 p-3 bg-light-subtle">
+                                <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap">
                                   <div>
-                                    <div className="fw-semibold small">{fu.lead?.name || "Unknown Lead"}</div>
+                                    <div className="fw-bold small text-dark">
+                                      {fu.lead?.name || "Unknown Lead"}{" "}
+                                      <span className="text-muted fw-normal">({fu.lead?.phone || "-"})</span>
+                                    </div>
                                     <div className="text-muted ui-box-fs-12-2">
-                                      {fu.lead?.phone || "-"} • {fu.type || "Call"} • {fu.follow_up_date}
+                                      Follow-Up: {fu.follow_up_date}
+                                      {fu.follow_up_time ? ` • ${fu.follow_up_time}` : ""}
+                                      {fu.lead?.model_variant ? ` • ${fu.lead.model_variant}` : ""}
                                     </div>
                                   </div>
                                   <span className="badge bg-light text-dark border ui-text-fs-11-3">
@@ -905,49 +907,98 @@ export default function AdminCallRecordingsAudit() {
                                   </span>
                                 </div>
                                 {fu.notes && <div className="small text-muted mt-1">{fu.notes}</div>}
+
+                                <div className="mt-2 pt-2 border-top">
+                                  {linkedRecs.length === 0 ? (
+                                    <span className="badge bg-danger-subtle text-danger border border-danger-subtle ui-text-fs-11">
+                                      <i className="bi bi-mic-mute me-1"></i>
+                                      No recording uploaded for this follow-up
+                                    </span>
+                                  ) : (
+                                    <div className="d-flex flex-column gap-2">
+                                      {linkedRecs.map((rec) => (
+                                        <div key={rec.id} className="bg-white border rounded-3 p-2 px-3">
+                                          <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-2">
+                                            <div>
+                                              <div className="fw-semibold small text-success">
+                                                <i className="bi bi-mic-fill me-1"></i>
+                                                {rec.original_name}
+                                              </div>
+                                              <div className="text-muted ui-box-fs-12">
+                                                {rec.recording_date} • {formatBytes(rec.file_size)}
+                                              </div>
+                                            </div>
+                                            <div>{getReviewBadge(rec.review_status)}</div>
+                                          </div>
+                                          {rec.review_remark && (
+                                            <div className="small text-danger mb-2">Remark: {rec.review_remark}</div>
+                                          )}
+                                          <div className="d-flex justify-content-between align-items-center gap-2 flex-wrap">
+                                            <CallRecordingAudioPlayer recordingId={rec.id} fileName={rec.original_name} />
+                                            <div className="btn-group btn-group-sm">
+                                              <button
+                                                type="button"
+                                                className="btn btn-outline-success"
+                                                onClick={() => run(`review-${rec.id}`, () => handleQuickReview(rec, "verified"))}
+                                                disabled={isPending(`review-${rec.id}`) || rec.review_status === "verified"}
+                                              >
+                                                {isPending(`review-${rec.id}`) ? <CustomLoader variant="inline" className="me-1" /> : <i className="bi bi-check-lg me-1"></i>}Verify
+                                              </button>
+                                              <button
+                                                type="button"
+                                                className="btn btn-outline-danger"
+                                                onClick={() => {
+                                                  setReviewTarget({ recording: rec, nextStatus: "flagged" });
+                                                  setReviewRemark(rec.review_remark || "");
+                                                }}
+                                              >
+                                                <i className="bi bi-flag-fill me-1"></i>Flag
+                                              </button>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  )}
+                                </div>
                               </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
 
-                    {/* Right: Uploaded Recordings */}
-                    <div className="col-lg-7">
-                      <div className="border rounded-3 p-3 h-100">
-                        <div className="d-flex justify-content-between align-items-center mb-3">
-                          <h6 className="fw-bold mb-0">
-                            <i className="bi bi-mic-fill text-success me-2"></i>
-                            Uploaded Call Recordings
-                          </h6>
-                          <span className="badge bg-success">{staffDetail.recordings.length}</span>
-                        </div>
-                        {staffDetail.recordings.length === 0 ? (
-                          <div className="text-center py-4 text-muted small">
-                            No recordings uploaded in this period.
+                    {/* Any legacy / unlinked recordings without a matching follow-up */}
+                    {(() => {
+                      const fuIds = new Set(staffDetail.follow_ups.map((f) => String(f.id)));
+                      const unlinked = staffDetail.recordings.filter(
+                        (r) => !r.follow_up_id || !fuIds.has(String(r.follow_up_id))
+                      );
+                      if (unlinked.length === 0) return null;
+                      return (
+                        <div className="border rounded-3 p-3">
+                          <div className="d-flex justify-content-between align-items-center mb-2">
+                            <h6 className="fw-bold mb-0 small text-muted">
+                              <i className="bi bi-mic me-2"></i>
+                              Other / Unlinked Recordings
+                            </h6>
+                            <span className="badge bg-secondary">{unlinked.length}</span>
                           </div>
-                        ) : (
-                          <div className="d-flex flex-column gap-3 ui-box-maxh-420">
-                            {staffDetail.recordings.map((rec) => (
+                          <div className="d-flex flex-column gap-2">
+                            {unlinked.map((rec) => (
                               <div key={rec.id} className="border rounded-3 p-2 px-3">
                                 <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-2">
                                   <div>
                                     <div className="fw-semibold small">{rec.original_name}</div>
                                     <div className="text-muted ui-box-fs-12">
+                                      {rec.lead?.name ? `${rec.lead.name} • ` : ""}
                                       {rec.recording_date} • {formatBytes(rec.file_size)}
                                       {rec.phone_number ? ` • ${rec.phone_number}` : ""}
                                     </div>
                                   </div>
                                   <div>{getReviewBadge(rec.review_status)}</div>
                                 </div>
-
-                                {rec.notes && (
-                                  <div className="small text-muted mb-2">Note: {rec.notes}</div>
-                                )}
-                                {rec.review_remark && (
-                                  <div className="small text-danger mb-2">Remark: {rec.review_remark}</div>
-                                )}
-
+                                {rec.notes && <div className="small text-muted mb-2">Note: {rec.notes}</div>}
                                 <div className="d-flex justify-content-between align-items-center gap-2 flex-wrap">
                                   <CallRecordingAudioPlayer recordingId={rec.id} fileName={rec.original_name} />
                                   <div className="btn-group btn-group-sm">
@@ -974,9 +1025,9 @@ export default function AdminCallRecordingsAudit() {
                               </div>
                             ))}
                           </div>
-                        )}
-                      </div>
-                    </div>
+                        </div>
+                      );
+                    })()}
                   </div>
                 )}
               </div>

@@ -10,11 +10,11 @@ import api from "@/lib/axios";
 import quotationApi from "@/lib/quotationApi";
 import ConvertDealModal from "../ConvertDealModal";
 import discountApprovalApi from "@/services/discountApprovalApi";
+import callRecordingApi from "@/services/callRecordingApi";
 import { formatIndianCurrency } from "@/utils/numberToWords";
 import { printElement } from "@/utils/printElement";
 import { normalizeRole } from "@/utils/auth";
 import {
-  FOLLOW_UP_INQUIRY_SOURCES,
   FOLLOW_UP_STATUS_OPTIONS,
   getCurrentTimeHHMM,
   toTimeInputValue,
@@ -292,6 +292,7 @@ export default function LeadDetailPage() {
   const [isLoadingFollowUps, setIsLoadingFollowUps] = useState(false);
   const [showFollowUpModal, setShowFollowUpModal] = useState(false);
   const [isSubmittingFollowUp, setIsSubmittingFollowUp] = useState(false);
+  const [followUpRecordingFile, setFollowUpRecordingFile] = useState(null);
   const [followUpForm, setFollowUpForm] = useState({
     outcome: "Interested / Call Back",
     type: "Telephonic",
@@ -326,6 +327,7 @@ export default function LeadDetailPage() {
       proposed_price: "",
       discount_reason: "",
     });
+    setFollowUpRecordingFile(null);
     setShowFollowUpModal(true);
   };
 
@@ -613,7 +615,7 @@ export default function LeadDetailPage() {
     try {
       const payload = {
         lead_id: leadId,
-        type: followUpForm.type,
+        type: followUpForm.type || "Phone Call",
         status: followUpForm.outcome,
         outcome: followUpForm.outcome,
         follow_up_date: followUpForm.follow_up_date,
@@ -631,7 +633,31 @@ export default function LeadDetailPage() {
         return;
       }
 
-      showToast(res?.data?.message || "Follow-up recorded successfully!", "success");
+      const savedFollowUpId = res?.data?.data?.id || null;
+      if (followUpRecordingFile) {
+        try {
+          await callRecordingApi.uploadFollowUpRecording({
+            file: followUpRecordingFile,
+            lead_id: leadId,
+            follow_up_id: savedFollowUpId,
+            recording_date: payload.follow_up_date,
+            call_time: payload.follow_up_time,
+            phone_number: lead?.phone || "",
+            notes: payload.notes,
+          });
+        } catch (recErr) {
+          console.error("Recording upload error:", recErr);
+          showToast(extractApiErrorMessage(recErr, "Follow-up saved, but recording upload failed."), "warning");
+        }
+      }
+
+      showToast(
+        followUpRecordingFile
+          ? "Follow-up & call recording saved successfully!"
+          : (res?.data?.message || "Follow-up recorded successfully!"),
+        "success"
+      );
+      setFollowUpRecordingFile(null);
       setShowFollowUpModal(false);
       const today = getTodayDate();
       const nowTime = getCurrentTimeHHMM();
@@ -1705,22 +1731,6 @@ export default function LeadDetailPage() {
                   <div className="row g-3">
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-bold small">
-                        Inquiry Source <span className="text-danger">*</span>
-                      </label>
-                      <select
-                        className="form-select"
-                        value={followUpForm.type}
-                        onChange={(e) => setFollowUpForm({ ...followUpForm, type: e.target.value })}
-                        required
-                      >
-                        {FOLLOW_UP_INQUIRY_SOURCES.map((src) => (
-                          <option key={src.value} value={src.value}>{src.label}</option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small">
                         Status <span className="text-danger">*</span>
                       </label>
                       <select
@@ -1772,6 +1782,37 @@ export default function LeadDetailPage() {
                         onChange={(e) => setFollowUpForm({ ...followUpForm, follow_up_time: e.target.value })}
                         required
                       />
+                    </div>
+
+                    <div className="col-12">
+                      <label className="form-label text-dark fw-bold small">
+                        <i className="bi bi-mic-fill text-primary me-1"></i>
+                        Call Recording Audio (Optional)
+                      </label>
+                      <div className="d-flex align-items-center gap-2">
+                        <input
+                          type="file"
+                          className="form-control"
+                          accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.amr,.3gp,.3gpp,.webm,.mp4,.mpeg,.mpga,.flac,.wma"
+                          onChange={(e) => setFollowUpRecordingFile(e.target.files?.[0] || null)}
+                        />
+                        {followUpRecordingFile && (
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline-danger flex-shrink-0"
+                            onClick={() => setFollowUpRecordingFile(null)}
+                            title="Remove selected audio"
+                          >
+                            <i className="bi bi-x-lg"></i>
+                          </button>
+                        )}
+                      </div>
+                      {followUpRecordingFile && (
+                        <div className="form-text text-success small">
+                          <i className="bi bi-file-earmark-music me-1"></i>
+                          Selected: {followUpRecordingFile.name} ({(followUpRecordingFile.size / 1024 / 1024).toFixed(2)} MB)
+                        </div>
+                      )}
                     </div>
 
                     <div className="col-12">

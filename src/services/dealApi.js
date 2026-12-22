@@ -4,6 +4,7 @@ import {
   parseAccessoriesNumeric,
   hasAccessoriesValue,
 } from "@/utils/followUpOptions";
+import { parseQuotationItemsToBreakdown } from "@/utils/priceBreakdown";
 
 const CONVERTED_LEADS_KEY = "csd_converted_lead_ids";
 
@@ -224,6 +225,18 @@ export function normalizeDeal(d) {
         ? "Yes"
         : "No",
     insurance_amount: Number(d.insurance_amount || 0),
+    price_breakdown:
+      d.price_breakdown && typeof d.price_breakdown === "object"
+        ? d.price_breakdown
+        : d.quotation && Array.isArray(d.quotation.items) && d.quotation.items.length > 0
+        ? parseQuotationItemsToBreakdown(d.quotation)
+        : null,
+    pending_price_breakdown: d.pending_price_breakdown || null,
+    price_revision_status: d.price_revision_status || "none",
+    price_revision_requested_by: d.price_revision_requested_by || null,
+    price_revision_manager_id: d.price_revision_manager_id || null,
+    price_revision_reason: d.price_revision_reason || "",
+    price_revision_action_at: d.price_revision_action_at || null,
     payments: normalizedPayments,
     created_at: d.created_at || new Date().toISOString(),
   };
@@ -579,6 +592,18 @@ export const dealApi = {
    */
   refundCancelDeal: async (dealId, payload) => {
     const response = await api.post(`/deals/${dealId}/refund-cancel`, payload);
+    window.dispatchEvent(new Event("csd_deals_updated"));
+    return response.data;
+  },
+
+  approvePriceRevision: async (dealId) => {
+    const response = await api.post(`/deals/${dealId}/price-revision/approve`);
+    window.dispatchEvent(new Event("csd_deals_updated"));
+    return response.data;
+  },
+
+  rejectPriceRevision: async (dealId, reason = "") => {
+    const response = await api.post(`/deals/${dealId}/price-revision/reject`, { reason });
     window.dispatchEvent(new Event("csd_deals_updated"));
     return response.data;
   },

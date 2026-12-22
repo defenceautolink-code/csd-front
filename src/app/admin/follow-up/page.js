@@ -213,6 +213,7 @@ export default function FollowUpPage() {
     total: 0,
   });
   const [leadsList, setLeadsList] = useState([]);
+  const [recordingFile, setRecordingFile] = useState(null);
 
   // New Log form state with current Follow Up Date and Time
   const [callLog, setCallLog] = useState({
@@ -530,10 +531,6 @@ export default function FollowUpPage() {
       showToast("Please select an existing customer lead before saving follow-up.", "warning");
       return;
     }
-    if (!callLog.type) {
-      showToast("Please select Inquiry Source.", "warning");
-      return;
-    }
     if (!callLog.outcome) {
       showToast("Please select Status.", "warning");
       return;
@@ -547,7 +544,7 @@ export default function FollowUpPage() {
         phone: callLog.phone,
         follow_up_date: callLog.interaction_date || now.toISOString().split("T")[0],
         follow_up_time: callLog.interaction_time || getCurrentTimeHHMM(),
-        type: callLog.type,
+        type: callLog.type || "Phone Call",
         notes: callLog.notes || "",
         next_follow_up_date: callLog.nextDate || null,
         next_follow_up_time: callLog.nextTime || "10:00",
@@ -560,10 +557,41 @@ export default function FollowUpPage() {
         return;
       }
 
+      const savedFollowUpId = res?.data?.data?.id || null;
+      if (recordingFile) {
+        try {
+          const recForm = new FormData();
+          recForm.append("file", recordingFile);
+          recForm.append("lead_id", String(callLog.lead_id));
+          if (savedFollowUpId) recForm.append("follow_up_id", String(savedFollowUpId));
+          recForm.append("recording_date", callLog.interaction_date || now.toISOString().split("T")[0]);
+          if (callLog.interaction_time) recForm.append("call_time", callLog.interaction_time);
+          if (callLog.phone) recForm.append("phone_number", callLog.phone);
+          if (callLog.notes) recForm.append("notes", callLog.notes);
+
+          const token = typeof window !== "undefined" ? localStorage.getItem("token") || localStorage.getItem("auth_token") : null;
+          await axios.post(`${API_URL}/call-recordings`, recForm, {
+            headers: {
+              ...(token ? { Authorization: `Bearer ${token}` } : {}),
+              "Content-Type": "multipart/form-data",
+            },
+          });
+        } catch (recErr) {
+          console.log("Recording upload error:", recErr);
+          showToast(
+            extractApiErrorMessage(recErr, "Follow-up saved, but call recording upload failed."),
+            "warning"
+          );
+        }
+      }
+
       showToast(
-        res?.data?.message || "Follow-up recorded successfully!",
+        recordingFile
+          ? "Follow-up & call recording saved successfully!"
+          : (res?.data?.message || "Follow-up recorded successfully!"),
         "success"
       );
+      setRecordingFile(null);
       setShowLogModal(false);
       fetchFollowUps(currentPage, perPage, searchTerm, startDate, endDate, activeTab, recordView, outcomeFilter);
     } catch (err) {
@@ -1615,23 +1643,6 @@ export default function FollowUpPage() {
 
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-semibold small">
-                        Inquiry Source <span className="text-danger">*</span>
-                      </label>
-                      <select
-                        className="form-select"
-                        value={callLog.type}
-                        onChange={(e) => setCallLog({ ...callLog, type: e.target.value })}
-                        required
-                      >
-                        <option value="">Select Inquiry Source</option>
-                        {FOLLOW_UP_INQUIRY_SOURCES.map((src) => (
-                          <option key={src.value} value={src.value}>{src.label}</option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="col-md-6">
-                      <label className="form-label text-dark fw-semibold small">
                         Status <span className="text-danger">*</span>
                       </label>
                       <select
@@ -1723,6 +1734,37 @@ export default function FollowUpPage() {
                         value={toTimeInputValue(callLog.nextTime, "10:00")}
                         onChange={(e) => setCallLog({ ...callLog, nextTime: e.target.value })}
                       />
+                    </div>
+
+                    <div className="col-12">
+                      <label className="form-label text-dark fw-semibold small">
+                        <i className="bi bi-mic-fill text-primary me-1"></i>
+                        Call Recording Audio (Optional)
+                      </label>
+                      <div className="d-flex align-items-center gap-2">
+                        <input
+                          type="file"
+                          className="form-control"
+                          accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.amr,.3gp,.3gpp,.webm,.mp4,.mpeg,.mpga,.flac,.wma"
+                          onChange={(e) => setRecordingFile(e.target.files?.[0] || null)}
+                        />
+                        {recordingFile && (
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline-danger flex-shrink-0"
+                            onClick={() => setRecordingFile(null)}
+                            title="Remove selected audio"
+                          >
+                            <i className="bi bi-x-lg"></i>
+                          </button>
+                        )}
+                      </div>
+                      {recordingFile && (
+                        <div className="form-text text-success small">
+                          <i className="bi bi-file-earmark-music me-1"></i>
+                          Selected: {recordingFile.name} ({(recordingFile.size / 1024 / 1024).toFixed(2)} MB)
+                        </div>
+                      )}
                     </div>
 
                     <div className="col-12">

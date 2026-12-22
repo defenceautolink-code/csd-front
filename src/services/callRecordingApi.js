@@ -168,6 +168,33 @@ export const callRecordingApi = {
     });
     return URL.createObjectURL(response.data);
   },
+
+  /**
+   * Upload a single call recording linked to a follow-up interaction.
+   */
+  uploadFollowUpRecording: async ({
+    file,
+    lead_id,
+    follow_up_id,
+    recording_date,
+    call_time,
+    phone_number,
+    notes,
+  }) => {
+    if (!file) return null;
+    const formData = new FormData();
+    formData.append("file", file);
+    if (lead_id) formData.append("lead_id", String(lead_id));
+    if (follow_up_id) formData.append("follow_up_id", String(follow_up_id));
+    if (recording_date) formData.append("recording_date", recording_date);
+    if (call_time) formData.append("call_time", call_time);
+    if (phone_number) formData.append("phone_number", phone_number);
+    if (notes) formData.append("notes", notes);
+    const response = await api.post("/call-recordings", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+    return response.data;
+  },
 };
 
 export default callRecordingApi;

@@ -154,6 +154,26 @@ export default function SalesManagerDashboard() {
           </Link>
         </div>
 
+        {/* Card: WORKING LEADS */}
+        <div className="col">
+          <div className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-dark">
+            <div className="d-flex align-items-center justify-content-between mb-2">
+              <span className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced">
+                WORKING LEADS
+              </span>
+              <span className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg-2">
+                Active
+              </span>
+            </div>
+            <div className="fw-bolder text-dark ui-box-fs-30">
+              {isLoadingStats ? "..." : (kpis.working_leads ?? 0)}
+            </div>
+            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
+              <i className="bi bi-layers text-primary"></i> New, Follow-Up &amp; Quoted
+            </div>
+          </div>
+        </div>
+
         {/* Card: NEW LEADS */}
         <div className="col">
           <Link

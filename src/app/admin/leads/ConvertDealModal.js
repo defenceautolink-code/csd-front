@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import api from "@/lib/axios";
 import dealApi from "@/services/dealApi";
 import quotationApi from "@/lib/quotationApi";
 import insuranceCompanyApi from "@/services/insuranceCompanyApi";
@@ -18,6 +19,12 @@ import {
 import { useToast } from "@/app/components/Toast";
 import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import CustomLoader from "@/components/common/CustomLoader";
+import {
+  PRICE_BREAKDOWN_FIELDS,
+  EMPTY_PRICE_BREAKDOWN,
+  parseQuotationItemsToBreakdown,
+  sumPriceBreakdown,
+} from "@/utils/priceBreakdown";
 
 export default function ConvertDealModal({
   isOpen,
@@ -34,6 +41,8 @@ export default function ConvertDealModal({
   const [isLoadingQuotes, setIsLoadingQuotes] = useState(false);
   const [companyList, setCompanyList] = useState([]);
   const [superAdmins, setSuperAdmins] = useState([]);
+  const [rtoType, setRtoType] = useState("gujarat_rto");
+  const [variantRtoRates, setVariantRtoRates] = useState(null);
 
   useEffect(() => {
     userApi.getSuperAdmins().then(setSuperAdmins).catch(() => {});
@@ -44,6 +53,40 @@ export default function ConvertDealModal({
       if (Array.isArray(res)) setCompanyList(res);
     });
   }, []);
+
+  useEffect(() => {
+    if (!isOpen || !lead) return;
+    const fetchVariantRto = async () => {
+      try {
+        if (lead.variant_id) {
+          const res = await api.get(`/variants/${lead.variant_id}`).catch(() => null);
+          const v = res?.data?.data || res?.data;
+          if (v) {
+            setVariantRtoRates({
+              gujarat_rto: Number(v.gujarat_rto ?? 0),
+              bh_rto: Number(v.bh_rto ?? 0),
+              crtm: Number(v.crtm ?? 0),
+            });
+            return;
+          }
+        }
+        const listRes = await api.get("/variants", { params: { per_page: 200 } }).catch(() => null);
+        const list = listRes?.data?.data || (Array.isArray(listRes?.data) ? listRes.data : []);
+        const targetName = String(lead.model_variant || "").trim().toLowerCase();
+        const found = list.find((v) => targetName && targetName.includes(String(v.name || "").trim().toLowerCase()));
+        if (found) {
+          setVariantRtoRates({
+            gujarat_rto: Number(found.gujarat_rto ?? 0),
+            bh_rto: Number(found.bh_rto ?? 0),
+            crtm: Number(found.crtm ?? 0),
+          });
+        }
+      } catch (e) {
+        // Ignore variant lookup errors
+      }
+    };
+    fetchVariantRto();
+  }, [isOpen, lead]);
 
   const getTodayDate = () => {
     const now = new Date();
@@ -57,6 +100,7 @@ export default function ConvertDealModal({
   const [formData, setFormData] = useState({
     quotation_id: "",
     total_amount: "",
+    price_breakdown: { ...EMPTY_PRICE_BREAKDOWN },
     cash_discount: "0",
     accessories_discount: "0",
     other_discount: "0",
@@ -199,16 +243,17 @@ export default function ConvertDealModal({
           if (lead.quotation_id) {
             const found = finalQuotes.find((q) => String(q.id) === String(lead.quotation_id));
             if (found) {
+              const parsed = parseQuotationItemsToBreakdown(found);
               const quoteGrandTotal = Number(found.grand_total || found.total_amount || 0);
               const quoteSubtotal = Number(found.subtotal || 0);
-              const finalTotal = quoteGrandTotal > 0 ? quoteGrandTotal : quoteSubtotal;
+              const breakdownTotal = sumPriceBreakdown(parsed);
+              const finalTotal = breakdownTotal > 0 ? breakdownTotal : (quoteGrandTotal > 0 ? quoteGrandTotal : quoteSubtotal);
 
-              if (finalTotal > 0 && !leadBudget) {
-                setFormData((prev) => ({
-                  ...prev,
-                  total_amount: String(finalTotal),
-                }));
-              }
+              setFormData((prev) => ({
+                ...prev,
+                price_breakdown: parsed,
+                total_amount: finalTotal > 0 && !leadBudget ? String(finalTotal) : prev.total_amount,
+              }));
             }
           }
         } catch (err) {
@@ -228,6 +273,7 @@ export default function ConvertDealModal({
       setFormData((prev) => ({
         ...prev,
         quotation_id: "",
+        price_breakdown: { ...EMPTY_PRICE_BREAKDOWN },
         cash_discount: "0",
         accessories_discount: "0",
         other_discount: "0",
@@ -236,17 +282,52 @@ export default function ConvertDealModal({
       return;
     }
 
+    const parsed = parseQuotationItemsToBreakdown(quote);
+    const itemsList = Array.isArray(quote?.items) ? quote.items : [];
+    const rtoItem = itemsList.find((it) => {
+      const n = String(it.item_name || it.name || "").toLowerCase();
+      return n.includes("rto") || n.includes("crtm") || n.includes("crtem");
+    });
+    if (rtoItem) {
+      const rn = String(rtoItem.item_name || rtoItem.name || "").toLowerCase();
+      if (rn.includes("bh")) setRtoType("bh_rto");
+      else if (rn.includes("crtm") || rn.includes("crtem")) setRtoType("crtm");
+      else setRtoType("gujarat_rto");
+    }
+    const breakdownTotal = sumPriceBreakdown(parsed);
     const quoteGrandTotal = Number(quote.grand_total || quote.total_amount || quote.final_price || 0);
     const quoteSubtotal = Number(quote.subtotal || 0);
-    const finalTotal = quoteGrandTotal > 0 ? quoteGrandTotal : quoteSubtotal;
+    const finalTotal = breakdownTotal > 0 ? breakdownTotal : (quoteGrandTotal > 0 ? quoteGrandTotal : quoteSubtotal);
 
     setFormData((prev) => ({
       ...prev,
       quotation_id: quote.id,
+      price_breakdown: parsed,
       total_amount: finalTotal > 0 ? String(finalTotal) : prev.total_amount,
       has_insurance: "Yes",
     }));
     showToast(`Selected Quotation #${quote.quotation_number || quote.id}`, "info");
+  };
+
+  const handleRtoTypeChange = (nextType) => {
+    setRtoType(nextType);
+    if (variantRtoRates && variantRtoRates[nextType] !== undefined) {
+      const nextVal = Math.max(0, Number(variantRtoRates[nextType]) || 0);
+      handleBreakdownChange("rto", nextVal);
+    }
+  };
+
+  const handleBreakdownChange = (key, value) => {
+    const num = Math.max(0, Number(value) || 0);
+    setFormData((prev) => {
+      const updated = { ...(prev.price_breakdown || EMPTY_PRICE_BREAKDOWN), [key]: num };
+      const sum = sumPriceBreakdown(updated);
+      return {
+        ...prev,
+        price_breakdown: updated,
+        total_amount: sum > 0 ? String(sum) : prev.total_amount,
+      };
+    });
   };
 
   if (!isOpen || !lead) return null;
@@ -311,6 +392,7 @@ export default function ConvertDealModal({
       lead_id: Number(lead.id),
       quotation_id: formData.quotation_id ? Number(formData.quotation_id) : null,
       total_amount: totalNum,
+      price_breakdown: formData.price_breakdown || EMPTY_PRICE_BREAKDOWN,
       discount_amount: discountNum,
       cash_discount: cashDiscountNum,
       accessories_discount: accessoriesDiscountRaw,
@@ -559,6 +641,49 @@ export default function ConvertDealModal({
             <h6 className="fw-bold text-dark mb-2 d-flex align-items-center gap-2 border-bottom pb-1">
               <i className="bi bi-currency-rupee text-success"></i> 1. Deal Pricing & Discount
             </h6>
+
+            {/* Editable Vehicle Price Breakup (from Quotation — editable if prices changed) */}
+            <div className="p-3 bg-light rounded border mb-3">
+              <div className="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                <span className="fw-bold text-dark small">
+                  <i className="bi bi-receipt text-primary me-1"></i>
+                  Vehicle Price Breakup (Editable)
+                </span>
+                <div className="d-flex align-items-center gap-2">
+                  <label className="small text-muted fw-semibold mb-0">RTO Type:</label>
+                  <select
+                    className="form-select form-select-sm w-auto"
+                    value={rtoType}
+                    onChange={(e) => handleRtoTypeChange(e.target.value)}
+                  >
+                    <option value="gujarat_rto">
+                      Gujarat RTO{variantRtoRates ? ` (₹${formatIndianCurrency(variantRtoRates.gujarat_rto)})` : ""}
+                    </option>
+                    <option value="bh_rto">
+                      BH RTO{variantRtoRates ? ` (₹${formatIndianCurrency(variantRtoRates.bh_rto)})` : ""}
+                    </option>
+                    <option value="crtm">
+                      CRTM{variantRtoRates ? ` (₹${formatIndianCurrency(variantRtoRates.crtm)})` : ""}
+                    </option>
+                  </select>
+                </div>
+              </div>
+              <div className="row g-2">
+                {PRICE_BREAKDOWN_FIELDS.map(({ key, label }) => (
+                  <div className="col-6 col-md-4" key={key}>
+                    <label className="form-label text-muted fw-semibold small mb-1">{label}</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      className="form-control form-control-sm"
+                      value={formData.price_breakdown?.[key] ?? 0}
+                      onChange={(e) => handleBreakdownChange(key, e.target.value)}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
 
             <div className="row g-3 mb-3">
               {/* Total Amount */}

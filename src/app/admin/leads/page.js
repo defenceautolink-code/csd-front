@@ -12,8 +12,8 @@ import ConvertDealModal from "./ConvertDealModal";
 import dealApi, { getConvertedLeadIds } from "@/services/dealApi";
 import Pagination from "@/components/common/Pagination";
 import discountApprovalApi from "@/services/discountApprovalApi";
+import callRecordingApi from "@/services/callRecordingApi";
 import {
-  FOLLOW_UP_INQUIRY_SOURCES,
   FOLLOW_UP_STATUS_OPTIONS,
   getCurrentTimeHHMM,
   toTimeInputValue,
@@ -154,7 +154,9 @@ export default function LeadsPage() {
           setStatusFilter("");
         } else {
           const sLower = urlStatus.toLowerCase();
-          if (sLower.includes("follow")) {
+          if (sLower === "working") {
+            setStatusFilter("Working");
+          } else if (sLower.includes("follow")) {
             setStatusFilter("Follow-up");
           } else if (sLower.includes("quote") || sLower.includes("quotation")) {
             setStatusFilter("Quotation Sent");
@@ -272,6 +274,7 @@ export default function LeadsPage() {
   // Modal States
   const [showAddModal, setShowAddModal] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
+  const [followUpRecordingFile, setFollowUpRecordingFile] = useState(null);
   const [viewLead, setViewLead] = useState(null);
   const [editLead, setEditLead] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -949,6 +952,16 @@ export default function LeadsPage() {
       const matchesStatus = !statusFilter || (() => {
         const cur = (item.status_name || item.status?.name || "New").toLowerCase();
         const filt = statusFilter.toLowerCase();
+        if (filt === "working") {
+          return (
+            !cur.includes("booking") &&
+            !cur.includes("deal") &&
+            !cur.includes("won") &&
+            !cur.includes("delivered") &&
+            !cur.includes("drop") &&
+            !cur.includes("lost")
+          );
+        }
         if (filt === "new") return cur === "new";
         if (filt.includes("follow")) {
           if (cur.includes("quotation") || cur.includes("quote")) return false;
@@ -1230,16 +1243,13 @@ export default function LeadsPage() {
       proposed_price: existingDisc ? String(existingDisc.proposed_price || "") : "",
       discount_reason: existingDisc ? existingDisc.reason || "" : "",
     });
+    setFollowUpRecordingFile(null);
     setShowFollowUpModal(true);
   };
 
   const handleFollowUpSubmit = async (e) => {
     e.preventDefault();
     if (!followUpTarget) return;
-    if (!followUpForm.type) {
-      showToast("Please select Inquiry Source.", "error");
-      return;
-    }
     if (!followUpForm.outcome) {
       showToast("Please select Status.", "error");
       return;
@@ -1251,7 +1261,7 @@ export default function LeadsPage() {
         lead_id: followUpTarget.id,
         follow_up_date: followUpForm.follow_up_date || new Date().toISOString().split("T")[0],
         follow_up_time: followUpForm.follow_up_time || getCurrentTimeHHMM(),
-        type: followUpForm.type,
+        type: followUpForm.type || "Phone Call",
         notes: followUpForm.notes || "",
         next_follow_up_date: followUpForm.next_follow_up_date || null,
         next_follow_up_time: followUpForm.next_follow_up_time || "10:00",
@@ -1266,10 +1276,31 @@ export default function LeadsPage() {
         return;
       }
 
+      const savedFollowUpId = response?.data?.data?.id || null;
+      if (followUpRecordingFile) {
+        try {
+          await callRecordingApi.uploadFollowUpRecording({
+            file: followUpRecordingFile,
+            lead_id: followUpTarget.id,
+            follow_up_id: savedFollowUpId,
+            recording_date: payload.follow_up_date,
+            call_time: payload.follow_up_time,
+            phone_number: followUpForm.phone || followUpTarget.phone || "",
+            notes: payload.notes,
+          });
+        } catch (recErr) {
+          console.error("Recording upload error:", recErr);
+          showToast(extractApiErrorMessage(recErr, "Follow-up saved, but recording upload failed."), "warning");
+        }
+      }
+
       showToast(
-        response?.data?.message || "Follow-up recorded successfully!",
+        followUpRecordingFile
+          ? "Follow-up & call recording saved successfully!"
+          : (response?.data?.message || "Follow-up recorded successfully!"),
         "success"
       );
+      setFollowUpRecordingFile(null);
       setShowFollowUpModal(false);
       fetchLeads();
     } catch (error) {
@@ -1635,9 +1666,9 @@ export default function LeadsPage() {
         </div>
 
         {/* KPI Stat Cards */}
-        <div className="row g-3 mb-4">
-          <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card">
+        <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-5 g-3 mb-4">
+          <div className="col">
+            <div className="card stat-card h-100">
               <div className="stat-card-header">
                 <span className="stat-card-title">Total Active Pipeline</span>
                 <div className="stat-icon-box primary">
@@ -1651,8 +1682,36 @@ export default function LeadsPage() {
             </div>
           </div>
 
-          <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card">
+          <div className="col">
+            <div className="card stat-card h-100">
+              <div className="stat-card-header">
+                <span className="stat-card-title">Working Leads</span>
+                <div className="stat-icon-box info">
+                  <i className="bi bi-layers"></i>
+                </div>
+              </div>
+              <div className="stat-card-value">
+                {activeLeads.length > 0
+                  ? activeLeads.filter((l) => {
+                      const s = String(l.status_name || l.status?.name || "New").toLowerCase();
+                      return (
+                        !s.includes("booking") &&
+                        !s.includes("deal") &&
+                        !s.includes("won") &&
+                        !s.includes("delivered") &&
+                        !s.includes("drop") &&
+                        !s.includes("lost")
+                      );
+                    }).length
+                  : (pipelineStats.working_leads ?? 0)}{" "}
+                Leads
+              </div>
+              <span className="text-info small fw-semibold">New, Follow-Up &amp; Quoted</span>
+            </div>
+          </div>
+
+          <div className="col">
+            <div className="card stat-card h-100">
               <div className="stat-card-header">
                 <span className="stat-card-title">Hot Inquiries</span>
                 <div className="stat-icon-box danger">
@@ -1668,8 +1727,8 @@ export default function LeadsPage() {
             </div>
           </div>
 
-          <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card">
+          <div className="col">
+            <div className="card stat-card h-100">
               <div className="stat-card-header">
                 <span className="stat-card-title">4W Vehicles Inquired</span>
                 <div className="stat-icon-box success">
@@ -1688,8 +1747,8 @@ export default function LeadsPage() {
             </div>
           </div>
 
-          <div className="col-xl-3 col-sm-6">
-            <div className="card stat-card">
+          <div className="col">
+            <div className="card stat-card h-100">
               <div className="stat-card-header">
                 <span className="stat-card-title">Selected Leads</span>
                 <div className="stat-icon-box info">
@@ -3916,23 +3975,6 @@ export default function LeadsPage() {
 
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-semibold small">
-                        Inquiry Source <span className="text-danger">*</span>
-                      </label>
-                      <select
-                        className="form-select"
-                        value={followUpForm.type}
-                        onChange={(e) => setFollowUpForm({ ...followUpForm, type: e.target.value })}
-                        required
-                      >
-                        <option value="">Select Inquiry Source</option>
-                        {FOLLOW_UP_INQUIRY_SOURCES.map((src) => (
-                          <option key={src.value} value={src.value}>{src.label}</option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="col-md-6">
-                      <label className="form-label text-dark fw-semibold small">
                         Status <span className="text-danger">*</span>
                       </label>
                       <select
@@ -4028,6 +4070,37 @@ export default function LeadsPage() {
                         value={toTimeInputValue(followUpForm.next_follow_up_time, "10:00")}
                         onChange={(e) => setFollowUpForm({ ...followUpForm, next_follow_up_time: e.target.value })}
                       />
+                    </div>
+
+                    <div className="col-12">
+                      <label className="form-label text-dark fw-semibold small">
+                        <i className="bi bi-mic-fill text-primary me-1"></i>
+                        Call Recording Audio (Optional)
+                      </label>
+                      <div className="d-flex align-items-center gap-2">
+                        <input
+                          type="file"
+                          className="form-control"
+                          accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.amr,.3gp,.3gpp,.webm,.mp4,.mpeg,.mpga,.flac,.wma"
+                          onChange={(e) => setFollowUpRecordingFile(e.target.files?.[0] || null)}
+                        />
+                        {followUpRecordingFile && (
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline-danger flex-shrink-0"
+                            onClick={() => setFollowUpRecordingFile(null)}
+                            title="Remove selected audio"
+                          >
+                            <i className="bi bi-x-lg"></i>
+                          </button>
+                        )}
+                      </div>
+                      {followUpRecordingFile && (
+                        <div className="form-text text-success small">
+                          <i className="bi bi-file-earmark-music me-1"></i>
+                          Selected: {followUpRecordingFile.name} ({(followUpRecordingFile.size / 1024 / 1024).toFixed(2)} MB)
+                        </div>
+                      )}
                     </div>
 
                     <div className="col-12">

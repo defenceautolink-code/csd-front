@@ -26,6 +26,13 @@ import {
   extractApiErrorMessage,
 } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
+import {
+  PRICE_BREAKDOWN_FIELDS,
+  EMPTY_PRICE_BREAKDOWN,
+  normalizePriceBreakdown,
+  sumPriceBreakdown,
+  fetchVariantRtoRates,
+} from "@/utils/priceBreakdown";
 
 // Helper to generate Invoice Number in exact required format: DAL-/YYYY/MM/XXXX
 export const generateInvoiceNumber = () => {
@@ -42,10 +49,12 @@ export default function DealsPage() {
   const [deals, setDeals] = useState([]);
   const [superAdmins, setSuperAdmins] = useState([]);
   const [isAdminUser, setIsAdminUser] = useState(false);
+  const [isManagerUser, setIsManagerUser] = useState(false);
 
   useEffect(() => {
     const role = normalizeRole(getAuthenticatedUser()?.role);
     setIsAdminUser(role === "super_admin" || role === "admin");
+    setIsManagerUser(role === "sales_manager" || role === "manager");
     userApi.getSuperAdmins().then(setSuperAdmins).catch(() => { });
   }, []);
   const [pagination, setPagination] = useState({
@@ -120,8 +129,21 @@ export default function DealsPage() {
     expected_delivery_date: "",
     actual_delivery_date: "",
     notes: "",
+    price_breakdown: { ...EMPTY_PRICE_BREAKDOWN },
+    price_revision_reason: "",
   });
   const [isSubmittingUpdate, setIsSubmittingUpdate] = useState(false);
+
+  // Dedicated Update Deal Price Modal State (from 3-dots menu)
+  const [showPriceModal, setShowPriceModal] = useState(false);
+  const [selectedDealForPrice, setSelectedDealForPrice] = useState(null);
+  const [priceForm, setPriceForm] = useState({
+    price_breakdown: { ...EMPTY_PRICE_BREAKDOWN },
+    price_revision_reason: "",
+  });
+  const [isSubmittingPrice, setIsSubmittingPrice] = useState(false);
+  const [priceRtoType, setPriceRtoType] = useState("gujarat_rto");
+  const [priceVariantRtoRates, setPriceVariantRtoRates] = useState(null);
 
   // Inline Discount Quick Edit State (in table cell)
   const [editingDiscountDealId, setEditingDiscountDealId] = useState(null);
@@ -513,6 +535,8 @@ export default function DealsPage() {
       expected_delivery_date: deal.expected_delivery_date ? deal.expected_delivery_date.split("T")[0] : "",
       actual_delivery_date: deal.actual_delivery_date ? deal.actual_delivery_date.split("T")[0] : "",
       notes: deal.notes || "",
+      price_breakdown: normalizePriceBreakdown(deal.price_breakdown, deal.total_amount),
+      price_revision_reason: "",
     });
     setShowUpdateModal(true);
   };
@@ -540,11 +564,11 @@ export default function DealsPage() {
 
     setIsSubmittingUpdate(true);
     try {
-      const { cash_discount, accessories_discount, other_discount, ...stageFields } = updateForm;
+      const { cash_discount, accessories_discount, other_discount, price_breakdown, price_revision_reason, ...stageFields } = updateForm;
       const payload = !canEditDiscount
         ? stageFields
         : {
-          ...updateForm,
+          ...stageFields,
           cash_discount: cashDisc,
           accessories_discount: accDiscStr,
           other_discount: otherDisc,
@@ -560,6 +584,92 @@ export default function DealsPage() {
       showToast(err.response?.data?.message || "Failed to update deal details.", "error");
     } finally {
       setIsSubmittingUpdate(false);
+    }
+  };
+
+  const handleOpenPriceModal = async (deal) => {
+    setSelectedDealForPrice(deal);
+    const normalized = normalizePriceBreakdown(deal.price_breakdown, deal.total_amount);
+    setPriceForm({
+      price_breakdown: normalized,
+      price_revision_reason: "",
+    });
+    setPriceRtoType("gujarat_rto");
+    setPriceVariantRtoRates(null);
+    setShowPriceModal(true);
+
+    const rates = await fetchVariantRtoRates({
+      variantId: deal.lead?.variant_id || deal.variant_id,
+      modelVariant: deal.model_variant,
+    });
+    if (rates) {
+      setPriceVariantRtoRates(rates);
+      const currentRto = Number(normalized.rto || 0);
+      if (currentRto === rates.bh_rto && rates.bh_rto > 0) setPriceRtoType("bh_rto");
+      else if (currentRto === rates.crtm && rates.crtm > 0) setPriceRtoType("crtm");
+      else setPriceRtoType("gujarat_rto");
+    }
+  };
+
+  const handlePriceRtoTypeChange = (nextType) => {
+    setPriceRtoType(nextType);
+    if (priceVariantRtoRates && priceVariantRtoRates[nextType] !== undefined) {
+      const nextVal = Math.max(0, Number(priceVariantRtoRates[nextType]) || 0);
+      setPriceForm((prev) => ({
+        ...prev,
+        price_breakdown: {
+          ...(prev.price_breakdown || EMPTY_PRICE_BREAKDOWN),
+          rto: nextVal,
+        },
+      }));
+    }
+  };
+
+  const handlePriceUpdateSubmit = async (e) => {
+    e.preventDefault();
+    if (!selectedDealForPrice) return;
+    const newTotal = sumPriceBreakdown(priceForm.price_breakdown);
+    if (newTotal <= 0) {
+      showToast("Total vehicle price must be greater than 0.", "error");
+      return;
+    }
+    setIsSubmittingPrice(true);
+    try {
+      const res = await dealApi.updateDeal(selectedDealForPrice.id, {
+        price_breakdown: priceForm.price_breakdown,
+        total_amount: newTotal,
+        price_revision_reason: priceForm.price_revision_reason || "Deal price updated",
+      });
+      showToast(res?.message || "Deal price updated successfully!", "success");
+      setShowPriceModal(false);
+      fetchMetrics();
+      fetchDeals(pagination.current_page, searchTerm, stageFilter, startDate, endDate, pagination.per_page);
+    } catch (err) {
+      showToast(err.response?.data?.message || "Failed to update deal price.", "error");
+    } finally {
+      setIsSubmittingPrice(false);
+    }
+  };
+
+  const handleApprovePriceRevision = async (deal) => {
+    try {
+      const res = await dealApi.approvePriceRevision(deal.id);
+      showToast(res?.message || "Price revision approved!", "success");
+      fetchMetrics();
+      fetchDeals(pagination.current_page, searchTerm, stageFilter, startDate, endDate, pagination.per_page);
+    } catch (err) {
+      showToast(err.response?.data?.message || "Failed to approve price revision.", "error");
+    }
+  };
+
+  const handleRejectPriceRevision = async (deal) => {
+    try {
+      const res = await dealApi.rejectPriceRevision(deal.id, "Price change rejected");
+      showToast(res?.message || "Price revision rejected.", "info");
+      fetchMetrics();
+      fetchDeals(pagination.current_page, searchTerm, stageFilter, startDate, endDate, pagination.per_page);
+    } catch (err) {
+      showToast(err.response?.data?.message || "Failed to reject price revision.", "error");
     }
   };
 
@@ -1182,17 +1292,30 @@ export default function DealsPage() {
 
                                 {/* Update Deal, Discount & Stage (Hidden for cancelled deals) */}
                                 {recordView !== "trash" && deal.deal_status !== "cancelled" && (
-                                  <button
-                                    type="button"
-                                    className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-dark"
-                                    onClick={() => {
-                                      setActiveActionMenuId(null);
-                                      handleOpenUpdateDeal(deal);
-                                    }}
-                                  >
-                                    <i className="bi bi-pencil-square text-warning"></i>
-                                    <span>Update Deal & Discount</span>
-                                  </button>
+                                  <>
+                                    <button
+                                      type="button"
+                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-dark"
+                                      onClick={() => {
+                                        setActiveActionMenuId(null);
+                                        handleOpenUpdateDeal(deal);
+                                      }}
+                                    >
+                                      <i className="bi bi-pencil-square text-warning"></i>
+                                      <span>Update Deal & Discount</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-dark"
+                                      onClick={() => {
+                                        setActiveActionMenuId(null);
+                                        handleOpenPriceModal(deal);
+                                      }}
+                                    >
+                                      <i className="bi bi-currency-rupee text-success"></i>
+                                      <span>Update Price</span>
+                                    </button>
+                                  </>
                                 )}
 
                                 {/* View Voucher & History */}
@@ -1510,6 +1633,48 @@ export default function DealsPage() {
                               <span className="badge bg-light text-muted border px-2 py-1">
                                 No Discount
                               </span>
+                            );
+                          })()}
+                          {(() => {
+                            const prStatus = String(deal.price_revision_status || "none").toLowerCase();
+                            if (prStatus === "approved") {
+                              return (
+                                <div className="mt-1">
+                                  <span className="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 ui-text-fs-10">
+                                    Price Edit: Approved
+                                  </span>
+                                  <div className="text-muted mt-1 ui-text-fs-10">
+                                    {deal.price_revision_reason || "Approved by Super Admin"}
+                                  </div>
+                                </div>
+                              );
+                            }
+                            if (prStatus === "rejected") {
+                              return (
+                                <div className="mt-1">
+                                  <span className="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1 ui-text-fs-10">
+                                    Price Edit: Rejected
+                                  </span>
+                                  <div className="text-muted mt-1 ui-text-fs-10">
+                                    {deal.price_revision_reason || "Rejected"}
+                                  </div>
+                                </div>
+                              );
+                            }
+                            if (prStatus !== "manager_pending" && prStatus !== "admin_pending") return null;
+                            if (isAdminUser && prStatus === "manager_pending") return null;
+                            const reqTotal = Number(deal.pending_price_breakdown?.total_amount || 0);
+                            return (
+                              <div className="mt-1 p-1 rounded border bg-warning-subtle ui-text-fs-10">
+                                <div className="fw-bold text-dark">
+                                  {prStatus === "manager_pending" ? "Price Edit: Manager Pending" : "Price Edit: Admin Pending"}
+                                </div>
+                                {reqTotal > 0 && (
+                                  <div className="text-primary fw-semibold">
+                                    New: ₹{formatIndianCurrency(reqTotal)}
+                                  </div>
+                                )}
+                              </div>
                             );
                           })()}
                         </td>
@@ -2050,6 +2215,28 @@ export default function DealsPage() {
                   </div>
                 </div>
 
+                <div className="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                  <span className="fw-bold text-dark small">Vehicle Price Breakup (₹)</span>
+                  <div className="d-flex align-items-center gap-2">
+                    <label className="small text-muted fw-semibold mb-0">RTO Type:</label>
+                    <select
+                      className="form-select form-select-sm w-auto"
+                      value={priceRtoType}
+                      onChange={(e) => handlePriceRtoTypeChange(e.target.value)}
+                    >
+                      <option value="gujarat_rto">
+                        Gujarat RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.gujarat_rto)})` : ""}
+                      </option>
+                      <option value="bh_rto">
+                        BH RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.bh_rto)})` : ""}
+                      </option>
+                      <option value="crtm">
+                        CRTM{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.crtm)})` : ""}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
                 <div className="row g-3">
                   {/* Deal Status / Delivery Stage */}
                   <div className="col-md-6">
@@ -2256,6 +2443,135 @@ export default function DealsPage() {
                 >
                   {isSubmittingUpdate ? <CustomLoader variant="inline" /> : <i className="bi bi-check-circle"></i>}
                   <span>{isSubmittingUpdate ? "Saving..." : "Save Changes"}</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ===================================================================
+            MODAL 2B: DEDICATED UPDATE DEAL PRICE (From 3-Dots Menu)
+            =================================================================== */}
+      {showPriceModal && selectedDealForPrice && (
+        <div className="modal-backdrop-custom">
+          <div className="modal-dialog-custom modal-lg" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header-custom">
+              <h5 className="modal-title-custom text-white mb-0">
+                <i className="bi bi-currency-rupee me-2"></i>
+                Update Deal Price
+              </h5>
+              <button
+                type="button"
+                className="btn-close btn-close-white"
+                onClick={() => setShowPriceModal(false)}
+              ></button>
+            </div>
+
+            <form onSubmit={handlePriceUpdateSubmit}>
+              <div className="modal-body-custom deals-box-2">
+                <div className="p-3 bg-light border rounded mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <div>
+                    <div className="fw-bold text-dark">{selectedDealForPrice.customer_name}</div>
+                    <small className="text-muted">
+                      {selectedDealForPrice.deal_number} • {selectedDealForPrice.model_variant}
+                    </small>
+                  </div>
+                  <div className="text-end">
+                    <div className="small text-muted">
+                      Current Total: <strong>₹{formatIndianCurrency(selectedDealForPrice.total_amount || 0)}</strong>
+                    </div>
+                    <div className="fw-bold text-primary">
+                      New Total: ₹{formatIndianCurrency(sumPriceBreakdown(priceForm.price_breakdown))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                  <span className="fw-bold text-dark small">Vehicle Price Breakup (₹)</span>
+                  <div className="d-flex align-items-center gap-2">
+                    <label className="small text-muted fw-semibold mb-0">RTO Type:</label>
+                    <select
+                      className="form-select form-select-sm w-auto"
+                      value={priceRtoType}
+                      onChange={(e) => handlePriceRtoTypeChange(e.target.value)}
+                    >
+                      <option value="gujarat_rto">
+                        Gujarat RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.gujarat_rto)})` : ""}
+                      </option>
+                      <option value="bh_rto">
+                        BH RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.bh_rto)})` : ""}
+                      </option>
+                      <option value="crtm">
+                        CRTM{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.crtm)})` : ""}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="row g-3">
+                  {PRICE_BREAKDOWN_FIELDS.map(({ key, label }) => (
+                    <div className="col-6 col-md-4" key={key}>
+                      <label className="form-label text-dark fw-semibold small mb-1">{label}</label>
+                      <input
+                        type="number"
+                        min="0"
+                        step="1"
+                        className="form-control"
+                        value={priceForm.price_breakdown?.[key] ?? 0}
+                        onChange={(e) => {
+                          const val = Math.max(0, Number(e.target.value) || 0);
+                          setPriceForm((prev) => ({
+                            ...prev,
+                            price_breakdown: {
+                              ...(prev.price_breakdown || EMPTY_PRICE_BREAKDOWN),
+                              [key]: val,
+                            },
+                          }));
+                        }}
+                      />
+                    </div>
+                  ))}
+                  <div className="col-12">
+                    <label className="form-label text-dark fw-semibold small mb-1">
+                      Reason for Price Change
+                    </label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="e.g. Insurance increased from ₹1,000 to ₹2,000 / RTO revised"
+                      value={priceForm.price_revision_reason}
+                      onChange={(e) => setPriceForm({ ...priceForm, price_revision_reason: e.target.value })}
+                    />
+                  </div>
+                </div>
+
+                <div className="alert alert-info border-0 small mt-3 mb-0">
+                  <i className="bi bi-info-circle me-1"></i>
+                  {isAdminUser
+                    ? "Super Admin: Price changes apply immediately without approval."
+                    : isManagerUser
+                    ? "Sales Manager: Price change request will be sent to Super Admin for approval."
+                    : "Sales Executive: Price change request will go to Sales Manager first, then Super Admin for final approval."}
+                </div>
+              </div>
+
+              <div className="modal-footer-custom d-flex justify-content-end gap-2 pt-3">
+                <button
+                  type="button"
+                  className="btn btn-outline-custom"
+                  onClick={() => setShowPriceModal(false)}
+                  disabled={isSubmittingPrice}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="btn btn-primary d-inline-flex align-items-center gap-1"
+                  disabled={isSubmittingPrice}
+                >
+                  {isSubmittingPrice ? <CustomLoader variant="inline" /> : <i className="bi bi-check-circle"></i>}
+                  <span>{isSubmittingPrice ? "Saving..." : isAdminUser ? "Update Price" : "Send for Approval"}</span>
                 </button>
               </div>
             </form>
@@ -3002,7 +3318,29 @@ export default function DealsPage() {
                       Refund Payment Details
                     </h6>
 
-                    <div className="row g-3">
+                    <div className="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                  <span className="fw-bold text-dark small">Vehicle Price Breakup (₹)</span>
+                  <div className="d-flex align-items-center gap-2">
+                    <label className="small text-muted fw-semibold mb-0">RTO Type:</label>
+                    <select
+                      className="form-select form-select-sm w-auto"
+                      value={priceRtoType}
+                      onChange={(e) => handlePriceRtoTypeChange(e.target.value)}
+                    >
+                      <option value="gujarat_rto">
+                        Gujarat RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.gujarat_rto)})` : ""}
+                      </option>
+                      <option value="bh_rto">
+                        BH RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.bh_rto)})` : ""}
+                      </option>
+                      <option value="crtm">
+                        CRTM{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.crtm)})` : ""}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="row g-3">
                       <div className="col-12 col-md-6">
                         <label className="form-label small fw-bold text-success">
                           Refund Amount to Return (₹) *

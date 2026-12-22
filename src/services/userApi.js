@@ -11,7 +11,7 @@ export const userApi = {
   },
 
   getSuperAdmins: async () => {
-    const response = await api.get("/users", { params: { per_page: 500 } });
+    const response = await api.get("/users/super-admins");
     const list = response.data?.data || response.data?.users || (Array.isArray(response.data) ? response.data : []);
     return list.filter((u) => {
       const r = normalizeRole(u?.role);
