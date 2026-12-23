@@ -20,6 +20,8 @@ import {
 } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 const countLeadHistoryEntries = (followUps) => {
   const seenQuotes = new Set();
@@ -413,15 +415,19 @@ export default function FollowUpPage() {
           const dueDate = rawDueDate || "-";
           const dueSub = item.next_follow_up_time ? `Scheduled • ${item.next_follow_up_time}` : (item.follow_up_time ? `Recorded • ${item.follow_up_time}` : "-");
           const rep = item.user_name || item.user?.name || item.lead?.assigned_user_name || "-";
-          const isHot = item.lead?.priority === "Hot";
+          const rawPriority = String(item.lead?.priority || "").trim();
+          const priorityLower = rawPriority.toLowerCase();
+          const isHot = priorityLower === "hot";
+          const isCold = priorityLower === "cold";
+          const isWarm = priorityLower === "warm";
           const avatarNum = ((idx % 4) + 1);
 
           const rawFollowUpDate = item.follow_up_date || (item.created_at ? item.created_at.slice(0, 10) : "");
           const followUpDateFormatted = rawFollowUpDate
-            ? new Date(rawFollowUpDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+            ? formatDateDDMMYYYY(rawFollowUpDate)
             : "-";
           const nextDueDateFormatted = item.next_follow_up_date
-            ? new Date(item.next_follow_up_date).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+            ? formatDateDDMMYYYY(item.next_follow_up_date)
             : null;
 
           // Calculate correct tab category
@@ -485,9 +491,13 @@ export default function FollowUpPage() {
             created_at: item.created_at || "",
             dateClass: itemTab === "overdue" ? "text-danger" : itemTab === "today" ? "text-warning" : "text-dark",
             rep: rep,
-            urgency: isHot ? "High Urgency" : "Medium",
-            urgencyClass: isHot ? "bg-danger-subtle text-danger" : "bg-warning-subtle text-warning",
-            urgencyIcon: isHot ? "bi bi-fire" : null,
+            urgency: isHot ? "Hot" : isCold ? "Cold" : isWarm ? "Warm" : (rawPriority || "Medium"),
+            urgencyClass: isHot
+              ? "bg-danger-subtle text-danger"
+              : isCold
+                ? "bg-info-subtle text-info"
+                : "bg-warning-subtle text-warning",
+            urgencyIcon: isHot ? "bi bi-fire" : isCold ? "bi bi-snow" : null,
             followUpsCount: historyCountByLead.has(String(leadId))
               ? historyCountByLead.get(String(leadId))
               : Number(item.follow_ups_count) || 1,
@@ -534,6 +544,18 @@ export default function FollowUpPage() {
     }
     if (!callLog.outcome) {
       showToast("Please select Status.", "warning");
+      return;
+    }
+    if (!callLog.notes || !callLog.notes.trim()) {
+      showToast("Please enter Call Notes & Conversation Summary.", "warning");
+      return;
+    }
+    const minNextFollowUpDate =
+      callLog.interaction_date && callLog.interaction_date > getTodayDate()
+        ? callLog.interaction_date
+        : getTodayDate();
+    if (callLog.nextDate && callLog.nextDate < minNextFollowUpDate) {
+      showToast("Next Follow Up Date cannot be earlier than Follow Up Date or today.", "warning");
       return;
     }
 
@@ -686,10 +708,10 @@ export default function FollowUpPage() {
         const formattedHistory = rawData.map((f, idx) => {
           const rawDate = f.follow_up_date || (f.created_at ? f.created_at.slice(0, 10) : "");
           const formattedDate = rawDate
-            ? new Date(rawDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+            ? formatDateDDMMYYYY(rawDate)
             : "-";
           const nextFormatted = f.next_follow_up_date
-            ? new Date(f.next_follow_up_date).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+            ? formatDateDDMMYYYY(f.next_follow_up_date)
             : null;
           return {
             id: f.id,
@@ -1095,8 +1117,8 @@ export default function FollowUpPage() {
                     <i className="bi bi-calendar-event me-1"></i>
                     <span className="ui-text-fs-11-fw-600">From</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
@@ -1110,8 +1132,8 @@ export default function FollowUpPage() {
                     <i className="bi bi-calendar-check me-1"></i>
                     <span className="ui-text-fs-11-fw-600">To</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
@@ -1674,8 +1696,8 @@ export default function FollowUpPage() {
                       <label className="form-label text-dark fw-semibold small">
                         Follow Up Date <span className="text-danger">*</span>
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         value={callLog.interaction_date}
                         onChange={(e) => setCallLog({ ...callLog, interaction_date: e.target.value })}
@@ -1703,10 +1725,9 @@ export default function FollowUpPage() {
 
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-semibold small">Next Follow Up Date</label>
-                      <input
-                        type="date"
+                      <DateInput
                         className="form-control"
-                        min={getTodayDate()}
+                        min={callLog.interaction_date && callLog.interaction_date > getTodayDate() ? callLog.interaction_date : getTodayDate()}
                         onClick={(e) => {
                           try {
                             e.target.showPicker?.();
@@ -1715,9 +1736,9 @@ export default function FollowUpPage() {
                         value={callLog.nextDate}
                         onChange={(e) => {
                           const val = e.target.value;
-                          const today = getTodayDate();
-                          if (val && val < today) {
-                            setCallLog({ ...callLog, nextDate: today });
+                          const minDate = callLog.interaction_date && callLog.interaction_date > getTodayDate() ? callLog.interaction_date : getTodayDate();
+                          if (val && val < minDate) {
+                            setCallLog({ ...callLog, nextDate: minDate });
                             return;
                           }
                           setCallLog({ ...callLog, nextDate: val });
@@ -1774,13 +1795,14 @@ export default function FollowUpPage() {
                     )}
 
                     <div className="col-12">
-                      <label className="form-label text-dark fw-semibold small">Call Notes & Conversation Summary</label>
+                      <label className="form-label text-dark fw-semibold small">Call Notes & Conversation Summary <span className="text-danger">*</span></label>
                       <textarea
                         className="form-control"
                         rows="3"
                         placeholder="Detail customer reaction, accessories requested, or loan requirements..."
                         value={callLog.notes}
                         onChange={(e) => setCallLog({ ...callLog, notes: e.target.value })}
+                        required
                       ></textarea>
                     </div>
                   </div>

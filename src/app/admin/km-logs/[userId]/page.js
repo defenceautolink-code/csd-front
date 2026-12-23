@@ -11,6 +11,7 @@ import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
 
 const formatINR = (val) =>
   Number(val || 0).toLocaleString("en-IN", {
@@ -322,8 +323,8 @@ export default function ExecutiveKmLogsDetailPage() {
               </div>
               <div className="col-md-2">
                 <label className="form-label small fw-semibold text-muted mb-1">From Date</label>
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control"
                   value={fromDate}
                   onChange={(e) => setFromDate(e.target.value)}
@@ -331,8 +332,8 @@ export default function ExecutiveKmLogsDetailPage() {
               </div>
               <div className="col-md-2">
                 <label className="form-label small fw-semibold text-muted mb-1">To Date</label>
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control"
                   value={toDate}
                   onChange={(e) => setToDate(e.target.value)}
@@ -446,8 +447,8 @@ export default function ExecutiveKmLogsDetailPage() {
                     <label className="form-label small fw-bold text-dark mb-1">
                       Payment Date <span className="text-danger">*</span>
                     </label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control form-control-sm"
                       value={paymentForm.payment_date}
                       onChange={(e) =>
@@ -674,8 +675,8 @@ export default function ExecutiveKmLogsDetailPage() {
                     <label className="form-label fw-bold small text-dark">
                       Date <span className="text-danger">*</span>
                     </label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control"
                       required
                       value={editForm.date}

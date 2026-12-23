@@ -9,6 +9,7 @@ import discountApprovalApi from "@/services/discountApprovalApi";
 import { formatAccessoriesDisplay } from "@/utils/followUpOptions";
 import BookingKpiCards from "./BookingKpiCards";
 import CustomLoader from "@/components/common/CustomLoader";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 export default function SalesManagerDashboard() {
   const { showToast } = useToast();
@@ -377,7 +378,7 @@ export default function SalesManagerDashboard() {
                       <span>Rep: {item.requested_by_name || "Sales Executive"}</span>
                       <span>
                         {item.created_at
-                          ? new Date(item.created_at).toLocaleDateString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
+                          ? formatDateDDMMYYYY(item.created_at)
                           : "Today"}
                       </span>
                     </div>
@@ -610,7 +611,7 @@ export default function SalesManagerDashboard() {
                       <span>Rep: {lead.assigned_user_name || lead.assigned_to_display || "Sales Representative"}</span>
                       <span>
                         {lead.created_at
-                          ? new Date(lead.created_at).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+                          ? formatDateDDMMYYYY(lead.created_at)
                           : "Recent"}
                       </span>
                     </div>

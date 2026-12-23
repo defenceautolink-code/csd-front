@@ -12,6 +12,7 @@ import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
 
 const LEGACY_STORAGE_KEY = "csd_km_travel_logs";
 
@@ -460,8 +461,8 @@ export default function KmLogsPage() {
                 <>
                   <div className="col-lg-2 col-md-3">
                     <label className="form-label small fw-semibold text-muted mb-1">From Date</label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control"
                       value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
@@ -470,8 +471,8 @@ export default function KmLogsPage() {
                   <div className="col-lg-2 col-md-3">
                     <label className="form-label small fw-semibold text-muted mb-1">To Date</label>
                     <div className="d-flex gap-1">
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         value={endDate}
                         onChange={(e) => setEndDate(e.target.value)}
@@ -747,8 +748,8 @@ export default function KmLogsPage() {
                     <label className="form-label fw-bold small text-dark">
                       Date <span className="text-danger">*</span>
                     </label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control"
                       required
                       value={formData.date}

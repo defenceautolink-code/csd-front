@@ -33,6 +33,8 @@ import {
   sumPriceBreakdown,
   fetchVariantRtoRates,
 } from "@/utils/priceBreakdown";
+import DateInput from "@/components/common/DateInput";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 // Helper to generate Invoice Number in exact required format: DAL-/YYYY/MM/XXXX
 export const generateInvoiceNumber = () => {
@@ -1134,8 +1136,8 @@ export default function DealsPage() {
                     <i className="bi bi-calendar-event me-1"></i>
                     <span className="ui-text-fs-11-fw-600">From</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
@@ -1148,8 +1150,8 @@ export default function DealsPage() {
                     <i className="bi bi-calendar-check me-1"></i>
                     <span className="ui-text-fs-11-fw-600">To</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
@@ -1388,11 +1390,7 @@ export default function DealsPage() {
                           {(deal.booking_date || deal.created_at) && (
                             <div className="text-muted ui-text-fs-11 mt-1">
                               <i className="bi bi-calendar-check me-1"></i>
-                              {new Date(deal.booking_date || deal.created_at).toLocaleDateString("en-IN", {
-                                day: "2-digit",
-                                month: "short",
-                                year: "numeric",
-                              })}
+                              {formatDateDDMMYYYY(deal.booking_date || deal.created_at)}
                             </div>
                           )}
                         </td>
@@ -1726,11 +1724,7 @@ export default function DealsPage() {
                           <span className="small text-dark fw-semibold">
                             <i className="bi bi-calendar-event text-primary me-1"></i>
                             {deal.expected_delivery_date
-                              ? new Date(deal.expected_delivery_date).toLocaleDateString("en-IN", {
-                                day: "2-digit",
-                                month: "short",
-                                year: "numeric",
-                              })
+                              ? formatDateDDMMYYYY(deal.expected_delivery_date)
                               : "Pending"}
                           </span>
                         </td>
@@ -1839,8 +1833,8 @@ export default function DealsPage() {
                     <label className="form-label small mb-1 fw-bold text-dark">
                       Invoice Date <span className="text-danger">*</span>
                     </label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control form-control-sm"
                       value={formInvoiceDate}
                       onChange={(e) => setFormInvoiceDate(e.target.value)}
@@ -2261,8 +2255,8 @@ export default function DealsPage() {
                   {/* Expected Delivery Date */}
                   <div className="col-md-6">
                     <label className="form-label text-dark fw-bold small mb-1">Expected Delivery Date</label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control"
                       min={getTodayDate()}
                       onClick={(e) => {

@@ -10,6 +10,7 @@ import ReportsNav from "@/app/admin/reports/ReportsNav";
 import Pagination from "@/components/common/Pagination";
 import { logActivity } from "@/utils/activityLogger";
 import CustomLoader from "@/components/common/CustomLoader";
+import DateInput from "@/components/common/DateInput";
 
 export default function ReportsPage() {
   const { showToast } = useToast();
@@ -218,16 +219,16 @@ export default function ReportsPage() {
             {/* Custom Dates if Selected */}
             {selectedPeriod === "custom" && (
               <div className="d-flex align-items-center gap-1">
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
                   placeholder="From"
                 />
                 <span className="text-muted small">to</span>
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}

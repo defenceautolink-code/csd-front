@@ -21,6 +21,8 @@ import {
   extractApiErrorMessage,
 } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
+import DateInput from "@/components/common/DateInput";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 export const renderLeadStatusBadge = (statusName, extraClasses = "") => {
   const s = (statusName || "New").trim();
@@ -897,11 +899,7 @@ export default function LeadDetailPage() {
                     <div className="text-dark fw-medium mt-1">
                       <i className="bi bi-cake2-fill text-danger me-1"></i>
                       {lead.birth_date
-                        ? new Date(lead.birth_date).toLocaleDateString("en-IN", {
-                          day: "2-digit",
-                          month: "short",
-                          year: "numeric",
-                        })
+                        ? formatDateDDMMYYYY(lead.birth_date)
                         : "Not Recorded"}
                     </div>
                   </div>
@@ -910,11 +908,7 @@ export default function LeadDetailPage() {
                     <div className="text-dark fw-medium mt-1">
                       <i className="bi bi-flower1 text-info me-1"></i>
                       {lead.anniversary_date
-                        ? new Date(lead.anniversary_date).toLocaleDateString("en-IN", {
-                          day: "2-digit",
-                          month: "short",
-                          year: "numeric",
-                        })
+                        ? formatDateDDMMYYYY(lead.anniversary_date)
                         : "Not Recorded"}
                     </div>
                   </div>
@@ -930,13 +924,7 @@ export default function LeadDetailPage() {
                     <div className="text-muted mt-1 ui-box-fs-13-3">
                       <i className="bi bi-clock-history me-1 text-primary"></i>
                       {lead.created_at
-                        ? new Date(lead.created_at).toLocaleDateString("en-IN", {
-                          day: "2-digit",
-                          month: "short",
-                          year: "numeric",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })
+                        ? formatDateDDMMYYYY(lead.created_at)
                         : "N/A"}
                     </div>
                   </div>
@@ -1296,7 +1284,7 @@ export default function LeadDetailPage() {
                             </td>
                             <td className="fw-bold text-primary">{q.quotation_number || `#Q-${q.id}`}</td>
                             <td className="text-muted small">
-                              {q.quotation_date || (q.created_at ? new Date(q.created_at).toLocaleDateString("en-IN") : "-")}
+                              {q.quotation_date || (q.created_at ? formatDateDDMMYYYY(q.created_at) : "-")}
                             </td>
                             <td>
                               <span className="text-dark fw-medium">
@@ -1757,8 +1745,8 @@ export default function LeadDetailPage() {
                       <label className="form-label text-dark fw-bold small">
                         <i className="bi bi-calendar-event me-1 text-primary"></i> Follow Up Date <span className="text-danger">*</span>
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         value={followUpForm.follow_up_date || ""}
                         onChange={(e) => setFollowUpForm({ ...followUpForm, follow_up_date: e.target.value })}
@@ -1833,8 +1821,8 @@ export default function LeadDetailPage() {
                       <label className="form-label text-dark fw-bold small">
                         <i className="bi bi-calendar-plus me-1 text-success"></i> Next Follow Up Date
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         min={getTodayDate()}
                         onClick={(e) => {

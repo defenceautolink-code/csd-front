@@ -9,6 +9,7 @@ import { getRoleDashboardPath, normalizeRole } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 
@@ -595,8 +596,8 @@ export default function LeadDatesPage() {
     return (
       <div className="d-flex flex-column gap-1 lead-dates-box">
         <div className="input-group input-group-sm">
-          <input
-            type="date"
+          <DateInput
+            
             className={`form-control form-control-sm px-2 ${!value
                 ? isBirth
                   ? "border-danger border-opacity-50 bg-danger bg-opacity-10"
@@ -904,8 +905,8 @@ export default function LeadDatesPage() {
                     <span className="input-group-text bg-light text-muted px-2 py-0 ui-text-fs-11-fw-600">
                       From
                     </span>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control form-control-sm"
                       value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
@@ -917,8 +918,8 @@ export default function LeadDatesPage() {
                     <span className="input-group-text bg-light text-muted px-2 py-0 ui-text-fs-11-fw-600">
                       To
                     </span>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control form-control-sm"
                       value={endDate}
                       onChange={(e) => setEndDate(e.target.value)}

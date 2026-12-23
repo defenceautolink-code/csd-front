@@ -17,6 +17,8 @@ import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { printElement } from "@/utils/printElement";
 import { getLoggedInUserReceivedBy, extractApiErrorMessage } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
+import DateInput from "@/components/common/DateInput";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 // Helper to generate Invoice Number in exact required format: DAL-/YYYY/MM/XXXX
 export const generateInvoiceNumber = () => {
@@ -402,7 +404,7 @@ export default function GenerateInvoicePage() {
     setFormTransactionRef("");
     setFormBankName("HDFC Bank");
     setFormReceivedBy(getLoggedInUserReceivedBy() || "");
-    setFormRemarks("Booking Amount payment recorded.");
+    setFormRemarks("");
     setFormLineItems([
       {
         desc: "Booking Amount Payment",
@@ -805,8 +807,8 @@ export default function GenerateInvoicePage() {
                     <i className="bi bi-calendar-event me-1"></i>
                     <span className="ui-text-fs-11-fw-600">From</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
@@ -819,8 +821,8 @@ export default function GenerateInvoicePage() {
                     <i className="bi bi-calendar-event me-1"></i>
                     <span className="ui-text-fs-11-fw-600">To</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
@@ -1119,11 +1121,7 @@ export default function GenerateInvoicePage() {
                               <span className="small text-dark fw-semibold">
                                 <i className="bi bi-calendar-event text-primary me-1"></i>
                                 {deal.expected_delivery_date
-                                  ? new Date(deal.expected_delivery_date).toLocaleDateString("en-IN", {
-                                    day: "2-digit",
-                                    month: "short",
-                                    year: "numeric",
-                                  })
+                                  ? formatDateDDMMYYYY(deal.expected_delivery_date)
                                   : "Pending"}
                               </span>
                             </td>
@@ -1268,7 +1266,7 @@ export default function GenerateInvoicePage() {
 
                             {/* Date & Time */}
                             <td>
-                              <div className="fw-semibold text-dark">{inv.date}</div>
+                              <div className="fw-semibold text-dark">{formatDateDDMMYYYY(inv.date)}</div>
                               <small className="text-muted">{inv.time}</small>
                             </td>
 
@@ -1558,8 +1556,8 @@ export default function GenerateInvoicePage() {
                       <label className="form-label small mb-1 fw-bold text-dark">
                         Invoice Date <span className="text-danger">*</span>
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control form-control-sm"
                         value={formInvoiceDate}
                         onChange={(e) => setFormInvoiceDate(e.target.value)}
@@ -1993,7 +1991,7 @@ export default function GenerateInvoicePage() {
                                 {inv.invoiceNo}
                               </span>
                             </td>
-                            <td>{inv.date}</td>
+                            <td>{formatDateDDMMYYYY(inv.date)}</td>
                             <td className="fw-semibold text-dark">{inv.installmentTitle}</td>
                             <td>{inv.paymentMode}</td>
                             <td className="font-monospace text-muted small">

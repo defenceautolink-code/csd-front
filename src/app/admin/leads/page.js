@@ -22,6 +22,8 @@ import {
 } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 // Helper to filter brands based on vehicle segment
 const isBrandMatchingSegment = (brand, segment) => {
@@ -335,7 +337,7 @@ export default function LeadsPage() {
     state: "",
     birth_date: "",
     anniversary_date: "",
-    vehicle_segment: "", // "2 Wheeler" or "4 Wheeler"
+    vehicle_segment: "4 Wheeler", // "2 Wheeler" or "4 Wheeler"
     brand_id: "",
     model_id: "",
     variant_id: "",
@@ -702,7 +704,7 @@ export default function LeadsPage() {
           state: "",
           birth_date: "",
           anniversary_date: "",
-          vehicle_segment: "",
+          vehicle_segment: "4 Wheeler",
           brand_id: "",
           model_id: "",
           variant_id: "",
@@ -1255,6 +1257,18 @@ export default function LeadsPage() {
       showToast("Please select Status.", "error");
       return;
     }
+    if (!followUpForm.notes || !followUpForm.notes.trim()) {
+      showToast("Please enter Call Notes & Conversation Summary.", "error");
+      return;
+    }
+    const minNextFollowUpDate =
+      followUpForm.follow_up_date && followUpForm.follow_up_date > getTodayDate()
+        ? followUpForm.follow_up_date
+        : getTodayDate();
+    if (followUpForm.next_follow_up_date && followUpForm.next_follow_up_date < minNextFollowUpDate) {
+      showToast("Next Follow Up Date cannot be earlier than Follow Up Date or today.", "error");
+      return;
+    }
     setIsSubmittingFollowUp(true);
 
     try {
@@ -1641,7 +1655,7 @@ export default function LeadsPage() {
                       state: "",
                       birth_date: "",
                       anniversary_date: "",
-                      vehicle_segment: "",
+                      vehicle_segment: "4 Wheeler",
                       brand_id: "",
                       model_id: "",
                       variant_id: "",
@@ -2029,8 +2043,8 @@ export default function LeadsPage() {
                   <i className="bi bi-calendar-event me-1 text-primary"></i>
                   <span className="ui-text-fs-11-fw-600">From</span>
                 </span>
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
@@ -2044,8 +2058,8 @@ export default function LeadsPage() {
                   <i className="bi bi-calendar-check me-1 text-primary"></i>
                   <span className="ui-text-fs-11-fw-600">To</span>
                 </span>
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
@@ -2330,7 +2344,7 @@ export default function LeadsPage() {
                             {lead.created_at && (
                               <div className="text-muted small mt-1 ui-text-fs-11">
                                 <i className="bi bi-calendar3 me-1 text-secondary"></i>
-                                Created: {new Date(lead.created_at).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}
+                                Created: {formatDateDDMMYYYY(lead.created_at)}
                               </div>
                             )}
                           </div>
@@ -2558,8 +2572,8 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-bold small">
                         <i className="bi bi-cake2-fill text-danger me-1"></i> Birth Date (Birthday)
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         max={new Date().toISOString().split("T")[0]}
                         value={formData.birth_date || ""}
@@ -2571,8 +2585,8 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-bold small">
                         <i className="bi bi-heart-fill text-primary me-1"></i> Anniversary Date
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         max={new Date().toISOString().split("T")[0]}
                         value={formData.anniversary_date || ""}
@@ -3068,8 +3082,8 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-bold small">
                         <i className="bi bi-cake2-fill text-danger me-1"></i> Birth Date
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         max={new Date().toISOString().split("T")[0]}
                         value={editLead.birth_date ? (editLead.birth_date.split('T')[0] || editLead.birth_date) : ""}
@@ -3081,8 +3095,8 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-bold small">
                         <i className="bi bi-heart-fill text-primary me-1"></i> Anniversary Date
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         max={new Date().toISOString().split("T")[0]}
                         value={editLead.anniversary_date ? (editLead.anniversary_date.split('T')[0] || editLead.anniversary_date) : ""}
@@ -3485,7 +3499,7 @@ export default function LeadsPage() {
                   <div className="col-6 mt-2">
                     <span className="text-muted small d-block">Birth Date</span>
                     <strong className="text-dark d-flex align-items-center gap-1">
-                      {viewLead.birth_date ? new Date(viewLead.birth_date).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "-"}
+                      {viewLead.birth_date ? formatDateDDMMYYYY(viewLead.birth_date) : "-"}
                       {viewLead.is_birthday_today && (
                         <span className="badge bg-danger-subtle text-danger small">🎂 Today!</span>
                       )}
@@ -3494,7 +3508,7 @@ export default function LeadsPage() {
                   <div className="col-6 mt-2">
                     <span className="text-muted small d-block">Anniversary Date</span>
                     <strong className="text-dark d-flex align-items-center gap-1">
-                      {viewLead.anniversary_date ? new Date(viewLead.anniversary_date).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "-"}
+                      {viewLead.anniversary_date ? formatDateDDMMYYYY(viewLead.anniversary_date) : "-"}
                       {viewLead.is_anniversary_today && (
                         <span className="badge bg-primary-subtle text-primary small">💐 Today!</span>
                       )}
@@ -3673,7 +3687,7 @@ export default function LeadsPage() {
                           </div>
                           <div className="d-flex align-items-center justify-content-between mt-2 pt-1 border-top text-muted leads-box-12">
                             <span>Status: <strong className="text-capitalize leads-text-2">{q.status || "Draft"}</strong></span>
-                            <span>{q.quotation_date || (q.created_at ? new Date(q.created_at).toLocaleDateString("en-IN") : "-")}</span>
+                            <span>{q.quotation_date || (q.created_at ? formatDateDDMMYYYY(q.created_at) : "-")}</span>
                           </div>
                         </div>
                       ))}
@@ -4006,8 +4020,8 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-semibold small">
                         <i className="bi bi-calendar-event me-1 text-primary"></i> Follow Up Date <span className="text-danger">*</span>
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         value={followUpForm.follow_up_date || ""}
                         onChange={(e) => setFollowUpForm({ ...followUpForm, follow_up_date: e.target.value })}
@@ -4037,10 +4051,9 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-semibold small">
                         <i className="bi bi-calendar-plus me-1 text-success"></i> Next Follow Up Date
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
                         className="form-control"
-                        min={getTodayDate()}
+                        min={followUpForm.follow_up_date && followUpForm.follow_up_date > getTodayDate() ? followUpForm.follow_up_date : getTodayDate()}
                         onClick={(e) => {
                           try {
                             e.target.showPicker?.();
@@ -4049,9 +4062,9 @@ export default function LeadsPage() {
                         value={followUpForm.next_follow_up_date || ""}
                         onChange={(e) => {
                           const val = e.target.value;
-                          const today = getTodayDate();
-                          if (val && val < today) {
-                            setFollowUpForm({ ...followUpForm, next_follow_up_date: today });
+                          const minDate = followUpForm.follow_up_date && followUpForm.follow_up_date > getTodayDate() ? followUpForm.follow_up_date : getTodayDate();
+                          if (val && val < minDate) {
+                            setFollowUpForm({ ...followUpForm, next_follow_up_date: minDate });
                             return;
                           }
                           setFollowUpForm({ ...followUpForm, next_follow_up_date: val });
@@ -4110,13 +4123,14 @@ export default function LeadsPage() {
                     )}
 
                     <div className="col-12">
-                      <label className="form-label text-dark fw-semibold small">Call Notes & Conversation Summary</label>
+                      <label className="form-label text-dark fw-semibold small">Call Notes & Conversation Summary <span className="text-danger">*</span></label>
                       <textarea
                         className="form-control"
                         rows="3"
                         placeholder="Detail customer reaction, accessories requested, or loan requirements..."
                         value={followUpForm.notes}
                         onChange={(e) => setFollowUpForm({ ...followUpForm, notes: e.target.value })}
+                        required
                       ></textarea>
                     </div>
                   </div>

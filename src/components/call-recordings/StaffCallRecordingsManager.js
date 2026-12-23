@@ -11,6 +11,7 @@ import { getRoleDashboardPath, formatRoleDisplayName } from "@/utils/auth";
 import { isRecordingEligibleStatus, isSystemFollowUpType } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
 
 const ALLOWED_EXTENSIONS = [
   "mp3", "wav", "m4a", "aac", "ogg", "oga", "opus",
@@ -539,8 +540,8 @@ export default function StaffCallRecordingsManager() {
             <div className="row g-3 align-items-end">
               <div className="col-md-3">
                 <label className="form-label small fw-semibold mb-1">From Date</label>
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   value={fromDate}
                   onChange={(e) => {
@@ -551,8 +552,8 @@ export default function StaffCallRecordingsManager() {
               </div>
               <div className="col-md-3">
                 <label className="form-label small fw-semibold mb-1">To Date</label>
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   value={toDate}
                   onChange={(e) => {

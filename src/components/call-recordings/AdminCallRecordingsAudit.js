@@ -11,6 +11,7 @@ import { getRoleDashboardPath, getRoleBadgeClass, normalizeRole } from "@/utils/
 import { isRecordingEligibleStatus, isSystemFollowUpType } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
 
 const formatDateLocal = (d) => {
   const y = d.getFullYear();
@@ -420,8 +421,8 @@ export default function AdminCallRecordingsAudit() {
             <form onSubmit={handleSearchSubmit} className="row g-3 align-items-end">
               <div className="col-md-2">
                 <label className="form-label small fw-semibold mb-1">From Date</label>
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   value={fromDate}
                   onChange={(e) => {
@@ -433,8 +434,8 @@ export default function AdminCallRecordingsAudit() {
 
               <div className="col-md-2">
                 <label className="form-label small fw-semibold mb-1">To Date</label>
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   value={toDate}
                   onChange={(e) => {
