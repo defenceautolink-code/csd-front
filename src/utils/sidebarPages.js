@@ -25,6 +25,7 @@ export function getSidebarPages(currentUser) {
       { title: "Call Recordings", path: "/sales-executive/call-recordings", icon: "bi bi-mic-fill", section: "Conversion Desk", keywords: ["recording", "audio", "upload", "call proof", "voice"] },
       { title: "Send Quotation", path: "/sales-executive/quotation", icon: "bi bi-file-earmark-spreadsheet-fill", section: "Conversion Desk", keywords: ["quote", "quotation", "price quote", "estimate"] },
       { title: "Deals & Bookings", path: "/sales-executive/deals", icon: "bi bi-trophy-fill", section: "Conversion Desk", keywords: ["deals", "bookings", "won", "orders", "sales"] },
+      { title: "Generate Invoice", path: "/sales-executive/invoice", icon: "bi bi-receipt-cutoff", section: "Conversion Desk", keywords: ["invoice", "generate invoice", "billing", "bill", "tax invoice"] },
       { title: "Insurance Reminders", path: "/sales-executive/insurance", icon: "bi bi-shield-check", section: "Conversion Desk", keywords: ["insurance", "reminders", "renewals", "policy"] },
       { title: "Insurance Records", path: "/sales-executive/insurance-records", icon: "bi bi-file-earmark-medical-fill", section: "Conversion Desk", keywords: ["insurance records", "policies", "policy list"] },
       // Vehicle Inventory
@@ -97,6 +98,7 @@ export function getSidebarPages(currentUser) {
       { title: "Lead Dates Manager", path: "/accountant/lead-dates", icon: "bi bi-calendar2-heart-fill", section: "Finance & Billing", keywords: ["birthday", "anniversary", "dates", "leads", "dob", "lead dates"] },
       { title: "Financial Reports", path: "/accountant/reports", icon: "bi bi-bar-chart-line-fill", section: "Finance & Billing", keywords: ["reports", "finance", "revenue", "ledger"] },
       { title: "Generate Invoice", path: "/accountant/invoice", icon: "bi bi-receipt-cutoff", section: "Finance & Billing", keywords: ["invoice", "billing", "bill", "tax invoice"] },
+      { title: "Invoice Approvals", path: "/accountant/invoice-approvals", icon: "bi bi-check2-circle", section: "Finance & Billing", keywords: ["invoice approvals", "approve invoice", "payments"] },
       { title: "Expense Master", path: "/accountant/expense-master", icon: "bi bi-wallet2", section: "Finance & Billing", keywords: ["expense master", "expenses", "categories"] },
       { title: "Expense Details", path: "/accountant/expense-detail", icon: "bi bi-journal-text", section: "Finance & Billing", keywords: ["expense details", "expenses", "vouchers", "spending"] },
       // Account
@@ -116,6 +118,7 @@ export function getSidebarPages(currentUser) {
       { title: "Deals & Bookings", path: "/admin/deals", icon: "bi bi-trophy-fill", section: "Main Menu", keywords: ["deals", "bookings", "won", "orders", "deliveries", "sales"] },
       { title: "Price Approvals", path: "/admin/price-approvals", icon: "bi bi-check2-square", section: "Main Menu", keywords: ["price approvals", "approve", "price revision", "deals"] },
       { title: "Generate Invoice", path: "/admin/invoice", icon: "bi bi-receipt-cutoff", section: "Main Menu", keywords: ["invoice", "generate invoice", "bill", "billing", "tax invoice"] },
+      { title: "Invoice Approvals", path: "/admin/invoice-approvals", icon: "bi bi-check2-circle", section: "Main Menu", keywords: ["invoice approvals", "approve invoice", "payments"] },
       { title: "Insurance Reminders", path: "/admin/insurance", icon: "bi bi-shield-check", section: "Main Menu", keywords: ["insurance reminders", "renewals", "due", "expiring"] },
       { title: "Insurance Records", path: "/admin/insurance-records", icon: "bi bi-file-earmark-medical-fill", section: "Main Menu", keywords: ["insurance records", "policies", "policy list"] },
       { title: "Users & Team", path: "/admin/users", icon: "bi bi-people-fill", section: "Main Menu", keywords: ["users", "team", "staff", "employees", "sales reps", "roles", "permissions"] },

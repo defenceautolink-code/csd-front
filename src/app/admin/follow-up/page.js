@@ -11,8 +11,9 @@ import discountApprovalApi from "@/services/discountApprovalApi";
 import { logActivity } from "@/utils/activityLogger";
 import ConvertDealModal from "@/app/admin/leads/ConvertDealModal";
 import {
-  FOLLOW_UP_INQUIRY_SOURCES,
   FOLLOW_UP_STATUS_OPTIONS,
+  MANUAL_FOLLOW_UP_STATUS_OPTIONS,
+  isRecordingEligibleStatus,
   getCurrentTimeHHMM,
   toTimeInputValue,
   extractApiErrorMessage,
@@ -544,7 +545,6 @@ export default function FollowUpPage() {
         phone: callLog.phone,
         follow_up_date: callLog.interaction_date || now.toISOString().split("T")[0],
         follow_up_time: callLog.interaction_time || getCurrentTimeHHMM(),
-        type: callLog.type || "Phone Call",
         notes: callLog.notes || "",
         next_follow_up_date: callLog.nextDate || null,
         next_follow_up_time: callLog.nextTime || "10:00",
@@ -558,7 +558,8 @@ export default function FollowUpPage() {
       }
 
       const savedFollowUpId = res?.data?.data?.id || null;
-      if (recordingFile) {
+      const canAttachRecording = recordingFile && isRecordingEligibleStatus(callLog.outcome);
+      if (canAttachRecording) {
         try {
           const recForm = new FormData();
           recForm.append("file", recordingFile);
@@ -586,7 +587,7 @@ export default function FollowUpPage() {
       }
 
       showToast(
-        recordingFile
+        canAttachRecording
           ? "Follow-up & call recording saved successfully!"
           : (res?.data?.message || "Follow-up recorded successfully!"),
         "success"
@@ -692,7 +693,7 @@ export default function FollowUpPage() {
             : null;
           return {
             id: f.id,
-            type: f.type || "Phone Call",
+            type: f.type || "-",
             outcome: f.status || f.type || "Follow-up Logged",
             outcomeDesc: f.notes || "",
             notes: f.notes || "",
@@ -1326,24 +1327,24 @@ export default function FollowUpPage() {
                                 {/* Convert Booking */}
                                 {!String(
                                   item.outcome ||
-                                    item.status ||
-                                    item.lead_status ||
-                                    item.status_name ||
-                                    item.lead?.status_name ||
-                                    item.lead?.status?.name ||
-                                    ""
+                                  item.status ||
+                                  item.lead_status ||
+                                  item.status_name ||
+                                  item.lead?.status_name ||
+                                  item.lead?.status?.name ||
+                                  ""
                                 )
                                   .toLowerCase()
                                   .includes("booking") && (
-                                  <button
-                                    type="button"
-                                    className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-success fw-semibold"
-                                    onClick={() => handleOpenConvertDeal(item)}
-                                  >
-                                    <i className="bi bi-trophy-fill text-success"></i>
-                                    <span>Convert Booking</span>
-                                  </button>
-                                )}
+                                    <button
+                                      type="button"
+                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-success fw-semibold"
+                                      onClick={() => handleOpenConvertDeal(item)}
+                                    >
+                                      <i className="bi bi-trophy-fill text-success"></i>
+                                      <span>Convert Booking</span>
+                                    </button>
+                                  )}
                               </div>
                             )}
                           </div>
@@ -1487,12 +1488,12 @@ export default function FollowUpPage() {
                           }
                           const isAlreadyBooked = String(
                             item.outcome ||
-                              item.status ||
-                              item.lead_status ||
-                              item.status_name ||
-                              item.lead?.status_name ||
-                              item.lead?.status?.name ||
-                              ""
+                            item.status ||
+                            item.lead_status ||
+                            item.status_name ||
+                            item.lead?.status_name ||
+                            item.lead?.status?.name ||
+                            ""
                           )
                             .toLowerCase()
                             .includes("booking");
@@ -1651,6 +1652,9 @@ export default function FollowUpPage() {
                         onChange={(e) => {
                           const val = e.target.value;
                           const isNeg = val.toLowerCase().includes("negotiation");
+                          if (!isRecordingEligibleStatus(val)) {
+                            setRecordingFile(null);
+                          }
                           setCallLog({
                             ...callLog,
                             outcome: val,
@@ -1660,7 +1664,7 @@ export default function FollowUpPage() {
                         required
                       >
                         <option value="">Select Status</option>
-                        {FOLLOW_UP_STATUS_OPTIONS.map((opt) => (
+                        {MANUAL_FOLLOW_UP_STATUS_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>{opt}</option>
                         ))}
                       </select>
@@ -1736,36 +1740,38 @@ export default function FollowUpPage() {
                       />
                     </div>
 
-                    <div className="col-12">
-                      <label className="form-label text-dark fw-semibold small">
-                        <i className="bi bi-mic-fill text-primary me-1"></i>
-                        Call Recording Audio (Optional)
-                      </label>
-                      <div className="d-flex align-items-center gap-2">
-                        <input
-                          type="file"
-                          className="form-control"
-                          accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.amr,.3gp,.3gpp,.webm,.mp4,.mpeg,.mpga,.flac,.wma"
-                          onChange={(e) => setRecordingFile(e.target.files?.[0] || null)}
-                        />
+                    {isRecordingEligibleStatus(callLog.outcome) && (
+                      <div className="col-12">
+                        <label className="form-label text-dark fw-semibold small">
+                          <i className="bi bi-mic-fill text-primary me-1"></i>
+                          Call Recording Audio (Optional)
+                        </label>
+                        <div className="d-flex align-items-center gap-2">
+                          <input
+                            type="file"
+                            className="form-control"
+                            accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.amr,.3gp,.3gpp,.webm,.mp4,.mpeg,.mpga,.flac,.wma"
+                            onChange={(e) => setRecordingFile(e.target.files?.[0] || null)}
+                          />
+                          {recordingFile && (
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-danger flex-shrink-0"
+                              onClick={() => setRecordingFile(null)}
+                              title="Remove selected audio"
+                            >
+                              <i className="bi bi-x-lg"></i>
+                            </button>
+                          )}
+                        </div>
                         {recordingFile && (
-                          <button
-                            type="button"
-                            className="btn btn-sm btn-outline-danger flex-shrink-0"
-                            onClick={() => setRecordingFile(null)}
-                            title="Remove selected audio"
-                          >
-                            <i className="bi bi-x-lg"></i>
-                          </button>
+                          <div className="form-text text-success small">
+                            <i className="bi bi-file-earmark-music me-1"></i>
+                            Selected: {recordingFile.name} ({(recordingFile.size / 1024 / 1024).toFixed(2)} MB)
+                          </div>
                         )}
                       </div>
-                      {recordingFile && (
-                        <div className="form-text text-success small">
-                          <i className="bi bi-file-earmark-music me-1"></i>
-                          Selected: {recordingFile.name} ({(recordingFile.size / 1024 / 1024).toFixed(2)} MB)
-                        </div>
-                      )}
-                    </div>
+                    )}
 
                     <div className="col-12">
                       <label className="form-label text-dark fw-semibold small">Call Notes & Conversation Summary</label>
@@ -1824,72 +1830,72 @@ export default function FollowUpPage() {
                 ) : (
                   <div className="timeline-custom">
                     {(viewHistoryCustomer.allFollowUps || []).map((follow, idx) => (
-                    <div key={follow.id || idx} className="card mb-3 border shadow-xs rounded-3">
-                      <div className="card-body p-3">
-                        <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-2">
-                          <div className="d-flex align-items-center gap-2">
-                            <span className="badge bg-primary text-white rounded-pill px-2 py-1 ui-text-fs-11">
-                              #{(viewHistoryCustomer.allFollowUps?.length || 1) - idx}
-                            </span>
-                            <span className={`badge ${follow.badgeClass || "bg-info-subtle text-info"} px-2.5 py-1 rounded-pill small fw-bold`}>
-                              <i className={`${follow.badgeIcon || "bi bi-telephone-outbound"} me-1`}></i>
-                              {follow.outcome}
-                            </span>
-                            <span className="badge bg-light text-secondary border px-2 py-1 small">
-                              {follow.type || "Phone Call"}
-                            </span>
-                          </div>
-                          <div className="text-muted small d-flex align-items-center gap-2">
-                            <span>
-                              <i className="bi bi-calendar-check me-1 text-primary"></i>
-                              <strong>{follow.followUpDateFormatted || follow.follow_up_date || "-"}</strong>
-                            </span>
-                            {follow.follow_up_time && (
+                      <div key={follow.id || idx} className="card mb-3 border shadow-xs rounded-3">
+                        <div className="card-body p-3">
+                          <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap mb-2">
+                            <div className="d-flex align-items-center gap-2">
+                              <span className="badge bg-primary text-white rounded-pill px-2 py-1 ui-text-fs-11">
+                                #{(viewHistoryCustomer.allFollowUps?.length || 1) - idx}
+                              </span>
+                              <span className={`badge ${follow.badgeClass || "bg-info-subtle text-info"} px-2.5 py-1 rounded-pill small fw-bold`}>
+                                <i className={`${follow.badgeIcon || "bi bi-telephone-outbound"} me-1`}></i>
+                                {follow.outcome}
+                              </span>
+                              <span className="badge bg-light text-secondary border px-2 py-1 small">
+                                {follow.type || "-"}
+                              </span>
+                            </div>
+                            <div className="text-muted small d-flex align-items-center gap-2">
                               <span>
-                                <i className="bi bi-clock me-1 text-secondary"></i>
-                                {follow.follow_up_time}
+                                <i className="bi bi-calendar-check me-1 text-primary"></i>
+                                <strong>{follow.followUpDateFormatted || follow.follow_up_date || "-"}</strong>
                               </span>
-                            )}
-                            {recordView === "active" && (
-                              <button
-                                disabled={isPending(`deleteFollowUp-${follow.id}`)}
-                                type="button"
-                                className="btn btn-sm btn-outline-danger p-0 px-1 border-0"
-                                title="Delete this interaction"
-                                onClick={async () => {
-                                  await run(`deleteFollowUp-${follow.id}`, () => handleDeleteFollowUp(follow.id));
-                                  setViewHistoryCustomer(null);
-                                }}
-                              >
-                                {isPending(`deleteFollowUp-${follow.id}`) ? <CustomLoader variant="inline" /> : <i className="bi bi-trash3"></i>}
-                              </button>
-                            )}
+                              {follow.follow_up_time && (
+                                <span>
+                                  <i className="bi bi-clock me-1 text-secondary"></i>
+                                  {follow.follow_up_time}
+                                </span>
+                              )}
+                              {recordView === "active" && (
+                                <button
+                                  disabled={isPending(`deleteFollowUp-${follow.id}`)}
+                                  type="button"
+                                  className="btn btn-sm btn-outline-danger p-0 px-1 border-0"
+                                  title="Delete this interaction"
+                                  onClick={async () => {
+                                    await run(`deleteFollowUp-${follow.id}`, () => handleDeleteFollowUp(follow.id));
+                                    setViewHistoryCustomer(null);
+                                  }}
+                                >
+                                  {isPending(`deleteFollowUp-${follow.id}`) ? <CustomLoader variant="inline" /> : <i className="bi bi-trash3"></i>}
+                                </button>
+                              )}
+                            </div>
                           </div>
-                        </div>
 
-                        <div className="p-2.5 rounded bg-light border-start border-3 border-primary mb-2 text-dark small ui-box-5">
-                          {follow.outcomeDesc || follow.notes || "No call notes recorded for this interaction."}
-                        </div>
-
-                        <div className="d-flex justify-content-between align-items-center gap-2 flex-wrap small text-muted pt-1">
-                          <div>
-                            {follow.nextDueDateFormatted || follow.next_follow_up_date ? (
-                              <span className="text-warning-emphasis fw-semibold">
-                                <i className="bi bi-alarm-fill text-warning me-1"></i>
-                                Next Follow-Up: <strong>{follow.nextDueDateFormatted || follow.next_follow_up_date}</strong> {follow.next_follow_up_time || ""}
-                              </span>
-                            ) : (
-                              <span>No next follow-up scheduled</span>
-                            )}
+                          <div className="p-2.5 rounded bg-light border-start border-3 border-primary mb-2 text-dark small ui-box-5">
+                            {follow.outcomeDesc || follow.notes || "No call notes recorded for this interaction."}
                           </div>
-                          <div className="text-dark fw-semibold">
-                            <i className="bi bi-person-check me-1 text-primary"></i>
-                            {follow.rep || "Representative"}
+
+                          <div className="d-flex justify-content-between align-items-center gap-2 flex-wrap small text-muted pt-1">
+                            <div>
+                              {follow.nextDueDateFormatted || follow.next_follow_up_date ? (
+                                <span className="text-warning-emphasis fw-semibold">
+                                  <i className="bi bi-alarm-fill text-warning me-1"></i>
+                                  Next Follow-Up: <strong>{follow.nextDueDateFormatted || follow.next_follow_up_date}</strong> {follow.next_follow_up_time || ""}
+                                </span>
+                              ) : (
+                                <span>No next follow-up scheduled</span>
+                              )}
+                            </div>
+                            <div className="text-dark fw-semibold">
+                              <i className="bi bi-person-check me-1 text-primary"></i>
+                              {follow.rep || "Representative"}
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
                   </div>
                 )}
               </div>

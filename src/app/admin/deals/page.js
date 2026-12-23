@@ -534,7 +534,7 @@ export default function DealsPage() {
       registration_number: deal.registration_number || "",
       expected_delivery_date: deal.expected_delivery_date ? deal.expected_delivery_date.split("T")[0] : "",
       actual_delivery_date: deal.actual_delivery_date ? deal.actual_delivery_date.split("T")[0] : "",
-      notes: deal.notes || "",
+      notes: "",
       price_breakdown: normalizePriceBreakdown(deal.price_breakdown, deal.total_amount),
       price_revision_reason: "",
     });
@@ -1302,7 +1302,7 @@ export default function DealsPage() {
                                       }}
                                     >
                                       <i className="bi bi-pencil-square text-warning"></i>
-                                      <span>Update Deal & Discount</span>
+                                      <span>Update Deal</span>
                                     </button>
                                     <button
                                       type="button"
@@ -1330,18 +1330,6 @@ export default function DealsPage() {
                                   <i className="bi bi-receipt text-primary"></i>
                                   <span>View Voucher & Ledger</span>
                                 </button>
-
-                                {/* Linked Quotation (Hidden for cancelled deals) */}
-                                {deal.quotation_id && deal.deal_status !== "cancelled" && (
-                                  <Link
-                                    href={`/admin/quotation/${deal.quotation_id}`}
-                                    className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-dark text-decoration-none"
-                                    onClick={() => setActiveActionMenuId(null)}
-                                  >
-                                    <i className="bi bi-file-earmark-text text-info"></i>
-                                    <span>View Quotation #{deal.quotation_id}</span>
-                                  </Link>
-                                )}
 
                                 {recordView !== "trash" && deal.deal_status !== "cancelled" && (
                                   <button
@@ -1397,6 +1385,16 @@ export default function DealsPage() {
                           <span className="badge bg-light text-primary border font-monospace px-2 py-1">
                             {deal.deal_number || `#${deal.id}`}
                           </span>
+                          {(deal.booking_date || deal.created_at) && (
+                            <div className="text-muted ui-text-fs-11 mt-1">
+                              <i className="bi bi-calendar-check me-1"></i>
+                              {new Date(deal.booking_date || deal.created_at).toLocaleDateString("en-IN", {
+                                day: "2-digit",
+                                month: "short",
+                                year: "numeric",
+                              })}
+                            </div>
+                          )}
                         </td>
 
                         {/* 3. Customer (Clickable to Lead 360) */}
@@ -2212,28 +2210,6 @@ export default function DealsPage() {
                     <span className="small text-muted text-uppercase fw-bold">Deal Reference</span>
                     <h6 className="mb-0 text-dark fw-bold">{selectedDealForUpdate.deal_number}</h6>
                     <div className="small text-muted">{selectedDealForUpdate.customer_name} ({selectedDealForUpdate.model_variant})</div>
-                  </div>
-                </div>
-
-                <div className="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                  <span className="fw-bold text-dark small">Vehicle Price Breakup (₹)</span>
-                  <div className="d-flex align-items-center gap-2">
-                    <label className="small text-muted fw-semibold mb-0">RTO Type:</label>
-                    <select
-                      className="form-select form-select-sm w-auto"
-                      value={priceRtoType}
-                      onChange={(e) => handlePriceRtoTypeChange(e.target.value)}
-                    >
-                      <option value="gujarat_rto">
-                        Gujarat RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.gujarat_rto)})` : ""}
-                      </option>
-                      <option value="bh_rto">
-                        BH RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.bh_rto)})` : ""}
-                      </option>
-                      <option value="crtm">
-                        CRTM{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.crtm)})` : ""}
-                      </option>
-                    </select>
                   </div>
                 </div>
 
@@ -3318,29 +3294,7 @@ export default function DealsPage() {
                       Refund Payment Details
                     </h6>
 
-                    <div className="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                  <span className="fw-bold text-dark small">Vehicle Price Breakup (₹)</span>
-                  <div className="d-flex align-items-center gap-2">
-                    <label className="small text-muted fw-semibold mb-0">RTO Type:</label>
-                    <select
-                      className="form-select form-select-sm w-auto"
-                      value={priceRtoType}
-                      onChange={(e) => handlePriceRtoTypeChange(e.target.value)}
-                    >
-                      <option value="gujarat_rto">
-                        Gujarat RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.gujarat_rto)})` : ""}
-                      </option>
-                      <option value="bh_rto">
-                        BH RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.bh_rto)})` : ""}
-                      </option>
-                      <option value="crtm">
-                        CRTM{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.crtm)})` : ""}
-                      </option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="row g-3">
+                    <div className="row g-3">
                       <div className="col-12 col-md-6">
                         <label className="form-label small fw-bold text-success">
                           Refund Amount to Return (₹) *

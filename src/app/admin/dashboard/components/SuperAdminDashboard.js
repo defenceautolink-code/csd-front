@@ -551,6 +551,14 @@ export default function SuperAdminDashboard({ onAddLead }) {
                             </span>
                           </div>
                         )}
+                        {app.requested_by_name && (
+                          <div className="mt-1">
+                            <span className="badge bg-light text-dark border fw-semibold px-2 py-1 rounded-pill">
+                              <i className="bi bi-person-fill text-primary me-1"></i>
+                              Requested By: {app.requested_by_name}
+                            </span>
+                          </div>
+                        )}
                       </div>
                       <span
                         className="badge fw-bold px-2 py-1 rounded-1 ui-text-fs-12-spaced"

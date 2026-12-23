@@ -1,5 +1,6 @@
 export const FOLLOW_UP_STATUS_OPTIONS = [
   "Interested / Call Back",
+  "Quotation Requested",
   "Quotation Sent",
   "Negotiation / Price Discussion",
   "Not Reachable / Busy",
@@ -7,6 +8,34 @@ export const FOLLOW_UP_STATUS_OPTIONS = [
   "Booking Done",
   "Delivered",
 ];
+
+export const MANUAL_FOLLOW_UP_STATUS_OPTIONS = [
+  "Interested / Call Back",
+  "Quotation Requested",
+  "Negotiation / Price Discussion",
+  "Not Reachable / Busy",
+  "Lost to Competitor / Lost of Lead",
+];
+
+export const RECORDING_ELIGIBLE_FOLLOW_UP_STATUSES = [
+  "Interested / Call Back",
+  "Quotation Requested",
+  "Negotiation / Price Discussion",
+];
+
+export const isRecordingEligibleStatus = (status) =>
+  RECORDING_ELIGIBLE_FOLLOW_UP_STATUSES.includes(String(status || "").trim());
+
+export const isSystemFollowUpType = (type) => {
+  const t = String(type || "").toLowerCase();
+  return (
+    t.includes("quotation") ||
+    t.includes("deal converted") ||
+    t.includes("cancellation") ||
+    t.includes("delivered") ||
+    t.includes("system")
+  );
+};
 
 export const FOLLOW_UP_INQUIRY_SOURCES = [
   { value: "Telephonic", label: "Telephonic" },

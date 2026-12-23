@@ -1569,7 +1569,7 @@ export default function QuotationMainPage() {
                 {/* Comparable Variants Content */}
                 {isLoadingComparable ? (
                   <div className="text-center py-5 csd-loading-block">
-                    <CustomLoader className="mb-2" />
+                    <CustomLoader variant="inline" className="mb-2" />
                     <div className="text-muted small">Searching comparable vehicles within ± ₹1,00,000...</div>
                   </div>
                 ) : comparableTargetPrice <= 0 ? (

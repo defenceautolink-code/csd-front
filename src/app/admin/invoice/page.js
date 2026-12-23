@@ -166,7 +166,6 @@ export default function GenerateInvoicePage() {
       const rawPayments = Array.isArray(d.payments) ? d.payments : [];
 
       const dealInvoices = rawPayments
-        .filter((p) => p.status !== "rejected")
         .map((p, idx) => {
           const invDate = p.payment_date || (p.created_at ? p.created_at.split("T")[0] : new Date().toISOString().split("T")[0]);
           const invNo = p.invoice_no || `DAL-/${new Date(invDate).getFullYear()}/${String(new Date(invDate).getMonth() + 1).padStart(2, "0")}/${String(1000 + (p.id || idx + 1))}`;
@@ -200,7 +199,9 @@ export default function GenerateInvoicePage() {
               },
             ],
             remarks: p.notes || `Installment payment for Deal ${d.deal_number}.`,
-            status: "Paid",
+            status: p.status === "rejected" ? "Rejected" : p.approval_stage === "accountant_pending" || p.approval_stage === "admin_pending" ? "Pending" : "Paid",
+            approval_stage: p.approval_stage || "approved",
+            approval_action_note: p.approval_action_note || "",
             parentDeal: d,
           };
         });
@@ -1318,11 +1319,46 @@ export default function GenerateInvoicePage() {
                               </div>
                             </td>
 
-                            {/* Installment Stage */}
+                            {/* Installment Stage & Approval Status */}
                             <td>
                               <span className="badge bg-light text-dark border fw-semibold">
                                 {inv.installmentTitle}
                               </span>
+                              {(() => {
+                                const st = String(inv.approval_stage || "approved").toLowerCase();
+                                if (st === "accountant_pending") {
+                                  return (
+                                    <div className="mt-1">
+                                      <span className="badge bg-warning text-dark ui-text-fs-10">Pending Accountant</span>
+                                    </div>
+                                  );
+                                }
+                                if (st === "admin_pending") {
+                                  return (
+                                    <div className="mt-1">
+                                      <span className="badge bg-info text-dark ui-text-fs-10">Pending Admin</span>
+                                    </div>
+                                  );
+                                }
+                                if (st === "rejected") {
+                                  return (
+                                    <div className="mt-1">
+                                      <span className="badge bg-danger-subtle text-danger border border-danger-subtle ui-text-fs-10">Rejected</span>
+                                      {inv.approval_action_note && (
+                                        <div className="text-muted mt-1 ui-text-fs-10">{inv.approval_action_note}</div>
+                                      )}
+                                    </div>
+                                  );
+                                }
+                                return (
+                                  <div className="mt-1">
+                                    <span className="badge bg-success-subtle text-success border border-success-subtle ui-text-fs-10">Approved</span>
+                                    {inv.approval_action_note && (
+                                      <div className="text-muted mt-1 ui-text-fs-10">{inv.approval_action_note}</div>
+                                    )}
+                                  </div>
+                                );
+                              })()}
                             </td>
 
                             {/* Amount Paid */}

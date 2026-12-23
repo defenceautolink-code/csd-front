@@ -14,7 +14,8 @@ import Pagination from "@/components/common/Pagination";
 import discountApprovalApi from "@/services/discountApprovalApi";
 import callRecordingApi from "@/services/callRecordingApi";
 import {
-  FOLLOW_UP_STATUS_OPTIONS,
+  MANUAL_FOLLOW_UP_STATUS_OPTIONS,
+  isRecordingEligibleStatus,
   getCurrentTimeHHMM,
   toTimeInputValue,
   extractApiErrorMessage,
@@ -1261,7 +1262,6 @@ export default function LeadsPage() {
         lead_id: followUpTarget.id,
         follow_up_date: followUpForm.follow_up_date || new Date().toISOString().split("T")[0],
         follow_up_time: followUpForm.follow_up_time || getCurrentTimeHHMM(),
-        type: followUpForm.type || "Phone Call",
         notes: followUpForm.notes || "",
         next_follow_up_date: followUpForm.next_follow_up_date || null,
         next_follow_up_time: followUpForm.next_follow_up_time || "10:00",
@@ -1277,7 +1277,8 @@ export default function LeadsPage() {
       }
 
       const savedFollowUpId = response?.data?.data?.id || null;
-      if (followUpRecordingFile) {
+      const canAttachRecording = followUpRecordingFile && isRecordingEligibleStatus(followUpForm.outcome);
+      if (canAttachRecording) {
         try {
           await callRecordingApi.uploadFollowUpRecording({
             file: followUpRecordingFile,
@@ -1295,7 +1296,7 @@ export default function LeadsPage() {
       }
 
       showToast(
-        followUpRecordingFile
+        canAttachRecording
           ? "Follow-up & call recording saved successfully!"
           : (response?.data?.message || "Follow-up recorded successfully!"),
         "success"
@@ -3599,7 +3600,7 @@ export default function LeadsPage() {
                           <div className="d-flex align-items-center justify-content-between">
                             <span className="fw-bold small leads-text-2">
                               <i className="bi bi-telephone-forward text-success me-1"></i>
-                              {fu.type || "Phone Call"}: <span className="badge bg-info-subtle text-info border ms-1">{fu.status || "Follow-up"}</span>
+                              {fu.type || "-"}: <span className="badge bg-info-subtle text-info border ms-1">{fu.status || "Follow-up"}</span>
                             </span>
                             <span className="text-muted ui-text-fs-11">
                               {fu.follow_up_date} {fu.follow_up_time ? `• ${fu.follow_up_time}` : ""}
@@ -3983,6 +3984,9 @@ export default function LeadsPage() {
                         onChange={(e) => {
                           const val = e.target.value;
                           const isNeg = val.toLowerCase().includes("negotiation");
+                          if (!isRecordingEligibleStatus(val)) {
+                            setFollowUpRecordingFile(null);
+                          }
                           setFollowUpForm({
                             ...followUpForm,
                             outcome: val,
@@ -3992,7 +3996,7 @@ export default function LeadsPage() {
                         required
                       >
                         <option value="">Select Status</option>
-                        {FOLLOW_UP_STATUS_OPTIONS.map((opt) => (
+                        {MANUAL_FOLLOW_UP_STATUS_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>{opt}</option>
                         ))}
                       </select>
@@ -4072,36 +4076,38 @@ export default function LeadsPage() {
                       />
                     </div>
 
-                    <div className="col-12">
-                      <label className="form-label text-dark fw-semibold small">
-                        <i className="bi bi-mic-fill text-primary me-1"></i>
-                        Call Recording Audio (Optional)
-                      </label>
-                      <div className="d-flex align-items-center gap-2">
-                        <input
-                          type="file"
-                          className="form-control"
-                          accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.amr,.3gp,.3gpp,.webm,.mp4,.mpeg,.mpga,.flac,.wma"
-                          onChange={(e) => setFollowUpRecordingFile(e.target.files?.[0] || null)}
-                        />
+                    {isRecordingEligibleStatus(followUpForm.outcome) && (
+                      <div className="col-12">
+                        <label className="form-label text-dark fw-semibold small">
+                          <i className="bi bi-mic-fill text-primary me-1"></i>
+                          Call Recording Audio (Optional)
+                        </label>
+                        <div className="d-flex align-items-center gap-2">
+                          <input
+                            type="file"
+                            className="form-control"
+                            accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.amr,.3gp,.3gpp,.webm,.mp4,.mpeg,.mpga,.flac,.wma"
+                            onChange={(e) => setFollowUpRecordingFile(e.target.files?.[0] || null)}
+                          />
+                          {followUpRecordingFile && (
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-danger flex-shrink-0"
+                              onClick={() => setFollowUpRecordingFile(null)}
+                              title="Remove selected audio"
+                            >
+                              <i className="bi bi-x-lg"></i>
+                            </button>
+                          )}
+                        </div>
                         {followUpRecordingFile && (
-                          <button
-                            type="button"
-                            className="btn btn-sm btn-outline-danger flex-shrink-0"
-                            onClick={() => setFollowUpRecordingFile(null)}
-                            title="Remove selected audio"
-                          >
-                            <i className="bi bi-x-lg"></i>
-                          </button>
+                          <div className="form-text text-success small">
+                            <i className="bi bi-file-earmark-music me-1"></i>
+                            Selected: {followUpRecordingFile.name} ({(followUpRecordingFile.size / 1024 / 1024).toFixed(2)} MB)
+                          </div>
                         )}
                       </div>
-                      {followUpRecordingFile && (
-                        <div className="form-text text-success small">
-                          <i className="bi bi-file-earmark-music me-1"></i>
-                          Selected: {followUpRecordingFile.name} ({(followUpRecordingFile.size / 1024 / 1024).toFixed(2)} MB)
-                        </div>
-                      )}
-                    </div>
+                    )}
 
                     <div className="col-12">
                       <label className="form-label text-dark fw-semibold small">Call Notes & Conversation Summary</label>

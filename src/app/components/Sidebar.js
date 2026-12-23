@@ -228,6 +228,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   <span>Deals & Bookings</span>
                 </Link>
               </li>
+              <li className="nav-item">
+                <Link
+                  href="/sales-executive/invoice"
+                  className={`nav-link ${isLinkActive("/sales-executive/invoice") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-receipt-cutoff"></i>
+                  <span>Generate Invoice</span>
+                </Link>
+              </li>
             </ul>
           </>
         )}
@@ -667,6 +677,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
               </li>
               <li className="nav-item">
                 <Link
+                  href="/accountant/invoice-approvals"
+                  className={`nav-link ${isLinkActive("/accountant/invoice-approvals") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-check2-circle"></i>
+                  <span>Invoice Approvals</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
                   href="/accountant/expense-master"
                   className={`nav-link ${isLinkActive("/accountant/expense-master") ? "active" : ""}`}
                   onClick={onCloseMobile}
@@ -774,6 +794,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                 >
                   <i className="bi bi-receipt-cutoff"></i>
                   <span>Generate Invoice</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  href="/admin/invoice-approvals"
+                  className={`nav-link ${isLinkActive("/admin/invoice-approvals") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-check2-circle"></i>
+                  <span>Invoice Approvals</span>
                 </Link>
               </li>
               {canNavigate("/admin/km-logs") && (

@@ -993,7 +993,7 @@ export default function LeadDatesPage() {
           <div className="d-block d-md-none">
             {isLoading ? (
               <div className="text-center py-5 csd-loading-block">
-                <CustomLoader label="Loading records..." />
+                <CustomLoader variant="inline" label="Loading records..." />
                 <div className="mt-2 text-muted small">Loading customer records...</div>
               </div>
             ) : paginatedLeads.length === 0 ? (
@@ -1106,7 +1106,7 @@ export default function LeadDatesPage() {
                 {isLoading ? (
                   <tr>
                     <td colSpan="5" className="text-center py-5 csd-loading-block">
-                      <CustomLoader label="Loading records..." />
+                      <CustomLoader variant="inline" label="Loading records..." />
                       <div className="mt-2 text-muted small">Loading customer records...</div>
                     </td>
                   </tr>
