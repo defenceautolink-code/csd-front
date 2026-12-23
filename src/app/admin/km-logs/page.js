@@ -95,7 +95,7 @@ export default function KmLogsPage() {
       const list = res?.data || res?.users || (Array.isArray(res) ? res : []);
       const execs = list.filter((u) => {
         const r = normalizeRole(u?.role);
-        return r === "sales_executive" || r === "executive" || r === "sales";
+        return r === "sales_executive" || r === "executive" || r === "sales" || r === "sales_manager" || r === "manager";
       });
       setSalesExecutives(execs);
     } catch {
@@ -325,7 +325,7 @@ export default function KmLogsPage() {
                 </span>
               </>
             )}
-            {isExecutive && (
+            {(isExecutive || isManager) && (
               <button
                 type="button"
                 className="btn btn-primary d-flex align-items-center gap-2 shadow-sm"
