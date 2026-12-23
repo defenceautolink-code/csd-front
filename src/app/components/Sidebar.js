@@ -840,8 +840,22 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
               </li>
               <li className="nav-item">
                 <Link
+                  href="/admin/expense-detail"
+                  className={`nav-link ${isLinkActive("/admin/expense-detail") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-journal-text"></i>
+                  <span>Expense Details</span>
+                </Link>
+              </li>
+            </ul>
+
+            <div className="nav-section-title">Reports</div>
+            <ul className="sidebar-nav">
+              <li className="nav-item">
+                <Link
                   href="/admin/reports"
-                  className={`nav-link ${isLinkActive("/admin/reports") ? "active" : ""}`}
+                  className={`nav-link ${pathname === "/admin/reports" ? "active" : ""}`}
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-bar-chart-line-fill"></i>
@@ -850,12 +864,12 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
               </li>
               <li className="nav-item">
                 <Link
-                  href="/admin/expense-detail"
-                  className={`nav-link ${isLinkActive("/admin/expense-detail") ? "active" : ""}`}
+                  href="/admin/reports/staff-performance"
+                  className={`nav-link ${isLinkActive("/admin/reports/staff-performance") ? "active" : ""}`}
                   onClick={onCloseMobile}
                 >
-                  <i className="bi bi-journal-text"></i>
-                  <span>Expense Details</span>
+                  <i className="bi bi-person-lines-fill"></i>
+                  <span>Staff Work Report</span>
                 </Link>
               </li>
             </ul>

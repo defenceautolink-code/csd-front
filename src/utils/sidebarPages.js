@@ -122,7 +122,8 @@ export function getSidebarPages(currentUser) {
       { title: "Insurance Reminders", path: "/admin/insurance", icon: "bi bi-shield-check", section: "Main Menu", keywords: ["insurance reminders", "renewals", "due", "expiring"] },
       { title: "Insurance Records", path: "/admin/insurance-records", icon: "bi bi-file-earmark-medical-fill", section: "Main Menu", keywords: ["insurance records", "policies", "policy list"] },
       { title: "Users & Team", path: "/admin/users", icon: "bi bi-people-fill", section: "Main Menu", keywords: ["users", "team", "staff", "employees", "sales reps", "roles", "permissions"] },
-      { title: "Reports & Analytics", path: "/admin/reports", icon: "bi bi-bar-chart-line-fill", section: "Main Menu", keywords: ["reports", "analytics", "charts", "kpi", "performance", "sales"] },
+      { title: "Reports & Analytics", path: "/admin/reports", icon: "bi bi-bar-chart-line-fill", section: "Reports", keywords: ["reports", "analytics", "charts", "kpi", "performance", "sales"] },
+      { title: "Staff Work Report", path: "/admin/reports/staff-performance", icon: "bi bi-person-lines-fill", section: "Reports", keywords: ["staff work", "executive performance", "daily report", "monthly report", "follow ups", "quotations"] },
       { title: "Expense Details", path: "/admin/expense-detail", icon: "bi bi-journal-text", section: "Main Menu", keywords: ["expense details", "expenses", "costs", "spending", "vouchers"] },
       // Master Data
       { title: "Brands", path: "/admin/brand", icon: "bi bi-shield-shaded", section: "Master Data", keywords: ["brands", "manufacturers", "oem", "car brand"] },
