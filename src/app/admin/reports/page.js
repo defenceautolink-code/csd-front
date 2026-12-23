@@ -83,7 +83,7 @@ export default function ReportsPage() {
       } else {
         // Fallback: download client-side CSV of current leaderboard/sources
         const rows = [
-          ["Acquisition Channel", "Total Leads", "Won Deals", "Conversion", "Revenue"],
+          ["Acquisition Channel", "Total Inquiries", "Won Deals", "Conversion", "Revenue"],
           ...(analyticsData?.lead_source_attribution || []).map((s) => [
             s.acquisition_channel,
             s.total_leads,
@@ -370,7 +370,7 @@ export default function ReportsPage() {
               </div>
             </div>
 
-            {/* Funnel Breakdown & Lead Source Performance */}
+            {/* Funnel Breakdown & Inquiry Source Performance */}
             <div className="row g-4 mb-4">
               {/* Sales Conversion Funnel */}
               <div className="col-xl-6">
@@ -410,11 +410,11 @@ export default function ReportsPage() {
                 </div>
               </div>
 
-              {/* Lead Source Acquisition Performance */}
+              {/* Inquiry Source Acquisition Performance */}
               <div className="col-xl-6">
                 <div className="card h-100">
                   <div className="card-header">
-                    <h5 className="card-title mb-1">Lead Source Attribution</h5>
+                    <h5 className="card-title mb-1">Inquiry Source Attribution</h5>
                     <p className="text-muted small mb-0">
                       Inquiry volume, conversion efficiency, and revenue contribution
                     </p>
@@ -425,7 +425,7 @@ export default function ReportsPage() {
                       <thead>
                         <tr>
                           <th>Acquisition Channel</th>
-                          <th>Total Leads</th>
+                          <th>Total Inquiries</th>
                           <th>Won Deals</th>
                           <th>Conversion</th>
                           <th>Revenue (₹)</th>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { getTodayIsoDate } from "@/utils/dateFormat";
 import Link from "next/link";
 import axios from "axios";
 import { useToast } from "@/app/components/Toast";
@@ -168,7 +169,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
           className="btn text-white d-inline-flex align-items-center justify-content-center gap-2 px-3 py-2 fw-semibold shadow-sm text-decoration-none super-admin-dashboard-link"
         >
           <i className="bi bi-funnel fs-6"></i>
-          <span>Lead</span>
+          <span>Inquiry</span>
         </Link>
 
         {/* Quote - Redirects to Quotation Page */}
@@ -203,18 +204,18 @@ export default function SuperAdminDashboard({ onAddLead }) {
           3. CORE KPI STAT CARDS (Filtered Navigation on Click)
           ---------------------------------------------------- */}
       <div className="row g-3 mb-4 row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl">
-        {/* Card 1: TOTAL LEADS */}
+        {/* Card 1: TOTAL INQUIRIES */}
         <div className="col">
           <Link
             href="/admin/leads?status=all"
             className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
-            title="Click to view all leads"
+            title="Click to view all inquiries"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
                 className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
               >
-                TOTAL LEADS
+                TOTAL INQUIRIES
               </span>
               <span
                 className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg"
@@ -231,12 +232,12 @@ export default function SuperAdminDashboard({ onAddLead }) {
           </Link>
         </div>
 
-        {/* Card: WORKING LEADS */}
+        {/* Card: OPEN INQUIRY */}
         <div className="col">
           <div className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-dark">
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced">
-                WORKING LEADS
+                OPEN INQUIRY
               </span>
               <span className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg-2">
                 Active
@@ -251,142 +252,86 @@ export default function SuperAdminDashboard({ onAddLead }) {
           </div>
         </div>
 
-        {/* Card: NEW LEADS */}
+        {/* Card: TODAY INQUIRY */}
         <div className="col">
           <Link
-            href={"/admin/leads?status=New"}
+            href={`/admin/leads?status=New&start_date=${getTodayIsoDate()}&end_date=${getTodayIsoDate()}`}
             className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
-            title="Click to view new leads"
+            title="Click to view today's new inquiries"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
                 className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
               >
-                NEW LEADS
+                TODAY INQUIRY
               </span>
               <span
                 className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg-2"
               >
-                New
+                Today
               </span>
             </div>
             <div className="fw-bolder ui-box-fs-30-color">
-              {isLoadingStats ? "..." : (kpis.new_leads ?? 0)}
+              {isLoadingStats ? "..." : (kpis.today_new_leads ?? 0)}
             </div>
             <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
-              <i className="bi bi-person-plus text-primary"></i> Fresh Inquiries
+              <i className="bi bi-person-plus text-primary"></i> Fresh Inquiries Today
             </div>
           </Link>
         </div>
 
-        {/* Card 2: TOTAL FOLLOW-UP */}
+        {/* Card: TODAY FOLLOW-UP */}
         <div className="col">
           <Link
-            href="/admin/leads?status=Follow-up"
+            href={`/admin/follow-up?start_date=${getTodayIsoDate()}&end_date=${getTodayIsoDate()}`}
             className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
-            title="Click to view leads in follow-up"
+            title="Click to view today's follow-ups"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
                 className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
               >
-                TOTAL FOLLOW-UP
+                TODAY FOLLOW-UP
               </span>
               <span
                 className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg-3"
               >
-                Active
+                Today
               </span>
             </div>
             <div className="fw-bolder text-dark ui-box-fs-30">
-              {isLoadingStats ? "..." : (kpis.total_follow_up ?? kpis.in_follow_up ?? 0)}
+              {isLoadingStats ? "..." : (kpis.today_follow_up ?? 0)}
             </div>
             <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
-              <i className="bi bi-telephone text-warning"></i> Call Pipeline
+              <i className="bi bi-telephone text-warning"></i> Today&apos;s Calls
             </div>
           </Link>
         </div>
 
-        {/* Card 4: TOTAL BOOKING DONE */}
+        {/* Card: DROP & LOST */}
         <div className="col">
           <Link
-            href="/admin/leads?status=Booking Done"
+            href="/admin/leads?status=Drop,Lost"
             className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
-            title="Click to view booking done leads"
+            title="Click to view dropped & lost inquiries"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
                 className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
               >
-                BOOKING DONE
-              </span>
-              <span
-                className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg"
-              >
-                Done
-              </span>
-            </div>
-            <div className="fw-bolder ui-box-fs-30-color-2">
-              {isLoadingStats ? "..." : (kpis.total_deal_booking ?? kpis.confirmed ?? 0)}
-            </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
-              <i className="bi bi-trophy text-success"></i> Booked
-            </div>
-          </Link>
-        </div>
-
-        {/* Card 5: TOTAL DROP */}
-        <div className="col">
-          <Link
-            href="/admin/leads?status=Drop"
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
-            title="Click to view dropped leads"
-          >
-            <div className="d-flex align-items-center justify-content-between mb-2">
-              <span
-                className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
-              >
-                TOTAL DROP
-              </span>
-              <span
-                className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg-4"
-              >
-                Drop
-              </span>
-            </div>
-            <div className="fw-bolder ui-box-fs-30-color-3">
-              {isLoadingStats ? "..." : (kpis.total_drop ?? 0)}
-            </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
-              <i className="bi bi-slash-circle text-warning"></i> Dropped
-            </div>
-          </Link>
-        </div>
-
-        {/* Card 6: TOTAL LOST */}
-        <div className="col">
-          <Link
-            href="/admin/leads?status=Lost"
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
-            title="Click to view lost leads"
-          >
-            <div className="d-flex align-items-center justify-content-between mb-2">
-              <span
-                className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
-              >
-                TOTAL LOST
+                DROP &amp; LOST
               </span>
               <span
                 className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg-5"
               >
-                Lost
+                Closed
               </span>
             </div>
             <div className="fw-bolder ui-box-fs-30-color-4">
-              {isLoadingStats ? "..." : (kpis.total_lost ?? 0)}
+              {isLoadingStats ? "..." : (kpis.total_drop_lost ?? ((kpis.total_drop ?? 0) + (kpis.total_lost ?? 0)))}
             </div>
             <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
-              <i className="bi bi-x-circle text-danger"></i> Closed
+              <i className="bi bi-x-circle text-danger"></i> Dropped &amp; Lost
             </div>
           </Link>
         </div>

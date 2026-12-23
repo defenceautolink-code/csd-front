@@ -1083,10 +1083,10 @@ export default function QuotationMainPage() {
                 </div>
 
                 <div className="card-body p-3">
-                  {/* Auto-Fill from Leads Pipeline */}
+                  {/* Auto-Fill from Inquiries Pipeline */}
                   {can("quotation.auto_fill") && <div className="mb-3">
                     <label className="form-label text-dark small fw-medium mb-1">
-                      Auto-Fill from Leads Pipeline
+                      Auto-Fill from Inquiries Pipeline
                     </label>
                     <div className="position-relative" onClick={(e) => e.stopPropagation()}>
                       <div className="input-group">
@@ -1952,7 +1952,7 @@ export default function QuotationMainPage() {
                             <Link
                               href={`/admin/leads?search=${encodeURIComponent(quote.customer_name || "")}`}
                               className="text-primary fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 hover-underline"
-                              title="Search Customer in Leads Pipeline"
+                              title="Search Customer in Inquiries Pipeline"
                             >
                               <span>{quote.customer_name}</span>
                               <i className="bi bi-box-arrow-up-right ui-text-fs-10"></i>

@@ -103,7 +103,7 @@ export default function LeadDetailPage() {
   const backDestination = useMemo(() => {
     if (fromParam) {
       const f = fromParam.toLowerCase();
-      if (f.includes("sales-executive/leads")) return { label: "My Assigned Leads", path: "/sales-executive/leads" };
+      if (f.includes("sales-executive/leads")) return { label: "My Assigned Inquiries", path: "/sales-executive/leads" };
       if (f.includes("follow")) return { label: "Follow-Ups", path: "/admin/follow-up" };
       if (f.includes("quote") || f.includes("quotation")) return { label: "Quotations", path: "/admin/quotation" };
       if (f.includes("deal")) return { label: "Deals & Bookings", path: "/admin/deals" };
@@ -111,7 +111,7 @@ export default function LeadDetailPage() {
       if (fromParam.startsWith("/")) return { label: "Previous Page", path: fromParam };
     }
     if (pathname && pathname.startsWith("/sales-executive/leads")) {
-      return { label: "My Assigned Leads", path: "/sales-executive/leads" };
+      return { label: "My Assigned Inquiries", path: "/sales-executive/leads" };
     }
     if (typeof window !== "undefined" && document.referrer) {
       const ref = document.referrer.toLowerCase();
@@ -120,7 +120,7 @@ export default function LeadDetailPage() {
       if (ref.includes("/deals")) return { label: "Deals & Bookings", path: "/admin/deals" };
       if (ref.includes("/invoice")) return { label: "Invoices", path: "/admin/invoice" };
     }
-    return { label: "Leads Pipeline", path: "/admin/leads" };
+    return { label: "Inquiries Pipeline", path: "/admin/leads" };
   }, [fromParam, pathname]);
 
   const handleGoBack = () => {
@@ -402,7 +402,7 @@ export default function LeadDetailPage() {
   // Convert Deal Modal state
   const [showConvertModal, setShowConvertModal] = useState(false);
 
-  // 1. Fetch Lead Details
+  // 1. Fetch Inquiry Details
   const fetchLeadDetails = async () => {
     if (!leadId) return;
     setIsLoading(true);
@@ -734,7 +734,7 @@ export default function LeadDetailPage() {
           <h4 className="mt-3 text-dark">Lead Record Not Found</h4>
           {/* <p className="text-muted">The requested lead ID #{leadId} does not exist or has been deleted.</p> */}
           <Link href="/admin/leads" className="btn btn-primary mt-2">
-            <i className="bi bi-arrow-left me-1"></i> Back to Leads Pipeline
+            <i className="bi bi-arrow-left me-1"></i> Back to Inquiries Pipeline
           </Link>
         </div>
       </AdminLayout>
@@ -794,7 +794,7 @@ export default function LeadDetailPage() {
                 title="Delete this Lead"
               >
                 <i className="bi bi-trash3-fill me-1"></i>
-                <span>Delete Lead</span>
+                <span>Delete Inquiry</span>
               </button>
             )}
             <button
@@ -886,7 +886,7 @@ export default function LeadDetailPage() {
                     </div>
                   </div>
                   <div className="col-sm-6">
-                    <span className="text-muted small d-block">Lead Source</span>
+                    <span className="text-muted small d-block">Inquiry Source</span>
                     <div className="mt-1">
                       <span className="badge bg-dark text-light border px-2 py-1">
                         <i className="bi bi-broadcast me-1 text-warning"></i>

@@ -155,9 +155,9 @@ export default function SalesExecutiveLeadsPage() {
               <li className="breadcrumb-item">
                 <Link href="/sales-executive/leads">Home</Link>
               </li>
-              <li className="breadcrumb-item active">My Assigned Leads</li>
+              <li className="breadcrumb-item active">My Assigned Inquiries</li>
             </ul>
-            <h1 className="page-title mt-1">My Assigned Leads</h1>
+            <h1 className="page-title mt-1">My Assigned Inquiries</h1>
           </div>
 
           <div className="page-header-actions d-flex align-items-center gap-2">

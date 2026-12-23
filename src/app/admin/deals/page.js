@@ -970,7 +970,7 @@ export default function DealsPage() {
                 <Link href="/admin/dashboard">Home</Link>
               </li>
               <li className="breadcrumb-item">
-                <Link href="/admin/leads">Leads Pipeline</Link>
+                <Link href="/admin/leads">Inquiries Pipeline</Link>
               </li>
               <li className="breadcrumb-item active">Deals & Bookings</li>
             </ul>
@@ -998,7 +998,7 @@ export default function DealsPage() {
 
             <Link href="/admin/leads" className="btn btn-outline-primary d-flex align-items-center gap-1">
               <i className="bi bi-funnel-fill"></i>
-              <span>Convert Lead</span>
+              <span>Convert Inquiry</span>
             </Link>
             {isAdminUser && (
               <button
@@ -1237,7 +1237,7 @@ export default function DealsPage() {
                       </div>
                       <p className="mb-2 fw-semibold">No active deals found matching your criteria.</p>
                       <Link href="/admin/leads" className="btn btn-sm btn-primary">
-                        <i className="bi bi-funnel-fill me-1"></i> Convert Leads from Pipeline
+                        <i className="bi bi-funnel-fill me-1"></i> Convert Inquirys from Pipeline
                       </Link>
                     </td>
                   </tr>
@@ -1402,7 +1402,7 @@ export default function DealsPage() {
                               <Link
                                 href={`/admin/leads/${deal.lead_id || deal.lead?.id}?from=deals`}
                                 className="text-primary text-decoration-none fw-bold d-inline-flex align-items-center gap-1 hover-underline"
-                                title="Open Lead 360 Complete Profile"
+                                title="Open Inquiry 360 Complete Profile"
                               >
                                 {deal.customer_name}
                                 <i className="bi bi-box-arrow-up-right text-muted ui-text-fs-10"></i>

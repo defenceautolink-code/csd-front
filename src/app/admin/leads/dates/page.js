@@ -584,7 +584,7 @@ export default function LeadDatesPage() {
       <Link
         href={`/admin/leads/${lead.id}`}
         className="btn btn-sm btn-outline-custom text-decoration-none p-1"
-        title="View Lead Details"
+        title="View Inquiry Details"
       >
         <i className="bi bi-eye"></i>
       </Link>
@@ -658,9 +658,9 @@ export default function LeadDatesPage() {
                 <Link href={homePath}>Home</Link>
               </li>
               <li className="breadcrumb-item">
-                <Link href={leadsPath}>Leads Pipeline</Link>
+                <Link href={leadsPath}>Inquiries Pipeline</Link>
               </li>
-              <li className="breadcrumb-item active">Lead Dates Manager</li>
+              <li className="breadcrumb-item active">Inquiry Dates Manager</li>
             </ul>
             <h1 className="page-title mt-1 d-flex align-items-center gap-2">
               <i className="bi bi-calendar2-heart-fill text-danger"></i>
@@ -708,10 +708,10 @@ export default function LeadDatesPage() {
             <Link
               href={leadsPath}
               className="btn btn-primary btn-sm d-flex align-items-center gap-1"
-              title="Back to Leads Pipeline"
+              title="Back to Inquiries Pipeline"
             >
               <i className="bi bi-funnel-fill"></i>
-              <span>Leads Pipeline</span>
+              <span>Inquiries Pipeline</span>
             </Link>
           </div>
         </div>
@@ -798,7 +798,7 @@ export default function LeadDatesPage() {
               className={`card stat-card h-100 ${dateFilter === "all" ? "border-primary shadow" : ""} lead-dates-box-3`}
               style={{ border: dateFilter === "all" ? "2px solid #58632A !important" : undefined }}
               onClick={() => setDateFilter("all")}
-              title="Click to view all leads"
+              title="Click to view all inquiries"
             >
               <div className="stat-card-header">
                 <span className="stat-card-title text-truncate">All Customer Leads</span>

@@ -153,7 +153,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-funnel-fill"></i>
-                  <span>My Assigned Leads</span>
+                  <span>My Assigned Inquiries</span>
                 </Link>
               </li>}
               {canNavigate("/sales-executive/pipeline") && <li className="nav-item">
@@ -163,7 +163,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-funnel"></i>
-                  <span>Leads Pipeline</span>
+                  <span>Inquiries Pipeline</span>
                 </Link>
               </li>}
               <li className="nav-item">
@@ -173,7 +173,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-calendar2-heart-fill"></i>
-                  <span>Lead Dates Manager</span>
+                  <span>Inquiry Dates Manager</span>
                 </Link>
               </li>
               {canNavigate("/sales-executive/follow-up") && <li className="nav-item">
@@ -267,7 +267,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                     onClick={onCloseMobile}
                   >
                     <i className="bi bi-funnel-fill"></i>
-                    <span>Leads Pipeline</span>
+                    <span>Inquiries Pipeline</span>
                   </Link>
                 </li>
               )}
@@ -278,7 +278,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-calendar2-heart-fill"></i>
-                  <span>Lead Dates Manager</span>
+                  <span>Inquiry Dates Manager</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -411,7 +411,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-funnel-fill"></i>
-                  <span>Leads Pipeline</span>
+                  <span>Inquiries Pipeline</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -421,7 +421,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-calendar2-heart-fill"></i>
-                  <span>Lead Dates Manager</span>
+                  <span>Inquiry Dates Manager</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -582,7 +582,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                     onClick={onCloseMobile}
                   >
                     <i className="bi bi-diagram-3-fill"></i>
-                    <span>Lead Sources</span>
+                    <span>Inquiry Sources</span>
                   </Link>
                 </li>
               )}
@@ -642,7 +642,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-funnel-fill"></i>
-                  <span>Leads Pipeline</span>
+                  <span>Inquiries Pipeline</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -652,7 +652,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-calendar2-heart-fill"></i>
-                  <span>Lead Dates Manager</span>
+                  <span>Inquiry Dates Manager</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -733,7 +733,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-calendar2-heart-fill"></i>
-                  <span>Lead Dates Manager</span>
+                  <span>Inquiry Dates Manager</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -743,7 +743,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-funnel-fill"></i>
-                  <span>Leads Pipeline</span>
+                  <span>Inquiries Pipeline</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -953,7 +953,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-diagram-3-fill"></i>
-                  <span>Lead Sources</span>
+                  <span>Inquiry Sources</span>
                 </Link>
               </li>
             </ul>

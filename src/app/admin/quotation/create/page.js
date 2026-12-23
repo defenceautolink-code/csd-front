@@ -777,10 +777,10 @@ function SendQuotationPageContent() {
               </div>
 
               <div className="card-body p-3">
-                {/* Auto-Fill from Leads Pipeline */}
+                {/* Auto-Fill from Inquiries Pipeline */}
                 {can("quotation.auto_fill") && <div className="mb-3">
                   <label className="form-label text-dark small fw-medium mb-1">
-                    Auto-Fill from Leads Pipeline
+                    Auto-Fill from Inquiries Pipeline
                   </label>
                   <div className="position-relative" onClick={(e) => e.stopPropagation()}>
                     <div className="input-group">

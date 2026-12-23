@@ -129,6 +129,20 @@ export default function FollowUpPage() {
   const [outcomeFilter, setOutcomeFilter] = useState("");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const urlStart = params.get("start_date") || params.get("from_date");
+      const urlEnd = params.get("end_date") || params.get("to_date");
+      const urlOutcome = params.get("outcome");
+      const urlTab = params.get("tab");
+      if (urlStart) setStartDate(urlStart);
+      if (urlEnd) setEndDate(urlEnd);
+      if (urlOutcome) setOutcomeFilter(urlOutcome);
+      if (urlTab) setActiveTab(urlTab);
+    }
+  }, []);
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
 
@@ -1386,7 +1400,7 @@ export default function FollowUpPage() {
                                 <Link
                                   href={getLeadProfileHref(item.lead_id || item.id)}
                                   className="customer-name-link fw-semibold small text-decoration-none d-inline-flex align-items-center gap-1 hover-underline"
-                                  title="View Lead Details"
+                                  title="View Inquiry Details"
                                 >
                                   <span>{item.customer}</span>
                                   <i className="bi bi-box-arrow-up-right ui-text-fs-11-3"></i>
@@ -1598,7 +1612,7 @@ export default function FollowUpPage() {
                     <div className="col-12">
                       <div className="d-flex align-items-center justify-content-between mb-1">
                         <label className="form-label text-dark fw-semibold small mb-0">
-                          Choose Existing Customer Lead (Optional)
+                          Choose Existing Customer Inquiry (Optional)
                         </label>
                         {isCustomerLocked && (
                           <span className="badge bg-secondary-subtle text-dark border small ui-text-fs-11">
@@ -1627,7 +1641,7 @@ export default function FollowUpPage() {
                           }
                         }}
                       >
-                        <option value="">-- Choose Existing Lead to Auto-fill --</option>
+                        <option value="">-- Choose Existing Inquiry to Auto-fill --</option>
                         {leadsList.map((l) => (
                           <option key={l.id} value={l.id}>
                             {l.name} ({l.phone}) - {l.model_variant || "General Inquiry"}
