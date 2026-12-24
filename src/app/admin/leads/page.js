@@ -1563,10 +1563,10 @@ export default function LeadsPage() {
             <h1 className="page-title mt-1">Inquiries & Prospects Pipeline</h1>
           </div>
 
-          <div className="page-header-actions d-flex align-items-center gap-2 flex-wrap">
+          <div className="page-header-actions d-flex align-items-center gap-1 flex-wrap">
             {isSuperAdmin && (
               <button
-                className={`btn ${recordView === "trash" ? "btn-danger text-white shadow-sm" : "btn-outline-custom"}`}
+                className={`btn btn-sm ${recordView === "trash" ? "btn-danger text-white shadow-sm" : "btn-outline-custom"}`}
                 onClick={() => {
                   const next = recordView === "trash" ? "active" : "trash";
                   setRecordView(next);
@@ -1591,18 +1591,18 @@ export default function LeadsPage() {
 
             {recordView !== "trash" && (
               <>
-                <Link href="/admin/follow-up" className="btn btn-outline-custom">
+                <Link href="/admin/follow-up" className="btn btn-sm btn-outline-custom">
                   <i className="bi bi-telephone-outbound-fill text-warning"></i>
                   <span>Follow-Ups Hub</span>
                 </Link>
 
-                {can("lead.send_quotation") && <Link href="/admin/quotation" className="btn btn-outline-custom">
+                {can("lead.send_quotation") && <Link href="/admin/quotation" className="btn btn-sm btn-outline-custom">
                   <i className="bi bi-file-earmark-spreadsheet-fill text-primary"></i>
                   <span>Send Quotation</span>
                 </Link>}
 
                 {isSuperAdmin && <button
-                  className="btn btn-outline-custom"
+                  className="btn btn-sm btn-outline-custom"
                   onClick={() => handleExportCSV(false)}
                   title="Download entire leads database as CSV"
                 >
@@ -1612,7 +1612,7 @@ export default function LeadsPage() {
 
                 <Link
                   href="/admin/lead-dates"
-                  className="btn btn-outline-custom d-flex align-items-center gap-1"
+                  className="btn btn-sm btn-outline-custom d-flex align-items-center gap-1"
                   title="Quickly edit Birth and Anniversary dates directly"
                 >
                   <i className="bi bi-calendar-heart text-danger"></i>
@@ -1621,7 +1621,7 @@ export default function LeadsPage() {
 
                 {isSuperAdmin && (
                   <button
-                    className="btn btn-outline-custom d-flex align-items-center gap-1"
+                    className="btn btn-sm btn-outline-custom d-flex align-items-center gap-1"
                     onClick={() => setShowImportModal(true)}
                     title="Import leads from CSV/Excel file"
                   >
@@ -1631,7 +1631,7 @@ export default function LeadsPage() {
                 )}
 
                 {can("lead.create") && <button
-                  className="btn btn-primary"
+                  className="btn btn-sm btn-primary"
                   onClick={() => {
                     setDuplicateLeadInfo(null);
                     setConfirmedDuplicatePhone("");
