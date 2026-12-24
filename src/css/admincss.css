@@ -4763,7 +4763,7 @@ h1.page-title.text-white {
 /* Deals & Bookings Page, Expense Details Page, Follow-Ups Page, Invoice Page, Leads Pipeline Page, Quotations List Page */
 :where(.ui-box-minw-185) {
   width: auto !important;
-  min-width: 185px !important;
+  min-width: 155px !important;
 }
 
 /* Sales Executive Leads Page */
@@ -6466,7 +6466,7 @@ h1.page-title.text-white {
 /* Expense Details Page, Follow-Ups Page, Leads Pipeline Page, Quotations List Page */
 :where(.ui-box-minw-175) {
   width: auto !important;
-  min-width: 175px !important;
+  min-width: 150px !important;
 }
 
 /* Super Admin Dashboard */
