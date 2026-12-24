@@ -11,6 +11,8 @@ import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { extractApiErrorMessage, getLoggedInUserReceivedBy } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 export default function ExpenseDetailPage() {
   const { run, isPending } = useAsyncAction();
@@ -663,8 +665,8 @@ export default function ExpenseDetailPage() {
                     <i className="bi bi-calendar-event me-1"></i>
                     <span className="ui-text-fs-11-fw-600">From</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
@@ -678,8 +680,8 @@ export default function ExpenseDetailPage() {
                     <i className="bi bi-calendar-check me-1"></i>
                     <span className="ui-text-fs-11-fw-600">To</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
@@ -848,11 +850,7 @@ export default function ExpenseDetailPage() {
                           <span className="text-muted small">
                             <i className="bi bi-calendar3 me-1"></i>
                             {item.date
-                              ? new Date(item.date).toLocaleDateString("en-IN", {
-                                day: "2-digit",
-                                month: "short",
-                                year: "numeric",
-                              })
+                              ? formatDateDDMMYYYY(item.date)
                               : "N/A"}
                           </span>
                         </div>
@@ -1039,8 +1037,8 @@ export default function ExpenseDetailPage() {
                       <label className="form-label text-dark fw-bold small mb-1">
                         Expense Date <span className="text-danger">*</span>
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         required
                         value={formData.date}
@@ -1287,8 +1285,8 @@ export default function ExpenseDetailPage() {
                       <label className="form-label text-dark fw-bold small mb-1">
                         Expense Date <span className="text-danger">*</span>
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         required
                         value={editItem.date}
@@ -1482,11 +1480,7 @@ export default function ExpenseDetailPage() {
                     <span className="text-muted">Date:</span>
                     <span className="fw-semibold">
                       {viewItem.date
-                        ? new Date(viewItem.date).toLocaleDateString("en-IN", {
-                          day: "2-digit",
-                          month: "long",
-                          year: "numeric",
-                        })
+                        ? formatDateDDMMYYYY(viewItem.date)
                         : "N/A"}
                     </span>
                   </div>

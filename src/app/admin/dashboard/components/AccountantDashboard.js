@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import axios from "axios";
 import { useToast } from "@/app/components/Toast";
 import CustomLoader from "@/components/common/CustomLoader";
+import DateInput from "@/components/common/DateInput";
 
 export default function AccountantDashboard() {
   const { showToast } = useToast();
@@ -778,8 +779,8 @@ export default function AccountantDashboard() {
 
                   <div className="col-6">
                     <label className="form-label small fw-semibold">Expense Date</label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control form-control-sm"
                       required
                       value={expenseForm.expense_date}

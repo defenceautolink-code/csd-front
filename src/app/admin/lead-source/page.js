@@ -12,6 +12,7 @@ import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 export default function LeadSourcePage() {
   const { run, isPending } = useAsyncAction();
@@ -129,7 +130,7 @@ export default function LeadSourcePage() {
         "Sr No": index + 1,
         "Source Title": source.title || "",
         "Status": source.status || "Active",
-        "Created Date": source.created_at ? new Date(source.created_at).toLocaleDateString("en-IN") : "",
+        "Created Date": source.created_at ? formatDateDDMMYYYY(source.created_at) : "",
       }));
 
       const ws = XLSX.utils.json_to_sheet(rows);

@@ -8,8 +8,10 @@ import Pagination from "@/components/common/Pagination";
 import callRecordingApi from "@/services/callRecordingApi";
 import CallRecordingAudioPlayer from "@/components/call-recordings/CallRecordingAudioPlayer";
 import { getRoleDashboardPath, getRoleBadgeClass, normalizeRole } from "@/utils/auth";
+import { isRecordingEligibleStatus, isSystemFollowUpType } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
 
 const formatDateLocal = (d) => {
   const y = d.getFullYear();
@@ -167,7 +169,7 @@ export default function AdminCallRecordingsAudit() {
         ...buildDateParams(),
         role: roleFilter || "all",
       };
-      if (roleFilter && staffFilter && staffFilter !== "all") {
+      if (staffFilter && staffFilter !== "all") {
         params.user_id = staffFilter;
       }
       if (searchTerm.trim()) params.search = searchTerm.trim();
@@ -198,7 +200,7 @@ export default function AdminCallRecordingsAudit() {
         page,
         per_page: perPage,
       };
-      if (roleFilter && staffFilter && staffFilter !== "all") {
+      if (staffFilter && staffFilter !== "all") {
         params.user_id = staffFilter;
       }
       if (searchTerm.trim()) params.search = searchTerm.trim();
@@ -419,8 +421,8 @@ export default function AdminCallRecordingsAudit() {
             <form onSubmit={handleSearchSubmit} className="row g-3 align-items-end">
               <div className="col-md-2">
                 <label className="form-label small fw-semibold mb-1">From Date</label>
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   value={fromDate}
                   onChange={(e) => {
@@ -432,8 +434,8 @@ export default function AdminCallRecordingsAudit() {
 
               <div className="col-md-2">
                 <label className="form-label small fw-semibold mb-1">To Date</label>
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   value={toDate}
                   onChange={(e) => {
@@ -467,30 +469,26 @@ export default function AdminCallRecordingsAudit() {
                 <select
                   className="form-select form-select-sm"
                   value={staffFilter}
-                  disabled={!roleFilter}
                   onChange={(e) => {
                     setStaffFilter(e.target.value);
                     setCurrentPage(1);
                   }}
                 >
                   <option value="all">
-                    {!roleFilter
-                      ? "Select Role First"
-                      : roleFilter === "sales_executive"
-                        ? "All Sales Executives"
-                        : roleFilter === "sales_manager"
-                          ? "All Sales Managers"
-                          : roleFilter === "receptionist"
-                            ? "All Backoffice"
-                            : "All Staff Members"}
+                    {roleFilter === "sales_executive"
+                      ? "All Sales Executives"
+                      : roleFilter === "sales_manager"
+                        ? "All Sales Managers"
+                        : roleFilter === "receptionist"
+                          ? "All Backoffice"
+                          : "All Staff Members"}
                   </option>
-                  {roleFilter &&
-                    staffOptions.map((u) => (
-                      <option key={u.id} value={String(u.id)}>
-                        {u.name}
-                        {roleFilter === "all" && u.role ? ` (${u.role})` : ""}
-                      </option>
-                    ))}
+                  {staffOptions.map((u) => (
+                    <option key={u.id} value={String(u.id)}>
+                      {u.name}
+                      {(!roleFilter || roleFilter === "all") && u.role ? ` (${u.role})` : ""}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -609,7 +607,7 @@ export default function AdminCallRecordingsAudit() {
             <div className="card-body p-0">
               {isLoadingSummary ? (
                 <div className="text-center py-5 csd-loading-block">
-                  <CustomLoader />
+                  <CustomLoader variant="inline" />
                   <p className="text-muted small mt-2 mb-0">Loading staff audit summary...</p>
                 </div>
               ) : summaryRows.length === 0 ? (
@@ -724,7 +722,7 @@ export default function AdminCallRecordingsAudit() {
             <div className="card-body p-0">
               {isLoadingRecordings ? (
                 <div className="text-center py-5 csd-loading-block">
-                  <CustomLoader />
+                  <CustomLoader variant="inline" />
                   <p className="text-muted small mt-2 mb-0">Loading uploaded recordings...</p>
                 </div>
               ) : recordings.length === 0 ? (
@@ -842,7 +840,7 @@ export default function AdminCallRecordingsAudit() {
                   <h5 className="modal-title fw-bold mb-0">
                     {staffDetail.staff?.name || "Staff"} — Call Audit
                   </h5>
-                  <small className="text-muted">
+                  <small className="text-white">
                     {staffDetail.staff?.role} •{" "}
                     {staffDetail.date
                       ? staffDetail.date
@@ -863,7 +861,7 @@ export default function AdminCallRecordingsAudit() {
               <div className="modal-body">
                 {detailLoading ? (
                   <div className="text-center py-5 csd-loading-block">
-                    <CustomLoader />
+                    <CustomLoader variant="inline" />
                     <p className="text-muted small mt-2 mb-0">Loading follow-ups and recordings...</p>
                   </div>
                 ) : (
@@ -883,11 +881,13 @@ export default function AdminCallRecordingsAudit() {
                       {staffDetail.follow_ups.length === 0 ? (
                         <p className="text-muted small mb-0">No follow-ups logged in this period.</p>
                       ) : (
-                        <div className="d-flex flex-column gap-3 ui-box-maxh-420">
+                        <div className="d-flex flex-column gap-3">
                           {staffDetail.follow_ups.map((fu) => {
                             const linkedRecs = staffDetail.recordings.filter(
                               (r) => r.follow_up_id && String(r.follow_up_id) === String(fu.id)
                             );
+                            const isSystemEvent = isSystemFollowUpType(fu.type);
+                            const requiresRecording = !isSystemEvent && isRecordingEligibleStatus(fu.status);
                             return (
                               <div key={fu.id} className="border rounded-3 p-3 bg-light-subtle">
                                 <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap">
@@ -902,18 +902,32 @@ export default function AdminCallRecordingsAudit() {
                                       {fu.lead?.model_variant ? ` • ${fu.lead.model_variant}` : ""}
                                     </div>
                                   </div>
-                                  <span className="badge bg-light text-dark border ui-text-fs-11-3">
-                                    {fu.status}
-                                  </span>
+                                  <div className="d-flex align-items-center gap-1 flex-wrap">
+                                    {isSystemEvent && (
+                                      <span className="badge bg-secondary-subtle text-secondary border ui-text-fs-11">
+                                        System Auto
+                                      </span>
+                                    )}
+                                    <span className="badge bg-light text-dark border ui-text-fs-11-3">
+                                      {fu.status}
+                                    </span>
+                                  </div>
                                 </div>
                                 {fu.notes && <div className="small text-muted mt-1">{fu.notes}</div>}
 
                                 <div className="mt-2 pt-2 border-top">
                                   {linkedRecs.length === 0 ? (
-                                    <span className="badge bg-danger-subtle text-danger border border-danger-subtle ui-text-fs-11">
-                                      <i className="bi bi-mic-mute me-1"></i>
-                                      No recording uploaded for this follow-up
-                                    </span>
+                                    requiresRecording ? (
+                                      <span className="badge bg-danger-subtle text-danger border border-danger-subtle ui-text-fs-11">
+                                        <i className="bi bi-mic-mute me-1"></i>
+                                        Recording Missing — No recording uploaded for this follow-up
+                                      </span>
+                                    ) : (
+                                      <span className="badge bg-secondary-subtle text-secondary border ui-text-fs-11">
+                                        <i className="bi bi-slash-circle me-1"></i>
+                                        Recording Not Required (No recording upload for this status)
+                                      </span>
+                                    )
                                   ) : (
                                     <div className="d-flex flex-column gap-2">
                                       {linkedRecs.map((rec) => (
@@ -1125,7 +1139,7 @@ export default function AdminCallRecordingsAudit() {
               <div className="modal-body">
                 {cleanupLoadingPreview ? (
                   <div className="text-center py-4 csd-loading-block">
-                    <CustomLoader />
+                    <CustomLoader variant="inline" />
                     <p className="text-muted small mt-2 mb-0">
                       Checking recordings older than 1 month...
                     </p>

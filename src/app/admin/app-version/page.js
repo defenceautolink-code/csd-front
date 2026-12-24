@@ -8,6 +8,7 @@ import Pagination from "@/components/common/Pagination";
 import CustomLoader from "@/components/common/CustomLoader";
 import api from "@/lib/axios";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 export default function AdminAppVersionPage() {
   const { showToast } = useToast();
@@ -146,11 +147,7 @@ export default function AdminAppVersionPage() {
   const formatDate = (iso) => {
     if (!iso) return "-";
     try {
-      return new Date(iso).toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      });
+      return formatDateDDMMYYYY(iso);
     } catch {
       return iso;
     }

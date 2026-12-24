@@ -17,6 +17,7 @@ import discountApprovalApi from "@/services/discountApprovalApi";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
 
 export default function QuotationMainPage() {
   const { run, isPending } = useAsyncAction();
@@ -100,7 +101,7 @@ export default function QuotationMainPage() {
     if (!date) return "-";
     const [year, month, day] = date.split("T")[0].split("-");
     if (!year || !month || !day) return date;
-    return `${day}-${month}-${year}`;
+    return `${day}/${month}/${year}`;
   };
 
   // Active View Tab: 'records' (Default archive table per SS 1) vs 'maker' (Builder UI)
@@ -190,7 +191,7 @@ export default function QuotationMainPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
-  const [statusFilter, setStatusFilter] = useState("sent");
+  const [statusFilter, setStatusFilter] = useState("");
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -1082,10 +1083,10 @@ export default function QuotationMainPage() {
                 </div>
 
                 <div className="card-body p-3">
-                  {/* Auto-Fill from Leads Pipeline */}
+                  {/* Auto-Fill from Inquiries Pipeline */}
                   {can("quotation.auto_fill") && <div className="mb-3">
                     <label className="form-label text-dark small fw-medium mb-1">
-                      Auto-Fill from Leads Pipeline
+                      Auto-Fill from Inquiries Pipeline
                     </label>
                     <div className="position-relative" onClick={(e) => e.stopPropagation()}>
                       <div className="input-group">
@@ -1179,8 +1180,9 @@ export default function QuotationMainPage() {
                       <label className="form-label text-dark small fw-medium mb-1">Client Name</label>
                       <input
                         type="text"
-                        className="form-control"
+                        className={selectedLeadId ? "form-control bg-light" : "form-control"}
                         value={clientName}
+                        readOnly={Boolean(selectedLeadId)}
                         onChange={(e) => setClientName(e.target.value)}
                         placeholder="Vikramaditya Singh"
                       />
@@ -1189,8 +1191,9 @@ export default function QuotationMainPage() {
                       <label className="form-label text-dark small fw-medium mb-1">Client Mobile</label>
                       <input
                         type="tel"
-                        className="form-control"
+                        className={selectedLeadId ? "form-control bg-light" : "form-control"}
                         value={clientMobile}
+                        readOnly={Boolean(selectedLeadId)}
                         onChange={(e) => setClientMobile(e.target.value)}
                         placeholder="9825123456"
                       />
@@ -1203,16 +1206,17 @@ export default function QuotationMainPage() {
                       <label className="form-label text-dark small fw-medium mb-1">City / Jurisdiction</label>
                       <input
                         type="text"
-                        className="form-control"
+                        className={selectedLeadId ? "form-control bg-light" : "form-control"}
                         value={cityJurisdiction}
+                        readOnly={Boolean(selectedLeadId)}
                         onChange={(e) => setCityJurisdiction(e.target.value)}
                         placeholder="Ahmedabad"
                       />
                     </div>
                     <div className="col-md-6">
                       <label className="form-label text-dark small fw-medium mb-1">Quotation Date</label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         value={quotationDate}
                         onChange={(e) => setQuotationDate(e.target.value)}
@@ -1569,7 +1573,7 @@ export default function QuotationMainPage() {
                 {/* Comparable Variants Content */}
                 {isLoadingComparable ? (
                   <div className="text-center py-5 csd-loading-block">
-                    <CustomLoader className="mb-2" />
+                    <CustomLoader variant="inline" className="mb-2" />
                     <div className="text-muted small">Searching comparable vehicles within ± ₹1,00,000...</div>
                   </div>
                 ) : comparableTargetPrice <= 0 ? (
@@ -1698,8 +1702,8 @@ export default function QuotationMainPage() {
                     <i className="bi bi-calendar-event me-1"></i>
                     <span className="ui-text-fs-11-fw-600">From</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
@@ -1713,8 +1717,8 @@ export default function QuotationMainPage() {
                     <i className="bi bi-calendar-check me-1"></i>
                     <span className="ui-text-fs-11-fw-600">To</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
@@ -1948,7 +1952,7 @@ export default function QuotationMainPage() {
                             <Link
                               href={`/admin/leads?search=${encodeURIComponent(quote.customer_name || "")}`}
                               className="text-primary fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 hover-underline"
-                              title="Search Customer in Leads Pipeline"
+                              title="Search Customer in Inquiries Pipeline"
                             >
                               <span>{quote.customer_name}</span>
                               <i className="bi bi-box-arrow-up-right ui-text-fs-10"></i>

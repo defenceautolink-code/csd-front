@@ -9,6 +9,7 @@ import { getRoleDashboardPath, normalizeRole } from "@/utils/auth";
 import Pagination from "@/components/common/Pagination";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 
@@ -583,7 +584,7 @@ export default function LeadDatesPage() {
       <Link
         href={`/admin/leads/${lead.id}`}
         className="btn btn-sm btn-outline-custom text-decoration-none p-1"
-        title="View Lead Details"
+        title="View Inquiry Details"
       >
         <i className="bi bi-eye"></i>
       </Link>
@@ -595,8 +596,8 @@ export default function LeadDatesPage() {
     return (
       <div className="d-flex flex-column gap-1 lead-dates-box">
         <div className="input-group input-group-sm">
-          <input
-            type="date"
+          <DateInput
+            
             className={`form-control form-control-sm px-2 ${!value
                 ? isBirth
                   ? "border-danger border-opacity-50 bg-danger bg-opacity-10"
@@ -657,9 +658,9 @@ export default function LeadDatesPage() {
                 <Link href={homePath}>Home</Link>
               </li>
               <li className="breadcrumb-item">
-                <Link href={leadsPath}>Leads Pipeline</Link>
+                <Link href={leadsPath}>Inquiries Pipeline</Link>
               </li>
-              <li className="breadcrumb-item active">Lead Dates Manager</li>
+              <li className="breadcrumb-item active">Inquiry Dates Manager</li>
             </ul>
             <h1 className="page-title mt-1 d-flex align-items-center gap-2">
               <i className="bi bi-calendar2-heart-fill text-danger"></i>
@@ -707,10 +708,10 @@ export default function LeadDatesPage() {
             <Link
               href={leadsPath}
               className="btn btn-primary btn-sm d-flex align-items-center gap-1"
-              title="Back to Leads Pipeline"
+              title="Back to Inquiries Pipeline"
             >
               <i className="bi bi-funnel-fill"></i>
-              <span>Leads Pipeline</span>
+              <span>Inquiries Pipeline</span>
             </Link>
           </div>
         </div>
@@ -797,7 +798,7 @@ export default function LeadDatesPage() {
               className={`card stat-card h-100 ${dateFilter === "all" ? "border-primary shadow" : ""} lead-dates-box-3`}
               style={{ border: dateFilter === "all" ? "2px solid #58632A !important" : undefined }}
               onClick={() => setDateFilter("all")}
-              title="Click to view all leads"
+              title="Click to view all inquiries"
             >
               <div className="stat-card-header">
                 <span className="stat-card-title text-truncate">All Customer Leads</span>
@@ -904,8 +905,8 @@ export default function LeadDatesPage() {
                     <span className="input-group-text bg-light text-muted px-2 py-0 ui-text-fs-11-fw-600">
                       From
                     </span>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control form-control-sm"
                       value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
@@ -917,8 +918,8 @@ export default function LeadDatesPage() {
                     <span className="input-group-text bg-light text-muted px-2 py-0 ui-text-fs-11-fw-600">
                       To
                     </span>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control form-control-sm"
                       value={endDate}
                       onChange={(e) => setEndDate(e.target.value)}
@@ -993,7 +994,7 @@ export default function LeadDatesPage() {
           <div className="d-block d-md-none">
             {isLoading ? (
               <div className="text-center py-5 csd-loading-block">
-                <CustomLoader label="Loading records..." />
+                <CustomLoader variant="inline" label="Loading records..." />
                 <div className="mt-2 text-muted small">Loading customer records...</div>
               </div>
             ) : paginatedLeads.length === 0 ? (
@@ -1106,7 +1107,7 @@ export default function LeadDatesPage() {
                 {isLoading ? (
                   <tr>
                     <td colSpan="5" className="text-center py-5 csd-loading-block">
-                      <CustomLoader label="Loading records..." />
+                      <CustomLoader variant="inline" label="Loading records..." />
                       <div className="mt-2 text-muted small">Loading customer records...</div>
                     </td>
                   </tr>

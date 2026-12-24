@@ -14,7 +14,7 @@ export default function LeadStatusPage() {
   return (
     <AdminLayout>
       <div className="p-4 text-center text-muted">
-        Redirecting to Leads Pipeline...
+        Redirecting to Inquiries Pipeline...
       </div>
     </AdminLayout>
   );

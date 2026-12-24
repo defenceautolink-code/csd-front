@@ -33,6 +33,8 @@ import {
   sumPriceBreakdown,
   fetchVariantRtoRates,
 } from "@/utils/priceBreakdown";
+import DateInput from "@/components/common/DateInput";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 // Helper to generate Invoice Number in exact required format: DAL-/YYYY/MM/XXXX
 export const generateInvoiceNumber = () => {
@@ -534,7 +536,7 @@ export default function DealsPage() {
       registration_number: deal.registration_number || "",
       expected_delivery_date: deal.expected_delivery_date ? deal.expected_delivery_date.split("T")[0] : "",
       actual_delivery_date: deal.actual_delivery_date ? deal.actual_delivery_date.split("T")[0] : "",
-      notes: deal.notes || "",
+      notes: "",
       price_breakdown: normalizePriceBreakdown(deal.price_breakdown, deal.total_amount),
       price_revision_reason: "",
     });
@@ -968,7 +970,7 @@ export default function DealsPage() {
                 <Link href="/admin/dashboard">Home</Link>
               </li>
               <li className="breadcrumb-item">
-                <Link href="/admin/leads">Leads Pipeline</Link>
+                <Link href="/admin/leads">Inquiries Pipeline</Link>
               </li>
               <li className="breadcrumb-item active">Deals & Bookings</li>
             </ul>
@@ -996,7 +998,7 @@ export default function DealsPage() {
 
             <Link href="/admin/leads" className="btn btn-outline-primary d-flex align-items-center gap-1">
               <i className="bi bi-funnel-fill"></i>
-              <span>Convert Lead</span>
+              <span>Convert Inquiry</span>
             </Link>
             {isAdminUser && (
               <button
@@ -1134,8 +1136,8 @@ export default function DealsPage() {
                     <i className="bi bi-calendar-event me-1"></i>
                     <span className="ui-text-fs-11-fw-600">From</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
@@ -1148,8 +1150,8 @@ export default function DealsPage() {
                     <i className="bi bi-calendar-check me-1"></i>
                     <span className="ui-text-fs-11-fw-600">To</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
@@ -1235,7 +1237,7 @@ export default function DealsPage() {
                       </div>
                       <p className="mb-2 fw-semibold">No active deals found matching your criteria.</p>
                       <Link href="/admin/leads" className="btn btn-sm btn-primary">
-                        <i className="bi bi-funnel-fill me-1"></i> Convert Leads from Pipeline
+                        <i className="bi bi-funnel-fill me-1"></i> Convert Inquirys from Pipeline
                       </Link>
                     </td>
                   </tr>
@@ -1302,7 +1304,7 @@ export default function DealsPage() {
                                       }}
                                     >
                                       <i className="bi bi-pencil-square text-warning"></i>
-                                      <span>Update Deal & Discount</span>
+                                      <span>Update Deal</span>
                                     </button>
                                     <button
                                       type="button"
@@ -1330,18 +1332,6 @@ export default function DealsPage() {
                                   <i className="bi bi-receipt text-primary"></i>
                                   <span>View Voucher & Ledger</span>
                                 </button>
-
-                                {/* Linked Quotation (Hidden for cancelled deals) */}
-                                {deal.quotation_id && deal.deal_status !== "cancelled" && (
-                                  <Link
-                                    href={`/admin/quotation/${deal.quotation_id}`}
-                                    className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-dark text-decoration-none"
-                                    onClick={() => setActiveActionMenuId(null)}
-                                  >
-                                    <i className="bi bi-file-earmark-text text-info"></i>
-                                    <span>View Quotation #{deal.quotation_id}</span>
-                                  </Link>
-                                )}
 
                                 {recordView !== "trash" && deal.deal_status !== "cancelled" && (
                                   <button
@@ -1397,6 +1387,12 @@ export default function DealsPage() {
                           <span className="badge bg-light text-primary border font-monospace px-2 py-1">
                             {deal.deal_number || `#${deal.id}`}
                           </span>
+                          {(deal.booking_date || deal.created_at) && (
+                            <div className="text-muted ui-text-fs-11 mt-1">
+                              <i className="bi bi-calendar-check me-1"></i>
+                              {formatDateDDMMYYYY(deal.booking_date || deal.created_at)}
+                            </div>
+                          )}
                         </td>
 
                         {/* 3. Customer (Clickable to Lead 360) */}
@@ -1406,7 +1402,7 @@ export default function DealsPage() {
                               <Link
                                 href={`/admin/leads/${deal.lead_id || deal.lead?.id}?from=deals`}
                                 className="text-primary text-decoration-none fw-bold d-inline-flex align-items-center gap-1 hover-underline"
-                                title="Open Lead 360 Complete Profile"
+                                title="Open Inquiry 360 Complete Profile"
                               >
                                 {deal.customer_name}
                                 <i className="bi bi-box-arrow-up-right text-muted ui-text-fs-10"></i>
@@ -1728,11 +1724,7 @@ export default function DealsPage() {
                           <span className="small text-dark fw-semibold">
                             <i className="bi bi-calendar-event text-primary me-1"></i>
                             {deal.expected_delivery_date
-                              ? new Date(deal.expected_delivery_date).toLocaleDateString("en-IN", {
-                                day: "2-digit",
-                                month: "short",
-                                year: "numeric",
-                              })
+                              ? formatDateDDMMYYYY(deal.expected_delivery_date)
                               : "Pending"}
                           </span>
                         </td>
@@ -1841,8 +1833,8 @@ export default function DealsPage() {
                     <label className="form-label small mb-1 fw-bold text-dark">
                       Invoice Date <span className="text-danger">*</span>
                     </label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control form-control-sm"
                       value={formInvoiceDate}
                       onChange={(e) => setFormInvoiceDate(e.target.value)}
@@ -2215,28 +2207,6 @@ export default function DealsPage() {
                   </div>
                 </div>
 
-                <div className="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                  <span className="fw-bold text-dark small">Vehicle Price Breakup (₹)</span>
-                  <div className="d-flex align-items-center gap-2">
-                    <label className="small text-muted fw-semibold mb-0">RTO Type:</label>
-                    <select
-                      className="form-select form-select-sm w-auto"
-                      value={priceRtoType}
-                      onChange={(e) => handlePriceRtoTypeChange(e.target.value)}
-                    >
-                      <option value="gujarat_rto">
-                        Gujarat RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.gujarat_rto)})` : ""}
-                      </option>
-                      <option value="bh_rto">
-                        BH RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.bh_rto)})` : ""}
-                      </option>
-                      <option value="crtm">
-                        CRTM{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.crtm)})` : ""}
-                      </option>
-                    </select>
-                  </div>
-                </div>
-
                 <div className="row g-3">
                   {/* Deal Status / Delivery Stage */}
                   <div className="col-md-6">
@@ -2285,8 +2255,8 @@ export default function DealsPage() {
                   {/* Expected Delivery Date */}
                   <div className="col-md-6">
                     <label className="form-label text-dark fw-bold small mb-1">Expected Delivery Date</label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control"
                       min={getTodayDate()}
                       onClick={(e) => {
@@ -3318,29 +3288,7 @@ export default function DealsPage() {
                       Refund Payment Details
                     </h6>
 
-                    <div className="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                  <span className="fw-bold text-dark small">Vehicle Price Breakup (₹)</span>
-                  <div className="d-flex align-items-center gap-2">
-                    <label className="small text-muted fw-semibold mb-0">RTO Type:</label>
-                    <select
-                      className="form-select form-select-sm w-auto"
-                      value={priceRtoType}
-                      onChange={(e) => handlePriceRtoTypeChange(e.target.value)}
-                    >
-                      <option value="gujarat_rto">
-                        Gujarat RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.gujarat_rto)})` : ""}
-                      </option>
-                      <option value="bh_rto">
-                        BH RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.bh_rto)})` : ""}
-                      </option>
-                      <option value="crtm">
-                        CRTM{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.crtm)})` : ""}
-                      </option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="row g-3">
+                    <div className="row g-3">
                       <div className="col-12 col-md-6">
                         <label className="form-label small fw-bold text-success">
                           Refund Amount to Return (₹) *

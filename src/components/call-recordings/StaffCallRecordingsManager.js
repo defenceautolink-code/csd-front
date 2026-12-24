@@ -8,8 +8,10 @@ import Pagination from "@/components/common/Pagination";
 import callRecordingApi from "@/services/callRecordingApi";
 import CallRecordingAudioPlayer from "@/components/call-recordings/CallRecordingAudioPlayer";
 import { getRoleDashboardPath, formatRoleDisplayName } from "@/utils/auth";
+import { isRecordingEligibleStatus, isSystemFollowUpType } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
 
 const ALLOWED_EXTENSIONS = [
   "mp3", "wav", "m4a", "aac", "ogg", "oga", "opus",
@@ -538,8 +540,8 @@ export default function StaffCallRecordingsManager() {
             <div className="row g-3 align-items-end">
               <div className="col-md-3">
                 <label className="form-label small fw-semibold mb-1">From Date</label>
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   value={fromDate}
                   onChange={(e) => {
@@ -550,8 +552,8 @@ export default function StaffCallRecordingsManager() {
               </div>
               <div className="col-md-3">
                 <label className="form-label small fw-semibold mb-1">To Date</label>
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   value={toDate}
                   onChange={(e) => {
@@ -626,7 +628,7 @@ export default function StaffCallRecordingsManager() {
           <div className="card-body p-0">
             {isLoading ? (
               <div className="text-center py-5 csd-loading-block">
-                <CustomLoader />
+                <CustomLoader variant="inline" />
                 <p className="text-muted small mt-2 mb-0">Loading daily summary...</p>
               </div>
             ) : dailyRows.length === 0 ? (
@@ -738,7 +740,7 @@ export default function StaffCallRecordingsManager() {
                   <h5 className="modal-title fw-bold mb-0">
                     Follow-Ups &amp; Call Recordings — {activeDayDate}
                   </h5>
-                  <small className="text-muted">
+                  <small className="text-white">
                     {currentUser?.name || "Staff"} ({formatRoleDisplayName(currentUser?.role || "Sales Executive")})
                   </small>
                 </div>
@@ -752,7 +754,7 @@ export default function StaffCallRecordingsManager() {
               <div className="modal-body">
                 {detailLoading ? (
                   <div className="text-center py-5 csd-loading-block">
-                    <CustomLoader />
+                    <CustomLoader variant="inline" />
                     <p className="text-muted small mt-2 mb-0">Loading day details...</p>
                   </div>
                 ) : (
@@ -771,11 +773,13 @@ export default function StaffCallRecordingsManager() {
                       {dayDetail.follow_ups.length === 0 ? (
                         <p className="text-muted small mb-0">No follow-ups logged on this date.</p>
                       ) : (
-                        <div className="d-flex flex-column gap-3 ui-box-maxh-420">
+                        <div className="d-flex flex-column gap-3">
                           {dayDetail.follow_ups.map((fu) => {
                             const linkedRecs = dayDetail.recordings.filter(
                               (r) => r.follow_up_id && String(r.follow_up_id) === String(fu.id)
                             );
+                            const isSystemEvent = isSystemFollowUpType(fu.type);
+                            const requiresRecording = !isSystemEvent && isRecordingEligibleStatus(fu.status);
                             return (
                               <div key={fu.id} className="border rounded-3 p-3 bg-light-subtle">
                                 <div className="d-flex justify-content-between align-items-start gap-2 flex-wrap">
@@ -789,17 +793,31 @@ export default function StaffCallRecordingsManager() {
                                       {fu.lead?.model_variant || ""}
                                     </div>
                                   </div>
-                                  <span className="badge bg-light text-dark border ui-text-fs-11-3">
-                                    {fu.status}
-                                  </span>
+                                  <div className="d-flex align-items-center gap-1 flex-wrap">
+                                    {isSystemEvent && (
+                                      <span className="badge bg-secondary-subtle text-secondary border ui-text-fs-11">
+                                        System Auto
+                                      </span>
+                                    )}
+                                    <span className="badge bg-light text-dark border ui-text-fs-11-3">
+                                      {fu.status}
+                                    </span>
+                                  </div>
                                 </div>
                                 {fu.notes && <div className="small text-muted mt-1">{fu.notes}</div>}
                                 <div className="mt-2 pt-2 border-top">
                                   {linkedRecs.length === 0 ? (
-                                    <span className="badge bg-danger-subtle text-danger border border-danger-subtle ui-text-fs-11">
-                                      <i className="bi bi-mic-mute me-1"></i>
-                                      No recording uploaded for this follow-up
-                                    </span>
+                                    requiresRecording ? (
+                                      <span className="badge bg-danger-subtle text-danger border border-danger-subtle ui-text-fs-11">
+                                        <i className="bi bi-mic-mute me-1"></i>
+                                        Recording Missing — No recording uploaded for this follow-up
+                                      </span>
+                                    ) : (
+                                      <span className="badge bg-secondary-subtle text-secondary border ui-text-fs-11">
+                                        <i className="bi bi-slash-circle me-1"></i>
+                                        Recording Not Required (No recording upload for this status)
+                                      </span>
+                                    )
                                   ) : (
                                     <div className="d-flex flex-column gap-2">
                                       {linkedRecs.map((rec) => (

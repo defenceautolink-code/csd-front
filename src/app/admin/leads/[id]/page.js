@@ -21,6 +21,8 @@ import {
   extractApiErrorMessage,
 } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
+import DateInput from "@/components/common/DateInput";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 export const renderLeadStatusBadge = (statusName, extraClasses = "") => {
   const s = (statusName || "New").trim();
@@ -101,7 +103,7 @@ export default function LeadDetailPage() {
   const backDestination = useMemo(() => {
     if (fromParam) {
       const f = fromParam.toLowerCase();
-      if (f.includes("sales-executive/leads")) return { label: "My Assigned Leads", path: "/sales-executive/leads" };
+      if (f.includes("sales-executive/leads")) return { label: "My Assigned Inquiries", path: "/sales-executive/leads" };
       if (f.includes("follow")) return { label: "Follow-Ups", path: "/admin/follow-up" };
       if (f.includes("quote") || f.includes("quotation")) return { label: "Quotations", path: "/admin/quotation" };
       if (f.includes("deal")) return { label: "Deals & Bookings", path: "/admin/deals" };
@@ -109,7 +111,7 @@ export default function LeadDetailPage() {
       if (fromParam.startsWith("/")) return { label: "Previous Page", path: fromParam };
     }
     if (pathname && pathname.startsWith("/sales-executive/leads")) {
-      return { label: "My Assigned Leads", path: "/sales-executive/leads" };
+      return { label: "My Assigned Inquiries", path: "/sales-executive/leads" };
     }
     if (typeof window !== "undefined" && document.referrer) {
       const ref = document.referrer.toLowerCase();
@@ -118,7 +120,7 @@ export default function LeadDetailPage() {
       if (ref.includes("/deals")) return { label: "Deals & Bookings", path: "/admin/deals" };
       if (ref.includes("/invoice")) return { label: "Invoices", path: "/admin/invoice" };
     }
-    return { label: "Leads Pipeline", path: "/admin/leads" };
+    return { label: "Inquiries Pipeline", path: "/admin/leads" };
   }, [fromParam, pathname]);
 
   const handleGoBack = () => {
@@ -400,7 +402,7 @@ export default function LeadDetailPage() {
   // Convert Deal Modal state
   const [showConvertModal, setShowConvertModal] = useState(false);
 
-  // 1. Fetch Lead Details
+  // 1. Fetch Inquiry Details
   const fetchLeadDetails = async () => {
     if (!leadId) return;
     setIsLoading(true);
@@ -732,7 +734,7 @@ export default function LeadDetailPage() {
           <h4 className="mt-3 text-dark">Lead Record Not Found</h4>
           {/* <p className="text-muted">The requested lead ID #{leadId} does not exist or has been deleted.</p> */}
           <Link href="/admin/leads" className="btn btn-primary mt-2">
-            <i className="bi bi-arrow-left me-1"></i> Back to Leads Pipeline
+            <i className="bi bi-arrow-left me-1"></i> Back to Inquiries Pipeline
           </Link>
         </div>
       </AdminLayout>
@@ -792,7 +794,7 @@ export default function LeadDetailPage() {
                 title="Delete this Lead"
               >
                 <i className="bi bi-trash3-fill me-1"></i>
-                <span>Delete Lead</span>
+                <span>Delete Inquiry</span>
               </button>
             )}
             <button
@@ -884,7 +886,7 @@ export default function LeadDetailPage() {
                     </div>
                   </div>
                   <div className="col-sm-6">
-                    <span className="text-muted small d-block">Lead Source</span>
+                    <span className="text-muted small d-block">Inquiry Source</span>
                     <div className="mt-1">
                       <span className="badge bg-dark text-light border px-2 py-1">
                         <i className="bi bi-broadcast me-1 text-warning"></i>
@@ -897,11 +899,7 @@ export default function LeadDetailPage() {
                     <div className="text-dark fw-medium mt-1">
                       <i className="bi bi-cake2-fill text-danger me-1"></i>
                       {lead.birth_date
-                        ? new Date(lead.birth_date).toLocaleDateString("en-IN", {
-                          day: "2-digit",
-                          month: "short",
-                          year: "numeric",
-                        })
+                        ? formatDateDDMMYYYY(lead.birth_date)
                         : "Not Recorded"}
                     </div>
                   </div>
@@ -910,11 +908,7 @@ export default function LeadDetailPage() {
                     <div className="text-dark fw-medium mt-1">
                       <i className="bi bi-flower1 text-info me-1"></i>
                       {lead.anniversary_date
-                        ? new Date(lead.anniversary_date).toLocaleDateString("en-IN", {
-                          day: "2-digit",
-                          month: "short",
-                          year: "numeric",
-                        })
+                        ? formatDateDDMMYYYY(lead.anniversary_date)
                         : "Not Recorded"}
                     </div>
                   </div>
@@ -930,13 +924,7 @@ export default function LeadDetailPage() {
                     <div className="text-muted mt-1 ui-box-fs-13-3">
                       <i className="bi bi-clock-history me-1 text-primary"></i>
                       {lead.created_at
-                        ? new Date(lead.created_at).toLocaleDateString("en-IN", {
-                          day: "2-digit",
-                          month: "short",
-                          year: "numeric",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })
+                        ? formatDateDDMMYYYY(lead.created_at)
                         : "N/A"}
                     </div>
                   </div>
@@ -1296,7 +1284,7 @@ export default function LeadDetailPage() {
                             </td>
                             <td className="fw-bold text-primary">{q.quotation_number || `#Q-${q.id}`}</td>
                             <td className="text-muted small">
-                              {q.quotation_date || (q.created_at ? new Date(q.created_at).toLocaleDateString("en-IN") : "-")}
+                              {q.quotation_date || (q.created_at ? formatDateDDMMYYYY(q.created_at) : "-")}
                             </td>
                             <td>
                               <span className="text-dark fw-medium">
@@ -1757,8 +1745,8 @@ export default function LeadDetailPage() {
                       <label className="form-label text-dark fw-bold small">
                         <i className="bi bi-calendar-event me-1 text-primary"></i> Follow Up Date <span className="text-danger">*</span>
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         value={followUpForm.follow_up_date || ""}
                         onChange={(e) => setFollowUpForm({ ...followUpForm, follow_up_date: e.target.value })}
@@ -1833,8 +1821,8 @@ export default function LeadDetailPage() {
                       <label className="form-label text-dark fw-bold small">
                         <i className="bi bi-calendar-plus me-1 text-success"></i> Next Follow Up Date
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         min={getTodayDate()}
                         onClick={(e) => {

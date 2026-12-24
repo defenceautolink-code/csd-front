@@ -372,8 +372,21 @@ export default function QuotationDetailsPage() {
   const grandTotal = Number(quotation.grand_total || 0);
 
   // Executive info
-  const executiveName = quotation.creator?.name || "Admin User";
-  const executivePhone = quotation.creator?.phone || "98000 11111";
+  const executiveName =
+    quotation.executive_name ||
+    quotation.creator?.name ||
+    quotation.user?.name ||
+    quotation.lead?.assigned_user?.name ||
+    "Admin User";
+  const executivePhone =
+    quotation.executive_phone ||
+    quotation.creator?.phone ||
+    quotation.creator?.mobile ||
+    quotation.user?.phone ||
+    quotation.user?.mobile ||
+    quotation.lead?.assigned_user?.phone ||
+    quotation.lead?.assigned_user?.mobile ||
+    "";
 
   return (
     <AdminLayout>
@@ -682,7 +695,11 @@ export default function QuotationDetailsPage() {
                 <div className="fw-bold text-dark">
                   Executive: <span className="text-primary">{executiveName}</span>
                 </div>
-                <div className="text-muted">Contact: +91 {executivePhone}</div>
+                {executivePhone ? (
+                  <div className="text-muted">
+                    Contact: +91 {String(executivePhone).replace(/^\+?91\s*/, "")}
+                  </div>
+                ) : null}
               </div>
 
               <div className="text-end">

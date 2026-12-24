@@ -17,6 +17,8 @@ import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { printElement } from "@/utils/printElement";
 import { getLoggedInUserReceivedBy, extractApiErrorMessage } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
+import DateInput from "@/components/common/DateInput";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 // Helper to generate Invoice Number in exact required format: DAL-/YYYY/MM/XXXX
 export const generateInvoiceNumber = () => {
@@ -166,7 +168,6 @@ export default function GenerateInvoicePage() {
       const rawPayments = Array.isArray(d.payments) ? d.payments : [];
 
       const dealInvoices = rawPayments
-        .filter((p) => p.status !== "rejected")
         .map((p, idx) => {
           const invDate = p.payment_date || (p.created_at ? p.created_at.split("T")[0] : new Date().toISOString().split("T")[0]);
           const invNo = p.invoice_no || `DAL-/${new Date(invDate).getFullYear()}/${String(new Date(invDate).getMonth() + 1).padStart(2, "0")}/${String(1000 + (p.id || idx + 1))}`;
@@ -200,7 +201,9 @@ export default function GenerateInvoicePage() {
               },
             ],
             remarks: p.notes || `Installment payment for Deal ${d.deal_number}.`,
-            status: "Paid",
+            status: p.status === "rejected" ? "Rejected" : p.approval_stage === "accountant_pending" || p.approval_stage === "admin_pending" ? "Pending" : "Paid",
+            approval_stage: p.approval_stage || "approved",
+            approval_action_note: p.approval_action_note || "",
             parentDeal: d,
           };
         });
@@ -401,7 +404,7 @@ export default function GenerateInvoicePage() {
     setFormTransactionRef("");
     setFormBankName("HDFC Bank");
     setFormReceivedBy(getLoggedInUserReceivedBy() || "");
-    setFormRemarks("Booking Amount payment recorded.");
+    setFormRemarks("");
     setFormLineItems([
       {
         desc: "Booking Amount Payment",
@@ -508,9 +511,10 @@ export default function GenerateInvoicePage() {
 
       setIsGenerateModalOpen(false);
 
-      // Find selected deal to render instant preview voucher
+      // Find selected deal to render instant preview voucher ONLY if approved (Admin)
+      const isApprovedNow = String(res?.data?.approval_stage || "").toLowerCase() === "approved";
       const targetDeal = enrichedDeals.find((d) => String(d.id) === String(selectedDealId));
-      if (targetDeal) {
+      if (targetDeal && isApprovedNow) {
         setSelectedInvoiceForSingleView({
           invoiceNo: finalInvoiceNo,
           date: formInvoiceDate,
@@ -804,8 +808,8 @@ export default function GenerateInvoicePage() {
                     <i className="bi bi-calendar-event me-1"></i>
                     <span className="ui-text-fs-11-fw-600">From</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
@@ -818,8 +822,8 @@ export default function GenerateInvoicePage() {
                     <i className="bi bi-calendar-event me-1"></i>
                     <span className="ui-text-fs-11-fw-600">To</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
@@ -1118,11 +1122,7 @@ export default function GenerateInvoicePage() {
                               <span className="small text-dark fw-semibold">
                                 <i className="bi bi-calendar-event text-primary me-1"></i>
                                 {deal.expected_delivery_date
-                                  ? new Date(deal.expected_delivery_date).toLocaleDateString("en-IN", {
-                                    day: "2-digit",
-                                    month: "short",
-                                    year: "numeric",
-                                  })
+                                  ? formatDateDDMMYYYY(deal.expected_delivery_date)
                                   : "Pending"}
                               </span>
                             </td>
@@ -1226,17 +1226,30 @@ export default function GenerateInvoicePage() {
                                     className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute start-0 text-start invoice-box-4"
                                     onClick={(e) => e.stopPropagation()}
                                   >
-                                    <button
-                                      type="button"
-                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-primary"
-                                      onClick={() => {
-                                        setActiveActionMenuId(null);
-                                        setSelectedInvoiceForSingleView(inv);
-                                      }}
-                                    >
-                                      <i className="bi bi-file-earmark-text"></i>
-                                      <span>View Bill</span>
-                                    </button>
+                                    {String(inv.approval_stage || "approved").toLowerCase() === "approved" ? (
+                                      <button
+                                        type="button"
+                                        className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-primary"
+                                        onClick={() => {
+                                          setActiveActionMenuId(null);
+                                          setSelectedInvoiceForSingleView(inv);
+                                        }}
+                                      >
+                                        <i className="bi bi-file-earmark-text"></i>
+                                        <span>View Bill</span>
+                                      </button>
+                                    ) : (
+                                      <span className="dropdown-item-text d-flex align-items-center gap-2 py-2 px-3 small text-muted">
+                                        <i className="bi bi-lock-fill text-warning"></i>
+                                        <span>
+                                          {inv.approval_stage === "accountant_pending"
+                                            ? "PDF Locked (Pending Accountant)"
+                                            : inv.approval_stage === "admin_pending"
+                                              ? "PDF Locked (Pending Admin)"
+                                              : "PDF Locked (Rejected)"}
+                                        </span>
+                                      </span>
+                                    )}
 
                                     {inv.parentDeal && (
                                       <button
@@ -1267,7 +1280,7 @@ export default function GenerateInvoicePage() {
 
                             {/* Date & Time */}
                             <td>
-                              <div className="fw-semibold text-dark">{inv.date}</div>
+                              <div className="fw-semibold text-dark">{formatDateDDMMYYYY(inv.date)}</div>
                               <small className="text-muted">{inv.time}</small>
                             </td>
 
@@ -1318,11 +1331,46 @@ export default function GenerateInvoicePage() {
                               </div>
                             </td>
 
-                            {/* Installment Stage */}
+                            {/* Installment Stage & Approval Status */}
                             <td>
                               <span className="badge bg-light text-dark border fw-semibold">
                                 {inv.installmentTitle}
                               </span>
+                              {(() => {
+                                const st = String(inv.approval_stage || "approved").toLowerCase();
+                                if (st === "accountant_pending") {
+                                  return (
+                                    <div className="mt-1">
+                                      <span className="badge bg-warning text-dark ui-text-fs-10">Pending Accountant</span>
+                                    </div>
+                                  );
+                                }
+                                if (st === "admin_pending") {
+                                  return (
+                                    <div className="mt-1">
+                                      <span className="badge bg-info text-dark ui-text-fs-10">Pending Admin</span>
+                                    </div>
+                                  );
+                                }
+                                if (st === "rejected") {
+                                  return (
+                                    <div className="mt-1">
+                                      <span className="badge bg-danger-subtle text-danger border border-danger-subtle ui-text-fs-10">Rejected</span>
+                                      {inv.approval_action_note && (
+                                        <div className="text-muted mt-1 ui-text-fs-10">{inv.approval_action_note}</div>
+                                      )}
+                                    </div>
+                                  );
+                                }
+                                return (
+                                  <div className="mt-1">
+                                    <span className="badge bg-success-subtle text-success border border-success-subtle ui-text-fs-10">Approved</span>
+                                    {inv.approval_action_note && (
+                                      <div className="text-muted mt-1 ui-text-fs-10">{inv.approval_action_note}</div>
+                                    )}
+                                  </div>
+                                );
+                              })()}
                             </td>
 
                             {/* Amount Paid */}
@@ -1522,8 +1570,8 @@ export default function GenerateInvoicePage() {
                       <label className="form-label small mb-1 fw-bold text-dark">
                         Invoice Date <span className="text-danger">*</span>
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control form-control-sm"
                         value={formInvoiceDate}
                         onChange={(e) => setFormInvoiceDate(e.target.value)}
@@ -1957,7 +2005,7 @@ export default function GenerateInvoicePage() {
                                 {inv.invoiceNo}
                               </span>
                             </td>
-                            <td>{inv.date}</td>
+                            <td>{formatDateDDMMYYYY(inv.date)}</td>
                             <td className="fw-semibold text-dark">{inv.installmentTitle}</td>
                             <td>{inv.paymentMode}</td>
                             <td className="font-monospace text-muted small">
@@ -1965,32 +2013,45 @@ export default function GenerateInvoicePage() {
                             </td>
                             <td className="text-end fw-bold text-success">₹{formatIndianCurrency(inv.amountPaid)}</td>
                             <td className="text-center">
-                              <span className="badge bg-success-subtle text-success">Paid</span>
+                              {(() => {
+                                const st = String(inv.approval_stage || "approved").toLowerCase();
+                                if (st === "accountant_pending") return <span className="badge bg-warning-subtle text-dark border">Pending Accountant</span>;
+                                if (st === "admin_pending") return <span className="badge bg-info-subtle text-info-emphasis border">Pending Admin</span>;
+                                if (st === "rejected") return <span className="badge bg-danger-subtle text-danger border">Rejected</span>;
+                                return <span className="badge bg-success-subtle text-success">Approved</span>;
+                              })()}
                             </td>
                             <td className="text-end px-3">
-                              <button
-                                type="button"
-                                className="btn btn-sm btn-outline-dark d-inline-flex align-items-center gap-1"
-                                onClick={() => {
-                                  setSelectedInvoiceForSingleView({
-                                    ...inv,
-                                    dealNumber: selectedDealForMultiView.deal_number,
-                                    customerName: selectedDealForMultiView.customer_name,
-                                    mobile: selectedDealForMultiView.customer_phone,
-                                    email: selectedDealForMultiView.customer_email,
-                                    city: selectedDealForMultiView.customer_city,
-                                    vehicle: selectedDealForMultiView.model_variant,
-                                    color: selectedDealForMultiView.color,
-                                    vin: selectedDealForMultiView.vin_chassis_number,
-                                    regNo: selectedDealForMultiView.registration_number,
-                                    totalDealAmount: selectedDealForMultiView.net_amount || selectedDealForMultiView.total_amount,
-                                    parentDeal: selectedDealForMultiView,
-                                  });
-                                }}
-                              >
-                                <i className="bi bi-file-earmark-text text-primary"></i>
-                                <span>View Bill</span>
-                              </button>
+                              {String(inv.approval_stage || "approved").toLowerCase() === "approved" ? (
+                                <button
+                                  type="button"
+                                  className="btn btn-sm btn-outline-dark d-inline-flex align-items-center gap-1"
+                                  onClick={() => {
+                                    setSelectedInvoiceForSingleView({
+                                      ...inv,
+                                      dealNumber: selectedDealForMultiView.deal_number,
+                                      customerName: selectedDealForMultiView.customer_name,
+                                      mobile: selectedDealForMultiView.customer_phone,
+                                      email: selectedDealForMultiView.customer_email,
+                                      city: selectedDealForMultiView.customer_city,
+                                      vehicle: selectedDealForMultiView.model_variant,
+                                      color: selectedDealForMultiView.color,
+                                      vin: selectedDealForMultiView.vin_chassis_number,
+                                      regNo: selectedDealForMultiView.registration_number,
+                                      totalDealAmount: selectedDealForMultiView.net_amount || selectedDealForMultiView.total_amount,
+                                      parentDeal: selectedDealForMultiView,
+                                    });
+                                  }}
+                                >
+                                  <i className="bi bi-file-earmark-text text-primary"></i>
+                                  <span>View Bill</span>
+                                </button>
+                              ) : (
+                                <span className="badge bg-light text-muted border">
+                                  <i className="bi bi-lock-fill me-1"></i>
+                                  {inv.approval_stage === "rejected" ? "Rejected" : "Locked"}
+                                </span>
+                              )}
                             </td>
                           </tr>
                         ))}

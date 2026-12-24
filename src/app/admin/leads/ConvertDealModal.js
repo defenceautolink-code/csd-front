@@ -25,6 +25,7 @@ import {
   parseQuotationItemsToBreakdown,
   sumPriceBreakdown,
 } from "@/utils/priceBreakdown";
+import DateInput from "@/components/common/DateInput";
 
 export default function ConvertDealModal({
   isOpen,
@@ -836,8 +837,8 @@ export default function ConvertDealModal({
                 <label className="form-label text-dark fw-bold small mb-1">
                   Expected Delivery Date <span className="text-danger">*</span>
                 </label>
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control"
                   required
                   min={getTodayDate()}
@@ -1251,8 +1252,8 @@ export default function ConvertDealModal({
                       <label className="form-label text-dark fw-bold small mb-1">
                         Policy Start Date <span className="text-muted fw-normal ui-text-fs-11">(Optional)</span>
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control form-control-sm"
                         min={getTodayDate()}
                         onClick={(e) => {
@@ -1278,8 +1279,8 @@ export default function ConvertDealModal({
                       <label className="form-label text-dark fw-bold small mb-1">
                         Policy Expiry Date (1 Year) <span className="text-muted fw-normal ui-text-fs-11">(Optional)</span>
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control form-control-sm"
                         min={insuranceDetails.policy_start_date || getTodayDate()}
                         onClick={(e) => {

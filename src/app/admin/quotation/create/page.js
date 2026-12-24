@@ -12,6 +12,7 @@ import { hasPermission } from "@/utils/auth";
 import discountApprovalApi from "@/services/discountApprovalApi";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
+import DateInput from "@/components/common/DateInput";
 
 function SendQuotationPageContent() {
   // Searchable lead selector state (Task 10)
@@ -776,10 +777,10 @@ function SendQuotationPageContent() {
               </div>
 
               <div className="card-body p-3">
-                {/* Auto-Fill from Leads Pipeline */}
+                {/* Auto-Fill from Inquiries Pipeline */}
                 {can("quotation.auto_fill") && <div className="mb-3">
                   <label className="form-label text-dark small fw-medium mb-1">
-                    Auto-Fill from Leads Pipeline
+                    Auto-Fill from Inquiries Pipeline
                   </label>
                   <div className="position-relative" onClick={(e) => e.stopPropagation()}>
                     <div className="input-group">
@@ -906,8 +907,8 @@ function SendQuotationPageContent() {
                   </div>
                   <div className="col-md-6">
                     <label className="form-label text-dark small fw-medium mb-1">Quotation Date</label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control"
                       value={quotationDate}
                       onChange={(e) => setQuotationDate(e.target.value)}

@@ -216,7 +216,7 @@ export default function PriceApprovalsPage() {
                 {isLoading ? (
                   <tr>
                     <td colSpan={8} className="text-center py-5">
-                      <CustomLoader />
+                      <CustomLoader variant="inline" />
                       <div className="text-muted small mt-2">Loading pending price approvals...</div>
                     </td>
                   </tr>

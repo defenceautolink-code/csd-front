@@ -8,6 +8,7 @@ import { quotationApi } from "@/lib/quotationApi";
 import { useToast } from "@/app/components/Toast";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
+import DateInput from "@/components/common/DateInput";
 
 export default function QuotationEditPage() {
   const params = useParams();
@@ -384,8 +385,8 @@ export default function QuotationEditPage() {
 
                     <div className="col-md-6">
                       <label className="form-label text-dark small fw-semibold">Quotation Date</label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         value={quotationDate}
                         onChange={(e) => setQuotationDate(e.target.value)}
@@ -395,8 +396,8 @@ export default function QuotationEditPage() {
 
                     <div className="col-md-6">
                       <label className="form-label text-dark small fw-semibold">Valid Until</label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         value={validUntil}
                         onChange={(e) => setValidUntil(e.target.value)}
