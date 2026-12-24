@@ -432,7 +432,7 @@ export default function SalesManagerDashboard() {
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm sales-manager-dashboard-box-5"
                     >
-                      {isLoadingStats ? "..." : (pipeline.quotation_requested ?? 0)}
+                      {isLoadingStats ? "..." : (pipeline.delivered ?? 0)}
                     </div>
                     <span className="fw-bold small text-secondary d-block text-truncate ui-text-fs-13">
                       Delivered

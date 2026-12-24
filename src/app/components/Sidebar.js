@@ -872,6 +872,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   <span>Staff Work Report</span>
                 </Link>
               </li>
+              <li className="nav-item">
+                <Link
+                  href="/admin/reports/overdue-followups"
+                  className={`nav-link ${isLinkActive("/admin/reports/overdue-followups") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-calendar-x-fill"></i>
+                  <span>Overdue Follow-Ups</span>
+                </Link>
+              </li>
             </ul>
 
             <div className="nav-section-title">Insurance</div>

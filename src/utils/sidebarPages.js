@@ -124,6 +124,7 @@ export function getSidebarPages(currentUser) {
       { title: "Users & Team", path: "/admin/users", icon: "bi bi-people-fill", section: "Main Menu", keywords: ["users", "team", "staff", "employees", "sales reps", "roles", "permissions"] },
       { title: "Reports & Analytics", path: "/admin/reports", icon: "bi bi-bar-chart-line-fill", section: "Reports", keywords: ["reports", "analytics", "charts", "kpi", "performance", "sales"] },
       { title: "Staff Work Report", path: "/admin/reports/staff-performance", icon: "bi bi-person-lines-fill", section: "Reports", keywords: ["staff work", "executive performance", "daily report", "monthly report", "follow ups", "quotations"] },
+      { title: "Overdue Follow-Ups", path: "/admin/reports/overdue-followups", icon: "bi bi-calendar-x-fill", section: "Reports", keywords: ["overdue", "missed follow up", "aging", "5 days", "10 days", "15 days"] },
       { title: "Expense Details", path: "/admin/expense-detail", icon: "bi bi-journal-text", section: "Main Menu", keywords: ["expense details", "expenses", "costs", "spending", "vouchers"] },
       // Master Data
       { title: "Brands", path: "/admin/brand", icon: "bi bi-shield-shaded", section: "Master Data", keywords: ["brands", "manufacturers", "oem", "car brand"] },
