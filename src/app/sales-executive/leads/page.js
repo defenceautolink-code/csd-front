@@ -475,7 +475,7 @@ export default function SalesExecutiveLeadsPage() {
                               href={`/sales-executive/leads/${lead.id}?from=/sales-executive/leads`}
                               className="btn btn-primary btn-sm px-3 rounded-pill"
                             >
-                              <span>View Lead</span>
+                              <span>View Inquiry</span>
                               <i className="bi bi-arrow-right ms-1"></i>
                             </Link>
                           </div>
