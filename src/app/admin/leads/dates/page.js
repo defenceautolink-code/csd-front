@@ -801,12 +801,12 @@ export default function LeadDatesPage() {
               title="Click to view all inquiries"
             >
               <div className="stat-card-header">
-                <span className="stat-card-title text-truncate">All Customer Leads</span>
+                <span className="stat-card-title text-truncate">All Customer Inquiries</span>
                 <div className="stat-icon-box primary">
                   <i className="bi bi-people-fill"></i>
                 </div>
               </div>
-              <div className="stat-card-value">{kpiStats.total} Leads</div>
+              <div className="stat-card-value">{kpiStats.total} Inquiries</div>
               <span className="text-primary small fw-semibold">
                 {dateFilter === "all" ? "✓ Currently Active Filter" : "Click to view All records"}
               </span>
@@ -819,7 +819,7 @@ export default function LeadDatesPage() {
               className={`card stat-card h-100 ${dateFilter === "missing_birth_date" ? "border-danger shadow" : ""} lead-dates-box-3`}
               style={{ border: dateFilter === "missing_birth_date" ? "2px solid #dc3545 !important" : undefined }}
               onClick={() => setDateFilter("missing_birth_date")}
-              title="Click to view leads missing Birth Date"
+              title="Click to view inquiries missing Birth Date"
             >
               <div className="stat-card-header">
                 <span className="stat-card-title text-truncate">Missing Birth Date</span>
@@ -827,7 +827,7 @@ export default function LeadDatesPage() {
                   <i className="bi bi-cake2"></i>
                 </div>
               </div>
-              <div className="stat-card-value text-danger">{kpiStats.missingBirth} Leads</div>
+              <div className="stat-card-value text-danger">{kpiStats.missingBirth} Inquiries</div>
               <span className="text-danger small fw-semibold">
                 {dateFilter === "missing_birth_date" ? "✓ Currently Active Filter" : "DOB not entered yet"}
               </span>
@@ -840,7 +840,7 @@ export default function LeadDatesPage() {
               className={`card stat-card h-100 ${dateFilter === "missing_anniversary_date" ? "border-info shadow" : ""} lead-dates-box-3`}
               style={{ border: dateFilter === "missing_anniversary_date" ? "2px solid #0dcaf0 !important" : undefined }}
               onClick={() => setDateFilter("missing_anniversary_date")}
-              title="Click to view leads missing Anniversary Date"
+              title="Click to view inquiries missing Anniversary Date"
             >
               <div className="stat-card-header">
                 <span className="stat-card-title text-truncate">Missing Anniversary</span>
@@ -848,7 +848,7 @@ export default function LeadDatesPage() {
                   <i className="bi bi-heart-half"></i>
                 </div>
               </div>
-              <div className="stat-card-value text-info">{kpiStats.missingAnniv} Leads</div>
+              <div className="stat-card-value text-info">{kpiStats.missingAnniv} Inquiries</div>
               <span className="text-info small fw-semibold">
                 {dateFilter === "missing_anniversary_date" ? "✓ Currently Active Filter" : "Anniversary not entered yet"}
               </span>
@@ -861,7 +861,7 @@ export default function LeadDatesPage() {
               className={`card stat-card h-100 ${dateFilter === "missing_both" ? "border-dark shadow" : ""} lead-dates-box-3`}
               style={{ border: dateFilter === "missing_both" ? "2px solid #212529 !important" : undefined }}
               onClick={() => setDateFilter("missing_both")}
-              title="Click to view leads missing Both Dates"
+              title="Click to view inquiries missing Both Dates"
             >
               <div className="stat-card-header">
                 <span className="stat-card-title text-truncate">Missing Both Dates</span>
@@ -869,7 +869,7 @@ export default function LeadDatesPage() {
                   <i className="bi bi-calendar-x"></i>
                 </div>
               </div>
-              <div className="stat-card-value text-danger">{kpiStats.missingBoth} Leads</div>
+              <div className="stat-card-value text-danger">{kpiStats.missingBoth} Inquiries</div>
               <span className="text-danger small fw-semibold">
                 {dateFilter === "missing_both" ? "✓ Currently Active Filter" : "Neither Date Set"}
               </span>
@@ -892,7 +892,7 @@ export default function LeadDatesPage() {
                   value={dateFilter}
                   onChange={(e) => setDateFilter(e.target.value)}
                 >
-                  <option value="all">All Leads ({kpiStats.total})</option>
+                  <option value="all">All Inquiries ({kpiStats.total})</option>
                   <option value="missing_birth_date">No Birth Date ({kpiStats.missingBirth})</option>
                   <option value="missing_anniversary_date">No Anniversary ({kpiStats.missingAnniv})</option>
                   <option value="missing_both">Missing Both Dates ({kpiStats.missingBoth})</option>
@@ -1000,7 +1000,7 @@ export default function LeadDatesPage() {
             ) : paginatedLeads.length === 0 ? (
               <div className="text-center py-5 px-3 text-muted">
                 <i className="bi bi-inbox fs-1 d-block mb-2 text-secondary opacity-50"></i>
-                <div className="fw-semibold">No lead records found matching current criteria.</div>
+                <div className="fw-semibold">No inquiry records found matching current criteria.</div>
                 <div className="small mt-1">Try clearing search or switching filter tabs above.</div>
               </div>
             ) : (
@@ -1115,7 +1115,7 @@ export default function LeadDatesPage() {
                   <tr>
                     <td colSpan="5" className="text-center py-5 text-muted">
                       <i className="bi bi-inbox fs-1 d-block mb-2 text-secondary opacity-50"></i>
-                      <div className="fw-semibold">No lead records found matching current criteria.</div>
+                      <div className="fw-semibold">No inquiry records found matching current criteria.</div>
                       <div className="small mt-1">Try clearing search or switching filter tabs above.</div>
                     </td>
                   </tr>
@@ -1152,7 +1152,7 @@ export default function LeadDatesPage() {
                             <Link
                               href={`/admin/leads/${lead.id}`}
                               className="customer-name-link fw-semibold text-decoration-none d-inline-flex align-items-center gap-1 hover-underline text-truncate lead-dates-link"
-                              title="Click to view full lead details"
+                              title="Click to view full inquiry details"
                             >
                               <span>{lead.name || "Unnamed Prospect"}</span>
                               <i className="bi bi-box-arrow-up-right ui-text-fs-11-3"></i>
@@ -1214,7 +1214,7 @@ export default function LeadDatesPage() {
                   setCurrentPage(1);
                 }}
                 perPageOptions={[10, 15, 25, 50, 100]}
-                itemName="leads"
+                itemName="inquiries"
               />
             </div>
           )}
