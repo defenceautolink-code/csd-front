@@ -352,7 +352,7 @@ export default function SalesExecutiveLeadsPage() {
                 <table className="table table-custom align-middle mb-0">
                   <thead>
                     <tr>
-                      <th className="py-3 px-3">Lead & Contact</th>
+                      <th className="py-3 px-3">Contact Details</th>
                       <th className="py-3 px-3">Vehicle Requirement</th>
                       <th className="py-3 px-3">Priority</th>
                       <th className="py-3 px-3">Status</th>

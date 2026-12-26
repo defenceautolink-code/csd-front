@@ -757,8 +757,6 @@ export default function LeadDetailPage() {
                 <i className="bi bi-arrow-left"></i>
                 <span>{backDestination.label}</span>
               </button>
-              <span className="text-muted">/</span>
-              <span className="badge bg-secondary-subtle text-dark border px-2 py-1">Lead #{lead.id}</span>
             </div>
             <h3 className="mb-0 text-dark fw-bold d-flex align-items-center gap-2 flex-wrap">
               {lead.name}
