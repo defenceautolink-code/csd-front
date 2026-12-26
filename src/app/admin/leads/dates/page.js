@@ -900,31 +900,33 @@ export default function LeadDatesPage() {
                 </select>
 
                 {/* Date Range: From & To */}
-                <div className="d-flex align-items-center gap-1 flex-wrap lead-dates-box-5">
-                  <div className="input-group input-group-sm lead-dates-box-6">
-                    <span className="input-group-text bg-light text-muted px-2 py-0 ui-text-fs-11-fw-600">
+                <div className="d-flex align-items-center gap-2 flex-wrap lead-dates-box-5">
+                  <div className="input-group input-group-sm flex-nowrap lead-dates-box-6">
+                    <span className="input-group-text bg-light text-muted px-2 py-0 ui-text-fs-11-fw-600 flex-shrink-0">
                       From
                     </span>
-                    <DateInput
-                      
-                      className="form-control form-control-sm"
-                      value={startDate}
-                      onChange={(e) => setStartDate(e.target.value)}
-                      title="Filter records by date from"
-                    />
+                    <div className="flex-grow-1" style={{ minWidth: "125px" }}>
+                      <DateInput
+                        className="form-control form-control-sm"
+                        value={startDate}
+                        onChange={(e) => setStartDate(e.target.value)}
+                        title="Filter records by date from"
+                      />
+                    </div>
                   </div>
 
-                  <div className="input-group input-group-sm lead-dates-box-6">
-                    <span className="input-group-text bg-light text-muted px-2 py-0 ui-text-fs-11-fw-600">
+                  <div className="input-group input-group-sm flex-nowrap lead-dates-box-6">
+                    <span className="input-group-text bg-light text-muted px-2 py-0 ui-text-fs-11-fw-600 flex-shrink-0">
                       To
                     </span>
-                    <DateInput
-                      
-                      className="form-control form-control-sm"
-                      value={endDate}
-                      onChange={(e) => setEndDate(e.target.value)}
-                      title="Filter records by date to"
-                    />
+                    <div className="flex-grow-1" style={{ minWidth: "125px" }}>
+                      <DateInput
+                        className="form-control form-control-sm"
+                        value={endDate}
+                        onChange={(e) => setEndDate(e.target.value)}
+                        title="Filter records by date to"
+                      />
+                    </div>
                   </div>
 
                   <select
