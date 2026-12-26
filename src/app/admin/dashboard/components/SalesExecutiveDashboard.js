@@ -538,7 +538,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                     {isLoadingStats ? "..." : (pipeline.lost ?? 0)}
                   </div>
                   <span className="fw-bold small text-danger d-block text-truncate ui-text-fs-13" title="Lost to Competitor / Lost of Lead">
-                    Lost Lead
+                    Lost Inquiry
                   </span>
                 </Link>
               </div>
@@ -630,7 +630,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                 >
                   <i className="bi bi-funnel fs-4 text-dark"></i>
                   <span className="fw-bold text-dark text-uppercase small sales-executive-dashboard-text">
-                    LEAD
+                    INQUIRY
                   </span>
                 </Link>
               </div>
