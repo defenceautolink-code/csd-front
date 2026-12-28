@@ -14,6 +14,7 @@ import {
   FOLLOW_UP_STATUS_OPTIONS,
   MANUAL_FOLLOW_UP_STATUS_OPTIONS,
   isRecordingEligibleStatus,
+  normalizeFollowUpOutcomeFilter,
   getCurrentTimeHHMM,
   toTimeInputValue,
   extractApiErrorMessage,
@@ -139,7 +140,7 @@ export default function FollowUpPage() {
       const urlTab = params.get("tab");
       if (urlStart) setStartDate(urlStart);
       if (urlEnd) setEndDate(urlEnd);
-      if (urlOutcome) setOutcomeFilter(urlOutcome);
+      if (urlOutcome) setOutcomeFilter(normalizeFollowUpOutcomeFilter(urlOutcome));
       if (urlTab) setActiveTab(urlTab);
     }
   }, []);
@@ -405,6 +406,9 @@ export default function FollowUpPage() {
             }
             if (lowerOut.includes("lost")) {
               return st.includes("lost");
+            }
+            if (lowerOut.includes("delivered")) {
+              return st.includes("delivered");
             }
             return st === lowerOut;
           });

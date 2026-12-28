@@ -414,7 +414,7 @@ export default function SalesManagerDashboard() {
               <div className="row g-3 text-center">
                 {/* 1: Interested */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href={`${basePath}/follow-up?outcome=Interested`} className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Interested%20%2F%20Call%20Back`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 text-white fw-bold shadow-sm sales-manager-dashboard-box-4"
                     >
@@ -442,7 +442,7 @@ export default function SalesManagerDashboard() {
 
                 {/* 3: Negotiation */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href={`${basePath}/follow-up?outcome=Negotiation`} className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Negotiation%20%2F%20Price%20Discussion`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm sales-manager-dashboard-box-5"
                     >
@@ -456,7 +456,7 @@ export default function SalesManagerDashboard() {
 
                 {/* 4: Not Reachable */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href={`${basePath}/follow-up?outcome=Not Reachable`} className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Not%20Reachable%20%2F%20Busy`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm sales-manager-dashboard-box-6"
                     >
@@ -470,7 +470,7 @@ export default function SalesManagerDashboard() {
 
                 {/* 5: Lost Lead */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href={`${basePath}/follow-up?outcome=Lost`} className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Lost%20to%20Competitor%20%2F%20Lost%20of%20Lead`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm sales-manager-dashboard-box-7"
                     >
@@ -484,7 +484,7 @@ export default function SalesManagerDashboard() {
 
                 {/* 6: Booking Done */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href={`${basePath}/follow-up?outcome=Booking Done`} className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Booking%20Done`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm sales-manager-dashboard-box-8"
                     >
