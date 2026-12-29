@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { getTodayIsoDate } from "@/utils/dateFormat";
+import { getTodayIsoDate, formatDateDDMMYYYY } from "@/utils/dateFormat";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import axios from "axios";
@@ -194,6 +194,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
   const kpis = stats?.kpis || {};
   const pipeline = stats?.pipeline || {};
   const todayFollowups = stats?.today_followups || [];
+  const upcomingFollowUps = stats?.upcoming_follow_ups || [];
   const recentQuotations = stats?.recent_quotations || [];
   const recentFollowups = stats?.recent_followups || [];
   const recentBookings = stats?.recent_bookings || [];
@@ -459,6 +460,68 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
             )}
           </div>
 
+          {/* SECTION: UPCOMING FOLLOW-UPS (Next 7 Days) */}
+          <div className="mb-4">
+            <div className="d-flex align-items-center justify-content-between mb-3">
+              <div
+                className="text-muted fw-bold text-uppercase small sales-executive-dashboard-box"
+              >
+                UPCOMING FOLLOW-UPS (NEXT 7 DAYS)
+              </div>
+              <Link
+                href={`${basePath}/follow-up?tab=upcoming`}
+                className="text-decoration-none text-muted fw-semibold small d-inline-flex align-items-center gap-1 ui-box-fs-12-2"
+              >
+                <span>View All</span>
+                <i className="bi bi-chevron-right fs-8"></i>
+              </Link>
+            </div>
+
+            <div className="card border rounded-4 p-3 mb-0 bg-white shadow-sm">
+              {isLoadingStats ? (
+                <div className="text-center py-3 text-muted small">
+                  <CustomLoader variant="inline" className="text-secondary me-2" />
+                  Loading upcoming follow-ups...
+                </div>
+              ) : upcomingFollowUps.length === 0 ? (
+                <div className="text-center py-3 text-muted small">
+                  No upcoming follow-ups in the next 7 days.
+                </div>
+              ) : (
+                upcomingFollowUps.map((item, idx) => (
+                  <React.Fragment key={item.id || idx}>
+                    <div className="py-2 d-flex align-items-start justify-content-between gap-2">
+                      <div>
+                        <h6 className="fw-bold text-dark mb-0 fs-6">{item.customer_name}</h6>
+                        <div className="d-flex align-items-center gap-2 text-secondary small mt-1 ui-text-fs-13">
+                          <i className="bi bi-car-front"></i>
+                          <span>{item.vehicle || "Vehicle"}</span>
+                        </div>
+                        {item.phone && (
+                          <div className="text-muted small mt-1 ui-box-fs-12-2">
+                            <i className="bi bi-telephone me-1"></i>
+                            {item.phone}
+                          </div>
+                        )}
+                      </div>
+                      <span
+                        className="badge fw-bold px-2 py-1 rounded-1 ui-text-fs-11-spaced text-nowrap"
+                        style={{ backgroundColor: "#EFF6FF", color: "#2563EB" }}
+                      >
+                        {item.next_follow_up_date
+                          ? formatDateDDMMYYYY(item.next_follow_up_date)
+                          : "Scheduled"}
+                      </span>
+                    </div>
+                    {idx < upcomingFollowUps.length - 1 && (
+                      <hr className="my-2 ui-divider-bordered" />
+                    )}
+                  </React.Fragment>
+                ))
+              )}
+            </div>
+          </div>
+
           {/* SECTION: MY SALES PIPELINE (6 Follow-Up Outcome Statuses as done in Admin) */}
           <div className="card border rounded-4 p-4 bg-white shadow-sm mb-4">
             <div className="d-flex align-items-center justify-content-between mb-4">
@@ -589,7 +652,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                 {recentFollowups.map((fu, idx) => (
                   <div
                     key={fu.id || idx}
-                    className="card border rounded-4 p-3 bg-white shadow-sm d-flex flex-row align-items-center justify-content-between"
+                    className="card border rounded-4 p-3 mb-0 bg-white shadow-sm d-flex flex-row align-items-center justify-content-between"
                   >
                     <div>
                       <h6 className="fw-bold text-dark mb-0 small">{fu.name}</h6>
@@ -706,7 +769,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                 {recentQuotations.map((q, idx) => (
                   <div
                     key={q.id || idx}
-                    className="card border rounded-4 p-3 bg-white shadow-sm d-flex flex-row align-items-center justify-content-between"
+                    className="card border rounded-4 p-3 mb-0 bg-white shadow-sm d-flex flex-row align-items-center justify-content-between"
                   >
                     <div className="d-flex align-items-center gap-3">
                       <div
@@ -765,7 +828,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                 {recentBookings.map((b, idx) => (
                   <div
                     key={b.id || idx}
-                    className="card border rounded-4 p-3 bg-white shadow-sm d-flex flex-row align-items-center justify-content-between position-relative overflow-hidden sales-executive-dashboard-box-5"
+                    className="card border rounded-4 p-3 mb-0 bg-white shadow-sm d-flex flex-row align-items-center justify-content-between position-relative overflow-hidden sales-executive-dashboard-box-5"
                   >
                     <div className="d-flex align-items-center gap-3">
                       <div
