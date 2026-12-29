@@ -805,6 +805,14 @@ export default function LeadsPage() {
       editModels.find((m) => String(m.id) === String(editLead.model_id))?.name || "General Inquiry"
     );
 
+    const selectedEditUser = editLead.assigned_user_name
+      ? usersList.find(
+          (u) =>
+            `${u.name} (${u.role || "Executive"})` === editLead.assigned_user_name ||
+            u.name === editLead.assigned_user_name
+        )
+      : null;
+
     setIsSubmitting(true);
     try {
       const response = await axios.put(`${API_URL}/leads/${editLead.id}`, {
@@ -828,7 +836,8 @@ export default function LeadsPage() {
         source_id: editLead.source_id || null,
         status_id: editLead.status_id || null,
         status_name: editLead.status_name || "New",
-        assigned_user_name: editLead.assigned_user_name,
+        assigned_to: selectedEditUser ? selectedEditUser.id : (editLead.assigned_to || null),
+        assigned_user_name: selectedEditUser ? selectedEditUser.name : editLead.assigned_user_name,
       });
 
       if (response.data && response.data.status) {
@@ -2236,6 +2245,18 @@ export default function LeadsPage() {
                                       className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark ui-btn-fs-14"
                                       onClick={() => {
                                         setActiveActionMenuId(null);
+                                        const matchedUser =
+                                          (lead.assigned_to &&
+                                            usersList.find((u) => String(u.id) === String(lead.assigned_to))) ||
+                                          usersList.find(
+                                            (u) =>
+                                              `${u.name} (${u.role || "Executive"})` ===
+                                                (lead.assigned_to_display || lead.assigned_user_name) ||
+                                              u.name === (lead.assigned_user?.name || lead.assigned_user_name)
+                                          );
+                                        const resolvedAssignedOption = matchedUser
+                                          ? `${matchedUser.name} (${matchedUser.role || "Executive"})`
+                                          : (lead.assigned_to_display || lead.assigned_user_name || executiveOptions[0] || "");
                                         setEditLead({
                                           id: lead.id,
                                           name: lead.name,
@@ -2258,7 +2279,8 @@ export default function LeadsPage() {
                                           source_id: lead.source_id || "",
                                           status_id: lead.status_id || "",
                                           status_name: lead.status_name || lead.status?.name || "New",
-                                          assigned_user_name: lead.assigned_user_name || "David Miller (Sales Executive)",
+                                          assigned_to: lead.assigned_to || matchedUser?.id || "",
+                                          assigned_user_name: resolvedAssignedOption,
                                         });
                                         if (lead.brand_id) fetchEditModels(lead.brand_id);
                                         if (lead.model_id) fetchEditVariants(lead.model_id);
