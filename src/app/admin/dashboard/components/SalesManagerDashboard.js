@@ -110,6 +110,7 @@ export default function SalesManagerDashboard() {
   const kpis = stats?.kpis || {};
   const pipeline = stats?.pipeline || {};
   const upcomingDeliveries = stats?.upcoming_deliveries || [];
+  const upcomingFollowUps = stats?.upcoming_follow_ups || [];
 
   return (
     <div className="container-fluid px-0 pb-5">
@@ -414,7 +415,7 @@ export default function SalesManagerDashboard() {
               <div className="row g-3 text-center">
                 {/* 1: Interested */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href={`${basePath}/follow-up?outcome=Interested`} className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Interested%20%2F%20Call%20Back`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 text-white fw-bold shadow-sm sales-manager-dashboard-box-4"
                     >
@@ -442,7 +443,7 @@ export default function SalesManagerDashboard() {
 
                 {/* 3: Negotiation */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href={`${basePath}/follow-up?outcome=Negotiation`} className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Negotiation%20%2F%20Price%20Discussion`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm sales-manager-dashboard-box-5"
                     >
@@ -456,7 +457,7 @@ export default function SalesManagerDashboard() {
 
                 {/* 4: Not Reachable */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href={`${basePath}/follow-up?outcome=Not Reachable`} className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Not%20Reachable%20%2F%20Busy`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm sales-manager-dashboard-box-6"
                     >
@@ -470,7 +471,7 @@ export default function SalesManagerDashboard() {
 
                 {/* 5: Lost Lead */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href={`${basePath}/follow-up?outcome=Lost`} className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Lost%20to%20Competitor%20%2F%20Lost%20of%20Lead`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm sales-manager-dashboard-box-7"
                     >
@@ -484,7 +485,7 @@ export default function SalesManagerDashboard() {
 
                 {/* 6: Booking Done */}
                 <div className="col-4 col-sm-4 col-md-2">
-                  <Link href={`${basePath}/follow-up?outcome=Booking Done`} className="text-decoration-none text-dark d-block">
+                  <Link href={`${basePath}/follow-up?outcome=Booking%20Done`} className="text-decoration-none text-dark d-block">
                     <div
                       className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm sales-manager-dashboard-box-8"
                     >
@@ -569,6 +570,73 @@ export default function SalesManagerDashboard() {
 
         {/* Right Column (Desktop: col-lg-5, col-xl-4) */}
         <div className="col-12 col-lg-5 col-xl-4">
+          {/* SECTION: UPCOMING FOLLOW-UPS (Next 7 Days) */}
+          <div className="mb-4">
+            <div className="d-flex align-items-center justify-content-between mb-2">
+              <span
+                className="text-muted fw-bold text-uppercase small sales-manager-dashboard-text-3"
+              >
+                UPCOMING FOLLOW-UPS (NEXT 7 DAYS)
+              </span>
+              <Link
+                href={`${basePath}/follow-up?tab=upcoming`}
+                className="text-decoration-none text-muted fw-semibold small ui-text-fs-13"
+              >
+                View All
+              </Link>
+            </div>
+
+            <div className="card border rounded-4 p-3 bg-white shadow-sm">
+              {isLoadingStats ? (
+                <div className="text-center py-3 text-muted small">
+                  <CustomLoader variant="inline" className="text-primary me-2" />
+                  Loading upcoming follow-ups...
+                </div>
+              ) : upcomingFollowUps.length === 0 ? (
+                <div className="text-center py-3 text-muted small">
+                  No upcoming follow-ups in the next 7 days.
+                </div>
+              ) : (
+                upcomingFollowUps.map((item, idx) => (
+                  <React.Fragment key={item.id || idx}>
+                    <div className="py-2 d-flex align-items-start justify-content-between gap-2">
+                      <div>
+                        <h6 className="fw-bold text-dark mb-0 fs-6">{item.customer_name}</h6>
+                        <div className="d-flex align-items-center gap-2 text-secondary small mt-1 ui-text-fs-13">
+                          <i className="bi bi-car-front"></i>
+                          <span>{item.vehicle || "Vehicle"}</span>
+                        </div>
+                        <div className="d-flex align-items-center gap-2 text-muted small mt-1 ui-box-fs-12-2 flex-wrap">
+                          {item.phone && (
+                            <span>
+                              <i className="bi bi-telephone me-1"></i>
+                              {item.phone}
+                            </span>
+                          )}
+                          <span>
+                            <i className="bi bi-person me-1"></i>
+                            {item.rep || "Sales Representative"}
+                          </span>
+                        </div>
+                      </div>
+                      <span
+                        className="badge fw-bold px-2 py-1 rounded-1 ui-text-fs-11-spaced text-nowrap"
+                        style={{ backgroundColor: "#EFF6FF", color: "#2563EB" }}
+                      >
+                        {item.next_follow_up_date
+                          ? formatDateDDMMYYYY(item.next_follow_up_date)
+                          : "Scheduled"}
+                      </span>
+                    </div>
+                    {idx < upcomingFollowUps.length - 1 && (
+                      <hr className="my-2 ui-divider-bordered" />
+                    )}
+                  </React.Fragment>
+                ))
+              )}
+            </div>
+          </div>
+
           {/* SECTION: UPCOMING DELIVERIES (Dynamic Delivery Data as done in Admin) */}
           <div className="mb-4">
             <span
