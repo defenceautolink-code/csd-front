@@ -123,7 +123,7 @@ export default function ExpenseDetailPage() {
       payment_type: isOnline ? "Online" : "Offline",
       payment_method: item.payment_method || (isOnline ? "Bank Transfer" : "Cash"),
       reference_no: item.reference_no || "",
-      remark: item.description || item.remark || "",
+      remark: item.remark || "",
       date: item.expense_date || item.date || (item.created_at ? item.created_at.split("T")[0] : new Date().toISOString().split("T")[0]),
       category_id: item.category_id || item.category?.id || "",
       category_name: item.category?.name || item.title || "",
@@ -243,16 +243,13 @@ export default function ExpenseDetailPage() {
     );
     const catId = selectedCat ? Number(selectedCat.id) : (Number(formData.category_id) || 1);
 
-    const addSuffix = formData.remark || formData.invoice_no.trim() || "";
     setIsSubmitting(true);
     try {
       const apiPayload = {
         expense_date: formData.date || new Date().toISOString().split("T")[0],
         category_id: catId,
         title: formData.title,
-        description: formData.party_name
-          ? `${formData.party_name.trim()}${addSuffix ? ` - ${addSuffix}` : ""}`
-          : (formData.remark || formData.title),
+        description: formData.party_name.trim(),
         pay_by: formData.pay_by.trim(),
         amount: parseFloat(formData.amount),
         payment_method: formData.payment_type === "Offline" ? "Cash" : "Bank Transfer",
@@ -330,16 +327,13 @@ export default function ExpenseDetailPage() {
     );
     const catId = selectedCat ? Number(selectedCat.id) : 1;
 
-    const editSuffix = editItem.remark || (editItem.invoice_no || "").trim() || "";
     setIsSubmitting(true);
     try {
       const apiPayload = {
         expense_date: editItem.date || new Date().toISOString().split("T")[0],
         category_id: catId,
         title: editItem.title,
-        description: editItem.party_name
-          ? `${editItem.party_name.trim()}${editSuffix ? ` - ${editSuffix}` : ""}`
-          : (editItem.remark || editItem.title),
+        description: editItem.party_name.trim(),
         pay_by: editItem.pay_by.trim(),
         amount: parseFloat(editItem.amount),
         payment_method: editItem.payment_type === "Offline" ? "Cash" : "Bank Transfer",
@@ -474,7 +468,7 @@ export default function ExpenseDetailPage() {
       "Invoice No",
       "Date",
       "Expense Title",
-      "Party Name",
+      "Remark",
       "Amount",
       "Payment Type",
       "Reference No",
@@ -752,7 +746,7 @@ export default function ExpenseDetailPage() {
                     <input
                       type="text"
                       className="form-control border-start-0"
-                      placeholder="Search party, invoice..."
+                      placeholder="Search remark, invoice..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -779,7 +773,7 @@ export default function ExpenseDetailPage() {
                   <th className="text-center ui-head-cell-w-65">Actions</th>
                   <th className="expense-detail-head-cell">Invoice & Date</th>
                   <th>Expense Title</th>
-                  <th className="ui-head-cell-minw-160">Party Name</th>
+                  <th className="ui-head-cell-minw-160">Remark</th>
                   <th className="expense-detail-head-cell-2">Amount</th>
                   <th className="ui-head-cell-w-125">Payment Type</th>
                   <th className="expense-detail-head-cell-3">Paid By</th>
@@ -1607,7 +1601,7 @@ export default function ExpenseDetailPage() {
                     <span className="fw-bold text-primary">{viewItem.title}</span>
                   </div>
                   <div className="list-group-item d-flex justify-content-between px-0 py-2">
-                    <span className="text-muted">Party / Vendor:</span>
+                    <span className="text-muted">Remark:</span>
                     <span className="fw-bold">{viewItem.party_name}</span>
                   </div>
                   <div className="list-group-item d-flex justify-content-between px-0 py-2">
@@ -1701,7 +1695,7 @@ export default function ExpenseDetailPage() {
                     <strong>Invoice:</strong> {deleteTarget.invoice_no}
                   </div>
                   <div>
-                    <strong>Party:</strong> {deleteTarget.party_name}
+                    <strong>Remark:</strong> {deleteTarget.party_name}
                   </div>
                   <div className="text-danger fw-bold mt-1">
                     Amount: ₹{Number(deleteTarget.amount).toLocaleString("en-IN")}
