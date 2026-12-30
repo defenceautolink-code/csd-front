@@ -138,10 +138,37 @@ export default function FollowUpPage() {
       const urlEnd = params.get("end_date") || params.get("to_date");
       const urlOutcome = params.get("outcome");
       const urlTab = params.get("tab");
+      const urlLeadId = params.get("lead_id");
+      const urlCustomerName = params.get("customer_name") || "";
+      const urlPhone = params.get("phone") || "";
+      const urlVehicle = params.get("vehicle") || "";
+      const urlOpenLog = params.get("open_log") === "1";
       if (urlStart) setStartDate(urlStart);
       if (urlEnd) setEndDate(urlEnd);
       if (urlOutcome) setOutcomeFilter(normalizeFollowUpOutcomeFilter(urlOutcome));
       if (urlTab) setActiveTab(urlTab);
+      if (urlOpenLog && urlLeadId) {
+        setSelectedLead(urlCustomerName || null);
+        setCallLog({
+          lead_id: Number(urlLeadId) || urlLeadId,
+          customer: urlCustomerName,
+          phone: urlPhone,
+          vehicle: urlVehicle,
+          outcome: "",
+          interaction_date: getTodayDate(),
+          interaction_time: getCurrentTimeHHMM(),
+          nextDate: "",
+          type: "",
+          nextTime: "10:00",
+          notes: "",
+          request_discount: false,
+          discount_amount: "",
+          proposed_price: "",
+          discount_reason: "",
+        });
+        setIsCustomerLocked(true);
+        setShowLogModal(true);
+      }
     }
   }, []);
   const [currentPage, setCurrentPage] = useState(1);
@@ -295,7 +322,6 @@ export default function FollowUpPage() {
   ) => {
     try {
       setLoading(true);
-      fetchFollowUpStats(from, to);
       const params = {
         page: page,
         per_page: limit,
@@ -568,13 +594,32 @@ export default function FollowUpPage() {
       showToast("Please enter Call Notes & Conversation Summary.", "warning");
       return;
     }
+    const todayDate = getTodayDate();
+    const nowTime = getCurrentTimeHHMM();
+    const followUpDateVal = callLog.interaction_date || todayDate;
+    const followUpTimeVal = toTimeInputValue(callLog.interaction_time, nowTime);
+
+    if (followUpDateVal === todayDate && followUpTimeVal < nowTime) {
+      showToast("Follow Up Time cannot be in the past for today's date.", "warning");
+      return;
+    }
+
     const minNextFollowUpDate =
-      callLog.interaction_date && callLog.interaction_date > getTodayDate()
-        ? callLog.interaction_date
-        : getTodayDate();
+      followUpDateVal > todayDate ? followUpDateVal : todayDate;
     if (callLog.nextDate && callLog.nextDate < minNextFollowUpDate) {
       showToast("Next Follow Up Date cannot be earlier than Follow Up Date or today.", "warning");
       return;
+    }
+    if (callLog.nextDate) {
+      const nextTimeVal = toTimeInputValue(callLog.nextTime, nowTime);
+      if (callLog.nextDate === todayDate && nextTimeVal < nowTime) {
+        showToast("Next Follow Up Time cannot be in the past for today's date.", "warning");
+        return;
+      }
+      if (callLog.nextDate === followUpDateVal && nextTimeVal < followUpTimeVal) {
+        showToast("Next Follow Up Time cannot be earlier than Follow Up Time.", "warning");
+        return;
+      }
     }
 
     try {
@@ -1646,6 +1691,11 @@ export default function FollowUpPage() {
                         }}
                       >
                         <option value="">-- Choose Existing Inquiry to Auto-fill --</option>
+                        {callLog.lead_id && !leadsList.some((l) => String(l.id) === String(callLog.lead_id)) && (
+                          <option value={callLog.lead_id}>
+                            {callLog.customer || "Customer"} ({callLog.phone || "-"}) - {callLog.vehicle || "General Inquiry"}
+                          </option>
+                        )}
                         {leadsList.map((l) => (
                           <option key={l.id} value={l.id}>
                             {l.name} ({l.phone}) - {l.model_variant || "General Inquiry"}
@@ -1727,11 +1777,13 @@ export default function FollowUpPage() {
                         onChange={(e) => {
                           const val = e.target.value;
                           const today = getTodayDate();
-                          if (val && val < today) {
-                            setCallLog({ ...callLog, interaction_date: today });
-                            return;
+                          const nowTime = getCurrentTimeHHMM();
+                          const nextInteractionDate = val && val < today ? today : val;
+                          let nextInteractionTime = callLog.interaction_time;
+                          if (nextInteractionDate === today && nextInteractionTime && toTimeInputValue(nextInteractionTime, nowTime) < nowTime) {
+                            nextInteractionTime = nowTime;
                           }
-                          setCallLog({ ...callLog, interaction_date: val });
+                          setCallLog({ ...callLog, interaction_date: nextInteractionDate, interaction_time: nextInteractionTime });
                         }}
                         required
                       />
@@ -1744,13 +1796,23 @@ export default function FollowUpPage() {
                       <input
                         type="time"
                         className="form-control"
+                        min={callLog.interaction_date === getTodayDate() ? getCurrentTimeHHMM() : undefined}
                         onClick={(e) => {
                           try {
                             e.target.showPicker?.();
                           } catch (err) { }
                         }}
                         value={toTimeInputValue(callLog.interaction_time, getCurrentTimeHHMM())}
-                        onChange={(e) => setCallLog({ ...callLog, interaction_time: e.target.value })}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          const nowTime = getCurrentTimeHHMM();
+                          if (callLog.interaction_date === getTodayDate() && val && val < nowTime) {
+                            showToast("Follow Up Time cannot be earlier than current time.", "warning");
+                            setCallLog({ ...callLog, interaction_time: nowTime });
+                            return;
+                          }
+                          setCallLog({ ...callLog, interaction_time: val });
+                        }}
                         required
                       />
                     </div>
@@ -1768,12 +1830,20 @@ export default function FollowUpPage() {
                         value={callLog.nextDate}
                         onChange={(e) => {
                           const val = e.target.value;
-                          const minDate = callLog.interaction_date && callLog.interaction_date > getTodayDate() ? callLog.interaction_date : getTodayDate();
-                          if (val && val < minDate) {
-                            setCallLog({ ...callLog, nextDate: minDate });
-                            return;
+                          const today = getTodayDate();
+                          const nowTime = getCurrentTimeHHMM();
+                          const minDate = callLog.interaction_date && callLog.interaction_date > today ? callLog.interaction_date : today;
+                          const resolvedDate = val && val < minDate ? minDate : val;
+                          let resolvedNextTime = callLog.nextTime;
+                          const currentNextTime = toTimeInputValue(resolvedNextTime, "10:00");
+                          if (resolvedDate === today && currentNextTime < nowTime) {
+                            resolvedNextTime = nowTime;
                           }
-                          setCallLog({ ...callLog, nextDate: val });
+                          const interactionTimeVal = toTimeInputValue(callLog.interaction_time, nowTime);
+                          if (resolvedDate && resolvedDate === callLog.interaction_date && toTimeInputValue(resolvedNextTime, nowTime) < interactionTimeVal) {
+                            resolvedNextTime = interactionTimeVal;
+                          }
+                          setCallLog({ ...callLog, nextDate: resolvedDate, nextTime: resolvedNextTime });
                         }}
                       />
                     </div>
@@ -1783,13 +1853,38 @@ export default function FollowUpPage() {
                       <input
                         type="time"
                         className="form-control"
+                        min={(() => {
+                          const today = getTodayDate();
+                          const nowTime = getCurrentTimeHHMM();
+                          let minT = callLog.nextDate === today ? nowTime : "";
+                          if (callLog.nextDate && callLog.nextDate === callLog.interaction_date) {
+                            const intTime = toTimeInputValue(callLog.interaction_time, nowTime);
+                            if (!minT || intTime > minT) minT = intTime;
+                          }
+                          return minT || undefined;
+                        })()}
                         onClick={(e) => {
                           try {
                             e.target.showPicker?.();
                           } catch (err) { }
                         }}
-                        value={toTimeInputValue(callLog.nextTime, "10:00")}
-                        onChange={(e) => setCallLog({ ...callLog, nextTime: e.target.value })}
+                        value={toTimeInputValue(callLog.nextTime, callLog.nextDate === getTodayDate() ? getCurrentTimeHHMM() : "10:00")}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          const today = getTodayDate();
+                          const nowTime = getCurrentTimeHHMM();
+                          let minT = callLog.nextDate === today ? nowTime : "";
+                          if (callLog.nextDate && callLog.nextDate === callLog.interaction_date) {
+                            const intTime = toTimeInputValue(callLog.interaction_time, nowTime);
+                            if (!minT || intTime > minT) minT = intTime;
+                          }
+                          if (minT && val && val < minT) {
+                            showToast("Next Follow Up Time cannot be earlier than current time.", "warning");
+                            setCallLog({ ...callLog, nextTime: minT });
+                            return;
+                          }
+                          setCallLog({ ...callLog, nextTime: val });
+                        }}
                       />
                     </div>
 

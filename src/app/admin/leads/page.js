@@ -2532,6 +2532,11 @@ export default function LeadsPage() {
                           setFormData({ ...formData, phone: onlyNums });
                         }}
                       />
+                      {formData.phone && !/^[6-9]/.test(formData.phone) && (
+                        <small className="text-danger d-block mt-1">
+                          Mobile number must start with 6, 7, 8, or 9.
+                        </small>
+                      )}
                     </div>
 
                     <div className="col-md-4">

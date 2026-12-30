@@ -371,21 +371,30 @@ export default function QuotationDetailsPage() {
   const clientPhone = quotation.customer_phone || quotation.lead?.phone || "";
   const grandTotal = Number(quotation.grand_total || 0);
 
-  // Executive info
+  // Sender / Executive info (role-based label + own contact number)
+  const sender =
+    quotation.creator ||
+    quotation.user ||
+    quotation.lead?.assigned_user ||
+    quotation.lead?.assignedUser ||
+    null;
+  const getRoleLabel = (role) => {
+    const r = String(role || "").trim().toLowerCase();
+    if (r === "super admin" || r === "admin") return "Admin";
+    if (r === "sales manager") return "Sales Manager";
+    if (r === "sales executive") return "Sales Executive";
+    if (r === "backoffice" || r === "back office") return "Back Office";
+    return role ? String(role).trim() : "Executive";
+  };
+  const senderRoleLabel = getRoleLabel(sender?.role);
   const executiveName =
+    sender?.name ||
     quotation.executive_name ||
-    quotation.creator?.name ||
-    quotation.user?.name ||
-    quotation.lead?.assigned_user?.name ||
     "Admin User";
   const executivePhone =
+    sender?.phone ||
+    sender?.mobile ||
     quotation.executive_phone ||
-    quotation.creator?.phone ||
-    quotation.creator?.mobile ||
-    quotation.user?.phone ||
-    quotation.user?.mobile ||
-    quotation.lead?.assigned_user?.phone ||
-    quotation.lead?.assigned_user?.mobile ||
     "";
 
   return (
@@ -693,7 +702,7 @@ export default function QuotationDetailsPage() {
             <div className="mt-4 pt-3 border-top d-flex justify-content-between align-items-end quotation-print-exec ui-text-fs-13">
               <div>
                 <div className="fw-bold text-dark">
-                  Executive: <span className="text-primary">{executiveName}</span>
+                  {senderRoleLabel}: <span className="text-primary">{executiveName}</span>
                 </div>
                 {executivePhone ? (
                   <div className="text-muted">
