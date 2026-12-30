@@ -310,27 +310,15 @@ export default function LeadDetailPage() {
   });
 
   const handleOpenFollowUpModal = () => {
-    const today = getTodayDate();
-    const nowTime = getCurrentTimeHHMM();
-    const nextDate = new Date();
-    nextDate.setDate(nextDate.getDate() + 3);
-    const nextDateStr = nextDate.toISOString().split("T")[0];
-
-    setFollowUpForm({
-      outcome: "Interested / Call Back",
-      type: "Telephonic",
-      follow_up_date: today,
-      follow_up_time: nowTime,
-      next_follow_up_date: nextDateStr,
-      next_follow_up_time: "10:00",
-      notes: "",
-      request_discount: false,
-      discount_amount: "",
-      proposed_price: "",
-      discount_reason: "",
+    if (!lead?.id) return;
+    const query = new URLSearchParams({
+      lead_id: String(lead.id),
+      customer_name: lead.name || "",
+      phone: lead.phone || "",
+      vehicle: lead.model_variant || lead.brand_name || "",
+      open_log: "1",
     });
-    setFollowUpRecordingFile(null);
-    setShowFollowUpModal(true);
+    router.push(`/admin/follow-up?${query.toString()}`);
   };
 
   // Quotations state
@@ -1700,178 +1688,6 @@ export default function LeadDetailPage() {
             </div>
           )}
         </div>
-
-        {/* Modal: Log Follow-Up Call */}
-        {showFollowUpModal && (
-          <div className="modal-backdrop-custom">
-            <div className="modal-dialog-custom ui-box-maxw-520" onClick={(e) => e.stopPropagation()}>
-              <div className="modal-header-custom d-flex justify-content-between align-items-center">
-                <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold">
-                  <i className="bi bi-telephone-outbound-fill text-success me-2"></i> Log Follow-Up Interaction
-                </h5>
-                <button type="button" className="btn-close btn-close-white" onClick={() => setShowFollowUpModal(false)}></button>
-              </div>
-
-              <form onSubmit={handleSubmitFollowUp}>
-                <div className="modal-body-custom py-3">
-                  <div className="row g-3">
-                    <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small">
-                        Status <span className="text-danger">*</span>
-                      </label>
-                      <select
-                        className="form-select"
-                        value={followUpForm.outcome}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          const isNeg = val.toLowerCase().includes("negotiation");
-                          setFollowUpForm({
-                            ...followUpForm,
-                            outcome: val,
-                            request_discount: isNeg ? followUpForm.request_discount : false,
-                          });
-                        }}
-                        required
-                      >
-                        {FOLLOW_UP_STATUS_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt}>{opt}</option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small">
-                        <i className="bi bi-calendar-event me-1 text-primary"></i> Follow Up Date <span className="text-danger">*</span>
-                      </label>
-                      <DateInput
-                        
-                        className="form-control"
-                        value={followUpForm.follow_up_date || ""}
-                        onChange={(e) => setFollowUpForm({ ...followUpForm, follow_up_date: e.target.value })}
-                        required
-                      />
-                    </div>
-
-                    <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small">
-                        <i className="bi bi-clock me-1 text-primary"></i> Follow Up Time <span className="text-danger">*</span>
-                      </label>
-                      <input
-                        type="time"
-                        className="form-control"
-                        onClick={(e) => {
-                          try {
-                            e.target.showPicker?.();
-                          } catch (err) { }
-                        }}
-                        value={toTimeInputValue(followUpForm.follow_up_time, getCurrentTimeHHMM())}
-                        onChange={(e) => setFollowUpForm({ ...followUpForm, follow_up_time: e.target.value })}
-                        required
-                      />
-                    </div>
-
-                    <div className="col-12">
-                      <label className="form-label text-dark fw-bold small">
-                        <i className="bi bi-mic-fill text-primary me-1"></i>
-                        Call Recording Audio (Optional)
-                      </label>
-                      <div className="d-flex align-items-center gap-2">
-                        <input
-                          type="file"
-                          className="form-control"
-                          accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.amr,.3gp,.3gpp,.webm,.mp4,.mpeg,.mpga,.flac,.wma"
-                          onChange={(e) => setFollowUpRecordingFile(e.target.files?.[0] || null)}
-                        />
-                        {followUpRecordingFile && (
-                          <button
-                            type="button"
-                            className="btn btn-sm btn-outline-danger flex-shrink-0"
-                            onClick={() => setFollowUpRecordingFile(null)}
-                            title="Remove selected audio"
-                          >
-                            <i className="bi bi-x-lg"></i>
-                          </button>
-                        )}
-                      </div>
-                      {followUpRecordingFile && (
-                        <div className="form-text text-success small">
-                          <i className="bi bi-file-earmark-music me-1"></i>
-                          Selected: {followUpRecordingFile.name} ({(followUpRecordingFile.size / 1024 / 1024).toFixed(2)} MB)
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="col-12">
-                      <label className="form-label text-dark fw-bold small">
-                        Discussion Notes / Feedback <span className="text-danger">*</span>
-                      </label>
-                      <textarea
-                        className="form-control"
-                        rows="3"
-                        placeholder="What did the customer say? What are the next steps?"
-                        required
-                        value={followUpForm.notes}
-                        onChange={(e) => setFollowUpForm({ ...followUpForm, notes: e.target.value })}
-                      ></textarea>
-                    </div>
-
-                    <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small">
-                        <i className="bi bi-calendar-plus me-1 text-success"></i> Next Follow Up Date
-                      </label>
-                      <DateInput
-                        
-                        className="form-control"
-                        min={getTodayDate()}
-                        onClick={(e) => {
-                          try {
-                            e.target.showPicker?.();
-                          } catch (err) { }
-                        }}
-                        value={followUpForm.next_follow_up_date || ""}
-                        onChange={(e) => {
-                          const val = e.target.value;
-                          const today = getTodayDate();
-                          if (val && val < today) {
-                            setFollowUpForm({ ...followUpForm, next_follow_up_date: today });
-                            return;
-                          }
-                          setFollowUpForm({ ...followUpForm, next_follow_up_date: val });
-                        }}
-                      />
-                    </div>
-
-                    <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small">
-                        <i className="bi bi-alarm me-1 text-success"></i> Next Follow Up Time
-                      </label>
-                      <input
-                        type="time"
-                        className="form-control"
-                        onClick={(e) => {
-                          try {
-                            e.target.showPicker?.();
-                          } catch (err) { }
-                        }}
-                        value={toTimeInputValue(followUpForm.next_follow_up_time, "10:00")}
-                        onChange={(e) => setFollowUpForm({ ...followUpForm, next_follow_up_time: e.target.value })}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="modal-footer-custom d-flex justify-content-between">
-                  <button type="button" className="btn btn-outline-custom" onClick={() => setShowFollowUpModal(false)}>
-                    Cancel
-                  </button>
-                  <button type="submit" className="btn btn-success" disabled={isSubmittingFollowUp}>
-                    {isSubmittingFollowUp && <CustomLoader variant="inline" className="me-1" />}{isSubmittingFollowUp ? "Saving..." : "Record Interaction"}
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
 
         {/* Modal: Convert Deal */}
         {showConvertModal && lead && (
