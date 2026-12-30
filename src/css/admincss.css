@@ -4762,8 +4762,10 @@ h1.page-title.text-white {
 
 /* Deals & Bookings Page, Expense Details Page, Follow-Ups Page, Invoice Page, Leads Pipeline Page, Quotations List Page */
 :where(.ui-box-minw-185) {
-  width: auto !important;
-  min-width: 155px !important;
+  width: 145px !important;
+  min-width: 145px !important;
+  width: 180px !important;
+  min-width: 180px !important;
 }
 
 /* Sales Executive Leads Page */
@@ -5139,7 +5141,8 @@ h1.page-title.text-white {
 
 /* Admin Blogs Page, Contact Inquiries Page, CMS Pages, Deals & Bookings Page, Expense Details Page, Invoice Page, Petrol Allowance Page, Lead 360 Detail Page, Vehicle Models Page, Update Price Page, Vehicle Variants Page */
 :where(.ui-head-cell-w-160) {
-  width: 160px !important;
+  width: 135px !important;
+  width: 125px !important;
 }
 
 /* Convert Deal Modal */
@@ -6229,7 +6232,8 @@ h1.page-title.text-white {
 
 /* Deals & Bookings Page, Expense Details Page, Users & Team Page */
 :where(.ui-box-w-200) {
-  width: 200px !important;
+  width: 165px !important;
+  width: 145px !important;
 }
 
 /* Lead 360 Detail Page, Users & Team Page */
@@ -6465,7 +6469,9 @@ h1.page-title.text-white {
 
 /* Expense Details Page, Follow-Ups Page, Leads Pipeline Page, Quotations List Page */
 :where(.ui-box-minw-175) {
-  width: auto !important;
+  width: 135px !important;
+  min-width: 135px !important;
+  width: 150px !important;
   min-width: 150px !important;
 }
 
@@ -7872,4 +7878,21 @@ h1.page-title.text-white {
   color: #FFFFFF !important;
   font-size: 0.85rem !important;
   letter-spacing: 0.5px !important;
+}
+
+/* Keep DateInput compact inside Bootstrap .input-group filter bars */
+.input-group>.date-input-wrapper {
+  flex: 1 1 auto;
+  width: 1%;
+  min-width: 0;
+}
+
+.input-group>.date-input-wrapper>.form-control {
+  min-width: 0;
+  width: 100%;
+}
+
+.input-group>.date-input-wrapper:not(:first-child)>.form-control {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
 }

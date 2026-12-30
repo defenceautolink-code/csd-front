@@ -1641,7 +1641,7 @@ export default function FollowUpPage() {
                               vehicle: selected.model_variant || "",
                             });
                           } else {
-                            setCallLog({ ...callLog, lead_id: null });
+                            setCallLog({ ...callLog, lead_id: null, customer: "", phone: "", vehicle: "" });
                           }
                         }}
                       >
@@ -1660,10 +1660,13 @@ export default function FollowUpPage() {
                       </label>
                       <input
                         type="text"
-                        className="form-control"
+                        className="form-control bg-light"
                         value={callLog.customer}
-                        readOnly={isCustomerLocked}
-                        onChange={(e) => setCallLog({ ...callLog, customer: e.target.value })}
+                        readOnly
+                        disabled
+                        tabIndex={-1}
+                        style={{ pointerEvents: "none" }}
+                        placeholder="Select an inquiry above"
                         required
                       />
                     </div>
@@ -1674,10 +1677,13 @@ export default function FollowUpPage() {
                       </label>
                       <input
                         type="tel"
-                        className="form-control"
+                        className="form-control bg-light"
                         value={callLog.phone}
-                        readOnly={isCustomerLocked}
-                        onChange={(e) => setCallLog({ ...callLog, phone: e.target.value })}
+                        readOnly
+                        disabled
+                        tabIndex={-1}
+                        style={{ pointerEvents: "none" }}
+                        placeholder="Auto-filled from inquiry"
                         required
                       />
                     </div>
@@ -1715,10 +1721,18 @@ export default function FollowUpPage() {
                         Follow Up Date <span className="text-danger">*</span>
                       </label>
                       <DateInput
-                        
                         className="form-control"
+                        min={getTodayDate()}
                         value={callLog.interaction_date}
-                        onChange={(e) => setCallLog({ ...callLog, interaction_date: e.target.value })}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          const today = getTodayDate();
+                          if (val && val < today) {
+                            setCallLog({ ...callLog, interaction_date: today });
+                            return;
+                          }
+                          setCallLog({ ...callLog, interaction_date: val });
+                        }}
                         required
                       />
                     </div>

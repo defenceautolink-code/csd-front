@@ -77,7 +77,7 @@ export default function DateInput({
   };
 
   return (
-    <div className="position-relative d-flex align-items-center" style={style}>
+    <div className="position-relative d-flex align-items-center date-input-wrapper" style={style}>
       <input
         type="text"
         id={id}
@@ -93,14 +93,14 @@ export default function DateInput({
         onChange={handleTextChange}
         onBlur={handleBlur}
         onClick={openPicker}
-        style={{ paddingRight: "2.1rem" }}
+        style={{ paddingRight: "1.65rem", paddingLeft: "0.45rem" }}
       />
       <button
         type="button"
         tabIndex={-1}
         disabled={disabled}
         onClick={openPicker}
-        className="btn btn-link p-0 border-0 position-absolute end-0 me-2 text-secondary d-flex align-items-center justify-content-center"
+        className="btn btn-link p-0 border-0 position-absolute end-0 me-1 text-secondary d-flex align-items-center justify-content-center"
         aria-label="Open calendar"
         style={{ zIndex: 2 }}
       >
