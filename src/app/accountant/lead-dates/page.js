@@ -1,5 +1,11 @@
 "use client";
-import LeadDatesPage from "@/app/admin/leads/dates/page";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
 export default function Page() {
-  return <LeadDatesPage />;
+  const router = useRouter();
+  useEffect(() => {
+    router.replace("/accountant/dashboard");
+  }, [router]);
+  return null;
 }

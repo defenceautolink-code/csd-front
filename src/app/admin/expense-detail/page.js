@@ -80,6 +80,20 @@ export default function ExpenseDetailPage() {
   };
 
   const [formData, setFormData] = useState(initialFormState);
+  const [addAttachmentFile, setAddAttachmentFile] = useState(null);
+  const [editAttachmentFile, setEditAttachmentFile] = useState(null);
+
+  const getAttachmentUrl = (path, id) => {
+    if (!path) return "";
+    if (/^https?:\/\//i.test(path)) return path;
+    const apiBase = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api").replace(/\/+$/, "");
+    if (id) {
+      return `${apiBase}/expenses/${id}/attachment`;
+    }
+    const baseUrl = apiBase.replace(/\/api$/, "");
+    const cleanPath = String(path).replace(/^\/+/, "");
+    return cleanPath.startsWith("storage/") ? `${baseUrl}/${cleanPath}` : `${baseUrl}/storage/${cleanPath}`;
+  };
 
   // Load current user from localStorage
   useEffect(() => {
@@ -193,6 +207,7 @@ export default function ExpenseDetailPage() {
       pay_by: "",
       date: new Date().toISOString().split("T")[0],
     });
+    setAddAttachmentFile(null);
     setShowAddModal(true);
   };
 
@@ -245,12 +260,23 @@ export default function ExpenseDetailPage() {
         status: "Paid",
       };
 
-      const res = await expenseApi.createExpense(apiPayload);
+      let payload = apiPayload;
+      if (addAttachmentFile) {
+        const fd = new FormData();
+        Object.entries(apiPayload).forEach(([k, v]) => {
+          if (v !== null && v !== undefined) fd.append(k, String(v));
+        });
+        fd.append("attachment", addAttachmentFile);
+        payload = fd;
+      }
+
+      const res = await expenseApi.createExpense(payload);
       if (res?.status === false) {
         showToast(res.message || "Failed to record expense.", "error");
         return;
       }
       showToast(res?.message || "Expense recorded successfully!", "success");
+      setAddAttachmentFile(null);
       setShowAddModal(false);
       await loadData();
     } catch (err) {
@@ -263,6 +289,7 @@ export default function ExpenseDetailPage() {
 
   // 2. EDIT EXPENSE DETAIL
   const handleOpenEdit = (item) => {
+    setEditAttachmentFile(null);
     setEditItem({
       ...item,
       amount: item.amount.toString(),
@@ -320,12 +347,23 @@ export default function ExpenseDetailPage() {
         status: editItem.status || "Paid",
       };
 
-      const res = await expenseApi.updateExpense(editItem.id, apiPayload);
+      let payload = apiPayload;
+      if (editAttachmentFile) {
+        const fd = new FormData();
+        Object.entries(apiPayload).forEach(([k, v]) => {
+          if (v !== null && v !== undefined) fd.append(k, String(v));
+        });
+        fd.append("attachment", editAttachmentFile);
+        payload = fd;
+      }
+
+      const res = await expenseApi.updateExpense(editItem.id, payload);
       if (res?.status === false) {
         showToast(res.message || "Failed to update expense.", "error");
         return;
       }
       showToast(res?.message || "Expense updated successfully!", "success");
+      setEditAttachmentFile(null);
       setEditItem(null);
       await loadData();
     } catch (err) {
@@ -745,19 +783,20 @@ export default function ExpenseDetailPage() {
                   <th className="expense-detail-head-cell-2">Amount</th>
                   <th className="ui-head-cell-w-125">Payment Type</th>
                   <th className="expense-detail-head-cell-3">Paid By</th>
+                  <th className="text-center">Bill</th>
                 </tr>
               </thead>
               <tbody>
                 {isLoading ? (
                   <tr>
-                    <td colSpan="8" className="text-center py-4 text-muted">
+                    <td colSpan="9" className="text-center py-4 text-muted">
                       <CustomLoader variant="inline" className="me-2" />
                       Loading expenses...
                     </td>
                   </tr>
                 ) : filteredExpenses.length === 0 ? (
                   <tr>
-                    <td colSpan="8" className="text-center py-5 text-muted">
+                    <td colSpan="9" className="text-center py-5 text-muted">
                       <div className="mb-2">
                         <i className="bi bi-receipt-cutoff fs-1 text-secondary opacity-50"></i>
                       </div>
@@ -812,6 +851,19 @@ export default function ExpenseDetailPage() {
                                 <i className="bi bi-eye text-primary"></i>
                                 <span>View Receipt</span>
                               </button>
+
+                              {item.attachment && (
+                                <a
+                                  href={getAttachmentUrl(item.attachment, item.id)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small rounded-2 text-dark"
+                                  onClick={() => setActiveActionMenuId(null)}
+                                >
+                                  <i className="bi bi-file-earmark-arrow-down text-info"></i>
+                                  <span>View Bill</span>
+                                </a>
+                              )}
 
                               <button
                                 type="button"
@@ -907,6 +959,24 @@ export default function ExpenseDetailPage() {
                             {item.pay_by}
                           </span>
                         </div>
+                      </td>
+
+                      {/* Bill Attachment */}
+                      <td className="text-center ui-cell-nowrap">
+                        {item.attachment ? (
+                          <a
+                            href={getAttachmentUrl(item.attachment, item.id)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1 py-1 px-2"
+                            title="View Bill / Receipt"
+                          >
+                            <i className="bi bi-file-earmark-text"></i>
+                            <span>View Bill</span>
+                          </a>
+                        ) : (
+                          <span className="text-muted small">-</span>
+                        )}
                       </td>
                     </tr>
                   ))
@@ -1166,6 +1236,24 @@ export default function ExpenseDetailPage() {
                         </div>
                       </div>
                     )}
+
+                    {/* Optional PDF / Photo Upload */}
+                    <div className="col-12">
+                      <label className="form-label text-dark fw-bold small mb-1">
+                        Receipt / Bill (PDF or Photo) <span className="text-muted fw-normal">(Optional)</span>
+                      </label>
+                      <input
+                        type="file"
+                        className="form-control"
+                        accept="application/pdf,image/*"
+                        onChange={(e) => setAddAttachmentFile(e.target.files?.[0] || null)}
+                      />
+                      {addAttachmentFile && (
+                        <small className="text-success d-block mt-1">
+                          <i className="bi bi-paperclip me-1"></i>Selected: {addAttachmentFile.name}
+                        </small>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -1410,6 +1498,36 @@ export default function ExpenseDetailPage() {
                         </div>
                       </div>
                     )}
+
+                    {/* Optional PDF / Photo Upload */}
+                    <div className="col-12">
+                      <label className="form-label text-dark fw-bold small mb-1">
+                        Receipt / Bill (PDF or Photo) <span className="text-muted fw-normal">(Optional)</span>
+                      </label>
+                      <input
+                        type="file"
+                        className="form-control"
+                        accept="application/pdf,image/*"
+                        onChange={(e) => setEditAttachmentFile(e.target.files?.[0] || null)}
+                      />
+                      {editAttachmentFile ? (
+                        <small className="text-success d-block mt-1">
+                          <i className="bi bi-paperclip me-1"></i>Selected: {editAttachmentFile.name}
+                        </small>
+                      ) : editItem.attachment ? (
+                        <small className="text-muted d-block mt-1">
+                          Current file:{" "}
+                          <a
+                            href={getAttachmentUrl(editItem.attachment, editItem.id)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-primary text-decoration-underline"
+                          >
+                            View Existing Attachment
+                          </a>
+                        </small>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
 
@@ -1512,6 +1630,21 @@ export default function ExpenseDetailPage() {
                         </div>
                       )}
                     </>
+                  )}
+
+                  {viewItem.attachment && (
+                    <div className="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                      <span className="text-muted">Receipt / Bill:</span>
+                      <a
+                        href={getAttachmentUrl(viewItem.attachment, viewItem.id)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1"
+                      >
+                        <i className="bi bi-file-earmark-arrow-down"></i>
+                        <span>View / Download</span>
+                      </a>
+                    </div>
                   )}
                 </div>
               </div>

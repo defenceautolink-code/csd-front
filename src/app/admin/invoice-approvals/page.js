@@ -16,6 +16,18 @@ export default function InvoiceApprovalsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [actioningId, setActioningId] = useState(null);
+  const [activeActionMenuId, setActiveActionMenuId] = useState(null);
+
+  useEffect(() => {
+    const handleDocClick = (e) => {
+      if (e.target && e.target.closest && e.target.closest(".action-menu-container")) {
+        return;
+      }
+      setActiveActionMenuId(null);
+    };
+    document.addEventListener("click", handleDocClick);
+    return () => document.removeEventListener("click", handleDocClick);
+  }, []);
 
   const userRole = useMemo(() => normalizeRole(getAuthenticatedUser()?.role), []);
   const isAdminUser = userRole === "super_admin" || userRole === "admin";
@@ -184,7 +196,7 @@ export default function InvoiceApprovalsPage() {
               <thead className="table-light">
                 <tr>
                   <th className="text-center" style={{ width: "50px" }}>No</th>
-                  <th>Actions</th>
+                  <th className="text-center" style={{ width: "65px" }}>Actions</th>
                   <th>Invoice &amp; Date</th>
                   <th>Deal &amp; Customer</th>
                   <th>Payment Mode &amp; Ref</th>
@@ -220,29 +232,60 @@ export default function InvoiceApprovalsPage() {
                     return (
                       <tr key={p.id}>
                         <td className="text-center fw-semibold text-muted">{idx + 1}</td>
-                        <td>
-                          <div className="d-flex align-items-center gap-1 flex-wrap">
+                        <td className="text-center" onClick={(e) => e.stopPropagation()}>
+                          <div className="dropdown position-relative d-inline-block action-menu-container">
                             <button
                               type="button"
-                              className="btn btn-sm btn-success fw-semibold"
+                              className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center"
+                              style={{ width: "32px", height: "32px" }}
+                              title="Actions"
                               disabled={actioningId === p.id}
-                              onClick={() => handleApprove(p)}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setActiveActionMenuId(
+                                  activeActionMenuId === p.id ? null : p.id
+                                );
+                              }}
                             >
                               {actioningId === p.id ? (
-                                <CustomLoader variant="inline" className="me-1" />
+                                <CustomLoader variant="inline" />
                               ) : (
-                                <i className="bi bi-check-lg me-1"></i>
+                                <i className="bi bi-three-dots-vertical fs-6 text-dark"></i>
                               )}
-                              Approve
                             </button>
-                            <button
-                              type="button"
-                              className="btn btn-sm btn-outline-danger fw-semibold"
-                              disabled={actioningId === p.id}
-                              onClick={() => handleReject(p)}
-                            >
-                              <i className="bi bi-x-lg me-1"></i>Reject
-                            </button>
+
+                            {activeActionMenuId === p.id && (
+                              <div
+                                className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute text-start"
+                                style={{ zIndex: 1050, minWidth: "160px", left: 0, top: "100%" }}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <button
+                                  type="button"
+                                  className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small rounded-2 text-success fw-semibold"
+                                  disabled={actioningId === p.id}
+                                  onClick={() => {
+                                    setActiveActionMenuId(null);
+                                    handleApprove(p);
+                                  }}
+                                >
+                                  <i className="bi bi-check-lg"></i>
+                                  <span>Approve</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small rounded-2 text-danger fw-semibold"
+                                  disabled={actioningId === p.id}
+                                  onClick={() => {
+                                    setActiveActionMenuId(null);
+                                    handleReject(p);
+                                  }}
+                                >
+                                  <i className="bi bi-x-lg"></i>
+                                  <span>Reject</span>
+                                </button>
+                              </div>
+                            )}
                           </div>
                         </td>
                         <td>

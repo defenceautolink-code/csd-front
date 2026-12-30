@@ -1180,10 +1180,12 @@ export default function QuotationMainPage() {
                       <label className="form-label text-dark small fw-medium mb-1">Client Name</label>
                       <input
                         type="text"
-                        className={selectedLeadId ? "form-control bg-light" : "form-control"}
+                        className="form-control bg-light"
                         value={clientName}
-                        readOnly={Boolean(selectedLeadId)}
-                        onChange={(e) => setClientName(e.target.value)}
+                        readOnly
+                        disabled
+                        tabIndex={-1}
+                        style={{ pointerEvents: "none" }}
                         placeholder="Vikramaditya Singh"
                       />
                     </div>
@@ -1191,10 +1193,12 @@ export default function QuotationMainPage() {
                       <label className="form-label text-dark small fw-medium mb-1">Client Mobile</label>
                       <input
                         type="tel"
-                        className={selectedLeadId ? "form-control bg-light" : "form-control"}
+                        className="form-control bg-light"
                         value={clientMobile}
-                        readOnly={Boolean(selectedLeadId)}
-                        onChange={(e) => setClientMobile(e.target.value)}
+                        readOnly
+                        disabled
+                        tabIndex={-1}
+                        style={{ pointerEvents: "none" }}
                         placeholder="9825123456"
                       />
                     </div>
@@ -1206,10 +1210,12 @@ export default function QuotationMainPage() {
                       <label className="form-label text-dark small fw-medium mb-1">City / Jurisdiction</label>
                       <input
                         type="text"
-                        className={selectedLeadId ? "form-control bg-light" : "form-control"}
+                        className="form-control bg-light"
                         value={cityJurisdiction}
-                        readOnly={Boolean(selectedLeadId)}
-                        onChange={(e) => setCityJurisdiction(e.target.value)}
+                        readOnly
+                        disabled
+                        tabIndex={-1}
+                        style={{ pointerEvents: "none" }}
                         placeholder="Ahmedabad"
                       />
                     </div>

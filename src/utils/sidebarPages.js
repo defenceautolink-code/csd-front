@@ -95,7 +95,6 @@ export function getSidebarPages(currentUser) {
       // Finance & Billing
       { title: "Accounts Dashboard", path: "/accountant/dashboard", icon: "bi bi-calculator-fill", section: "Finance & Billing", keywords: ["dashboard", "accounts", "finance", "home"] },
       { title: "Inquiries Pipeline", path: "/accountant/leads", icon: "bi bi-funnel-fill", section: "Finance & Billing", keywords: ["leads", "pipeline", "inquiries", "customers", "prospects"] },
-      { title: "Inquiry Dates Manager", path: "/accountant/lead-dates", icon: "bi bi-calendar2-heart-fill", section: "Finance & Billing", keywords: ["birthday", "anniversary", "dates", "leads", "dob", "lead dates"] },
       { title: "Financial Reports", path: "/accountant/reports", icon: "bi bi-bar-chart-line-fill", section: "Finance & Billing", keywords: ["reports", "finance", "revenue", "ledger"] },
       { title: "Generate Invoice", path: "/accountant/invoice", icon: "bi bi-receipt-cutoff", section: "Finance & Billing", keywords: ["invoice", "billing", "bill", "tax invoice"] },
       { title: "Invoice Approvals", path: "/accountant/invoice-approvals", icon: "bi bi-check2-circle", section: "Finance & Billing", keywords: ["invoice approvals", "approve invoice", "payments"] },

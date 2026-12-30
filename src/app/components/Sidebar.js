@@ -647,16 +647,6 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
               </li>
               <li className="nav-item">
                 <Link
-                  href="/accountant/lead-dates"
-                  className={`nav-link ${isLinkActive("/accountant/lead-dates") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-calendar2-heart-fill"></i>
-                  <span>Inquiry Dates Manager</span>
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
                   href="/accountant/reports"
                   className={`nav-link ${isLinkActive("/accountant/reports") ? "active" : ""}`}
                   onClick={onCloseMobile}

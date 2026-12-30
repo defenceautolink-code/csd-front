@@ -875,9 +875,12 @@ function SendQuotationPageContent() {
                     <label className="form-label text-dark small fw-medium mb-1">Client Name</label>
                     <input
                       type="text"
-                      className="form-control"
+                      className="form-control bg-light"
                       value={clientName}
-                      onChange={(e) => setClientName(e.target.value)}
+                      readOnly
+                      disabled
+                      tabIndex={-1}
+                      style={{ pointerEvents: "none" }}
                       placeholder="Enter client name"
                     />
                   </div>
@@ -885,9 +888,12 @@ function SendQuotationPageContent() {
                     <label className="form-label text-dark small fw-medium mb-1">Client Mobile</label>
                     <input
                       type="tel"
-                      className="form-control"
+                      className="form-control bg-light"
                       value={clientMobile}
-                      onChange={(e) => setClientMobile(e.target.value)}
+                      readOnly
+                      disabled
+                      tabIndex={-1}
+                      style={{ pointerEvents: "none" }}
                       placeholder="Enter mobile number"
                     />
                   </div>
@@ -899,9 +905,12 @@ function SendQuotationPageContent() {
                     <label className="form-label text-dark small fw-medium mb-1">City / Jurisdiction</label>
                     <input
                       type="text"
-                      className="form-control"
+                      className="form-control bg-light"
                       value={cityJurisdiction}
-                      onChange={(e) => setCityJurisdiction(e.target.value)}
+                      readOnly
+                      disabled
+                      tabIndex={-1}
+                      style={{ pointerEvents: "none" }}
                       placeholder="e.g. Ahmedabad"
                     />
                   </div>

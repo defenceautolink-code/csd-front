@@ -175,6 +175,9 @@ export default function LeadsPage() {
     (typeof pathname === "string" && pathname.startsWith("/sales-manager"));
   const roleNorm = normalizeRole(currentUser?.role);
   const isSuperAdmin = roleNorm === "super_admin" || roleNorm === "admin";
+  const isAccountantUser =
+    roleNorm === "accountant" ||
+    (typeof pathname === "string" && pathname.startsWith("/accountant"));
   const isSalesExecutive =
     roleNorm === "sales_executive" ||
     roleNorm === "sales" ||
@@ -641,8 +644,8 @@ export default function LeadsPage() {
 
     const selectedUser = formData.assigned_user_name
       ? usersList.find(
-          (u) => `${u.name} (${u.role || "Executive"})` === formData.assigned_user_name || u.name === formData.assigned_user_name
-        )
+        (u) => `${u.name} (${u.role || "Executive"})` === formData.assigned_user_name || u.name === formData.assigned_user_name
+      )
       : null;
 
     setIsSubmitting(true);
@@ -807,10 +810,10 @@ export default function LeadsPage() {
 
     const selectedEditUser = editLead.assigned_user_name
       ? usersList.find(
-          (u) =>
-            `${u.name} (${u.role || "Executive"})` === editLead.assigned_user_name ||
-            u.name === editLead.assigned_user_name
-        )
+        (u) =>
+          `${u.name} (${u.role || "Executive"})` === editLead.assigned_user_name ||
+          u.name === editLead.assigned_user_name
+      )
       : null;
 
     setIsSubmitting(true);
@@ -1619,14 +1622,16 @@ export default function LeadsPage() {
                   <span>Export CSV</span>
                 </button>}
 
-                <Link
-                  href="/admin/lead-dates"
-                  className="btn btn-sm btn-outline-custom d-flex align-items-center gap-1"
-                  title="Quickly edit Birth and Anniversary dates directly"
-                >
-                  <i className="bi bi-calendar-heart text-danger"></i>
-                  <span>Manage Dates</span>
-                </Link>
+                {!isAccountantUser && (
+                  <Link
+                    href="/admin/lead-dates"
+                    className="btn btn-sm btn-outline-custom d-flex align-items-center gap-1"
+                    title="Quickly edit Birth and Anniversary dates directly"
+                  >
+                    <i className="bi bi-calendar-heart text-danger"></i>
+                    <span>Manage Dates</span>
+                  </Link>
+                )}
 
                 {isSuperAdmin && (
                   <button
@@ -1692,16 +1697,16 @@ export default function LeadsPage() {
               <div className="stat-card-value">
                 {activeLeads.length > 0
                   ? activeLeads.filter((l) => {
-                      const s = String(l.status_name || l.status?.name || "New").toLowerCase();
-                      return (
-                        !s.includes("booking") &&
-                        !s.includes("deal") &&
-                        !s.includes("won") &&
-                        !s.includes("delivered") &&
-                        !s.includes("drop") &&
-                        !s.includes("lost")
-                      );
-                    }).length
+                    const s = String(l.status_name || l.status?.name || "New").toLowerCase();
+                    return (
+                      !s.includes("booking") &&
+                      !s.includes("deal") &&
+                      !s.includes("won") &&
+                      !s.includes("delivered") &&
+                      !s.includes("drop") &&
+                      !s.includes("lost")
+                    );
+                  }).length
                   : (pipelineStats.working_leads ?? 0)}{" "}
                 Inquiries
               </div>
@@ -2028,7 +2033,7 @@ export default function LeadsPage() {
                   <span className="ui-text-fs-11-fw-600">From</span>
                 </span>
                 <DateInput
-                  
+
                   className="form-control form-control-sm"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
@@ -2043,7 +2048,7 @@ export default function LeadsPage() {
                   <span className="ui-text-fs-11-fw-600">To</span>
                 </span>
                 <DateInput
-                  
+
                   className="form-control form-control-sm"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
@@ -2204,8 +2209,9 @@ export default function LeadsPage() {
                                     </Link>
                                   )}
 
-                                  {/* 3. Convert to Deal (Third) - Hide if already Deal & Booking (Task 4) */}
-                                  {!((lead.status_name || lead.status?.name || lead.status || "").toLowerCase().includes("deal") ||
+                                  {/* 3. Convert to Deal (Third) - Hide for Accountant or if already Deal & Booking */}
+                                  {!isAccountantUser &&
+                                    !((lead.status_name || lead.status?.name || lead.status || "").toLowerCase().includes("deal") ||
                                     (lead.status_name || lead.status?.name || lead.status || "").toLowerCase().includes("booking") ||
                                     convertedLeadIds.includes(lead.id)) && (
                                       <button
@@ -2251,7 +2257,7 @@ export default function LeadsPage() {
                                           usersList.find(
                                             (u) =>
                                               `${u.name} (${u.role || "Executive"})` ===
-                                                (lead.assigned_to_display || lead.assigned_user_name) ||
+                                              (lead.assigned_to_display || lead.assigned_user_name) ||
                                               u.name === (lead.assigned_user?.name || lead.assigned_user_name)
                                           );
                                         const resolvedAssignedOption = matchedUser
@@ -2570,7 +2576,7 @@ export default function LeadsPage() {
                         <i className="bi bi-cake2-fill text-danger me-1"></i> Birth Date (Birthday)
                       </label>
                       <DateInput
-                        
+
                         className="form-control"
                         max={new Date().toISOString().split("T")[0]}
                         value={formData.birth_date || ""}
@@ -2583,7 +2589,7 @@ export default function LeadsPage() {
                         <i className="bi bi-heart-fill text-primary me-1"></i> Anniversary Date
                       </label>
                       <DateInput
-                        
+
                         className="form-control"
                         max={new Date().toISOString().split("T")[0]}
                         value={formData.anniversary_date || ""}
@@ -3080,7 +3086,7 @@ export default function LeadsPage() {
                         <i className="bi bi-cake2-fill text-danger me-1"></i> Birth Date
                       </label>
                       <DateInput
-                        
+
                         className="form-control"
                         max={new Date().toISOString().split("T")[0]}
                         value={editLead.birth_date ? (editLead.birth_date.split('T')[0] || editLead.birth_date) : ""}
@@ -3093,7 +3099,7 @@ export default function LeadsPage() {
                         <i className="bi bi-heart-fill text-primary me-1"></i> Anniversary Date
                       </label>
                       <DateInput
-                        
+
                         className="form-control"
                         max={new Date().toISOString().split("T")[0]}
                         value={editLead.anniversary_date ? (editLead.anniversary_date.split('T')[0] || editLead.anniversary_date) : ""}
@@ -4018,7 +4024,7 @@ export default function LeadsPage() {
                         <i className="bi bi-calendar-event me-1 text-primary"></i> Follow Up Date <span className="text-danger">*</span>
                       </label>
                       <DateInput
-                        
+
                         className="form-control"
                         value={followUpForm.follow_up_date || ""}
                         onChange={(e) => setFollowUpForm({ ...followUpForm, follow_up_date: e.target.value })}
