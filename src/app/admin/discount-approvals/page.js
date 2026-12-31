@@ -318,7 +318,21 @@ export default function DiscountApprovalsPage() {
                           </div>
                         </td>
                         <td>
-                          <div className="fw-bold text-dark small">{customerName}</div>
+                          {(() => {
+                            const leadId = item.lead_id || item.deal?.lead_id;
+                            return leadId ? (
+                              <Link
+                                href={`${basePath}/leads/${leadId}`}
+                                className="fw-bold text-primary small text-decoration-none d-inline-flex align-items-center gap-1"
+                                title="View Lead Details"
+                              >
+                                <span>{customerName}</span>
+                                <i className="bi bi-box-arrow-up-right" style={{ fontSize: "11px" }}></i>
+                              </Link>
+                            ) : (
+                              <div className="fw-bold text-dark small">{customerName}</div>
+                            );
+                          })()}
                           {item.customer_phone && (
                             <div className="text-muted" style={{ fontSize: "12px" }}>
                               {item.customer_phone}

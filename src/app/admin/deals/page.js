@@ -1315,23 +1315,6 @@ export default function DealsPage() {
                                 style={{ top: index >= Math.max(1, deals.length - 4) ? "auto" : "100%", bottom: index >= Math.max(1, deals.length - 4) ? "calc(100% + 4px)" : "auto" }}
                                 onClick={(e) => e.stopPropagation()}
                               >
-                                {/* Add Bill (Blocked until discount is Approved or Rejected) */}
-                                {deal.balance_amount > 0 &&
-                                  deal.deal_status !== "cancelled" &&
-                                  String(deal.discount_approval_status || "").toLowerCase() !== "pending" && (
-                                    <button
-                                      type="button"
-                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-success deals-btn"
-                                      onClick={() => {
-                                        setActiveActionMenuId(null);
-                                        handleOpenPayment(deal);
-                                      }}
-                                    >
-                                      <i className="bi bi-plus-circle text-success"></i>
-                                      <span>Add Bill</span>
-                                    </button>
-                                  )}
-
                                 {/* Update Deal, Discount & Stage (Hidden for cancelled deals) */}
                                 {recordView !== "trash" && deal.deal_status !== "cancelled" && (
                                   <>

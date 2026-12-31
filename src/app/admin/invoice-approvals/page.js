@@ -313,7 +313,22 @@ export default function InvoiceApprovalsPage() {
                           <div className="text-muted ui-text-fs-11">{p.payment_date || "-"}</div>
                         </td>
                         <td>
-                          <div className="fw-semibold text-dark">{custName}</div>
+                          {(() => {
+                            const leadId = p.deal?.lead_id || p.lead_id || p.lead?.id;
+                            const leadHref = leadId ? `${isAccountantUser ? "/admin" : basePath}/leads/${leadId}` : null;
+                            return leadHref ? (
+                              <Link
+                                href={leadHref}
+                                className="fw-semibold text-dark text-decoration-none d-inline-flex align-items-center gap-1"
+                                title="View Lead Details"
+                              >
+                                <span className="text-primary">{custName}</span>
+                                <i className="bi bi-box-arrow-up-right text-primary" style={{ fontSize: "11px" }}></i>
+                              </Link>
+                            ) : (
+                              <div className="fw-semibold text-dark">{custName}</div>
+                            );
+                          })()}
                           <div className="text-muted small">
                             {dealNo} • {custPhone}
                           </div>
