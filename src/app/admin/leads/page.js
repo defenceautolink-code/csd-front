@@ -1263,13 +1263,36 @@ export default function LeadsPage() {
       showToast("Please enter Call Notes & Conversation Summary.", "error");
       return;
     }
+    const todayDate = getTodayDate();
+    const nowTime = getCurrentTimeHHMM();
+    const followUpDateVal = followUpForm.follow_up_date || todayDate;
+    const followUpTimeVal = toTimeInputValue(followUpForm.follow_up_time, nowTime);
+
+    if (followUpDateVal < todayDate) {
+      showToast("Follow Up Date cannot be in the past.", "error");
+      return;
+    }
+    if (followUpDateVal === todayDate && followUpTimeVal < nowTime) {
+      showToast("Follow Up Time cannot be in the past for today's date.", "error");
+      return;
+    }
+
     const minNextFollowUpDate =
-      followUpForm.follow_up_date && followUpForm.follow_up_date > getTodayDate()
-        ? followUpForm.follow_up_date
-        : getTodayDate();
+      followUpDateVal > todayDate ? followUpDateVal : todayDate;
     if (followUpForm.next_follow_up_date && followUpForm.next_follow_up_date < minNextFollowUpDate) {
       showToast("Next Follow Up Date cannot be earlier than Follow Up Date or today.", "error");
       return;
+    }
+    if (followUpForm.next_follow_up_date) {
+      const nextTimeVal = toTimeInputValue(followUpForm.next_follow_up_time, nowTime);
+      if (followUpForm.next_follow_up_date === todayDate && nextTimeVal < nowTime) {
+        showToast("Next Follow Up Time cannot be in the past for today's date.", "error");
+        return;
+      }
+      if (followUpForm.next_follow_up_date === followUpDateVal && nextTimeVal < followUpTimeVal) {
+        showToast("Next Follow Up Time cannot be earlier than Follow Up Time.", "error");
+        return;
+      }
     }
     setIsSubmittingFollowUp(true);
 
@@ -4029,10 +4052,20 @@ export default function LeadsPage() {
                         <i className="bi bi-calendar-event me-1 text-primary"></i> Follow Up Date <span className="text-danger">*</span>
                       </label>
                       <DateInput
-
                         className="form-control"
+                        min={getTodayDate()}
                         value={followUpForm.follow_up_date || ""}
-                        onChange={(e) => setFollowUpForm({ ...followUpForm, follow_up_date: e.target.value })}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          const today = getTodayDate();
+                          const nowTime = getCurrentTimeHHMM();
+                          const nextFollowDate = val && val < today ? today : val;
+                          let nextFollowTime = followUpForm.follow_up_time;
+                          if (nextFollowDate === today && nextFollowTime && toTimeInputValue(nextFollowTime, nowTime) < nowTime) {
+                            nextFollowTime = nowTime;
+                          }
+                          setFollowUpForm({ ...followUpForm, follow_up_date: nextFollowDate, follow_up_time: nextFollowTime });
+                        }}
                         required
                       />
                     </div>
@@ -4044,13 +4077,23 @@ export default function LeadsPage() {
                       <input
                         type="time"
                         className="form-control"
+                        min={followUpForm.follow_up_date === getTodayDate() ? getCurrentTimeHHMM() : undefined}
                         onClick={(e) => {
                           try {
                             e.target.showPicker?.();
                           } catch (err) { }
                         }}
                         value={toTimeInputValue(followUpForm.follow_up_time, getCurrentTimeHHMM())}
-                        onChange={(e) => setFollowUpForm({ ...followUpForm, follow_up_time: e.target.value })}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          const nowTime = getCurrentTimeHHMM();
+                          if (followUpForm.follow_up_date === getTodayDate() && val && val < nowTime) {
+                            showToast("Follow Up Time cannot be earlier than current time.", "warning");
+                            setFollowUpForm({ ...followUpForm, follow_up_time: nowTime });
+                            return;
+                          }
+                          setFollowUpForm({ ...followUpForm, follow_up_time: val });
+                        }}
                         required
                       />
                     </div>
@@ -4070,12 +4113,20 @@ export default function LeadsPage() {
                         value={followUpForm.next_follow_up_date || ""}
                         onChange={(e) => {
                           const val = e.target.value;
-                          const minDate = followUpForm.follow_up_date && followUpForm.follow_up_date > getTodayDate() ? followUpForm.follow_up_date : getTodayDate();
-                          if (val && val < minDate) {
-                            setFollowUpForm({ ...followUpForm, next_follow_up_date: minDate });
-                            return;
+                          const today = getTodayDate();
+                          const nowTime = getCurrentTimeHHMM();
+                          const minDate = followUpForm.follow_up_date && followUpForm.follow_up_date > today ? followUpForm.follow_up_date : today;
+                          const resolvedDate = val && val < minDate ? minDate : val;
+                          let resolvedNextTime = followUpForm.next_follow_up_time;
+                          const currentNextTime = toTimeInputValue(resolvedNextTime, "10:00");
+                          if (resolvedDate === today && currentNextTime < nowTime) {
+                            resolvedNextTime = nowTime;
                           }
-                          setFollowUpForm({ ...followUpForm, next_follow_up_date: val });
+                          const followTimeVal = toTimeInputValue(followUpForm.follow_up_time, nowTime);
+                          if (resolvedDate && resolvedDate === followUpForm.follow_up_date && toTimeInputValue(resolvedNextTime, nowTime) < followTimeVal) {
+                            resolvedNextTime = followTimeVal;
+                          }
+                          setFollowUpForm({ ...followUpForm, next_follow_up_date: resolvedDate, next_follow_up_time: resolvedNextTime });
                         }}
                       />
                     </div>
@@ -4087,13 +4138,38 @@ export default function LeadsPage() {
                       <input
                         type="time"
                         className="form-control"
+                        min={(() => {
+                          const today = getTodayDate();
+                          const nowTime = getCurrentTimeHHMM();
+                          let minT = followUpForm.next_follow_up_date === today ? nowTime : "";
+                          if (followUpForm.next_follow_up_date && followUpForm.next_follow_up_date === followUpForm.follow_up_date) {
+                            const fTime = toTimeInputValue(followUpForm.follow_up_time, nowTime);
+                            if (!minT || fTime > minT) minT = fTime;
+                          }
+                          return minT || undefined;
+                        })()}
                         onClick={(e) => {
                           try {
                             e.target.showPicker?.();
                           } catch (err) { }
                         }}
-                        value={toTimeInputValue(followUpForm.next_follow_up_time, "10:00")}
-                        onChange={(e) => setFollowUpForm({ ...followUpForm, next_follow_up_time: e.target.value })}
+                        value={toTimeInputValue(followUpForm.next_follow_up_time, followUpForm.next_follow_up_date === getTodayDate() ? getCurrentTimeHHMM() : "10:00")}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          const today = getTodayDate();
+                          const nowTime = getCurrentTimeHHMM();
+                          let minT = followUpForm.next_follow_up_date === today ? nowTime : "";
+                          if (followUpForm.next_follow_up_date && followUpForm.next_follow_up_date === followUpForm.follow_up_date) {
+                            const fTime = toTimeInputValue(followUpForm.follow_up_time, nowTime);
+                            if (!minT || fTime > minT) minT = fTime;
+                          }
+                          if (minT && val && val < minT) {
+                            showToast("Next Follow Up Time cannot be earlier than current time.", "warning");
+                            setFollowUpForm({ ...followUpForm, next_follow_up_time: minT });
+                            return;
+                          }
+                          setFollowUpForm({ ...followUpForm, next_follow_up_time: val });
+                        }}
                       />
                     </div>
 

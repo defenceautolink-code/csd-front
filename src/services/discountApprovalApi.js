@@ -55,6 +55,36 @@ export const discountApprovalApi = {
   },
 
   /**
+   * Get paginated pending discount approvals
+   */
+  getPendingApprovalsPaginated: async (params = {}) => {
+    try {
+      const response = await api.get("/discount-approvals/pending", { params });
+      if (response?.data?.status) {
+        return {
+          data: Array.isArray(response.data.data) ? response.data.data : [],
+          pagination: response.data.pagination || {
+            current_page: Number(params.page || 1),
+            last_page: 1,
+            per_page: Number(params.per_page || 15),
+            total: Array.isArray(response.data.data) ? response.data.data.length : 0,
+          },
+        };
+      }
+    } catch (_) {}
+
+    return {
+      data: [],
+      pagination: {
+        current_page: 1,
+        last_page: 1,
+        per_page: Number(params.per_page || 15),
+        total: 0,
+      },
+    };
+  },
+
+  /**
    * Create a new discount request (called during Log Follow-up)
    * @param {Object} payload
    */

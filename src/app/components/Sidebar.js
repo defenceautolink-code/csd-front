@@ -345,6 +345,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
               </li>
               <li className="nav-item">
                 <Link
+                  href="/sales-manager/discount-approvals"
+                  className={`nav-link ${isLinkActive("/sales-manager/discount-approvals") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-percent"></i>
+                  <span>Discount Approvals</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
                   href="/sales-manager/price-approvals"
                   className={`nav-link ${isLinkActive("/sales-manager/price-approvals") ? "active" : ""}`}
                   onClick={onCloseMobile}
@@ -764,6 +774,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                 >
                   <i className="bi bi-trophy-fill"></i>
                   <span>Deals & Bookings</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  href="/admin/discount-approvals"
+                  className={`nav-link ${isLinkActive("/admin/discount-approvals") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-percent"></i>
+                  <span>Discount Approvals</span>
                 </Link>
               </li>
               <li className="nav-item">
