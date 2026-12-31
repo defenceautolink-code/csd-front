@@ -6,6 +6,7 @@ import Link from "next/link";
 import axios from "axios";
 import { useToast } from "@/app/components/Toast";
 import discountApprovalApi from "@/services/discountApprovalApi";
+import dealApi from "@/services/dealApi";
 import { hasAccessoriesValue, formatAccessoriesDisplay } from "@/utils/followUpOptions";
 import BookingKpiCards from "./BookingKpiCards";
 import CustomLoader from "@/components/common/CustomLoader";
@@ -20,8 +21,10 @@ export default function SuperAdminDashboard({ onAddLead }) {
   const [stats, setStats] = useState(null);
   const [isLoadingStats, setIsLoadingStats] = useState(true);
 
-  // Approvals State (Dynamic from discountApprovalApi)
+  // Approvals State (Discount, Update Price, Invoice Approvals)
   const [approvals, setApprovals] = useState([]);
+  const [priceApprovals, setPriceApprovals] = useState([]);
+  const [invoiceApprovals, setInvoiceApprovals] = useState([]);
   const [isLoadingApprovals, setIsLoadingApprovals] = useState(true);
 
   // Fetch Live Dashboard Statistics (KPIs, Pipeline, Deliveries, Activities)
@@ -40,10 +43,16 @@ export default function SuperAdminDashboard({ onAddLead }) {
     }
   };
 
-  // Fetch Pending Approvals
+  // Fetch Pending Approvals (Discount, Update Price, Invoice Approvals)
   const fetchApprovals = async () => {
     try {
-      const data = await discountApprovalApi.getPendingApprovals();
+      const [discountRes, priceRes, invoiceRes] = await Promise.allSettled([
+        discountApprovalApi.getPendingApprovals(),
+        dealApi.getDeals({ price_revision_status: "admin_pending", per_page: 200 }),
+        dealApi.getPayments({ approval_stage: "admin_pending", per_page: 200 }),
+      ]);
+
+      const data = discountRes.status === "fulfilled" ? discountRes.value : [];
       const mapped = (data || []).map((item) => {
         const cashDisc = Number(item.cash_discount || 0);
         const accDiscRaw = item.accessories_discount ?? "0";
@@ -87,6 +96,18 @@ export default function SuperAdminDashboard({ onAddLead }) {
         };
       });
       setApprovals(mapped);
+
+      const priceList =
+        priceRes.status === "fulfilled" && priceRes.value?.status && Array.isArray(priceRes.value.data)
+          ? priceRes.value.data
+          : [];
+      setPriceApprovals(priceList);
+
+      const invoiceList =
+        invoiceRes.status === "fulfilled" && Array.isArray(invoiceRes.value?.data)
+          ? invoiceRes.value.data
+          : [];
+      setInvoiceApprovals(invoiceList);
     } catch (e) {
       console.error("Failed to fetch approvals:", e);
     } finally {
@@ -122,6 +143,25 @@ export default function SuperAdminDashboard({ onAddLead }) {
     setApprovals((prev) => prev.filter((a) => a.id !== id));
     fetchDashboardStats();
   };
+
+  // Handle Invoice Approve / Reject from Dashboard
+  const handleInvoiceApprovalAction = async (payment, action) => {
+    try {
+      if (action === "Approve") {
+        const res = await dealApi.approveInvoicePayment(payment.id);
+        showToast(res?.message || "Invoice approved!", "success");
+      } else {
+        const res = await dealApi.rejectInvoicePayment(payment.id, "Invoice rejected");
+        showToast(res?.message || "Invoice rejected.", "warning");
+      }
+      setInvoiceApprovals((prev) => prev.filter((p) => p.id !== payment.id));
+      fetchDashboardStats();
+    } catch (err) {
+      showToast(err?.response?.data?.message || `Failed to ${action.toLowerCase()} invoice.`, "error");
+    }
+  };
+
+  const totalPendingApprovalsCount = approvals.length + priceApprovals.length + invoiceApprovals.length;
 
   const currentDateDisplay = stats?.date_display || new Date().toLocaleDateString("en-GB", {
     day: "2-digit",
@@ -455,11 +495,9 @@ export default function SuperAdminDashboard({ onAddLead }) {
                 <i className="bi bi-shield-exclamation text-danger fs-5"></i>
                 <h5 className="fw-bold text-dark mb-0 fs-6">Pending Approvals</h5>
               </div>
-              {approvals.length > 0 && (
-                <span
-                  className="badge fw-bold px-2 py-1 rounded-2 ui-text-fs-12-bg"
-                >
-                  {approvals.length} Action Req
+              {totalPendingApprovalsCount > 0 && (
+                <span className="badge fw-bold px-2 py-1 rounded-2 ui-text-fs-12-bg">
+                  {totalPendingApprovalsCount} Action Req
                 </span>
               )}
             </div>
@@ -469,102 +507,207 @@ export default function SuperAdminDashboard({ onAddLead }) {
                 <CustomLoader variant="inline" className="text-primary me-2" />
                 <span>Loading pending approval requests...</span>
               </div>
-            ) : approvals.length === 0 ? (
-              <div className="card border rounded-4 p-4 text-center text-muted bg-white">
-                <i className="bi bi-check-circle-fill text-success fs-3 mb-2"></i>
-                <p className="mb-0 fw-semibold">All pending discount and sourcing approvals cleared!</p>
-              </div>
             ) : (
-              <div className="d-flex flex-column gap-3">
-                {approvals.map((app) => (
-                  <div
-                    key={app.id}
-                    className="card border rounded-4 p-3 bg-white shadow-sm position-relative overflow-hidden"
-                    style={{ borderLeft: `5px solid ${app.borderAccent}` }}
-                  >
-                    <div className="d-flex align-items-start justify-content-between mb-1">
-                      <div>
-                        <h6 className="fw-bold text-dark mb-0 fs-6">{app.name}</h6>
-                        <div className="text-secondary small mt-1">{app.vehicle}</div>
-                        {app.manager_action_by_name && (
-                          <div className="mt-1">
-                            <span
-                              className="badge fw-semibold px-2 py-1 rounded-pill super-admin-dashboard-text"
-                            >
-                              <i className="bi bi-check2-all me-1"></i>
-                              Manager Approved: {app.manager_action_by_name}
-                            </span>
-                          </div>
-                        )}
-                        {app.requested_by_name && (
-                          <div className="mt-1">
-                            <span className="badge bg-light text-dark border fw-semibold px-2 py-1 rounded-pill">
-                              <i className="bi bi-person-fill text-primary me-1"></i>
-                              Requested By: {app.requested_by_name}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                      <span
-                        className="badge fw-bold px-2 py-1 rounded-1 ui-text-fs-12-spaced"
-                        style={{ backgroundColor: app.badgeBg, color: app.badgeColor }}
-                      >
-                        {app.badge}
+              <div className="d-flex flex-column gap-4">
+                {/* 1. Discount Approvals (Latest 3) */}
+                <div className="card border rounded-4 p-3 bg-white shadow-sm">
+                  <div className="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                    <div className="d-flex align-items-center gap-2">
+                      <span className="fw-bold text-dark small">Discount Approvals</span>
+                      <span className="badge bg-danger-subtle text-danger rounded-pill fw-bold">
+                        {approvals.length}
                       </span>
                     </div>
-
-                    <div className="text-secondary small mb-3 ui-box-fs-13-2">
-                      {(app.cash_discount > 0 || hasAccessoriesValue(app.accessories_discount) || app.other_discount > 0) ? (
-                        <div className="rounded-3 p-2 mt-1 ui-box-bg-bordered-3">
-                          <div className="row g-2 text-center mb-1">
-                            <div className="col-4">
-                              <span className="text-muted d-block ui-text-fs-11-2">Cash Disc.</span>
-                              <span className="fw-bold text-dark">₹{Number(app.cash_discount || 0).toLocaleString("en-IN")}</span>
+                    <Link href="/admin/discount-approvals" className="btn btn-sm btn-outline-primary py-1 px-2">
+                      View All
+                    </Link>
+                  </div>
+                  {approvals.length === 0 ? (
+                    <div className="text-muted small py-2 text-center">No pending discount approvals.</div>
+                  ) : (
+                    <div className="d-flex flex-column gap-3">
+                      {approvals.slice(0, 3).map((app) => (
+                        <div
+                          key={app.id}
+                          className="card border rounded-4 p-3 bg-white shadow-xs position-relative overflow-hidden"
+                          style={{ borderLeft: `5px solid ${app.borderAccent}` }}
+                        >
+                          <div className="d-flex align-items-start justify-content-between mb-1">
+                            <div>
+                              <h6 className="fw-bold text-dark mb-0 fs-6">{app.name}</h6>
+                              <div className="text-secondary small mt-1">{app.vehicle}</div>
+                              {app.manager_action_by_name && (
+                                <div className="mt-1">
+                                  <span className="badge fw-semibold px-2 py-1 rounded-pill super-admin-dashboard-text">
+                                    <i className="bi bi-check2-all me-1"></i>
+                                    Manager Approved: {app.manager_action_by_name}
+                                  </span>
+                                </div>
+                              )}
+                              {app.requested_by_name && (
+                                <div className="mt-1">
+                                  <span className="badge bg-light text-dark border fw-semibold px-2 py-1 rounded-pill">
+                                    <i className="bi bi-person-fill text-primary me-1"></i>
+                                    Requested By: {app.requested_by_name}
+                                  </span>
+                                </div>
+                              )}
                             </div>
-                            <div className="col-4 border-start border-end">
-                              <span className="text-muted d-block ui-text-fs-11-2">Accessories Disc.</span>
-                              <span className="fw-bold text-dark">{formatAccessoriesDisplay(app.accessories_discount)}</span>
-                            </div>
-                            <div className="col-4">
-                              <span className="text-muted d-block ui-text-fs-11-2">Other Disc.</span>
-                              <span className="fw-bold text-dark">₹{Number(app.other_discount || 0).toLocaleString("en-IN")}</span>
-                            </div>
+                            <span
+                              className="badge fw-bold px-2 py-1 rounded-1 ui-text-fs-12-spaced"
+                              style={{ backgroundColor: app.badgeBg, color: app.badgeColor }}
+                            >
+                              {app.badge}
+                            </span>
                           </div>
-                          <div className="d-flex justify-content-between align-items-center pt-1 mt-1 border-top">
-                            <span>Total Disc: <strong className="text-danger">₹{Number(app.discount_amount || 0).toLocaleString("en-IN")}</strong></span>
-                            {app.proposed_price !== null && app.proposed_price !== undefined && (
-                              <span>Net Deal: <strong className="text-success">₹{Number(app.proposed_price).toLocaleString("en-IN")}</strong></span>
+
+                          <div className="text-secondary small mb-3 ui-box-fs-13-2">
+                            {(app.cash_discount > 0 || hasAccessoriesValue(app.accessories_discount) || app.other_discount > 0) ? (
+                              <div className="rounded-3 p-2 mt-1 ui-box-bg-bordered-3">
+                                <div className="row g-2 text-center mb-1">
+                                  <div className="col-4">
+                                    <span className="text-muted d-block ui-text-fs-11-2">Cash Disc.</span>
+                                    <span className="fw-bold text-dark">₹{Number(app.cash_discount || 0).toLocaleString("en-IN")}</span>
+                                  </div>
+                                  <div className="col-4 border-start border-end">
+                                    <span className="text-muted d-block ui-text-fs-11-2">Accessories Disc.</span>
+                                    <span className="fw-bold text-dark">{formatAccessoriesDisplay(app.accessories_discount)}</span>
+                                  </div>
+                                  <div className="col-4">
+                                    <span className="text-muted d-block ui-text-fs-11-2">Other Disc.</span>
+                                    <span className="fw-bold text-dark">₹{Number(app.other_discount || 0).toLocaleString("en-IN")}</span>
+                                  </div>
+                                </div>
+                                <div className="d-flex justify-content-between align-items-center pt-1 mt-1 border-top">
+                                  <span>Total Disc: <strong className="text-danger">₹{Number(app.discount_amount || 0).toLocaleString("en-IN")}</strong></span>
+                                  {app.proposed_price !== null && app.proposed_price !== undefined && (
+                                    <span>Net Deal: <strong className="text-success">₹{Number(app.proposed_price).toLocaleString("en-IN")}</strong></span>
+                                  )}
+                                </div>
+                              </div>
+                            ) : (
+                              app.detail
                             )}
                           </div>
-                        </div>
-                      ) : (
-                        app.detail
-                      )}
-                    </div>
 
-                    {/* Action Buttons: Approve & Reject */}
-                    <div className="d-flex gap-2">
-                      <button
-                        disabled={isPending(`approve-${app.id}`) || isPending(`reject-${app.id}`)}
-                        type="button"
-                        className="btn flex-fill text-white py-2 fw-semibold shadow-sm super-admin-dashboard-btn"
-                        onClick={() => run(`approve-${app.id}`, () => handleApprovalAction(app.id, "Approve"))}
-                      >
-                      {isPending(`approve-${app.id}`) && <CustomLoader variant="inline" className="me-1" />}
-                        Final Approve
-                      </button>
-                      <button
-                        disabled={isPending(`reject-${app.id}`) || isPending(`approve-${app.id}`)}
-                        type="button"
-                        className="btn flex-fill bg-white border py-2 fw-semibold shadow-sm super-admin-dashboard-btn-2"
-                        onClick={() => run(`reject-${app.id}`, () => handleApprovalAction(app.id, "Reject"))}
-                      >
-                      {isPending(`reject-${app.id}`) && <CustomLoader variant="inline" className="me-1" />}
-                        Reject
-                      </button>
+                          <div className="d-flex gap-2">
+                            <button
+                              disabled={isPending(`approve-${app.id}`) || isPending(`reject-${app.id}`)}
+                              type="button"
+                              className="btn flex-fill text-white py-2 fw-semibold shadow-sm super-admin-dashboard-btn"
+                              onClick={() => run(`approve-${app.id}`, () => handleApprovalAction(app.id, "Approve"))}
+                            >
+                              {isPending(`approve-${app.id}`) && <CustomLoader variant="inline" className="me-1" />}
+                              Final Approve
+                            </button>
+                            <button
+                              disabled={isPending(`reject-${app.id}`) || isPending(`approve-${app.id}`)}
+                              type="button"
+                              className="btn flex-fill bg-white border py-2 fw-semibold shadow-sm super-admin-dashboard-btn-2"
+                              onClick={() => run(`reject-${app.id}`, () => handleApprovalAction(app.id, "Reject"))}
+                            >
+                              {isPending(`reject-${app.id}`) && <CustomLoader variant="inline" className="me-1" />}
+                              Reject
+                            </button>
+                          </div>
+                        </div>
+                      ))}
                     </div>
+                  )}
+                </div>
+
+                {/* 2. Update Price Approvals (Latest 3) */}
+                <div className="card border rounded-4 p-3 bg-white shadow-sm">
+                  <div className="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                    <div className="d-flex align-items-center gap-2">
+                      <span className="fw-bold text-dark small">Update Price Approvals</span>
+                      <span className="badge bg-warning-subtle text-warning-emphasis rounded-pill fw-bold">
+                        {priceApprovals.length}
+                      </span>
+                    </div>
+                    <Link href="/admin/price-approvals" className="btn btn-sm btn-outline-primary py-1 px-2">
+                      View All
+                    </Link>
                   </div>
-                ))}
+                  {priceApprovals.length === 0 ? (
+                    <div className="text-muted small py-2 text-center">No pending price edit approvals.</div>
+                  ) : (
+                    <div className="d-flex flex-column gap-2">
+                      {priceApprovals.slice(0, 3).map((deal) => (
+                        <div
+                          key={deal.id}
+                          className="border rounded-3 p-2 bg-light-subtle d-flex align-items-center justify-content-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <div className="fw-bold text-dark small text-truncate">
+                              {deal.lead?.name || deal.customer_name || "Customer"}
+                            </div>
+                            <div className="text-muted" style={{ fontSize: "12px" }}>
+                              {deal.deal_number} • {deal.vehicle_name || deal.lead?.model_variant || "Vehicle"}
+                            </div>
+                          </div>
+                          <Link href="/admin/price-approvals" className="btn btn-sm btn-primary flex-shrink-0">
+                            Review
+                          </Link>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* 3. Generate Invoice Approvals (Latest 3) */}
+                <div className="card border rounded-4 p-3 bg-white shadow-sm">
+                  <div className="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                    <div className="d-flex align-items-center gap-2">
+                      <span className="fw-bold text-dark small">Generate Invoice Approvals</span>
+                      <span className="badge bg-info-subtle text-info-emphasis rounded-pill fw-bold">
+                        {invoiceApprovals.length}
+                      </span>
+                    </div>
+                    <Link href="/admin/invoice-approvals" className="btn btn-sm btn-outline-primary py-1 px-2">
+                      View All
+                    </Link>
+                  </div>
+                  {invoiceApprovals.length === 0 ? (
+                    <div className="text-muted small py-2 text-center">No pending invoice approvals.</div>
+                  ) : (
+                    <div className="d-flex flex-column gap-2">
+                      {invoiceApprovals.slice(0, 3).map((pay) => (
+                        <div
+                          key={pay.id}
+                          className="border rounded-3 p-2 bg-light-subtle d-flex align-items-center justify-content-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <div className="fw-bold text-dark small text-truncate">
+                              {pay.deal?.lead?.name || pay.customer_name || "Customer"}
+                            </div>
+                            <div className="text-muted" style={{ fontSize: "12px" }}>
+                              {pay.invoice_no || pay.receipt_number || `INV #${pay.id}`} • ₹{Number(pay.amount || 0).toLocaleString("en-IN")}
+                            </div>
+                          </div>
+                          <div className="d-flex gap-1 flex-shrink-0">
+                            <button
+                              type="button"
+                              disabled={isPending(`inv-approve-${pay.id}`) || isPending(`inv-reject-${pay.id}`)}
+                              className="btn btn-sm btn-success"
+                              onClick={() => run(`inv-approve-${pay.id}`, () => handleInvoiceApprovalAction(pay, "Approve"))}
+                            >
+                              Approve
+                            </button>
+                            <button
+                              type="button"
+                              disabled={isPending(`inv-approve-${pay.id}`) || isPending(`inv-reject-${pay.id}`)}
+                              className="btn btn-sm btn-outline-danger"
+                              onClick={() => run(`inv-reject-${pay.id}`, () => handleInvoiceApprovalAction(pay, "Reject"))}
+                            >
+                              Reject
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             )}
           </div>

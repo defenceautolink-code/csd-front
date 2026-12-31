@@ -18,17 +18,22 @@ export default function PriceApprovalsPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [actioningId, setActioningId] = useState(null);
   const [viewBreakupDeal, setViewBreakupDeal] = useState(null);
-  const [activeActionMenuId, setActiveActionMenuId] = useState(null);
+  const [activeActionMenu, setActiveActionMenu] = useState(null);
 
   useEffect(() => {
     const handleDocClick = (e) => {
       if (e.target && e.target.closest && e.target.closest(".action-menu-container")) {
         return;
       }
-      setActiveActionMenuId(null);
+      setActiveActionMenu(null);
     };
+    const handleScroll = () => setActiveActionMenu(null);
     document.addEventListener("click", handleDocClick);
-    return () => document.removeEventListener("click", handleDocClick);
+    window.addEventListener("scroll", handleScroll, true);
+    return () => {
+      document.removeEventListener("click", handleDocClick);
+      window.removeEventListener("scroll", handleScroll, true);
+    };
   }, []);
 
   const userRole = useMemo(() => normalizeRole(getAuthenticatedUser()?.role), []);
@@ -263,9 +268,16 @@ export default function PriceApprovalsPage() {
                               disabled={actioningId === deal.id}
                               onClick={(e) => {
                                 e.stopPropagation();
-                                setActiveActionMenuId(
-                                  activeActionMenuId === deal.id ? null : deal.id
-                                );
+                                if (activeActionMenu?.id === deal.id) {
+                                  setActiveActionMenu(null);
+                                } else {
+                                  const rect = e.currentTarget.getBoundingClientRect();
+                                  setActiveActionMenu({
+                                    id: deal.id,
+                                    top: rect.bottom + 4,
+                                    left: rect.left,
+                                  });
+                                }
                               }}
                             >
                               {actioningId === deal.id ? (
@@ -275,17 +287,23 @@ export default function PriceApprovalsPage() {
                               )}
                             </button>
 
-                            {activeActionMenuId === deal.id && (
+                            {activeActionMenu?.id === deal.id && (
                               <div
-                                className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute text-start"
-                                style={{ zIndex: 1050, minWidth: "165px", left: 0, top: "100%" }}
+                                className="dropdown-menu show shadow-lg border rounded-3 p-1 text-start"
+                                style={{
+                                  position: "fixed",
+                                  top: `${activeActionMenu.top}px`,
+                                  left: `${activeActionMenu.left}px`,
+                                  zIndex: 1055,
+                                  minWidth: "165px",
+                                }}
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <button
                                   type="button"
                                   className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small rounded-2 text-dark"
                                   onClick={() => {
-                                    setActiveActionMenuId(null);
+                                    setActiveActionMenu(null);
                                     setViewBreakupDeal(deal);
                                   }}
                                 >
@@ -297,7 +315,7 @@ export default function PriceApprovalsPage() {
                                   className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small rounded-2 text-success fw-semibold"
                                   disabled={actioningId === deal.id}
                                   onClick={() => {
-                                    setActiveActionMenuId(null);
+                                    setActiveActionMenu(null);
                                     handleApprove(deal);
                                   }}
                                 >
@@ -309,7 +327,7 @@ export default function PriceApprovalsPage() {
                                   className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small rounded-2 text-danger fw-semibold"
                                   disabled={actioningId === deal.id}
                                   onClick={() => {
-                                    setActiveActionMenuId(null);
+                                    setActiveActionMenu(null);
                                     handleReject(deal);
                                   }}
                                 >

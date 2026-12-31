@@ -16,17 +16,22 @@ export default function InvoiceApprovalsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [actioningId, setActioningId] = useState(null);
-  const [activeActionMenuId, setActiveActionMenuId] = useState(null);
+  const [activeActionMenu, setActiveActionMenu] = useState(null);
 
   useEffect(() => {
     const handleDocClick = (e) => {
       if (e.target && e.target.closest && e.target.closest(".action-menu-container")) {
         return;
       }
-      setActiveActionMenuId(null);
+      setActiveActionMenu(null);
     };
+    const handleScroll = () => setActiveActionMenu(null);
     document.addEventListener("click", handleDocClick);
-    return () => document.removeEventListener("click", handleDocClick);
+    window.addEventListener("scroll", handleScroll, true);
+    return () => {
+      document.removeEventListener("click", handleDocClick);
+      window.removeEventListener("scroll", handleScroll, true);
+    };
   }, []);
 
   const userRole = useMemo(() => normalizeRole(getAuthenticatedUser()?.role), []);
@@ -242,9 +247,16 @@ export default function InvoiceApprovalsPage() {
                               disabled={actioningId === p.id}
                               onClick={(e) => {
                                 e.stopPropagation();
-                                setActiveActionMenuId(
-                                  activeActionMenuId === p.id ? null : p.id
-                                );
+                                if (activeActionMenu?.id === p.id) {
+                                  setActiveActionMenu(null);
+                                } else {
+                                  const rect = e.currentTarget.getBoundingClientRect();
+                                  setActiveActionMenu({
+                                    id: p.id,
+                                    top: rect.bottom + 4,
+                                    left: rect.left,
+                                  });
+                                }
                               }}
                             >
                               {actioningId === p.id ? (
@@ -254,10 +266,16 @@ export default function InvoiceApprovalsPage() {
                               )}
                             </button>
 
-                            {activeActionMenuId === p.id && (
+                            {activeActionMenu?.id === p.id && (
                               <div
-                                className="dropdown-menu show shadow-lg border rounded-3 p-1 position-absolute text-start"
-                                style={{ zIndex: 1050, minWidth: "160px", left: 0, top: "100%" }}
+                                className="dropdown-menu show shadow-lg border rounded-3 p-1 text-start"
+                                style={{
+                                  position: "fixed",
+                                  top: `${activeActionMenu.top}px`,
+                                  left: `${activeActionMenu.left}px`,
+                                  zIndex: 1055,
+                                  minWidth: "160px",
+                                }}
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <button
@@ -265,7 +283,7 @@ export default function InvoiceApprovalsPage() {
                                   className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small rounded-2 text-success fw-semibold"
                                   disabled={actioningId === p.id}
                                   onClick={() => {
-                                    setActiveActionMenuId(null);
+                                    setActiveActionMenu(null);
                                     handleApprove(p);
                                   }}
                                 >
@@ -277,7 +295,7 @@ export default function InvoiceApprovalsPage() {
                                   className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small rounded-2 text-danger fw-semibold"
                                   disabled={actioningId === p.id}
                                   onClick={() => {
-                                    setActiveActionMenuId(null);
+                                    setActiveActionMenu(null);
                                     handleReject(p);
                                   }}
                                 >

@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import axios from "axios";
 import { useToast } from "@/app/components/Toast";
 import discountApprovalApi from "@/services/discountApprovalApi";
+import dealApi from "@/services/dealApi";
 import { formatAccessoriesDisplay } from "@/utils/followUpOptions";
 import BookingKpiCards from "./BookingKpiCards";
 import CustomLoader from "@/components/common/CustomLoader";
@@ -22,8 +23,9 @@ export default function SalesManagerDashboard() {
   const [stats, setStats] = useState(null);
   const [isLoadingStats, setIsLoadingStats] = useState(true);
 
-  // Action Required State - Loaded dynamically from discountApprovalApi
+  // Action Required State - Discount Approvals & Update Price Approvals
   const [pendingApprovals, setPendingApprovals] = useState([]);
+  const [priceApprovals, setPriceApprovals] = useState([]);
   const [isLoadingApprovals, setIsLoadingApprovals] = useState(true);
 
   // Active Requirements (Latest 4 Leads)
@@ -46,11 +48,19 @@ export default function SalesManagerDashboard() {
     }
   };
 
-  // Fetch Pending Approvals
+  // Fetch Pending Approvals (Discount + Update Price)
   const fetchPending = async () => {
     try {
-      const data = await discountApprovalApi.getPendingApprovals();
-      setPendingApprovals(data || []);
+      const [discountRes, priceRes] = await Promise.allSettled([
+        discountApprovalApi.getPendingApprovals(),
+        dealApi.getDeals({ price_revision_status: "manager_pending", per_page: 200 }),
+      ]);
+      setPendingApprovals(discountRes.status === "fulfilled" ? (discountRes.value || []) : []);
+      const priceList =
+        priceRes.status === "fulfilled" && priceRes.value?.status && Array.isArray(priceRes.value.data)
+          ? priceRes.value.data
+          : [];
+      setPriceApprovals(priceList);
     } catch (e) {
       console.error("Failed to load approvals:", e);
     } finally {
@@ -273,14 +283,14 @@ export default function SalesManagerDashboard() {
       <div className="row g-4">
         {/* Left Column (Desktop: col-lg-7, col-xl-8) */}
         <div className="col-12 col-lg-7 col-xl-8">
-          {/* SECTION: ACTION REQUIRED */}
+          {/* SECTION: ACTION REQUIRED (Discount Approvals + Update Price Approvals) */}
           <div className="mb-4">
-            <div className="d-flex align-items-center justify-content-between mb-2">
+            <div className="d-flex align-items-center justify-content-between mb-3">
               <div
                 className="d-flex align-items-center gap-1 fw-bold text-uppercase small sales-manager-dashboard-box"
               >
                 <i className="bi bi-exclamation-triangle"></i>
-                <span>ACTION REQUIRED ({pendingApprovals.length})</span>
+                <span>PENDING APPROVALS ({pendingApprovals.length + priceApprovals.length})</span>
               </div>
               <Link
                 href={`${basePath}/leads?status=all`}
@@ -290,115 +300,175 @@ export default function SalesManagerDashboard() {
               </Link>
             </div>
 
-            {pendingApprovals.length === 0 ? (
+            {isLoadingApprovals ? (
               <div className="card border rounded-4 p-4 text-center text-muted bg-white">
-                <i className="bi bi-check-circle-fill text-success fs-3 mb-2"></i>
-                <p className="mb-0 fw-semibold">All customer discount and negotiation requests resolved!</p>
+                <CustomLoader variant="inline" className="text-primary me-2" />
+                <span>Loading pending approvals...</span>
               </div>
             ) : (
-              <div className="d-flex flex-column gap-3">
-                {pendingApprovals.map((item) => (
-                  <div
-                    key={item.id}
-                    className="card rounded-4 p-3 bg-white shadow-sm sales-manager-dashboard-box-2"
-                  >
-                    {/* Header Row */}
-                    <div className="d-flex align-items-start justify-content-between mb-1">
-                      <div>
-                        <h5 className="fw-bold text-dark mb-0 fs-6">{item.customer_name}</h5>
-                        <div className="text-secondary small d-flex align-items-center gap-1 mt-1">
-                          <i className="bi bi-car-front"></i>
-                          <span>{item.vehicle_name}</span>
-                          {item.customer_phone && <span className="ms-2 text-muted">({item.customer_phone})</span>}
-                        </div>
-                      </div>
-                      <span
-                        className="badge fw-bold px-2 py-1 rounded-1 sales-manager-dashboard-text-2"
-                      >
-                        {item.deal_number ? `DEAL ${item.deal_number}` : "DISCOUNT REQ"}
+              <div className="d-flex flex-column gap-4">
+                {/* 1. Discount Approvals (Latest 3) */}
+                <div className="card border rounded-4 p-3 bg-white shadow-sm">
+                  <div className="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                    <div className="d-flex align-items-center gap-2">
+                      <span className="fw-bold text-dark small">Discount Approvals</span>
+                      <span className="badge bg-danger-subtle text-danger rounded-pill fw-bold">
+                        {pendingApprovals.length}
                       </span>
                     </div>
-
-                    {/* Subtitle / Rep Meta */}
-                    <div className="d-flex align-items-center justify-content-between text-muted small mb-2 ui-box-fs-12-2">
-                      <span>Rep: {item.requested_by_name || "Sales Executive"}</span>
-                      <span>
-                        {item.created_at
-                          ? formatDateDDMMYYYY(item.created_at)
-                          : "Today"}
-                      </span>
-                    </div>
-
-                    {/* 3-Discount Breakdown Box (Cash, Accessories, Other) & Net Deal Price */}
-                    <div
-                      className="rounded-3 p-2 px-3 mb-2 ui-box-bg-bordered-3"
-                    >
-                      <div className="row g-2 text-center mb-1">
-                        <div className="col-4">
-                          <span className="text-muted d-block ui-text-fs-11-3">Cash Disc.</span>
-                          <span className="fw-bold text-dark small">₹{Number(item.cash_discount || 0).toLocaleString("en-IN")}</span>
-                        </div>
-                        <div className="col-4 border-start border-end">
-                          <span className="text-muted d-block ui-text-fs-11-3">Accessories Disc.</span>
-                          <span className="fw-bold text-dark small">{formatAccessoriesDisplay(item.accessories_discount)}</span>
-                        </div>
-                        <div className="col-4">
-                          <span className="text-muted d-block ui-text-fs-11-3">Other Disc.</span>
-                          <span className="fw-bold text-dark small">₹{Number(item.other_discount || 0).toLocaleString("en-IN")}</span>
-                        </div>
-                      </div>
-                      <div className="d-flex align-items-center justify-content-between pt-2 mt-1 border-top text-center">
-                        <div className={item.proposed_price ? "" : "w-100 text-center"}>
-                          <span className="text-muted d-block small ui-text-fs-12">
-                            Total Discount
-                          </span>
-                          <span className="fw-bold text-danger fs-6">
-                            ₹{Number(item.discount_amount || 0).toLocaleString("en-IN")}
-                          </span>
-                        </div>
-                        {item.proposed_price !== null && item.proposed_price !== undefined && (
-                          <>
-                            <div className="sales-manager-dashboard-box-3"></div>
-                            <div>
-                              <span className="text-muted d-block small ui-text-fs-12">
-                                Net Deal Price
-                              </span>
-                              <span className="fw-bolder text-success fs-6">
-                                ₹{Number(item.proposed_price).toLocaleString("en-IN")}
-                              </span>
-                            </div>
-                          </>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Reason / Notes */}
-                    {item.reason && (
-                      <div className="p-2 mb-3 rounded-2 bg-light text-muted small ui-box-fs-12-2">
-                        <i className="bi bi-chat-left-quote me-1 text-primary"></i>
-                        <strong>Reason:</strong> {item.reason}
-                      </div>
-                    )}
-
-                    {/* Action Buttons: Reject & Approve */}
-                    <div className="d-flex gap-2">
-                      <button
-                        type="button"
-                        className="btn flex-fill bg-white border py-2 fw-semibold shadow-sm sales-manager-dashboard-btn"
-                        onClick={() => handleReject(item)}
-                      >
-                        Reject
-                      </button>
-                      <button
-                        type="button"
-                        className="btn flex-fill text-white py-2 fw-semibold shadow-sm sales-manager-dashboard-btn-2"
-                        onClick={() => handleApprove(item)}
-                      >
-                        Approve &amp; Send to Admin
-                      </button>
-                    </div>
+                    <Link href={`${basePath}/discount-approvals`} className="btn btn-sm btn-outline-primary py-1 px-2">
+                      View All
+                    </Link>
                   </div>
-                ))}
+
+                  {pendingApprovals.length === 0 ? (
+                    <div className="text-muted small py-2 text-center">
+                      No pending discount approvals.
+                    </div>
+                  ) : (
+                    <div className="d-flex flex-column gap-3">
+                      {pendingApprovals.slice(0, 3).map((item) => (
+                        <div
+                          key={item.id}
+                          className="card rounded-4 p-3 bg-white shadow-xs sales-manager-dashboard-box-2"
+                        >
+                          {/* Header Row */}
+                          <div className="d-flex align-items-start justify-content-between mb-1">
+                            <div>
+                              <h5 className="fw-bold text-dark mb-0 fs-6">{item.customer_name}</h5>
+                              <div className="text-secondary small d-flex align-items-center gap-1 mt-1">
+                                <i className="bi bi-car-front"></i>
+                                <span>{item.vehicle_name}</span>
+                                {item.customer_phone && <span className="ms-2 text-muted">({item.customer_phone})</span>}
+                              </div>
+                            </div>
+                            <span
+                              className="badge fw-bold px-2 py-1 rounded-1 sales-manager-dashboard-text-2"
+                            >
+                              {item.deal_number ? `DEAL ${item.deal_number}` : "DISCOUNT REQ"}
+                            </span>
+                          </div>
+
+                          {/* Subtitle / Rep Meta */}
+                          <div className="d-flex align-items-center justify-content-between text-muted small mb-2 ui-box-fs-12-2">
+                            <span>Rep: {item.requested_by_name || "Sales Executive"}</span>
+                            <span>
+                              {item.created_at
+                                ? formatDateDDMMYYYY(item.created_at)
+                                : "Today"}
+                            </span>
+                          </div>
+
+                          {/* 3-Discount Breakdown Box (Cash, Accessories, Other) & Net Deal Price */}
+                          <div className="rounded-3 p-2 px-3 mb-2 ui-box-bg-bordered-3">
+                            <div className="row g-2 text-center mb-1">
+                              <div className="col-4">
+                                <span className="text-muted d-block ui-text-fs-11-3">Cash Disc.</span>
+                                <span className="fw-bold text-dark small">₹{Number(item.cash_discount || 0).toLocaleString("en-IN")}</span>
+                              </div>
+                              <div className="col-4 border-start border-end">
+                                <span className="text-muted d-block ui-text-fs-11-3">Accessories Disc.</span>
+                                <span className="fw-bold text-dark small">{formatAccessoriesDisplay(item.accessories_discount)}</span>
+                              </div>
+                              <div className="col-4">
+                                <span className="text-muted d-block ui-text-fs-11-3">Other Disc.</span>
+                                <span className="fw-bold text-dark small">₹{Number(item.other_discount || 0).toLocaleString("en-IN")}</span>
+                              </div>
+                            </div>
+                            <div className="d-flex align-items-center justify-content-between pt-2 mt-1 border-top text-center">
+                              <div className={item.proposed_price ? "" : "w-100 text-center"}>
+                                <span className="text-muted d-block small ui-text-fs-12">
+                                  Total Discount
+                                </span>
+                                <span className="fw-bold text-danger fs-6">
+                                  ₹{Number(item.discount_amount || 0).toLocaleString("en-IN")}
+                                </span>
+                              </div>
+                              {item.proposed_price !== null && item.proposed_price !== undefined && (
+                                <>
+                                  <div className="sales-manager-dashboard-box-3"></div>
+                                  <div>
+                                    <span className="text-muted d-block small ui-text-fs-12">
+                                      Net Deal Price
+                                    </span>
+                                    <span className="fw-bolder text-success fs-6">
+                                      ₹{Number(item.proposed_price).toLocaleString("en-IN")}
+                                    </span>
+                                  </div>
+                                </>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Reason / Notes */}
+                          {item.reason && (
+                            <div className="p-2 mb-3 rounded-2 bg-light text-muted small ui-box-fs-12-2">
+                              <i className="bi bi-chat-left-quote me-1 text-primary"></i>
+                              <strong>Reason:</strong> {item.reason}
+                            </div>
+                          )}
+
+                          {/* Action Buttons: Reject & Approve */}
+                          <div className="d-flex gap-2">
+                            <button
+                              type="button"
+                              className="btn flex-fill bg-white border py-2 fw-semibold shadow-sm sales-manager-dashboard-btn"
+                              onClick={() => handleReject(item)}
+                            >
+                              Reject
+                            </button>
+                            <button
+                              type="button"
+                              className="btn flex-fill text-white py-2 fw-semibold shadow-sm sales-manager-dashboard-btn-2"
+                              onClick={() => handleApprove(item)}
+                            >
+                              Approve &amp; Send to Admin
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* 2. Update Price Approvals (Latest 3) */}
+                <div className="card border rounded-4 p-3 bg-white shadow-sm">
+                  <div className="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                    <div className="d-flex align-items-center gap-2">
+                      <span className="fw-bold text-dark small">Update Price Approvals</span>
+                      <span className="badge bg-warning-subtle text-warning-emphasis rounded-pill fw-bold">
+                        {priceApprovals.length}
+                      </span>
+                    </div>
+                    <Link href={`${basePath}/price-approvals`} className="btn btn-sm btn-outline-primary py-1 px-2">
+                      View All
+                    </Link>
+                  </div>
+                  {priceApprovals.length === 0 ? (
+                    <div className="text-muted small py-2 text-center">No pending price edit approvals.</div>
+                  ) : (
+                    <div className="d-flex flex-column gap-2">
+                      {priceApprovals.slice(0, 3).map((deal) => (
+                        <div
+                          key={deal.id}
+                          className="border rounded-3 p-2 bg-light-subtle d-flex align-items-center justify-content-between gap-2"
+                        >
+                          <div className="min-w-0">
+                            <div className="fw-bold text-dark small text-truncate">
+                              {deal.lead?.name || deal.customer_name || "Customer"}
+                            </div>
+                            <div className="text-muted" style={{ fontSize: "12px" }}>
+                              {deal.deal_number} • {deal.vehicle_name || deal.lead?.model_variant || "Vehicle"}
+                            </div>
+                          </div>
+                          <Link href={`${basePath}/price-approvals`} className="btn btn-sm btn-primary flex-shrink-0">
+                            Review
+                          </Link>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             )}
           </div>
