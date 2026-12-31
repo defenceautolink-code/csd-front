@@ -439,7 +439,7 @@ export default function SalesManagerDashboard() {
                               className="btn flex-fill text-white py-2 fw-semibold shadow-sm sales-manager-dashboard-btn-2"
                               onClick={() => handleApprove(item)}
                             >
-                              Approve &amp; Send to Admin
+                              Approve
                             </button>
                           </div>
                         </div>
@@ -471,33 +471,33 @@ export default function SalesManagerDashboard() {
                         return (
                           <div
                             key={deal.id}
-                            className="border rounded-3 p-2 bg-light-subtle d-flex align-items-center justify-content-between gap-2 flex-wrap"
+                            className="border rounded-3 p-3 bg-light-subtle"
                           >
-                            <div className="min-w-0">
+                            <div className="min-w-0 mb-2">
                               <div className="fw-bold text-dark small text-truncate">
                                 {deal.lead?.name || deal.customer_name || "Customer"}
                               </div>
                               <div className="text-muted" style={{ fontSize: "12px" }}>
                                 {deal.deal_number} • {deal.vehicle_name || deal.lead?.model_variant || "Vehicle"}
                               </div>
-                              <div className="text-muted" style={{ fontSize: "11px" }}>
+                              <div className="text-muted mt-1" style={{ fontSize: "12px" }}>
                                 ₹{currTotal.toLocaleString("en-IN")} → <strong className="text-primary">₹{nextTotal.toLocaleString("en-IN")}</strong>
                               </div>
                             </div>
-                            <div className="d-flex gap-1 flex-shrink-0">
+                            <div className="d-flex gap-2">
                               <button
                                 type="button"
-                                className="btn btn-sm btn-success"
-                                onClick={() => handlePriceApprovalAction(deal, "Approve")}
-                              >
-                                Approve
-                              </button>
-                              <button
-                                type="button"
-                                className="btn btn-sm btn-outline-danger"
+                                className="btn flex-fill bg-white border py-2 fw-semibold shadow-sm sales-manager-dashboard-btn"
                                 onClick={() => handlePriceApprovalAction(deal, "Reject")}
                               >
                                 Reject
+                              </button>
+                              <button
+                                type="button"
+                                className="btn flex-fill text-white py-2 fw-semibold shadow-sm sales-manager-dashboard-btn-2"
+                                onClick={() => handlePriceApprovalAction(deal, "Approve")}
+                              >
+                                Approve
                               </button>
                             </div>
                           </div>
