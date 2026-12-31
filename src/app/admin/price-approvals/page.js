@@ -345,7 +345,21 @@ export default function PriceApprovalsPage() {
                           </div>
                         </td>
                         <td>
-                          <div className="fw-semibold text-dark">{deal.customer_name}</div>
+                          {(() => {
+                            const leadId = deal.lead_id || deal.lead?.id;
+                            return leadId ? (
+                              <Link
+                                href={`${basePath}/leads/${leadId}`}
+                                className="fw-semibold text-primary text-decoration-none d-inline-flex align-items-center gap-1"
+                                title="View Lead Details"
+                              >
+                                <span>{deal.customer_name}</span>
+                                <i className="bi bi-box-arrow-up-right" style={{ fontSize: "11px" }}></i>
+                              </Link>
+                            ) : (
+                              <div className="fw-semibold text-dark">{deal.customer_name}</div>
+                            );
+                          })()}
                           <div className="text-muted small">{deal.customer_phone || "-"}</div>
                         </td>
                         <td>
