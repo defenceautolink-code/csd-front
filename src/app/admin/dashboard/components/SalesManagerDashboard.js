@@ -117,6 +117,23 @@ export default function SalesManagerDashboard() {
     fetchDashboardStats();
   };
 
+  // Handle Price Revision Approve / Reject from Dashboard
+  const handlePriceApprovalAction = async (deal, action) => {
+    try {
+      if (action === "Approve") {
+        const res = await dealApi.approvePriceRevision(deal.id);
+        showToast(res?.message || "Price change approved and forwarded to Admin!", "success");
+      } else {
+        const res = await dealApi.rejectPriceRevision(deal.id, "Price change rejected");
+        showToast(res?.message || "Price change rejected.", "warning");
+      }
+      setPriceApprovals((prev) => prev.filter((item) => item.id !== deal.id));
+      fetchDashboardStats();
+    } catch (err) {
+      showToast(err?.response?.data?.message || `Failed to ${action.toLowerCase()} price change.`, "error");
+    }
+  };
+
   const kpis = stats?.kpis || {};
   const pipeline = stats?.pipeline || {};
   const upcomingDeliveries = stats?.upcoming_deliveries || [];
@@ -448,24 +465,44 @@ export default function SalesManagerDashboard() {
                     <div className="text-muted small py-2 text-center">No pending price edit approvals.</div>
                   ) : (
                     <div className="d-flex flex-column gap-2">
-                      {priceApprovals.slice(0, 3).map((deal) => (
-                        <div
-                          key={deal.id}
-                          className="border rounded-3 p-2 bg-light-subtle d-flex align-items-center justify-content-between gap-2"
-                        >
-                          <div className="min-w-0">
-                            <div className="fw-bold text-dark small text-truncate">
-                              {deal.lead?.name || deal.customer_name || "Customer"}
+                      {priceApprovals.slice(0, 3).map((deal) => {
+                        const currTotal = Number(deal.total_amount || 0);
+                        const nextTotal = Number(deal.pending_price_breakdown?.total_amount || currTotal);
+                        return (
+                          <div
+                            key={deal.id}
+                            className="border rounded-3 p-2 bg-light-subtle d-flex align-items-center justify-content-between gap-2 flex-wrap"
+                          >
+                            <div className="min-w-0">
+                              <div className="fw-bold text-dark small text-truncate">
+                                {deal.lead?.name || deal.customer_name || "Customer"}
+                              </div>
+                              <div className="text-muted" style={{ fontSize: "12px" }}>
+                                {deal.deal_number} • {deal.vehicle_name || deal.lead?.model_variant || "Vehicle"}
+                              </div>
+                              <div className="text-muted" style={{ fontSize: "11px" }}>
+                                ₹{currTotal.toLocaleString("en-IN")} → <strong className="text-primary">₹{nextTotal.toLocaleString("en-IN")}</strong>
+                              </div>
                             </div>
-                            <div className="text-muted" style={{ fontSize: "12px" }}>
-                              {deal.deal_number} • {deal.vehicle_name || deal.lead?.model_variant || "Vehicle"}
+                            <div className="d-flex gap-1 flex-shrink-0">
+                              <button
+                                type="button"
+                                className="btn btn-sm btn-success"
+                                onClick={() => handlePriceApprovalAction(deal, "Approve")}
+                              >
+                                Approve
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn-sm btn-outline-danger"
+                                onClick={() => handlePriceApprovalAction(deal, "Reject")}
+                              >
+                                Reject
+                              </button>
                             </div>
                           </div>
-                          <Link href={`${basePath}/price-approvals`} className="btn btn-sm btn-primary flex-shrink-0">
-                            Review
-                          </Link>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                 </div>
