@@ -615,7 +615,7 @@ export default function SuperAdminDashboard({ onAddLead }) {
                               onClick={() => run(`approve-${app.id}`, () => handleApprovalAction(app.id, "Approve"))}
                             >
                               {isPending(`approve-${app.id}`) && <CustomLoader variant="inline" className="me-1" />}
-                              Final Approve
+                              Approve
                             </button>
                             <button
                               disabled={isPending(`reject-${app.id}`) || isPending(`approve-${app.id}`)}
@@ -656,34 +656,36 @@ export default function SuperAdminDashboard({ onAddLead }) {
                         return (
                           <div
                             key={deal.id}
-                            className="border rounded-3 p-2 bg-light-subtle d-flex align-items-center justify-content-between gap-2 flex-wrap"
+                            className="border rounded-3 p-3 bg-light-subtle"
                           >
-                            <div className="min-w-0">
+                            <div className="min-w-0 mb-2">
                               <div className="fw-bold text-dark small text-truncate">
                                 {deal.lead?.name || deal.customer_name || "Customer"}
                               </div>
                               <div className="text-muted" style={{ fontSize: "12px" }}>
                                 {deal.deal_number} • {deal.vehicle_name || deal.lead?.model_variant || "Vehicle"}
                               </div>
-                              <div className="text-muted" style={{ fontSize: "11px" }}>
+                              <div className="text-muted mt-1" style={{ fontSize: "12px" }}>
                                 ₹{currTotal.toLocaleString("en-IN")} → <strong className="text-primary">₹{nextTotal.toLocaleString("en-IN")}</strong>
                               </div>
                             </div>
-                            <div className="d-flex gap-1 flex-shrink-0">
+                            <div className="d-flex gap-2">
                               <button
                                 type="button"
                                 disabled={isPending(`price-approve-${deal.id}`) || isPending(`price-reject-${deal.id}`)}
-                                className="btn btn-sm btn-success"
+                                className="btn flex-fill text-white py-2 fw-semibold shadow-sm super-admin-dashboard-btn"
                                 onClick={() => run(`price-approve-${deal.id}`, () => handlePriceApprovalAction(deal, "Approve"))}
                               >
+                                {isPending(`price-approve-${deal.id}`) && <CustomLoader variant="inline" className="me-1" />}
                                 Approve
                               </button>
                               <button
                                 type="button"
                                 disabled={isPending(`price-approve-${deal.id}`) || isPending(`price-reject-${deal.id}`)}
-                                className="btn btn-sm btn-outline-danger"
+                                className="btn flex-fill bg-white border py-2 fw-semibold shadow-sm super-admin-dashboard-btn-2"
                                 onClick={() => run(`price-reject-${deal.id}`, () => handlePriceApprovalAction(deal, "Reject"))}
                               >
+                                {isPending(`price-reject-${deal.id}`) && <CustomLoader variant="inline" className="me-1" />}
                                 Reject
                               </button>
                             </div>
@@ -714,9 +716,9 @@ export default function SuperAdminDashboard({ onAddLead }) {
                       {invoiceApprovals.slice(0, 3).map((pay) => (
                         <div
                           key={pay.id}
-                          className="border rounded-3 p-2 bg-light-subtle d-flex align-items-center justify-content-between gap-2"
+                          className="border rounded-3 p-3 bg-light-subtle"
                         >
-                          <div className="min-w-0">
+                          <div className="min-w-0 mb-2">
                             <div className="fw-bold text-dark small text-truncate">
                               {pay.deal?.lead?.name || pay.customer_name || "Customer"}
                             </div>
@@ -724,21 +726,23 @@ export default function SuperAdminDashboard({ onAddLead }) {
                               {pay.invoice_no || pay.receipt_number || `INV #${pay.id}`} • ₹{Number(pay.amount || 0).toLocaleString("en-IN")}
                             </div>
                           </div>
-                          <div className="d-flex gap-1 flex-shrink-0">
+                          <div className="d-flex gap-2">
                             <button
                               type="button"
                               disabled={isPending(`inv-approve-${pay.id}`) || isPending(`inv-reject-${pay.id}`)}
-                              className="btn btn-sm btn-success"
+                              className="btn flex-fill text-white py-2 fw-semibold shadow-sm super-admin-dashboard-btn"
                               onClick={() => run(`inv-approve-${pay.id}`, () => handleInvoiceApprovalAction(pay, "Approve"))}
                             >
+                              {isPending(`inv-approve-${pay.id}`) && <CustomLoader variant="inline" className="me-1" />}
                               Approve
                             </button>
                             <button
                               type="button"
                               disabled={isPending(`inv-approve-${pay.id}`) || isPending(`inv-reject-${pay.id}`)}
-                              className="btn btn-sm btn-outline-danger"
+                              className="btn flex-fill bg-white border py-2 fw-semibold shadow-sm super-admin-dashboard-btn-2"
                               onClick={() => run(`inv-reject-${pay.id}`, () => handleInvoiceApprovalAction(pay, "Reject"))}
                             >
+                              {isPending(`inv-reject-${pay.id}`) && <CustomLoader variant="inline" className="me-1" />}
                               Reject
                             </button>
                           </div>
