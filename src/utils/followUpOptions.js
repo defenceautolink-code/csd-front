@@ -173,3 +173,69 @@ export const normalizeFollowUpOutcomeFilter = (raw) => {
   }
   return val;
 };
+
+const isBookingStatusText = (val) => {
+  const s = String(val || "").trim().toLowerCase();
+  if (!s || s.includes("cancel")) return false;
+  return (
+    s.includes("booking") ||
+    s.includes("deal") ||
+    s.includes("won") ||
+    s.includes("delivered")
+  );
+};
+
+/**
+ * Determine whether a lead / follow-up item already has Booking Done (or an active deal).
+ */
+export const isLeadBookingDone = (target, convertedLeadIds = []) => {
+  if (!target || typeof target !== "object") return false;
+
+  const statusCandidates = [
+    target.status_name,
+    target.status?.name,
+    typeof target.status === "string" ? target.status : "",
+    target.lead_status,
+    target.lead_status_name,
+    target.outcome,
+    target.rawLead?.status_name,
+    target.rawLead?.status?.name,
+    target.lead?.status_name,
+    target.lead?.status?.name,
+  ];
+  if (statusCandidates.some(isBookingStatusText)) return true;
+
+  if (target.deal_id || target.rawLead?.deal_id || target.lead?.deal_id) return true;
+
+  const hasActiveDeal = (deals) =>
+    Array.isArray(deals) &&
+    deals.some((d) => String(d?.deal_status || "").toLowerCase() !== "cancelled");
+
+  if (
+    hasActiveDeal(target.deals) ||
+    hasActiveDeal(target.rawLead?.deals) ||
+    hasActiveDeal(target.lead?.deals)
+  ) {
+    return true;
+  }
+
+  const latestDeal =
+    target.latest_deal ||
+    target.latestDeal ||
+    target.rawLead?.latest_deal ||
+    target.rawLead?.latestDeal ||
+    target.lead?.latest_deal ||
+    target.lead?.latestDeal;
+  if (latestDeal && String(latestDeal.deal_status || "").toLowerCase() !== "cancelled") {
+    return true;
+  }
+
+  if (Array.isArray(convertedLeadIds) && convertedLeadIds.length > 0) {
+    const lid = target.lead_id || target.id;
+    if (lid && convertedLeadIds.some((id) => String(id) === String(lid))) {
+      return true;
+    }
+  }
+
+  return false;
+};

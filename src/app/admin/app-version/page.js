@@ -16,6 +16,8 @@ export default function AdminAppVersionPage() {
   const [versions, setVersions] = useState([]);
   const [currentLive, setCurrentLive] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isMaintenance, setIsMaintenance] = useState(false);
+  const [isTogglingMaintenance, setIsTogglingMaintenance] = useState(false);
 
   // Backend Search & Pagination
   const [searchTerm, setSearchTerm] = useState("");
@@ -64,12 +66,49 @@ export default function AdminAppVersionPage() {
     }
   }, [currentPage, perPage, searchTerm, showToast]);
 
+  const fetchMaintenanceStatus = useCallback(async () => {
+    try {
+      const res = await api.get("/admin/app-version/maintenance");
+      if (res.data?.status) {
+        setIsMaintenance(Boolean(res.data?.maintenance ?? res.data?.data?.maintenance));
+      }
+    } catch (error) {
+      console.error("Failed to fetch maintenance status:", error);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchMaintenanceStatus();
+  }, [fetchMaintenanceStatus]);
+
   useEffect(() => {
     const timer = setTimeout(() => {
       fetchVersions();
     }, 200);
     return () => clearTimeout(timer);
   }, [fetchVersions]);
+
+  const handleToggleMaintenance = async () => {
+    const nextValue = !isMaintenance;
+    setIsTogglingMaintenance(true);
+    try {
+      const res = await api.post("/admin/app-version/maintenance", {
+        maintenance: nextValue,
+      });
+      if (res.data?.status) {
+        const updated = Boolean(res.data?.maintenance ?? res.data?.data?.maintenance ?? nextValue);
+        setIsMaintenance(updated);
+        showToast(
+          res.data.message || (updated ? "Maintenance mode turned ON." : "Maintenance mode turned OFF."),
+          "success"
+        );
+      }
+    } catch (error) {
+      showToast(extractApiErrorMessage(error, "Failed to update maintenance status."), "error");
+    } finally {
+      setIsTogglingMaintenance(false);
+    }
+  };
 
   const handleOpenCreate = () => {
     setEditingItem(null);
@@ -171,7 +210,42 @@ export default function AdminAppVersionPage() {
 
           </div>
 
-          <div className="page-header-actions d-flex align-items-center gap-2">
+          <div className="page-header-actions d-flex align-items-center gap-3 flex-wrap">
+            <div className="d-flex align-items-center gap-2 bg-white border rounded-3 px-3 py-2 shadow-sm">
+              <i className={`bi bi-tools ${isMaintenance ? "text-danger" : "text-secondary"}`}></i>
+              <label
+                htmlFor="appMaintenanceSwitch"
+                className="fw-semibold small text-dark mb-0"
+                style={{ cursor: "pointer", userSelect: "none" }}
+              >
+                Maintenance
+              </label>
+              <span
+                className={`badge rounded-pill px-2 py-1 ${
+                  isMaintenance
+                    ? "bg-danger-subtle text-danger border border-danger-subtle"
+                    : "bg-secondary-subtle text-secondary border border-secondary-subtle"
+                }`}
+                style={{ fontSize: "11px" }}
+              >
+                {isMaintenance ? "ON" : "OFF"}
+              </span>
+              <div className="form-check form-switch mb-0 ms-1">
+                <input
+                  id="appMaintenanceSwitch"
+                  className="form-check-input"
+                  type="checkbox"
+                  role="switch"
+                  checked={isMaintenance}
+                  disabled={isTogglingMaintenance}
+                  onChange={handleToggleMaintenance}
+                  style={{ cursor: isTogglingMaintenance ? "not-allowed" : "pointer", width: "2.4em", height: "1.25em" }}
+                  aria-label="Toggle Maintenance Mode"
+                />
+              </div>
+              {isTogglingMaintenance && <CustomLoader variant="inline" />}
+            </div>
+
             <button
               type="button"
               className="btn btn-primary d-flex align-items-center gap-2"

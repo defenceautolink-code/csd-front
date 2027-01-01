@@ -19,6 +19,7 @@ import {
   getCurrentTimeHHMM,
   toTimeInputValue,
   extractApiErrorMessage,
+  isLeadBookingDone,
 } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
@@ -2205,8 +2206,9 @@ export default function LeadsPage() {
                                   style={{ top: index >= Math.max(1, paginatedLeads.length - 4) ? "auto" : "100%", bottom: index >= Math.max(1, paginatedLeads.length - 4) ? "calc(100% + 4px)" : "auto" }}
                                   onClick={(e) => e.stopPropagation()}
                                 >
-                                  {/* 1. Log Follow-Up Call (First) */}
-                                  {(can("lead.followup") || can("followup.log_call") || !currentUser) && (
+                                  {/* 1. Log Follow-Up Call (First) - Hide if Booking Done */}
+                                  {(can("lead.followup") || can("followup.log_call") || !currentUser) &&
+                                    !isLeadBookingDone(lead, convertedLeadIds) && (
                                     <button
                                       type="button"
                                       className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark ui-btn-fs-14"
@@ -3746,18 +3748,20 @@ export default function LeadsPage() {
                   </Link>
                 </div>
                 <div className="d-flex gap-2">
-                  <button
-                    type="button"
-                    className="btn btn-outline-success d-inline-flex align-items-center gap-1"
-                    onClick={() => {
-                      const cur = viewLead;
-                      setViewLead(null);
-                      handleOpenFollowUpModal(cur);
-                    }}
-                  >
-                    <i className="bi bi-telephone-plus-fill me-1"></i>
-                    <span>Log Call</span>
-                  </button>
+                  {!isLeadBookingDone(viewLead, convertedLeadIds) && (
+                    <button
+                      type="button"
+                      className="btn btn-outline-success d-inline-flex align-items-center gap-1"
+                      onClick={() => {
+                        const cur = viewLead;
+                        setViewLead(null);
+                        handleOpenFollowUpModal(cur);
+                      }}
+                    >
+                      <i className="bi bi-telephone-plus-fill me-1"></i>
+                      <span>Log Call</span>
+                    </button>
+                  )}
                   <Link
                     href={`/admin/quotation/create?lead_id=${viewLead.id}`}
                     className="btn btn-primary d-inline-flex align-items-center gap-1"
