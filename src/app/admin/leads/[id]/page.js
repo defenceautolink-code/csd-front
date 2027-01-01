@@ -19,6 +19,7 @@ import {
   getCurrentTimeHHMM,
   toTimeInputValue,
   extractApiErrorMessage,
+  isLeadBookingDone,
 } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import DateInput from "@/components/common/DateInput";
@@ -729,6 +730,10 @@ export default function LeadDetailPage() {
     );
   }
 
+  const isBookingDone =
+    isLeadBookingDone(lead) ||
+    (Boolean(primaryDeal) && String(primaryDeal.deal_status || "").toLowerCase() !== "cancelled");
+
   return (
     <AdminLayout>
       <div className="print-scope-lead-detail lead-detail-page container-fluid px-3 px-md-4 py-3">
@@ -783,14 +788,16 @@ export default function LeadDetailPage() {
                 <span>Delete Inquiry</span>
               </button>
             )}
-            <button
-              type="button"
-              className="btn btn-outline-success d-inline-flex align-items-center gap-1 shadow-sm"
-              onClick={handleOpenFollowUpModal}
-            >
-              <i className="bi bi-telephone-plus-fill me-1"></i>
-              <span>Log Follow-Up</span>
-            </button>
+            {!isBookingDone && (
+              <button
+                type="button"
+                className="btn btn-outline-success d-inline-flex align-items-center gap-1 shadow-sm"
+                onClick={handleOpenFollowUpModal}
+              >
+                <i className="bi bi-telephone-plus-fill me-1"></i>
+                <span>Log Follow-Up</span>
+              </button>
+            )}
             <Link
               href={`/admin/quotation/create?lead_id=${lead.id}`}
               className="btn btn-primary d-inline-flex align-items-center gap-1 shadow-sm"
@@ -798,7 +805,7 @@ export default function LeadDetailPage() {
               <i className="bi bi-file-earmark-spreadsheet-fill me-1"></i>
               <span>Create Quotation</span>
             </Link>
-            {!(String(lead?.status_name || lead?.status?.name || "").toLowerCase().includes("booking") || Boolean(primaryDeal)) && (
+            {!isBookingDone && (
               <button
                 type="button"
                 className="btn btn-success d-inline-flex align-items-center gap-1 shadow-sm"
@@ -1058,14 +1065,16 @@ export default function LeadDetailPage() {
               </div>
 
               <div className="d-flex align-items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1 py-1 px-2.5 ui-text-fs-13"
-                  onClick={handleOpenFollowUpModal}
-                >
-                  <i className="bi bi-plus-lg"></i>
-                  <span>Log Call / Interaction</span>
-                </button>
+                {!isBookingDone && (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-1 py-1 px-2.5 ui-text-fs-13"
+                    onClick={handleOpenFollowUpModal}
+                  >
+                    <i className="bi bi-plus-lg"></i>
+                    <span>Log Call / Interaction</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   className="btn btn-sm btn-light border-0 rounded-circle p-1 d-flex align-items-center justify-content-center lead-detail-btn"
@@ -1088,13 +1097,15 @@ export default function LeadDetailPage() {
                   <div className="text-center py-5 border rounded-3 bg-light">
                     <i className="bi bi-telephone-x text-muted display-6"></i>
                     <p className="mt-2 text-muted mb-3">No follow-up interaction logged yet for this lead.</p>
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-success"
-                      onClick={handleOpenFollowUpModal}
-                    >
-                      <i className="bi bi-telephone-plus-fill me-1"></i> Log First Interaction
-                    </button>
+                    {!isBookingDone && (
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-success"
+                        onClick={handleOpenFollowUpModal}
+                      >
+                        <i className="bi bi-telephone-plus-fill me-1"></i> Log First Interaction
+                      </button>
+                    )}
                   </div>
                 ) : (
                   <div className="d-flex flex-column gap-3">

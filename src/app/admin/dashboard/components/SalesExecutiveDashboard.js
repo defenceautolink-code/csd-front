@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import axios from "axios";
 import { useToast } from "@/app/components/Toast";
-import { extractApiErrorMessage } from "@/utils/followUpOptions";
+import { extractApiErrorMessage, isLeadBookingDone } from "@/utils/followUpOptions";
 import BookingKpiCards from "./BookingKpiCards";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
@@ -437,14 +437,16 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
 
                   {/* Action Buttons */}
                   <div className="d-flex gap-2">
-                    <button
-                      type="button"
-                      className="btn flex-fill d-inline-flex align-items-center justify-content-center gap-2 py-2 fw-semibold shadow-sm sales-executive-dashboard-btn"
-                      onClick={() => handleOpenCallModal(lead)}
-                    >
-                      <i className="bi bi-telephone-fill"></i>
-                      <span>Call</span>
-                    </button>
+                    {!isLeadBookingDone(lead) && (
+                      <button
+                        type="button"
+                        className="btn flex-fill d-inline-flex align-items-center justify-content-center gap-2 py-2 fw-semibold shadow-sm sales-executive-dashboard-btn"
+                        onClick={() => handleOpenCallModal(lead)}
+                      >
+                        <i className="bi bi-telephone-fill"></i>
+                        <span>Call</span>
+                      </button>
+                    )}
 
                     <button
                       type="button"
