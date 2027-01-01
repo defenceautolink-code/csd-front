@@ -10,6 +10,7 @@ const api = axios.create({
   headers: {
     "Content-Type": "application/json",
     Accept: "application/json",
+    "X-Admin-Panel": "1",
   },
 });
 
@@ -33,6 +34,9 @@ const handle401Unauthorized = (error) => {
 // Request Interceptor: Attach Bearer Token automatically & handle FormData
 const requestInterceptor = (config) => {
   if (typeof window !== "undefined") {
+    config.headers = config.headers || {};
+    config.headers["X-Admin-Panel"] = "1";
+
     const url = config.url || "";
     const isAuthEndpoint =
       url.includes("/auth/login") ||
