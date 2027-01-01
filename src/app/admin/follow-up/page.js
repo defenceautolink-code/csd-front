@@ -18,6 +18,7 @@ import {
   getCurrentTimeHHMM,
   toTimeInputValue,
   extractApiErrorMessage,
+  isLeadBookingDone,
 } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
@@ -1350,8 +1351,8 @@ export default function FollowUpPage() {
                                   <span>View History ({item.followUpsCount || 1})</span>
                                 </button>
 
-                                {/* Call Now / Log Call */}
-                                {can("followup.call_now") && (
+                                {/* Call Now / Log Call - Hide if Booking Done */}
+                                {can("followup.call_now") && !isLeadBookingDone(item) && (
                                   <button
                                     type="button"
                                     className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-primary follow-up-btn-4"
@@ -1696,7 +1697,7 @@ export default function FollowUpPage() {
                             {callLog.customer || "Customer"} ({callLog.phone || "-"}) - {callLog.vehicle || "General Inquiry"}
                           </option>
                         )}
-                        {leadsList.map((l) => (
+                        {leadsList.filter((l) => !isLeadBookingDone(l)).map((l) => (
                           <option key={l.id} value={l.id}>
                             {l.name} ({l.phone}) - {l.model_variant || "General Inquiry"}
                           </option>
