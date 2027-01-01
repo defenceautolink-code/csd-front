@@ -133,7 +133,9 @@ export function normalizeDeal(d) {
     return {
       ...p,
       invoice_no: invNo,
-      status: p.status === "rejected" ? "rejected" : "cleared",
+      status: p.status === "rejected" ? "rejected" : (p.status || "cleared"),
+      approval_stage: p.approval_stage || "approved",
+      approval_action_note: p.approval_action_note || "",
       transaction_reference: ref,
       bank_name: bank,
       received_by: recBy,
@@ -141,7 +143,11 @@ export function normalizeDeal(d) {
   });
 
   const validPaymentsSum = normalizedPayments
-    .filter((p) => p.status !== "rejected")
+    .filter((p) => {
+      if (p.status === "rejected") return false;
+      const stage = String(p.approval_stage || "approved").toLowerCase();
+      return stage === "approved";
+    })
     .reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
 
   const backendPaid = Number(d.total_paid ?? d.paid_amount ?? 0);
@@ -610,6 +616,18 @@ export const dealApi = {
 
   getPayments: async (params = {}) => {
     const response = await api.get("/payments", { params });
+    return response.data;
+  },
+
+  approveInvoicePayment: async (paymentId) => {
+    const response = await api.post(`/payments/${paymentId}/invoice-approve`);
+    window.dispatchEvent(new Event("csd_deals_updated"));
+    return response.data;
+  },
+
+  rejectInvoicePayment: async (paymentId, reason = "Invoice rejected") => {
+    const response = await api.post(`/payments/${paymentId}/invoice-reject`, { reason });
+    window.dispatchEvent(new Event("csd_deals_updated"));
     return response.data;
   },
 };

@@ -11,6 +11,8 @@ import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { extractApiErrorMessage, getLoggedInUserReceivedBy } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 export default function ExpenseDetailPage() {
   const { run, isPending } = useAsyncAction();
@@ -78,6 +80,20 @@ export default function ExpenseDetailPage() {
   };
 
   const [formData, setFormData] = useState(initialFormState);
+  const [addAttachmentFile, setAddAttachmentFile] = useState(null);
+  const [editAttachmentFile, setEditAttachmentFile] = useState(null);
+
+  const getAttachmentUrl = (path, id) => {
+    if (!path) return "";
+    if (/^https?:\/\//i.test(path)) return path;
+    const apiBase = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api").replace(/\/+$/, "");
+    if (id) {
+      return `${apiBase}/expenses/${id}/attachment`;
+    }
+    const baseUrl = apiBase.replace(/\/api$/, "");
+    const cleanPath = String(path).replace(/^\/+/, "");
+    return cleanPath.startsWith("storage/") ? `${baseUrl}/${cleanPath}` : `${baseUrl}/storage/${cleanPath}`;
+  };
 
   // Load current user from localStorage
   useEffect(() => {
@@ -107,7 +123,7 @@ export default function ExpenseDetailPage() {
       payment_type: isOnline ? "Online" : "Offline",
       payment_method: item.payment_method || (isOnline ? "Bank Transfer" : "Cash"),
       reference_no: item.reference_no || "",
-      remark: item.description || item.remark || "",
+      remark: item.remark || "",
       date: item.expense_date || item.date || (item.created_at ? item.created_at.split("T")[0] : new Date().toISOString().split("T")[0]),
       category_id: item.category_id || item.category?.id || "",
       category_name: item.category?.name || item.title || "",
@@ -191,6 +207,7 @@ export default function ExpenseDetailPage() {
       pay_by: "",
       date: new Date().toISOString().split("T")[0],
     });
+    setAddAttachmentFile(null);
     setShowAddModal(true);
   };
 
@@ -226,16 +243,13 @@ export default function ExpenseDetailPage() {
     );
     const catId = selectedCat ? Number(selectedCat.id) : (Number(formData.category_id) || 1);
 
-    const addSuffix = formData.remark || formData.invoice_no.trim() || "";
     setIsSubmitting(true);
     try {
       const apiPayload = {
         expense_date: formData.date || new Date().toISOString().split("T")[0],
         category_id: catId,
         title: formData.title,
-        description: formData.party_name
-          ? `${formData.party_name.trim()}${addSuffix ? ` - ${addSuffix}` : ""}`
-          : (formData.remark || formData.title),
+        description: formData.party_name.trim(),
         pay_by: formData.pay_by.trim(),
         amount: parseFloat(formData.amount),
         payment_method: formData.payment_type === "Offline" ? "Cash" : "Bank Transfer",
@@ -243,12 +257,23 @@ export default function ExpenseDetailPage() {
         status: "Paid",
       };
 
-      const res = await expenseApi.createExpense(apiPayload);
+      let payload = apiPayload;
+      if (addAttachmentFile) {
+        const fd = new FormData();
+        Object.entries(apiPayload).forEach(([k, v]) => {
+          if (v !== null && v !== undefined) fd.append(k, String(v));
+        });
+        fd.append("attachment", addAttachmentFile);
+        payload = fd;
+      }
+
+      const res = await expenseApi.createExpense(payload);
       if (res?.status === false) {
         showToast(res.message || "Failed to record expense.", "error");
         return;
       }
       showToast(res?.message || "Expense recorded successfully!", "success");
+      setAddAttachmentFile(null);
       setShowAddModal(false);
       await loadData();
     } catch (err) {
@@ -261,6 +286,7 @@ export default function ExpenseDetailPage() {
 
   // 2. EDIT EXPENSE DETAIL
   const handleOpenEdit = (item) => {
+    setEditAttachmentFile(null);
     setEditItem({
       ...item,
       amount: item.amount.toString(),
@@ -301,16 +327,13 @@ export default function ExpenseDetailPage() {
     );
     const catId = selectedCat ? Number(selectedCat.id) : 1;
 
-    const editSuffix = editItem.remark || (editItem.invoice_no || "").trim() || "";
     setIsSubmitting(true);
     try {
       const apiPayload = {
         expense_date: editItem.date || new Date().toISOString().split("T")[0],
         category_id: catId,
         title: editItem.title,
-        description: editItem.party_name
-          ? `${editItem.party_name.trim()}${editSuffix ? ` - ${editSuffix}` : ""}`
-          : (editItem.remark || editItem.title),
+        description: editItem.party_name.trim(),
         pay_by: editItem.pay_by.trim(),
         amount: parseFloat(editItem.amount),
         payment_method: editItem.payment_type === "Offline" ? "Cash" : "Bank Transfer",
@@ -318,12 +341,23 @@ export default function ExpenseDetailPage() {
         status: editItem.status || "Paid",
       };
 
-      const res = await expenseApi.updateExpense(editItem.id, apiPayload);
+      let payload = apiPayload;
+      if (editAttachmentFile) {
+        const fd = new FormData();
+        Object.entries(apiPayload).forEach(([k, v]) => {
+          if (v !== null && v !== undefined) fd.append(k, String(v));
+        });
+        fd.append("attachment", editAttachmentFile);
+        payload = fd;
+      }
+
+      const res = await expenseApi.updateExpense(editItem.id, payload);
       if (res?.status === false) {
         showToast(res.message || "Failed to update expense.", "error");
         return;
       }
       showToast(res?.message || "Expense updated successfully!", "success");
+      setEditAttachmentFile(null);
       setEditItem(null);
       await loadData();
     } catch (err) {
@@ -434,7 +468,7 @@ export default function ExpenseDetailPage() {
       "Invoice No",
       "Date",
       "Expense Title",
-      "Party Name",
+      "Remark",
       "Amount",
       "Payment Type",
       "Reference No",
@@ -663,8 +697,8 @@ export default function ExpenseDetailPage() {
                     <i className="bi bi-calendar-event me-1"></i>
                     <span className="ui-text-fs-11-fw-600">From</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
@@ -678,8 +712,8 @@ export default function ExpenseDetailPage() {
                     <i className="bi bi-calendar-check me-1"></i>
                     <span className="ui-text-fs-11-fw-600">To</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
@@ -712,7 +746,7 @@ export default function ExpenseDetailPage() {
                     <input
                       type="text"
                       className="form-control border-start-0"
-                      placeholder="Search party, invoice..."
+                      placeholder="Search remark, invoice..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -739,23 +773,24 @@ export default function ExpenseDetailPage() {
                   <th className="text-center ui-head-cell-w-65">Actions</th>
                   <th className="expense-detail-head-cell">Invoice & Date</th>
                   <th>Expense Title</th>
-                  <th className="ui-head-cell-minw-160">Party Name</th>
+                  <th className="ui-head-cell-minw-160">Remark</th>
                   <th className="expense-detail-head-cell-2">Amount</th>
                   <th className="ui-head-cell-w-125">Payment Type</th>
                   <th className="expense-detail-head-cell-3">Paid By</th>
+                  <th className="text-center">Bill</th>
                 </tr>
               </thead>
               <tbody>
                 {isLoading ? (
                   <tr>
-                    <td colSpan="8" className="text-center py-4 text-muted">
+                    <td colSpan="9" className="text-center py-4 text-muted">
                       <CustomLoader variant="inline" className="me-2" />
                       Loading expenses...
                     </td>
                   </tr>
                 ) : filteredExpenses.length === 0 ? (
                   <tr>
-                    <td colSpan="8" className="text-center py-5 text-muted">
+                    <td colSpan="9" className="text-center py-5 text-muted">
                       <div className="mb-2">
                         <i className="bi bi-receipt-cutoff fs-1 text-secondary opacity-50"></i>
                       </div>
@@ -811,6 +846,19 @@ export default function ExpenseDetailPage() {
                                 <span>View Receipt</span>
                               </button>
 
+                              {item.attachment && (
+                                <a
+                                  href={getAttachmentUrl(item.attachment, item.id)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small rounded-2 text-dark"
+                                  onClick={() => setActiveActionMenuId(null)}
+                                >
+                                  <i className="bi bi-file-earmark-arrow-down text-info"></i>
+                                  <span>View Bill</span>
+                                </a>
+                              )}
+
                               <button
                                 type="button"
                                 className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small rounded-2 text-dark"
@@ -848,11 +896,7 @@ export default function ExpenseDetailPage() {
                           <span className="text-muted small">
                             <i className="bi bi-calendar3 me-1"></i>
                             {item.date
-                              ? new Date(item.date).toLocaleDateString("en-IN", {
-                                day: "2-digit",
-                                month: "short",
-                                year: "numeric",
-                              })
+                              ? formatDateDDMMYYYY(item.date)
                               : "N/A"}
                           </span>
                         </div>
@@ -909,6 +953,24 @@ export default function ExpenseDetailPage() {
                             {item.pay_by}
                           </span>
                         </div>
+                      </td>
+
+                      {/* Bill Attachment */}
+                      <td className="text-center ui-cell-nowrap">
+                        {item.attachment ? (
+                          <a
+                            href={getAttachmentUrl(item.attachment, item.id)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1 py-1 px-2"
+                            title="View Bill / Receipt"
+                          >
+                            <i className="bi bi-file-earmark-text"></i>
+                            <span>View Bill</span>
+                          </a>
+                        ) : (
+                          <span className="text-muted small">-</span>
+                        )}
                       </td>
                     </tr>
                   ))
@@ -1039,8 +1101,8 @@ export default function ExpenseDetailPage() {
                       <label className="form-label text-dark fw-bold small mb-1">
                         Expense Date <span className="text-danger">*</span>
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         required
                         value={formData.date}
@@ -1168,6 +1230,24 @@ export default function ExpenseDetailPage() {
                         </div>
                       </div>
                     )}
+
+                    {/* Optional PDF / Photo Upload */}
+                    <div className="col-12">
+                      <label className="form-label text-dark fw-bold small mb-1">
+                        Receipt / Bill (PDF or Photo) <span className="text-muted fw-normal">(Optional)</span>
+                      </label>
+                      <input
+                        type="file"
+                        className="form-control"
+                        accept="application/pdf,image/*"
+                        onChange={(e) => setAddAttachmentFile(e.target.files?.[0] || null)}
+                      />
+                      {addAttachmentFile && (
+                        <small className="text-success d-block mt-1">
+                          <i className="bi bi-paperclip me-1"></i>Selected: {addAttachmentFile.name}
+                        </small>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -1287,8 +1367,8 @@ export default function ExpenseDetailPage() {
                       <label className="form-label text-dark fw-bold small mb-1">
                         Expense Date <span className="text-danger">*</span>
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         required
                         value={editItem.date}
@@ -1412,6 +1492,36 @@ export default function ExpenseDetailPage() {
                         </div>
                       </div>
                     )}
+
+                    {/* Optional PDF / Photo Upload */}
+                    <div className="col-12">
+                      <label className="form-label text-dark fw-bold small mb-1">
+                        Receipt / Bill (PDF or Photo) <span className="text-muted fw-normal">(Optional)</span>
+                      </label>
+                      <input
+                        type="file"
+                        className="form-control"
+                        accept="application/pdf,image/*"
+                        onChange={(e) => setEditAttachmentFile(e.target.files?.[0] || null)}
+                      />
+                      {editAttachmentFile ? (
+                        <small className="text-success d-block mt-1">
+                          <i className="bi bi-paperclip me-1"></i>Selected: {editAttachmentFile.name}
+                        </small>
+                      ) : editItem.attachment ? (
+                        <small className="text-muted d-block mt-1">
+                          Current file:{" "}
+                          <a
+                            href={getAttachmentUrl(editItem.attachment, editItem.id)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-primary text-decoration-underline"
+                          >
+                            View Existing Attachment
+                          </a>
+                        </small>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
 
@@ -1482,11 +1592,7 @@ export default function ExpenseDetailPage() {
                     <span className="text-muted">Date:</span>
                     <span className="fw-semibold">
                       {viewItem.date
-                        ? new Date(viewItem.date).toLocaleDateString("en-IN", {
-                          day: "2-digit",
-                          month: "long",
-                          year: "numeric",
-                        })
+                        ? formatDateDDMMYYYY(viewItem.date)
                         : "N/A"}
                     </span>
                   </div>
@@ -1495,7 +1601,7 @@ export default function ExpenseDetailPage() {
                     <span className="fw-bold text-primary">{viewItem.title}</span>
                   </div>
                   <div className="list-group-item d-flex justify-content-between px-0 py-2">
-                    <span className="text-muted">Party / Vendor:</span>
+                    <span className="text-muted">Remark:</span>
                     <span className="fw-bold">{viewItem.party_name}</span>
                   </div>
                   <div className="list-group-item d-flex justify-content-between px-0 py-2">
@@ -1518,6 +1624,21 @@ export default function ExpenseDetailPage() {
                         </div>
                       )}
                     </>
+                  )}
+
+                  {viewItem.attachment && (
+                    <div className="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                      <span className="text-muted">Receipt / Bill:</span>
+                      <a
+                        href={getAttachmentUrl(viewItem.attachment, viewItem.id)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1"
+                      >
+                        <i className="bi bi-file-earmark-arrow-down"></i>
+                        <span>View / Download</span>
+                      </a>
+                    </div>
                   )}
                 </div>
               </div>
@@ -1574,7 +1695,7 @@ export default function ExpenseDetailPage() {
                     <strong>Invoice:</strong> {deleteTarget.invoice_no}
                   </div>
                   <div>
-                    <strong>Party:</strong> {deleteTarget.party_name}
+                    <strong>Remark:</strong> {deleteTarget.party_name}
                   </div>
                   <div className="text-danger fw-bold mt-1">
                     Amount: ₹{Number(deleteTarget.amount).toLocaleString("en-IN")}

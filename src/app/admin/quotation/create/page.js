@@ -12,6 +12,7 @@ import { hasPermission } from "@/utils/auth";
 import discountApprovalApi from "@/services/discountApprovalApi";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
+import DateInput from "@/components/common/DateInput";
 
 function SendQuotationPageContent() {
   // Searchable lead selector state (Task 10)
@@ -776,10 +777,10 @@ function SendQuotationPageContent() {
               </div>
 
               <div className="card-body p-3">
-                {/* Auto-Fill from Leads Pipeline */}
+                {/* Auto-Fill from Inquiries Pipeline */}
                 {can("quotation.auto_fill") && <div className="mb-3">
                   <label className="form-label text-dark small fw-medium mb-1">
-                    Auto-Fill from Leads Pipeline
+                    Auto-Fill from Inquiries Pipeline
                   </label>
                   <div className="position-relative" onClick={(e) => e.stopPropagation()}>
                     <div className="input-group">
@@ -874,9 +875,12 @@ function SendQuotationPageContent() {
                     <label className="form-label text-dark small fw-medium mb-1">Client Name</label>
                     <input
                       type="text"
-                      className="form-control"
+                      className="form-control bg-light"
                       value={clientName}
-                      onChange={(e) => setClientName(e.target.value)}
+                      readOnly
+                      disabled
+                      tabIndex={-1}
+                      style={{ pointerEvents: "none" }}
                       placeholder="Enter client name"
                     />
                   </div>
@@ -884,9 +888,12 @@ function SendQuotationPageContent() {
                     <label className="form-label text-dark small fw-medium mb-1">Client Mobile</label>
                     <input
                       type="tel"
-                      className="form-control"
+                      className="form-control bg-light"
                       value={clientMobile}
-                      onChange={(e) => setClientMobile(e.target.value)}
+                      readOnly
+                      disabled
+                      tabIndex={-1}
+                      style={{ pointerEvents: "none" }}
                       placeholder="Enter mobile number"
                     />
                   </div>
@@ -898,16 +905,19 @@ function SendQuotationPageContent() {
                     <label className="form-label text-dark small fw-medium mb-1">City / Jurisdiction</label>
                     <input
                       type="text"
-                      className="form-control"
+                      className="form-control bg-light"
                       value={cityJurisdiction}
-                      onChange={(e) => setCityJurisdiction(e.target.value)}
+                      readOnly
+                      disabled
+                      tabIndex={-1}
+                      style={{ pointerEvents: "none" }}
                       placeholder="e.g. Ahmedabad"
                     />
                   </div>
                   <div className="col-md-6">
                     <label className="form-label text-dark small fw-medium mb-1">Quotation Date</label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control"
                       value={quotationDate}
                       onChange={(e) => setQuotationDate(e.target.value)}

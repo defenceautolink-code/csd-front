@@ -18,6 +18,23 @@ export default function PriceApprovalsPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [actioningId, setActioningId] = useState(null);
   const [viewBreakupDeal, setViewBreakupDeal] = useState(null);
+  const [activeActionMenu, setActiveActionMenu] = useState(null);
+
+  useEffect(() => {
+    const handleDocClick = (e) => {
+      if (e.target && e.target.closest && e.target.closest(".action-menu-container")) {
+        return;
+      }
+      setActiveActionMenu(null);
+    };
+    const handleScroll = () => setActiveActionMenu(null);
+    document.addEventListener("click", handleDocClick);
+    window.addEventListener("scroll", handleScroll, true);
+    return () => {
+      document.removeEventListener("click", handleDocClick);
+      window.removeEventListener("scroll", handleScroll, true);
+    };
+  }, []);
 
   const userRole = useMemo(() => normalizeRole(getAuthenticatedUser()?.role), []);
   const isAdminUser = userRole === "super_admin" || userRole === "admin";
@@ -203,7 +220,7 @@ export default function PriceApprovalsPage() {
               <thead className="table-light">
                 <tr>
                   <th className="text-center" style={{ width: "50px" }}>No</th>
-                  <th>Actions</th>
+                  <th className="text-center" style={{ width: "65px" }}>Actions</th>
                   <th>Deal &amp; Date</th>
                   <th>Customer</th>
                   <th>Vehicle</th>
@@ -216,7 +233,7 @@ export default function PriceApprovalsPage() {
                 {isLoading ? (
                   <tr>
                     <td colSpan={8} className="text-center py-5">
-                      <CustomLoader />
+                      <CustomLoader variant="inline" />
                       <div className="text-muted small mt-2">Loading pending price approvals...</div>
                     </td>
                   </tr>
@@ -241,37 +258,84 @@ export default function PriceApprovalsPage() {
                     return (
                       <tr key={deal.id}>
                         <td className="text-center fw-semibold text-muted">{idx + 1}</td>
-                        <td>
-                          <div className="d-flex align-items-center gap-1 flex-wrap">
+                        <td className="text-center" onClick={(e) => e.stopPropagation()}>
+                          <div className="dropdown position-relative d-inline-block action-menu-container">
                             <button
                               type="button"
-                              className="btn btn-sm btn-success fw-semibold"
+                              className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center"
+                              style={{ width: "32px", height: "32px" }}
+                              title="Actions"
                               disabled={actioningId === deal.id}
-                              onClick={() => handleApprove(deal)}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                if (activeActionMenu?.id === deal.id) {
+                                  setActiveActionMenu(null);
+                                } else {
+                                  const rect = e.currentTarget.getBoundingClientRect();
+                                  setActiveActionMenu({
+                                    id: deal.id,
+                                    top: rect.bottom + 4,
+                                    left: rect.left,
+                                  });
+                                }
+                              }}
                             >
                               {actioningId === deal.id ? (
-                                <CustomLoader variant="inline" className="me-1" />
+                                <CustomLoader variant="inline" />
                               ) : (
-                                <i className="bi bi-check-lg me-1"></i>
+                                <i className="bi bi-three-dots-vertical fs-6 text-dark"></i>
                               )}
-                              Approve
                             </button>
-                            <button
-                              type="button"
-                              className="btn btn-sm btn-outline-danger fw-semibold"
-                              disabled={actioningId === deal.id}
-                              onClick={() => handleReject(deal)}
-                            >
-                              <i className="bi bi-x-lg me-1"></i>Reject
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-sm btn-light border"
-                              onClick={() => setViewBreakupDeal(deal)}
-                              title="View full breakup"
-                            >
-                              <i className="bi bi-eye"></i>
-                            </button>
+
+                            {activeActionMenu?.id === deal.id && (
+                              <div
+                                className="dropdown-menu show shadow-lg border rounded-3 p-1 text-start"
+                                style={{
+                                  position: "fixed",
+                                  top: `${activeActionMenu.top}px`,
+                                  left: `${activeActionMenu.left}px`,
+                                  zIndex: 1055,
+                                  minWidth: "165px",
+                                }}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <button
+                                  type="button"
+                                  className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small rounded-2 text-dark"
+                                  onClick={() => {
+                                    setActiveActionMenu(null);
+                                    setViewBreakupDeal(deal);
+                                  }}
+                                >
+                                  <i className="bi bi-eye text-primary"></i>
+                                  <span>View Breakup</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small rounded-2 text-success fw-semibold"
+                                  disabled={actioningId === deal.id}
+                                  onClick={() => {
+                                    setActiveActionMenu(null);
+                                    handleApprove(deal);
+                                  }}
+                                >
+                                  <i className="bi bi-check-lg"></i>
+                                  <span>Approve</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small rounded-2 text-danger fw-semibold"
+                                  disabled={actioningId === deal.id}
+                                  onClick={() => {
+                                    setActiveActionMenu(null);
+                                    handleReject(deal);
+                                  }}
+                                >
+                                  <i className="bi bi-x-lg"></i>
+                                  <span>Reject</span>
+                                </button>
+                              </div>
+                            )}
                           </div>
                         </td>
                         <td>
@@ -281,7 +345,21 @@ export default function PriceApprovalsPage() {
                           </div>
                         </td>
                         <td>
-                          <div className="fw-semibold text-dark">{deal.customer_name}</div>
+                          {(() => {
+                            const leadId = deal.lead_id || deal.lead?.id;
+                            return leadId ? (
+                              <Link
+                                href={`${basePath}/leads/${leadId}`}
+                                className="fw-semibold text-primary text-decoration-none d-inline-flex align-items-center gap-1"
+                                title="View Lead Details"
+                              >
+                                <span>{deal.customer_name}</span>
+                                <i className="bi bi-box-arrow-up-right" style={{ fontSize: "11px" }}></i>
+                              </Link>
+                            ) : (
+                              <div className="fw-semibold text-dark">{deal.customer_name}</div>
+                            );
+                          })()}
                           <div className="text-muted small">{deal.customer_phone || "-"}</div>
                         </td>
                         <td>

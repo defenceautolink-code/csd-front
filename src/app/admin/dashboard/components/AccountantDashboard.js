@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import axios from "axios";
 import { useToast } from "@/app/components/Toast";
 import CustomLoader from "@/components/common/CustomLoader";
+import DateInput from "@/components/common/DateInput";
+import dealApi from "@/services/dealApi";
 
 export default function AccountantDashboard() {
   const { showToast } = useToast();
@@ -19,6 +21,11 @@ export default function AccountantDashboard() {
   const [stats, setStats] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
+
+  // Pending Invoice Approvals State (Accountant Stage)
+  const [pendingInvoices, setPendingInvoices] = useState([]);
+  const [isLoadingApprovals, setIsLoadingApprovals] = useState(true);
+  const [actioningInvoiceId, setActioningInvoiceId] = useState(null);
 
   // Expense Categories for modal
   const [categories, setCategories] = useState([]);
@@ -86,12 +93,49 @@ export default function AccountantDashboard() {
   };
 
 
+  const fetchPendingInvoices = useCallback(async () => {
+    try {
+      const res = await dealApi.getPayments({
+        approval_stage: "accountant_pending",
+        per_page: 200,
+      });
+      setPendingInvoices(Array.isArray(res?.data) ? res.data : []);
+    } catch (err) {
+      console.error("Failed to fetch accountant pending invoices:", err);
+      setPendingInvoices([]);
+    } finally {
+      setIsLoadingApprovals(false);
+    }
+  }, []);
+
+  const handleInvoiceApprovalAction = async (payment, action) => {
+    if (actioningInvoiceId) return;
+    setActioningInvoiceId(`${action}-${payment.id}`);
+    try {
+      if (action === "Approve") {
+        const res = await dealApi.approveInvoicePayment(payment.id);
+        showToast(res?.message || "Invoice approved and forwarded to Admin!", "success");
+      } else {
+        const res = await dealApi.rejectInvoicePayment(payment.id, "Invoice rejected by Accountant");
+        showToast(res?.message || "Invoice rejected.", "warning");
+      }
+      setPendingInvoices((prev) => prev.filter((p) => p.id !== payment.id));
+      fetchDashboardStats(true);
+    } catch (err) {
+      showToast(err?.response?.data?.message || `Failed to ${action.toLowerCase()} invoice.`, "error");
+    } finally {
+      setActioningInvoiceId(null);
+    }
+  };
+
   useEffect(() => {
     fetchDashboardStats();
     fetchExpenseCategories();
+    fetchPendingInvoices();
 
     const handleUpdate = () => {
       fetchDashboardStats(true);
+      fetchPendingInvoices();
     };
 
     window.addEventListener("csd_approvals_updated", handleUpdate);
@@ -100,7 +144,7 @@ export default function AccountantDashboard() {
       window.removeEventListener("csd_approvals_updated", handleUpdate);
       window.removeEventListener("focus", handleUpdate);
     };
-  }, [fetchDashboardStats]);
+  }, [fetchDashboardStats, fetchPendingInvoices]);
 
   // Handle Add Expense Form Submit
   const handleAddExpenseSubmit = async (e) => {
@@ -376,6 +420,84 @@ export default function AccountantDashboard() {
           </div>
         </div>
       )}
+
+      {/* ----------------------------------------------------
+          2.5. PENDING INVOICE APPROVALS (Latest 3 + View All)
+          ---------------------------------------------------- */}
+      <div className="card border rounded-4 p-4 bg-white shadow-sm mb-4">
+        <div className="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+          <div className="d-flex align-items-center gap-2">
+            <i className="bi bi-shield-check text-primary fs-5"></i>
+            <h5 className="fw-bold text-dark mb-0 fs-6">Pending Invoice Approvals</h5>
+            <span className="badge bg-warning-subtle text-warning-emphasis rounded-pill fw-bold">
+              {pendingInvoices.length}
+            </span>
+          </div>
+          <Link href={`${basePath}/invoice-approvals`} className="btn btn-sm btn-outline-primary py-1 px-3 fw-semibold">
+            View All
+          </Link>
+        </div>
+
+        {isLoadingApprovals ? (
+          <div className="text-center py-3 text-muted small">
+            <CustomLoader variant="inline" className="text-primary me-2" />
+            <span>Loading pending invoice approvals...</span>
+          </div>
+        ) : pendingInvoices.length === 0 ? (
+          <div className="text-center py-3 text-muted small">
+            <i className="bi bi-check-circle-fill text-success me-1"></i>
+            No pending invoice approvals.
+          </div>
+        ) : (
+          <div className="row g-3">
+            {pendingInvoices.slice(0, 3).map((pay) => {
+              const custName = pay.deal?.customer_name || pay.lead?.name || pay.customer_name || "Customer";
+              const dealNo = pay.deal?.deal_number || "-";
+              const invNo = pay.invoice_no || pay.receipt_number || `INV #${pay.id}`;
+              const isBusy = actioningInvoiceId === `Approve-${pay.id}` || actioningInvoiceId === `Reject-${pay.id}`;
+
+              return (
+                <div key={pay.id} className="col-12 col-md-4">
+                  <div className="border rounded-3 p-3 bg-light-subtle h-100 d-flex flex-column justify-content-between">
+                    <div className="mb-3">
+                      <div className="d-flex align-items-start justify-content-between gap-2 mb-1">
+                        <div className="fw-bold text-dark small text-truncate">{custName}</div>
+                        <span className="badge bg-warning-subtle text-dark border" style={{ fontSize: "11px" }}>
+                          {invNo}
+                        </span>
+                      </div>
+                      <div className="text-muted" style={{ fontSize: "12px" }}>
+                        {dealNo} • {pay.payment_mode || "Payment"}
+                      </div>
+                      <div className="fw-bolder text-success mt-1">
+                        {formatINR(pay.amount)}
+                      </div>
+                    </div>
+                    <div className="d-flex gap-2">
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        className="btn flex-fill text-white py-2 fw-semibold shadow-sm super-admin-dashboard-btn"
+                        onClick={() => handleInvoiceApprovalAction(pay, "Approve")}
+                      >
+                        Approve
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isBusy}
+                        className="btn flex-fill bg-white border py-2 fw-semibold shadow-sm super-admin-dashboard-btn-2"
+                        onClick={() => handleInvoiceApprovalAction(pay, "Reject")}
+                      >
+                        Reject
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
 
       {/* ----------------------------------------------------
           3. MAIN CONTENT: 2-Column Desktop Layout
@@ -778,8 +900,8 @@ export default function AccountantDashboard() {
 
                   <div className="col-6">
                     <label className="form-label small fw-semibold">Expense Date</label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control form-control-sm"
                       required
                       value={expenseForm.expense_date}

@@ -192,7 +192,7 @@ function AdminLayoutInner({ children }) {
           <div className="modal-dialog-custom" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header-custom">
               <h5 className="modal-title-custom text-white mb-0 fs-5 fw-bold ui-label-color">
-                <i className="bi bi-person-plus-fill text-primary"></i> Quick Add New Lead
+                <i className="bi bi-person-plus-fill text-primary"></i> Quick Add New Inquiry
               </h5>
               <button
                 type="button"
@@ -293,7 +293,7 @@ function AdminLayoutInner({ children }) {
                   Cancel
                 </button>
                 <button type="submit" className="btn btn-primary">
-                  <i className="bi bi-check-circle me-1"></i> Save Lead
+                  <i className="bi bi-check-circle me-1"></i> Save Inquiry
                 </button>
               </div>
             </form>

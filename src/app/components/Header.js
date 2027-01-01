@@ -256,7 +256,7 @@ export default function Header({ onToggleSidebar, onQuickAddLead }) {
             }}
           >
             <i className="bi bi-funnel-fill me-1"></i>
-            <span>My Leads</span>
+            <span>My Inquiries</span>
           </button>
         ) : null}
 

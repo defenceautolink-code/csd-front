@@ -1,5 +1,6 @@
 export const FOLLOW_UP_STATUS_OPTIONS = [
   "Interested / Call Back",
+  "Quotation Requested",
   "Quotation Sent",
   "Negotiation / Price Discussion",
   "Not Reachable / Busy",
@@ -7,6 +8,34 @@ export const FOLLOW_UP_STATUS_OPTIONS = [
   "Booking Done",
   "Delivered",
 ];
+
+export const MANUAL_FOLLOW_UP_STATUS_OPTIONS = [
+  "Interested / Call Back",
+  "Quotation Requested",
+  "Negotiation / Price Discussion",
+  "Not Reachable / Busy",
+  "Lost to Competitor / Lost of Lead",
+];
+
+export const RECORDING_ELIGIBLE_FOLLOW_UP_STATUSES = [
+  "Interested / Call Back",
+  "Quotation Requested",
+  "Negotiation / Price Discussion",
+];
+
+export const isRecordingEligibleStatus = (status) =>
+  RECORDING_ELIGIBLE_FOLLOW_UP_STATUSES.includes(String(status || "").trim());
+
+export const isSystemFollowUpType = (type) => {
+  const t = String(type || "").toLowerCase();
+  return (
+    t.includes("quotation") ||
+    t.includes("deal converted") ||
+    t.includes("cancellation") ||
+    t.includes("delivered") ||
+    t.includes("system")
+  );
+};
 
 export const FOLLOW_UP_INQUIRY_SOURCES = [
   { value: "Telephonic", label: "Telephonic" },
@@ -103,4 +132,44 @@ export const extractApiErrorMessage = (err, fallback = "Something went wrong. Pl
   if (data?.message) return String(data.message);
   if (err?.message) return String(err.message);
   return fallback;
+};
+
+/**
+ * Normalize a dashboard/URL `outcome` query param (short or full label)
+ * to the canonical option in FOLLOW_UP_STATUS_OPTIONS.
+ */
+export const normalizeFollowUpOutcomeFilter = (raw) => {
+  const val = String(raw || "").trim();
+  if (!val || val.toLowerCase() === "all") return "";
+  const exact = FOLLOW_UP_STATUS_OPTIONS.find(
+    (opt) => opt.toLowerCase() === val.toLowerCase()
+  );
+  if (exact) return exact;
+
+  const lower = val.toLowerCase();
+  if (lower.includes("interested") || lower.includes("call back")) {
+    return "Interested / Call Back";
+  }
+  if (lower.includes("delivered")) {
+    return "Delivered";
+  }
+  if (lower.includes("negotiation") || lower.includes("price")) {
+    return "Negotiation / Price Discussion";
+  }
+  if (lower.includes("reachable") || lower.includes("busy")) {
+    return "Not Reachable / Busy";
+  }
+  if (lower.includes("lost")) {
+    return "Lost to Competitor / Lost of Lead";
+  }
+  if (lower.includes("booking") || lower.includes("deal") || lower.includes("won")) {
+    return "Booking Done";
+  }
+  if (lower.includes("quotation") || lower.includes("quote")) {
+    if (lower.includes("sent") || lower.includes("send")) {
+      return "Quotation Sent";
+    }
+    return "Quotation Requested";
+  }
+  return val;
 };

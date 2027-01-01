@@ -8,6 +8,7 @@ import { useToast } from "@/app/components/Toast";
 import { getAuthenticatedUser, getRoleDashboardPath } from "@/utils/auth";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 
@@ -275,11 +276,7 @@ export default function AdminContactsPage() {
                         {/* 2. Date */}
                         <td className="small text-muted">
                           <div>
-                            {new Date(item.created_at).toLocaleDateString("en-IN", {
-                              day: "2-digit",
-                              month: "short",
-                              year: "numeric",
-                            })}
+                            {formatDateDDMMYYYY(item.created_at)}
                           </div>
                           <div className="extra-small text-muted ui-text-fs-11">
                             {new Date(item.created_at).toLocaleTimeString([], {

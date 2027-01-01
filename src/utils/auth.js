@@ -515,9 +515,17 @@ export function canAccessAdminPath(pathname, customUser = undefined) {
     return isAdminRole || isManagerRole;
   }
 
-  // Task 4: Generate Invoice -> Admin, Sales Manager, Backoffice, Accountant
+  // Task 4: Generate Invoice -> Admin, Sales Manager, Sales Executive, Backoffice, Accountant
   if (normalizedPath === "/admin/invoice" || normalizedPath.startsWith("/admin/invoice/")) {
-    return isAdminRole || isManagerRole || isBackofficeRole || isAccountantRole;
+    return isAdminRole || isManagerRole || isExecutiveRole || isBackofficeRole || isAccountantRole;
+  }
+
+  // Dedicated 2-tier Approval Pages
+  if (normalizedPath === "/admin/price-approvals" || normalizedPath.startsWith("/admin/price-approvals/")) {
+    return isAdminRole || isManagerRole;
+  }
+  if (normalizedPath === "/admin/invoice-approvals" || normalizedPath.startsWith("/admin/invoice-approvals/")) {
+    return isAdminRole || isAccountantRole;
   }
 
   // Task 6: Insurance Reminders, Insurance Records -> only Admin, Sales Manager, Backoffice

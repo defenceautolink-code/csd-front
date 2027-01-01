@@ -45,7 +45,10 @@ export default function CustomLoader({
   const [mounted, setMounted] = useState(false);
   const [isPrimary, setIsPrimary] = useState(false);
 
+  const isInline = variant === "inline";
+
   useEffect(() => {
+    if (isInline) return undefined;
     setMounted(true);
     registerLoader(loaderId);
     const sync = () => setIsPrimary(activeLoaderIds[0] === loaderId);
@@ -55,10 +58,23 @@ export default function CustomLoader({
       listeners.delete(sync);
       unregisterLoader(loaderId);
     };
-  }, [loaderId]);
+  }, [loaderId, isInline]);
 
   const sizeClass = SIZE_CLASS[size] || SIZE_CLASS.lg;
   const caption = text || label;
+
+  if (isInline) {
+    return (
+      <>
+        <span
+          className={["spinner-border spinner-border-sm", className].filter(Boolean).join(" ")}
+          role="status"
+          aria-hidden="true"
+        />
+        <span className="visually-hidden">{caption}</span>
+      </>
+    );
+  }
 
   const badge = (
     <span className="csd-loader__badge" aria-hidden="true">
@@ -88,15 +104,6 @@ export default function CustomLoader({
         document.body
       )
     : null;
-
-  if (variant === "inline") {
-    return (
-      <>
-        <span className="visually-hidden" role="status">{caption}</span>
-        {fullScreenOverlay}
-      </>
-    );
-  }
 
   return fullScreenOverlay;
 }

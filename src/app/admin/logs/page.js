@@ -7,6 +7,7 @@ import { useToast } from "@/app/components/Toast";
 import Pagination from "@/components/common/Pagination";
 import axios from "@/lib/axios";
 import CustomLoader from "@/components/common/CustomLoader";
+import DateInput from "@/components/common/DateInput";
 
 /**
  * Reusable Searchable Dropdown Component
@@ -676,8 +677,8 @@ export default function ActivityLogsPage() {
               />
 
               {/* 4. Start Date */}
-              <input
-                type="date"
+              <DateInput
+                
                 className="form-control form-control-sm ui-head-cell-w-130"
                 value={startDate}
                 onChange={(e) => {
@@ -688,8 +689,8 @@ export default function ActivityLogsPage() {
               />
 
               {/* 5. End Date */}
-              <input
-                type="date"
+              <DateInput
+                
                 className="form-control form-control-sm ui-head-cell-w-130"
                 value={endDate}
                 onChange={(e) => {

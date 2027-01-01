@@ -153,7 +153,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-funnel-fill"></i>
-                  <span>My Assigned Leads</span>
+                  <span>My Assigned Inquiries</span>
                 </Link>
               </li>}
               {canNavigate("/sales-executive/pipeline") && <li className="nav-item">
@@ -163,7 +163,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-funnel"></i>
-                  <span>Leads Pipeline</span>
+                  <span>Inquiries Pipeline</span>
                 </Link>
               </li>}
               <li className="nav-item">
@@ -173,7 +173,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-calendar2-heart-fill"></i>
-                  <span>Lead Dates Manager</span>
+                  <span>Inquiry Dates Manager</span>
                 </Link>
               </li>
               {canNavigate("/sales-executive/follow-up") && <li className="nav-item">
@@ -228,6 +228,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   <span>Deals & Bookings</span>
                 </Link>
               </li>
+              <li className="nav-item">
+                <Link
+                  href="/sales-executive/invoice"
+                  className={`nav-link ${isLinkActive("/sales-executive/invoice") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-receipt-cutoff"></i>
+                  <span>Generate Invoice</span>
+                </Link>
+              </li>
             </ul>
           </>
         )}
@@ -257,7 +267,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                     onClick={onCloseMobile}
                   >
                     <i className="bi bi-funnel-fill"></i>
-                    <span>Leads Pipeline</span>
+                    <span>Inquiries Pipeline</span>
                   </Link>
                 </li>
               )}
@@ -268,7 +278,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-calendar2-heart-fill"></i>
-                  <span>Lead Dates Manager</span>
+                  <span>Inquiry Dates Manager</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -331,6 +341,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                 >
                   <i className="bi bi-trophy-fill"></i>
                   <span>Deals &amp; Bookings</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  href="/sales-manager/discount-approvals"
+                  className={`nav-link ${isLinkActive("/sales-manager/discount-approvals") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-percent"></i>
+                  <span>Discount Approvals</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -401,7 +421,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-funnel-fill"></i>
-                  <span>Leads Pipeline</span>
+                  <span>Inquiries Pipeline</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -411,7 +431,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-calendar2-heart-fill"></i>
-                  <span>Lead Dates Manager</span>
+                  <span>Inquiry Dates Manager</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -572,7 +592,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                     onClick={onCloseMobile}
                   >
                     <i className="bi bi-diagram-3-fill"></i>
-                    <span>Lead Sources</span>
+                    <span>Inquiry Sources</span>
                   </Link>
                 </li>
               )}
@@ -632,17 +652,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-funnel-fill"></i>
-                  <span>Leads Pipeline</span>
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
-                  href="/accountant/lead-dates"
-                  className={`nav-link ${isLinkActive("/accountant/lead-dates") ? "active" : ""}`}
-                  onClick={onCloseMobile}
-                >
-                  <i className="bi bi-calendar2-heart-fill"></i>
-                  <span>Lead Dates Manager</span>
+                  <span>Inquiries Pipeline</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -663,6 +673,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                 >
                   <i className="bi bi-receipt-cutoff"></i>
                   <span>Generate Invoice</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  href="/accountant/invoice-approvals"
+                  className={`nav-link ${isLinkActive("/accountant/invoice-approvals") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-check2-circle"></i>
+                  <span>Invoice Approvals</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -713,7 +733,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-calendar2-heart-fill"></i>
-                  <span>Lead Dates Manager</span>
+                  <span>Inquiry Dates Manager</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -723,7 +743,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-funnel-fill"></i>
-                  <span>Leads Pipeline</span>
+                  <span>Inquiries Pipeline</span>
                 </Link>
               </li>
               <li className="nav-item">
@@ -758,6 +778,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
               </li>
               <li className="nav-item">
                 <Link
+                  href="/admin/discount-approvals"
+                  className={`nav-link ${isLinkActive("/admin/discount-approvals") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-percent"></i>
+                  <span>Discount Approvals</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
                   href="/admin/price-approvals"
                   className={`nav-link ${isLinkActive("/admin/price-approvals") ? "active" : ""}`}
                   onClick={onCloseMobile}
@@ -774,6 +804,16 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                 >
                   <i className="bi bi-receipt-cutoff"></i>
                   <span>Generate Invoice</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  href="/admin/invoice-approvals"
+                  className={`nav-link ${isLinkActive("/admin/invoice-approvals") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-check2-circle"></i>
+                  <span>Invoice Approvals</span>
                 </Link>
               </li>
               {canNavigate("/admin/km-logs") && (
@@ -810,8 +850,22 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
               </li>
               <li className="nav-item">
                 <Link
+                  href="/admin/expense-detail"
+                  className={`nav-link ${isLinkActive("/admin/expense-detail") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-journal-text"></i>
+                  <span>Expense Details</span>
+                </Link>
+              </li>
+            </ul>
+
+            <div className="nav-section-title">Reports</div>
+            <ul className="sidebar-nav">
+              <li className="nav-item">
+                <Link
                   href="/admin/reports"
-                  className={`nav-link ${isLinkActive("/admin/reports") ? "active" : ""}`}
+                  className={`nav-link ${pathname === "/admin/reports" ? "active" : ""}`}
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-bar-chart-line-fill"></i>
@@ -820,12 +874,22 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
               </li>
               <li className="nav-item">
                 <Link
-                  href="/admin/expense-detail"
-                  className={`nav-link ${isLinkActive("/admin/expense-detail") ? "active" : ""}`}
+                  href="/admin/reports/staff-performance"
+                  className={`nav-link ${isLinkActive("/admin/reports/staff-performance") ? "active" : ""}`}
                   onClick={onCloseMobile}
                 >
-                  <i className="bi bi-journal-text"></i>
-                  <span>Expense Details</span>
+                  <i className="bi bi-person-lines-fill"></i>
+                  <span>Staff Work Report</span>
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  href="/admin/reports/overdue-followups"
+                  className={`nav-link ${isLinkActive("/admin/reports/overdue-followups") ? "active" : ""}`}
+                  onClick={onCloseMobile}
+                >
+                  <i className="bi bi-calendar-x-fill"></i>
+                  <span>Overdue Follow-Ups</span>
                 </Link>
               </li>
             </ul>
@@ -923,7 +987,7 @@ export default function Sidebar({ isOpen, isCollapsed, onCloseMobile }) {
                   onClick={onCloseMobile}
                 >
                   <i className="bi bi-diagram-3-fill"></i>
-                  <span>Lead Sources</span>
+                  <span>Inquiry Sources</span>
                 </Link>
               </li>
             </ul>

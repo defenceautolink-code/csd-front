@@ -12,6 +12,7 @@ import { getAuthenticatedUser, normalizeRole } from "@/utils/auth";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
 
 const LEGACY_STORAGE_KEY = "csd_km_travel_logs";
 
@@ -94,7 +95,7 @@ export default function KmLogsPage() {
       const list = res?.data || res?.users || (Array.isArray(res) ? res : []);
       const execs = list.filter((u) => {
         const r = normalizeRole(u?.role);
-        return r === "sales_executive" || r === "executive" || r === "sales";
+        return r === "sales_executive" || r === "executive" || r === "sales" || r === "sales_manager" || r === "manager";
       });
       setSalesExecutives(execs);
     } catch {
@@ -324,7 +325,7 @@ export default function KmLogsPage() {
                 </span>
               </>
             )}
-            {isExecutive && (
+            {(isExecutive || isManager) && (
               <button
                 type="button"
                 className="btn btn-primary d-flex align-items-center gap-2 shadow-sm"
@@ -460,8 +461,8 @@ export default function KmLogsPage() {
                 <>
                   <div className="col-lg-2 col-md-3">
                     <label className="form-label small fw-semibold text-muted mb-1">From Date</label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control"
                       value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
@@ -470,8 +471,8 @@ export default function KmLogsPage() {
                   <div className="col-lg-2 col-md-3">
                     <label className="form-label small fw-semibold text-muted mb-1">To Date</label>
                     <div className="d-flex gap-1">
-                      <input
-                        type="date"
+                      <DateInput
+                        
                         className="form-control"
                         value={endDate}
                         onChange={(e) => setEndDate(e.target.value)}
@@ -747,8 +748,8 @@ export default function KmLogsPage() {
                     <label className="form-label fw-bold small text-dark">
                       Date <span className="text-danger">*</span>
                     </label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control"
                       required
                       value={formData.date}

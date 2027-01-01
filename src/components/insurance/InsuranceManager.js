@@ -15,6 +15,8 @@ import Pagination from "@/components/common/Pagination";
 import { formatIndianCurrency } from "@/utils/numberToWords";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
+import DateInput from "@/components/common/DateInput";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 export default function InsuranceManager({ userRole = "Super Admin" }) {
   const { showToast } = useToast();
@@ -663,8 +665,8 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
 
               {/* From Date */}
               <div className="col-6 col-md-2">
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   title="Filter Start Date"
                   value={fromDate}
@@ -677,8 +679,8 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
 
               {/* To Date */}
               <div className="col-6 col-md-2">
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   title="Filter Expiry Date"
                   value={toDate}
@@ -887,10 +889,10 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                         <td>
                           <div className="small fw-semibold text-dark">
                             <i className="bi bi-calendar-event text-muted me-1"></i>
-                            {expiryDate ? new Date(expiryDate).toLocaleDateString("en-IN") : "-"}
+                            {expiryDate ? formatDateDDMMYYYY(expiryDate) : "-"}
                           </div>
                           <div className="text-muted extra-small ui-text-fs-11">
-                            Start: {startDate ? new Date(startDate).toLocaleDateString("en-IN") : "-"}
+                            Start: {startDate ? formatDateDDMMYYYY(startDate) : "-"}
                           </div>
                         </td>
 
@@ -904,7 +906,7 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                         {/* Reminder Date */}
                         <td>
                           <div className="small text-dark fw-medium">
-                            {item.policy_expiry_date && item.reminder_date ? new Date(item.reminder_date).toLocaleDateString("en-IN") : "-"}
+                            {item.policy_expiry_date && item.reminder_date ? formatDateDDMMYYYY(item.reminder_date) : "-"}
                           </div>
                           {item.policy_expiry_date && item.reminder_days_before ? (
                             <div className="text-muted extra-small ui-text-fs-10">
@@ -1083,8 +1085,8 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                         <label className="form-label small fw-semibold text-dark mb-1">
                           New Policy Start Date <span className="text-danger">*</span>
                         </label>
-                        <input
-                          type="date"
+                        <DateInput
+                          
                           className="form-control form-control-sm"
                           min={getTodayDate()}
                           onClick={(e) => {
@@ -1123,8 +1125,8 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                         <label className="form-label small fw-semibold text-dark mb-1">
                           New Expiry Date (+1 Year) <span className="text-danger">*</span>
                         </label>
-                        <input
-                          type="date"
+                        <DateInput
+                          
                           className="form-control form-control-sm"
                           min={renewForm.policy_start_date || getTodayDate()}
                           onClick={(e) => {
@@ -1191,8 +1193,8 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                         <label className="form-label small fw-semibold text-dark mb-1">
                           Calculated Reminder Date
                         </label>
-                        <input
-                          type="date"
+                        <DateInput
+                          
                           className="form-control form-control-sm"
                           value={renewForm.reminder_date}
                           onChange={(e) =>
@@ -1341,8 +1343,8 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                         <label className="form-label small fw-semibold text-dark mb-1">
                           Policy Start Date
                         </label>
-                        <input
-                          type="date"
+                        <DateInput
+                          
                           className="form-control form-control-sm"
                           value={editForm.policy_start_date}
                           onChange={(e) =>
@@ -1354,8 +1356,8 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                         <label className="form-label small fw-semibold text-dark mb-1">
                           Policy Expiry Date
                         </label>
-                        <input
-                          type="date"
+                        <DateInput
+                          
                           className="form-control form-control-sm"
                           value={editForm.policy_expiry_date}
                           onChange={(e) => {
@@ -1379,8 +1381,8 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                         <label className="form-label small fw-semibold text-dark mb-1">
                           Reminder Date
                         </label>
-                        <input
-                          type="date"
+                        <DateInput
+                          
                           className="form-control form-control-sm"
                           value={editForm.reminder_date}
                           onChange={(e) =>
@@ -1565,8 +1567,8 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                         <label className="form-label small fw-semibold text-dark mb-1">
                           Delivery / Start Date
                         </label>
-                        <input
-                          type="date"
+                        <DateInput
+                          
                           className="form-control form-control-sm"
                           value={addForm.delivery_date}
                           onChange={(e) => setAddForm({ ...addForm, delivery_date: e.target.value })}
@@ -1576,8 +1578,8 @@ export default function InsuranceManager({ userRole = "Super Admin" }) {
                         <label className="form-label small fw-semibold text-dark mb-1">
                           Expiry Date (1 Year)
                         </label>
-                        <input
-                          type="date"
+                        <DateInput
+                          
                           className="form-control form-control-sm bg-light"
                           value={computedExpiryDate}
                           readOnly

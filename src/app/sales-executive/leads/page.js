@@ -155,9 +155,9 @@ export default function SalesExecutiveLeadsPage() {
               <li className="breadcrumb-item">
                 <Link href="/sales-executive/leads">Home</Link>
               </li>
-              <li className="breadcrumb-item active">My Assigned Leads</li>
+              <li className="breadcrumb-item active">My Assigned Inquiries</li>
             </ul>
-            <h1 className="page-title mt-1">My Assigned Leads</h1>
+            <h1 className="page-title mt-1">My Assigned Inquiries</h1>
           </div>
 
           <div className="page-header-actions d-flex align-items-center gap-2">
@@ -352,7 +352,7 @@ export default function SalesExecutiveLeadsPage() {
                 <table className="table table-custom align-middle mb-0">
                   <thead>
                     <tr>
-                      <th className="py-3 px-3">Lead & Contact</th>
+                      <th className="py-3 px-3">Contact Details</th>
                       <th className="py-3 px-3">Vehicle Requirement</th>
                       <th className="py-3 px-3">Priority</th>
                       <th className="py-3 px-3">Status</th>
@@ -475,7 +475,7 @@ export default function SalesExecutiveLeadsPage() {
                               href={`/sales-executive/leads/${lead.id}?from=/sales-executive/leads`}
                               className="btn btn-primary btn-sm px-3 rounded-pill"
                             >
-                              <span>View Lead</span>
+                              <span>View Inquiry</span>
                               <i className="bi bi-arrow-right ms-1"></i>
                             </Link>
                           </div>

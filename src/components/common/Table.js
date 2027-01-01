@@ -192,7 +192,7 @@ export default function Table({
         <div
           className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center table-box csd-loading-block"
         >
-          <CustomLoader />
+          <CustomLoader variant="inline" />
         </div>
       )}
     </div>

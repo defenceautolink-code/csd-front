@@ -33,6 +33,8 @@ import {
   sumPriceBreakdown,
   fetchVariantRtoRates,
 } from "@/utils/priceBreakdown";
+import DateInput from "@/components/common/DateInput";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 // Helper to generate Invoice Number in exact required format: DAL-/YYYY/MM/XXXX
 export const generateInvoiceNumber = () => {
@@ -133,6 +135,16 @@ export default function DealsPage() {
     price_revision_reason: "",
   });
   const [isSubmittingUpdate, setIsSubmittingUpdate] = useState(false);
+
+  // Dedicated Update Deal Discount Modal State (from 3-dots menu)
+  const [showDiscountModal, setShowDiscountModal] = useState(false);
+  const [selectedDealForDiscount, setSelectedDealForDiscount] = useState(null);
+  const [discountForm, setDiscountForm] = useState({
+    cash_discount: "0",
+    accessories_discount: "0",
+    other_discount: "0",
+  });
+  const [isSubmittingDiscount, setIsSubmittingDiscount] = useState(false);
 
   // Dedicated Update Deal Price Modal State (from 3-dots menu)
   const [showPriceModal, setShowPriceModal] = useState(false);
@@ -534,47 +546,22 @@ export default function DealsPage() {
       registration_number: deal.registration_number || "",
       expected_delivery_date: deal.expected_delivery_date ? deal.expected_delivery_date.split("T")[0] : "",
       actual_delivery_date: deal.actual_delivery_date ? deal.actual_delivery_date.split("T")[0] : "",
-      notes: deal.notes || "",
+      notes: "",
       price_breakdown: normalizePriceBreakdown(deal.price_breakdown, deal.total_amount),
       price_revision_reason: "",
     });
     setShowUpdateModal(true);
   };
 
-  // Submit Deal Update
+  // Submit Deal Update (Stage & Vehicle details only)
   const handleUpdateDealSubmit = async (e) => {
     e.preventDefault();
     if (!selectedDealForUpdate) return;
 
-    const canEditDiscount =
-      isAdminUser ||
-      String(selectedDealForUpdate.discount_approval_status || "").toLowerCase() === "pending";
-
-    const cashDisc = Math.max(0, Number(updateForm.cash_discount) || 0);
-    const accDiscStr = normalizeAccessoriesDiscount(updateForm.accessories_discount);
-    const accDiscNum = parseAccessoriesNumeric(accDiscStr);
-    const otherDisc = Math.max(0, Number(updateForm.other_discount) || 0);
-    const totalDisc = Math.round((cashDisc + accDiscNum + otherDisc) * 100) / 100;
-    const totalAmt = Number(selectedDealForUpdate.total_amount) || 0;
-
-    if (canEditDiscount && totalDisc > totalAmt) {
-      showToast("Total discount cannot exceed total deal amount.", "error");
-      return;
-    }
-
     setIsSubmittingUpdate(true);
     try {
       const { cash_discount, accessories_discount, other_discount, price_breakdown, price_revision_reason, ...stageFields } = updateForm;
-      const payload = !canEditDiscount
-        ? stageFields
-        : {
-          ...stageFields,
-          cash_discount: cashDisc,
-          accessories_discount: accDiscStr,
-          other_discount: otherDisc,
-          discount_amount: totalDisc,
-        };
-      const res = await dealApi.updateDeal(selectedDealForUpdate.id, payload);
+      const res = await dealApi.updateDeal(selectedDealForUpdate.id, stageFields);
       showToast(res.message || "Deal details and delivery stage updated!", "success");
       setShowUpdateModal(false);
       fetchMetrics();
@@ -584,6 +571,61 @@ export default function DealsPage() {
       showToast(err.response?.data?.message || "Failed to update deal details.", "error");
     } finally {
       setIsSubmittingUpdate(false);
+    }
+  };
+
+  // Dedicated Discount Modal Handlers
+  const handleOpenDiscountModal = (deal) => {
+    setSelectedDealForDiscount(deal);
+    setDiscountForm({
+      cash_discount: String(deal.cash_discount ?? 0),
+      accessories_discount: normalizeAccessoriesDiscount(deal.accessories_discount),
+      other_discount: String(deal.other_discount ?? 0),
+    });
+    setShowDiscountModal(true);
+  };
+
+  const handleUpdateDiscountSubmit = async (e) => {
+    e.preventDefault();
+    if (!selectedDealForDiscount) return;
+
+    const cashDisc = Math.max(0, Number(discountForm.cash_discount) || 0);
+    const accDiscStr = normalizeAccessoriesDiscount(discountForm.accessories_discount);
+    const accDiscNum = parseAccessoriesNumeric(accDiscStr);
+    const otherDisc = Math.max(0, Number(discountForm.other_discount) || 0);
+    const totalDisc = Math.round((cashDisc + accDiscNum + otherDisc) * 100) / 100;
+    const totalAmt = Number(selectedDealForDiscount.total_amount) || 0;
+    const totalPaid = Number(selectedDealForDiscount.total_paid) || 0;
+
+    if (totalDisc > totalAmt) {
+      showToast("Total discount cannot exceed total deal amount.", "error");
+      return;
+    }
+    if (!isAdminUser && Math.max(0, totalAmt - totalDisc) < totalPaid) {
+      showToast("Net deal amount after discount cannot be less than total paid amount.", "error");
+      return;
+    }
+
+    setIsSubmittingDiscount(true);
+    try {
+      const res = await dealApi.updateDeal(selectedDealForDiscount.id, {
+        cash_discount: cashDisc,
+        accessories_discount: accDiscStr,
+        other_discount: otherDisc,
+        discount_amount: totalDisc,
+      });
+      showToast(
+        res.message || (isAdminUser ? "Deal discount updated!" : "Discount request sent for approval!"),
+        "success"
+      );
+      setShowDiscountModal(false);
+      fetchMetrics();
+      fetchDeals(pagination.current_page, searchTerm, stageFilter, startDate, endDate, pagination.per_page);
+    } catch (err) {
+      console.error("Update discount error:", err);
+      showToast(err.response?.data?.message || "Failed to update deal discount.", "error");
+    } finally {
+      setIsSubmittingDiscount(false);
     }
   };
 
@@ -968,7 +1010,7 @@ export default function DealsPage() {
                 <Link href="/admin/dashboard">Home</Link>
               </li>
               <li className="breadcrumb-item">
-                <Link href="/admin/leads">Leads Pipeline</Link>
+                <Link href="/admin/leads">Inquiries Pipeline</Link>
               </li>
               <li className="breadcrumb-item active">Deals & Bookings</li>
             </ul>
@@ -996,7 +1038,7 @@ export default function DealsPage() {
 
             <Link href="/admin/leads" className="btn btn-outline-primary d-flex align-items-center gap-1">
               <i className="bi bi-funnel-fill"></i>
-              <span>Convert Lead</span>
+              <span>Convert Inquiry</span>
             </Link>
             {isAdminUser && (
               <button
@@ -1134,8 +1176,8 @@ export default function DealsPage() {
                     <i className="bi bi-calendar-event me-1"></i>
                     <span className="ui-text-fs-11-fw-600">From</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
@@ -1148,8 +1190,8 @@ export default function DealsPage() {
                     <i className="bi bi-calendar-check me-1"></i>
                     <span className="ui-text-fs-11-fw-600">To</span>
                   </span>
-                  <input
-                    type="date"
+                  <DateInput
+                    
                     className="form-control form-control-sm"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
@@ -1235,7 +1277,7 @@ export default function DealsPage() {
                       </div>
                       <p className="mb-2 fw-semibold">No active deals found matching your criteria.</p>
                       <Link href="/admin/leads" className="btn btn-sm btn-primary">
-                        <i className="bi bi-funnel-fill me-1"></i> Convert Leads from Pipeline
+                        <i className="bi bi-funnel-fill me-1"></i> Convert Inquirys from Pipeline
                       </Link>
                     </td>
                   </tr>
@@ -1273,23 +1315,6 @@ export default function DealsPage() {
                                 style={{ top: index >= Math.max(1, deals.length - 4) ? "auto" : "100%", bottom: index >= Math.max(1, deals.length - 4) ? "calc(100% + 4px)" : "auto" }}
                                 onClick={(e) => e.stopPropagation()}
                               >
-                                {/* Add Bill (Blocked until discount is Approved or Rejected) */}
-                                {deal.balance_amount > 0 &&
-                                  deal.deal_status !== "cancelled" &&
-                                  String(deal.discount_approval_status || "").toLowerCase() !== "pending" && (
-                                    <button
-                                      type="button"
-                                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 rounded-2 fw-semibold text-success deals-btn"
-                                      onClick={() => {
-                                        setActiveActionMenuId(null);
-                                        handleOpenPayment(deal);
-                                      }}
-                                    >
-                                      <i className="bi bi-plus-circle text-success"></i>
-                                      <span>Add Bill</span>
-                                    </button>
-                                  )}
-
                                 {/* Update Deal, Discount & Stage (Hidden for cancelled deals) */}
                                 {recordView !== "trash" && deal.deal_status !== "cancelled" && (
                                   <>
@@ -1302,7 +1327,7 @@ export default function DealsPage() {
                                       }}
                                     >
                                       <i className="bi bi-pencil-square text-warning"></i>
-                                      <span>Update Deal & Discount</span>
+                                      <span>Update Deal</span>
                                     </button>
                                     <button
                                       type="button"
@@ -1315,6 +1340,21 @@ export default function DealsPage() {
                                       <i className="bi bi-currency-rupee text-success"></i>
                                       <span>Update Price</span>
                                     </button>
+                                    {(isAdminUser ||
+                                      (!["delivered", "cancelled"].includes(String(deal.raw_status || deal.deal_status || "").toLowerCase()) &&
+                                        ["pending", "none", "rejected", ""].includes(String(deal.discount_approval_status || "none").toLowerCase()))) && (
+                                      <button
+                                        type="button"
+                                        className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-dark"
+                                        onClick={() => {
+                                          setActiveActionMenuId(null);
+                                          handleOpenDiscountModal(deal);
+                                        }}
+                                      >
+                                        <i className="bi bi-tags-fill text-primary"></i>
+                                        <span>Update Discount</span>
+                                      </button>
+                                    )}
                                   </>
                                 )}
 
@@ -1330,18 +1370,6 @@ export default function DealsPage() {
                                   <i className="bi bi-receipt text-primary"></i>
                                   <span>View Voucher & Ledger</span>
                                 </button>
-
-                                {/* Linked Quotation (Hidden for cancelled deals) */}
-                                {deal.quotation_id && deal.deal_status !== "cancelled" && (
-                                  <Link
-                                    href={`/admin/quotation/${deal.quotation_id}`}
-                                    className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 small text-dark text-decoration-none"
-                                    onClick={() => setActiveActionMenuId(null)}
-                                  >
-                                    <i className="bi bi-file-earmark-text text-info"></i>
-                                    <span>View Quotation #{deal.quotation_id}</span>
-                                  </Link>
-                                )}
 
                                 {recordView !== "trash" && deal.deal_status !== "cancelled" && (
                                   <button
@@ -1397,6 +1425,12 @@ export default function DealsPage() {
                           <span className="badge bg-light text-primary border font-monospace px-2 py-1">
                             {deal.deal_number || `#${deal.id}`}
                           </span>
+                          {(deal.booking_date || deal.created_at) && (
+                            <div className="text-muted ui-text-fs-11 mt-1">
+                              <i className="bi bi-calendar-check me-1"></i>
+                              {formatDateDDMMYYYY(deal.booking_date || deal.created_at)}
+                            </div>
+                          )}
                         </td>
 
                         {/* 3. Customer (Clickable to Lead 360) */}
@@ -1406,7 +1440,7 @@ export default function DealsPage() {
                               <Link
                                 href={`/admin/leads/${deal.lead_id || deal.lead?.id}?from=deals`}
                                 className="text-primary text-decoration-none fw-bold d-inline-flex align-items-center gap-1 hover-underline"
-                                title="Open Lead 360 Complete Profile"
+                                title="Open Inquiry 360 Complete Profile"
                               >
                                 {deal.customer_name}
                                 <i className="bi bi-box-arrow-up-right text-muted ui-text-fs-10"></i>
@@ -1728,11 +1762,7 @@ export default function DealsPage() {
                           <span className="small text-dark fw-semibold">
                             <i className="bi bi-calendar-event text-primary me-1"></i>
                             {deal.expected_delivery_date
-                              ? new Date(deal.expected_delivery_date).toLocaleDateString("en-IN", {
-                                day: "2-digit",
-                                month: "short",
-                                year: "numeric",
-                              })
+                              ? formatDateDDMMYYYY(deal.expected_delivery_date)
                               : "Pending"}
                           </span>
                         </td>
@@ -1841,8 +1871,8 @@ export default function DealsPage() {
                     <label className="form-label small mb-1 fw-bold text-dark">
                       Invoice Date <span className="text-danger">*</span>
                     </label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control form-control-sm"
                       value={formInvoiceDate}
                       onChange={(e) => setFormInvoiceDate(e.target.value)}
@@ -2215,28 +2245,6 @@ export default function DealsPage() {
                   </div>
                 </div>
 
-                <div className="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                  <span className="fw-bold text-dark small">Vehicle Price Breakup (₹)</span>
-                  <div className="d-flex align-items-center gap-2">
-                    <label className="small text-muted fw-semibold mb-0">RTO Type:</label>
-                    <select
-                      className="form-select form-select-sm w-auto"
-                      value={priceRtoType}
-                      onChange={(e) => handlePriceRtoTypeChange(e.target.value)}
-                    >
-                      <option value="gujarat_rto">
-                        Gujarat RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.gujarat_rto)})` : ""}
-                      </option>
-                      <option value="bh_rto">
-                        BH RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.bh_rto)})` : ""}
-                      </option>
-                      <option value="crtm">
-                        CRTM{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.crtm)})` : ""}
-                      </option>
-                    </select>
-                  </div>
-                </div>
-
                 <div className="row g-3">
                   {/* Deal Status / Delivery Stage */}
                   <div className="col-md-6">
@@ -2285,8 +2293,8 @@ export default function DealsPage() {
                   {/* Expected Delivery Date */}
                   <div className="col-md-6">
                     <label className="form-label text-dark fw-bold small mb-1">Expected Delivery Date</label>
-                    <input
-                      type="date"
+                    <DateInput
+                      
                       className="form-control"
                       min={getTodayDate()}
                       onClick={(e) => {
@@ -2343,87 +2351,6 @@ export default function DealsPage() {
                     ></textarea>
                   </div>
 
-                  {/* Discount Breakdown Section (3 Fields - Editable while Pending Approval, or anytime by Super Admin) */}
-                  {!isAdminUser && String(selectedDealForUpdate.discount_approval_status || "").toLowerCase() !== "pending" ? (
-                    <div className="col-12">
-                      <div className="p-2 px-3 bg-light text-secondary border rounded small fw-semibold">
-                        <i className="bi bi-lock-fill me-1"></i>
-                        Discount can only be edited while status is Pending Approval (current:{" "}
-                        <span className="text-capitalize">{selectedDealForUpdate.discount_approval_status || "No Discount"}</span>
-                        ).
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="col-12">
-                      <div className="p-3 bg-light rounded border">
-                        <div className="d-flex justify-content-between align-items-center mb-2">
-                          <span className="fw-bold text-dark small">
-                            <i className="bi bi-tags-fill text-primary me-1"></i>
-                            Update Deal Discount Breakdown (₹)
-                          </span>
-                          <span className="badge bg-white text-dark border">
-                            Original: ₹{formatIndianCurrency(selectedDealForUpdate.total_amount || 0)}
-                          </span>
-                        </div>
-                        <div className="row g-2">
-                          <div className="col-md-4">
-                            <label className="form-label text-dark fw-semibold small mb-1">Cash Discount (₹)</label>
-                            <input
-                              type="number"
-                              min="0"
-                              step="any"
-                              className="form-control form-control-sm"
-                              value={updateForm.cash_discount}
-                              onChange={(e) => setUpdateForm({ ...updateForm, cash_discount: e.target.value })}
-                            />
-                          </div>
-                          <div className="col-md-4">
-                            <label className="form-label text-dark fw-semibold small mb-1">Accessories Discount (₹)</label>
-                            <input
-                              type="text"
-                              placeholder="0 or e.g. Seat Cover"
-                              className="form-control form-control-sm"
-                              value={updateForm.accessories_discount}
-                              onChange={(e) => setUpdateForm({ ...updateForm, accessories_discount: e.target.value })}
-                            />
-                          </div>
-                          <div className="col-md-4">
-                            <label className="form-label text-dark fw-semibold small mb-1">Other Discount (₹)</label>
-                            <input
-                              type="number"
-                              min="0"
-                              step="any"
-                              className="form-control form-control-sm"
-                              value={updateForm.other_discount}
-                              onChange={(e) => setUpdateForm({ ...updateForm, other_discount: e.target.value })}
-                            />
-                          </div>
-                        </div>
-                        {(() => {
-                          const totalD =
-                            (Number(updateForm.cash_discount) || 0) +
-                            parseAccessoriesNumeric(updateForm.accessories_discount) +
-                            (Number(updateForm.other_discount) || 0);
-                          const netPreview = Math.max(0, (Number(selectedDealForUpdate.total_amount) || 0) - totalD);
-                          return (
-                            <div className="d-flex justify-content-between align-items-center mt-2 pt-2 border-top small">
-                              <span className="text-muted">
-                                Total Discount: <strong className="text-danger">₹{formatIndianCurrency(totalD)}</strong>
-                              </span>
-                              <span className="text-dark">
-                                Net Deal Value: <strong className="text-success">₹{formatIndianCurrency(netPreview)}</strong>
-                              </span>
-                            </div>
-                          );
-                        })()}
-                        <div className="text-muted mt-1 ui-text-fs-11">
-                          {isAdminUser
-                            ? "Direct Admin Approval: Discount changes will be approved immediately with no approval request."
-                            : "Changing discount sends a fresh approval request to Admin / Sales Manager Dashboard (Add Bill stays hidden until approved or rejected)."}
-                        </div>
-                      </div>
-                    </div>
-                  )}
                 </div>
               </div>
 
@@ -2453,6 +2380,124 @@ export default function DealsPage() {
       {/* ===================================================================
             MODAL 2B: DEDICATED UPDATE DEAL PRICE (From 3-Dots Menu)
             =================================================================== */}
+      {/* ===================================================================
+            MODAL 2A: DEDICATED UPDATE DEAL DISCOUNT (From 3-Dots Menu)
+            =================================================================== */}
+      {showDiscountModal && selectedDealForDiscount && (
+        <div className="modal-backdrop-custom">
+          <div className="modal-content-custom modal-lg" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header-custom">
+              <div className="d-flex align-items-center gap-2">
+                <i className="bi bi-tags-fill text-primary fs-5"></i>
+                <h5 className="mb-0 fw-bold">Update Deal Discount</h5>
+              </div>
+              <button
+                type="button"
+                className="btn-close-custom"
+                onClick={() => setShowDiscountModal(false)}
+              >
+                <i className="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+            <form onSubmit={handleUpdateDiscountSubmit}>
+              <div className="modal-body-custom py-3">
+                <div className="p-3 mb-3 bg-light rounded border d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <div>
+                    <span className="small text-muted text-uppercase fw-bold">Deal Reference</span>
+                    <h6 className="mb-0 text-dark fw-bold">{selectedDealForDiscount.deal_number}</h6>
+                    <div className="small text-muted">
+                      {selectedDealForDiscount.customer_name} ({selectedDealForDiscount.model_variant})
+                    </div>
+                  </div>
+                  <div className="text-end">
+                    <div className="small text-muted">
+                      Original Total: <strong>₹{formatIndianCurrency(selectedDealForDiscount.total_amount || 0)}</strong>
+                    </div>
+                    <div className="small text-muted">
+                      Already Paid: <strong>₹{formatIndianCurrency(selectedDealForDiscount.total_paid || 0)}</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="row g-3">
+                  <div className="col-md-4">
+                    <label className="form-label text-dark fw-semibold small mb-1">Cash Discount (₹)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="any"
+                      className="form-control"
+                      value={discountForm.cash_discount}
+                      onChange={(e) => setDiscountForm({ ...discountForm, cash_discount: e.target.value })}
+                    />
+                  </div>
+                  <div className="col-md-4">
+                    <label className="form-label text-dark fw-semibold small mb-1">Accessories Discount (₹)</label>
+                    <input
+                      type="text"
+                      placeholder="0 or e.g. Seat Cover"
+                      className="form-control"
+                      value={discountForm.accessories_discount}
+                      onChange={(e) => setDiscountForm({ ...discountForm, accessories_discount: e.target.value })}
+                    />
+                  </div>
+                  <div className="col-md-4">
+                    <label className="form-label text-dark fw-semibold small mb-1">Other Discount (₹)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="any"
+                      className="form-control"
+                      value={discountForm.other_discount}
+                      onChange={(e) => setDiscountForm({ ...discountForm, other_discount: e.target.value })}
+                    />
+                  </div>
+                </div>
+
+                {(() => {
+                  const totalD =
+                    (Number(discountForm.cash_discount) || 0) +
+                    parseAccessoriesNumeric(discountForm.accessories_discount) +
+                    (Number(discountForm.other_discount) || 0);
+                  const netPreview = Math.max(0, (Number(selectedDealForDiscount.total_amount) || 0) - totalD);
+                  return (
+                    <div className="d-flex justify-content-between align-items-center mt-3 p-2 px-3 bg-light rounded border small">
+                      <span className="text-muted">
+                        Total Discount: <strong className="text-danger">₹{formatIndianCurrency(totalD)}</strong>
+                      </span>
+                      <span className="text-dark">
+                        Net Deal Value: <strong className="text-success">₹{formatIndianCurrency(netPreview)}</strong>
+                      </span>
+                    </div>
+                  );
+                })()}
+
+                <div className="text-muted mt-2 ui-text-fs-11">
+                  {isAdminUser
+                    ? "Direct Admin Approval: Discount changes will be approved immediately with no approval request."
+                    : "Submitting discount sends an approval request to Sales Manager / Super Admin."}
+                </div>
+              </div>
+
+              <div className="modal-footer-custom d-flex justify-content-end gap-2 pt-3">
+                <button
+                  type="button"
+                  className="btn btn-outline-custom"
+                  onClick={() => setShowDiscountModal(false)}
+                >
+                  Cancel
+                </button>
+                <button type="submit" className="btn btn-primary" disabled={isSubmittingDiscount}>
+                  {isSubmittingDiscount ? <CustomLoader variant="inline" className="me-1" /> : <i className="bi bi-check-circle me-1"></i>}
+                  {isSubmittingDiscount ? "Saving..." : (isAdminUser ? "Save Discount" : "Send Discount Request")}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
       {showPriceModal && selectedDealForPrice && (
         <div className="modal-backdrop-custom">
           <div className="modal-dialog-custom modal-lg" onClick={(e) => e.stopPropagation()}>
@@ -3318,29 +3363,7 @@ export default function DealsPage() {
                       Refund Payment Details
                     </h6>
 
-                    <div className="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-                  <span className="fw-bold text-dark small">Vehicle Price Breakup (₹)</span>
-                  <div className="d-flex align-items-center gap-2">
-                    <label className="small text-muted fw-semibold mb-0">RTO Type:</label>
-                    <select
-                      className="form-select form-select-sm w-auto"
-                      value={priceRtoType}
-                      onChange={(e) => handlePriceRtoTypeChange(e.target.value)}
-                    >
-                      <option value="gujarat_rto">
-                        Gujarat RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.gujarat_rto)})` : ""}
-                      </option>
-                      <option value="bh_rto">
-                        BH RTO{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.bh_rto)})` : ""}
-                      </option>
-                      <option value="crtm">
-                        CRTM{priceVariantRtoRates ? ` (₹${formatIndianCurrency(priceVariantRtoRates.crtm)})` : ""}
-                      </option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="row g-3">
+                    <div className="row g-3">
                       <div className="col-12 col-md-6">
                         <label className="form-label small fw-bold text-success">
                           Refund Amount to Return (₹) *

@@ -88,7 +88,7 @@ function SalesExecutiveLayoutInner({ children }) {
               }`}
             >
               <i className="bi bi-person-lines-fill me-1"></i>
-              My Assigned Leads
+              My Assigned Inquiries
             </Link>
           </div>
 

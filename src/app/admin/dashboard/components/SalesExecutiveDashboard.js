@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { getTodayIsoDate, formatDateDDMMYYYY } from "@/utils/dateFormat";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import axios from "axios";
@@ -193,6 +194,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
   const kpis = stats?.kpis || {};
   const pipeline = stats?.pipeline || {};
   const todayFollowups = stats?.today_followups || [];
+  const upcomingFollowUps = stats?.upcoming_follow_ups || [];
   const recentQuotations = stats?.recent_quotations || [];
   const recentFollowups = stats?.recent_followups || [];
   const recentBookings = stats?.recent_bookings || [];
@@ -226,7 +228,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
           2. TOP 5 CORE STAT CARDS (Strictly Scoped to Sales Executive)
           ---------------------------------------------------- */}
       <div className="row g-3 mb-4 row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl">
-        {/* Card 1: TOTAL LEADS */}
+        {/* Card 1: TOTAL INQUIRIES */}
         <div className="col">
           <Link
             href={`${basePath}/leads?status=all`}
@@ -237,7 +239,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
               <span
                 className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
               >
-                TOTAL LEADS
+                TOTAL INQUIRIES
               </span>
               <span
                 className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg"
@@ -254,12 +256,12 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
           </Link>
         </div>
 
-        {/* Card: WORKING LEADS */}
+        {/* Card: OPEN INQUIRY */}
         <div className="col">
           <div className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-dark">
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced">
-                WORKING LEADS
+                OPEN INQUIRY
               </span>
               <span className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg-2">
                 Active
@@ -274,142 +276,86 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
           </div>
         </div>
 
-        {/* Card: NEW LEADS */}
+        {/* Card: TODAY INQUIRY */}
         <div className="col">
           <Link
-            href={`${basePath}/leads?status=New`}
+            href={`${basePath}/leads?status=New&start_date=${getTodayIsoDate()}&end_date=${getTodayIsoDate()}`}
             className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
-            title="Click to view new leads"
+            title="Click to view today's new inquiries"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
                 className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
               >
-                NEW LEADS
+                TODAY INQUIRY
               </span>
               <span
                 className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg-2"
               >
-                New
+                Today
               </span>
             </div>
             <div className="fw-bolder ui-box-fs-30-color">
-              {isLoadingStats ? "..." : (kpis.new_leads ?? 0)}
+              {isLoadingStats ? "..." : (kpis.today_new_leads ?? 0)}
             </div>
             <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
-              <i className="bi bi-person-plus text-primary"></i> Fresh Inquiries
+              <i className="bi bi-person-plus text-primary"></i> Fresh Inquiries Today
             </div>
           </Link>
         </div>
 
-        {/* Card 2: TOTAL FOLLOW-UP */}
+        {/* Card: TODAY FOLLOW-UP */}
         <div className="col">
           <Link
-            href={`${basePath}/follow-up`}
+            href={`${basePath}/follow-up?start_date=${getTodayIsoDate()}&end_date=${getTodayIsoDate()}`}
             className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
-            title="Click to view follow-up hub"
+            title="Click to view today's follow-ups"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
                 className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
               >
-                TOTAL FOLLOW-UP
+                TODAY FOLLOW-UP
               </span>
               <span
                 className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg-3"
               >
-                Active
+                Today
               </span>
             </div>
             <div className="fw-bolder text-dark ui-box-fs-30">
-              {isLoadingStats ? "..." : (kpis.total_follow_up ?? 0)}
+              {isLoadingStats ? "..." : (kpis.today_follow_up ?? 0)}
             </div>
             <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
-              <i className="bi bi-telephone text-warning"></i> Call Pipeline
+              <i className="bi bi-telephone text-warning"></i> Today&apos;s Calls
             </div>
           </Link>
         </div>
 
-        {/* Card 4: BOOKING DONE */}
+        {/* Card: DROP & LOST */}
         <div className="col">
           <Link
-            href={`${basePath}/leads?status=Booking Done`}
+            href={`${basePath}/leads?status=Drop,Lost`}
             className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
-            title="Click to view booking done leads"
+            title="Click to view dropped & lost inquiries"
           >
             <div className="d-flex align-items-center justify-content-between mb-2">
               <span
                 className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
               >
-                BOOKING DONE
-              </span>
-              <span
-                className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg"
-              >
-                Done
-              </span>
-            </div>
-            <div className="fw-bolder ui-box-fs-30-color-2">
-              {isLoadingStats ? "..." : (kpis.total_deal_booking ?? 0)}
-            </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
-              <i className="bi bi-trophy text-success"></i> Booked
-            </div>
-          </Link>
-        </div>
-
-        {/* Card 5: TOTAL DROP */}
-        <div className="col">
-          <Link
-            href={`${basePath}/leads?status=Drop`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
-            title="Click to view dropped leads"
-          >
-            <div className="d-flex align-items-center justify-content-between mb-2">
-              <span
-                className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
-              >
-                TOTAL DROP
-              </span>
-              <span
-                className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg-4"
-              >
-                Drop
-              </span>
-            </div>
-            <div className="fw-bolder ui-box-fs-30-color-3">
-              {isLoadingStats ? "..." : (kpis.total_drop ?? 0)}
-            </div>
-            <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
-              <i className="bi bi-slash-circle text-warning"></i> Dropped
-            </div>
-          </Link>
-        </div>
-
-        {/* Card 6: TOTAL LOST */}
-        <div className="col">
-          <Link
-            href={`${basePath}/leads?status=Lost`}
-            className="card h-100 border rounded-4 p-3 bg-white shadow-sm text-decoration-none text-dark ui-link-clickable"
-            title="Click to view lost leads"
-          >
-            <div className="d-flex align-items-center justify-content-between mb-2">
-              <span
-                className="text-muted fw-bold text-uppercase small ui-text-fs-12-spaced"
-              >
-                TOTAL LOST
+                DROP &amp; LOST
               </span>
               <span
                 className="badge fw-bold px-2 py-1 rounded-pill ui-text-fs-11-bg-5"
               >
-                Lost
+                Closed
               </span>
             </div>
             <div className="fw-bolder ui-box-fs-30-color-4">
-              {isLoadingStats ? "..." : (kpis.total_lost ?? 0)}
+              {isLoadingStats ? "..." : (kpis.total_drop_lost ?? ((kpis.total_drop ?? 0) + (kpis.total_lost ?? 0)))}
             </div>
             <div className="text-muted small mt-2 d-flex align-items-center gap-1 ui-box-fs-12">
-              <i className="bi bi-x-circle text-danger"></i> Closed
+              <i className="bi bi-x-circle text-danger"></i> Dropped &amp; Lost
             </div>
           </Link>
         </div>
@@ -514,6 +460,68 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
             )}
           </div>
 
+          {/* SECTION: UPCOMING FOLLOW-UPS (Next 7 Days) */}
+          <div className="mb-4">
+            <div className="d-flex align-items-center justify-content-between mb-3">
+              <div
+                className="text-muted fw-bold text-uppercase small sales-executive-dashboard-box"
+              >
+                UPCOMING FOLLOW-UPS (NEXT 7 DAYS)
+              </div>
+              <Link
+                href={`${basePath}/follow-up?tab=upcoming`}
+                className="text-decoration-none text-muted fw-semibold small d-inline-flex align-items-center gap-1 ui-box-fs-12-2"
+              >
+                <span>View All</span>
+                <i className="bi bi-chevron-right fs-8"></i>
+              </Link>
+            </div>
+
+            <div className="card border rounded-4 p-3 mb-0 bg-white shadow-sm">
+              {isLoadingStats ? (
+                <div className="text-center py-3 text-muted small">
+                  <CustomLoader variant="inline" className="text-secondary me-2" />
+                  Loading upcoming follow-ups...
+                </div>
+              ) : upcomingFollowUps.length === 0 ? (
+                <div className="text-center py-3 text-muted small">
+                  No upcoming follow-ups in the next 7 days.
+                </div>
+              ) : (
+                upcomingFollowUps.map((item, idx) => (
+                  <React.Fragment key={item.id || idx}>
+                    <div className="py-2 d-flex align-items-start justify-content-between gap-2">
+                      <div>
+                        <h6 className="fw-bold text-dark mb-0 fs-6">{item.customer_name}</h6>
+                        <div className="d-flex align-items-center gap-2 text-secondary small mt-1 ui-text-fs-13">
+                          <i className="bi bi-car-front"></i>
+                          <span>{item.vehicle || "Vehicle"}</span>
+                        </div>
+                        {item.phone && (
+                          <div className="text-muted small mt-1 ui-box-fs-12-2">
+                            <i className="bi bi-telephone me-1"></i>
+                            {item.phone}
+                          </div>
+                        )}
+                      </div>
+                      <span
+                        className="badge fw-bold px-2 py-1 rounded-1 ui-text-fs-11-spaced text-nowrap"
+                        style={{ backgroundColor: "#EFF6FF", color: "#2563EB" }}
+                      >
+                        {item.next_follow_up_date
+                          ? formatDateDDMMYYYY(item.next_follow_up_date)
+                          : "Scheduled"}
+                      </span>
+                    </div>
+                    {idx < upcomingFollowUps.length - 1 && (
+                      <hr className="my-2 ui-divider-bordered" />
+                    )}
+                  </React.Fragment>
+                ))
+              )}
+            </div>
+          </div>
+
           {/* SECTION: MY SALES PIPELINE (6 Follow-Up Outcome Statuses as done in Admin) */}
           <div className="card border rounded-4 p-4 bg-white shadow-sm mb-4">
             <div className="d-flex align-items-center justify-content-between mb-4">
@@ -530,7 +538,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
             <div className="row g-2 text-center">
               {/* 1: Interested */}
               <div className="col-4 col-sm-4 col-md-2">
-                <Link href={`${basePath}/follow-up?outcome=Interested`} className="text-decoration-none text-dark d-block">
+                <Link href={`${basePath}/follow-up?outcome=Interested%20%2F%20Call%20Back`} className="text-decoration-none text-dark d-block">
                   <div
                     className="d-flex align-items-center justify-content-center mx-auto mb-2 text-white fw-bold shadow-sm sales-executive-dashboard-box-3"
                   >
@@ -548,7 +556,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                   <div
                     className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ui-box-size-54-fs-18-bg"
                   >
-                    {isLoadingStats ? "..." : (pipeline.quotation_requested ?? 0)}
+                    {isLoadingStats ? "..." : (pipeline.delivered ?? 0)}
                   </div>
                   <span className="fw-bold small text-secondary d-block text-truncate ui-text-fs-13" title="Delivered">
                     Delivered
@@ -558,7 +566,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
 
               {/* 3: Negotiation */}
               <div className="col-4 col-sm-4 col-md-2">
-                <Link href={`${basePath}/follow-up?outcome=Negotiation`} className="text-decoration-none text-dark d-block">
+                <Link href={`${basePath}/follow-up?outcome=Negotiation%20%2F%20Price%20Discussion`} className="text-decoration-none text-dark d-block">
                   <div
                     className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ui-box-size-54-fs-18-bg"
                   >
@@ -572,7 +580,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
 
               {/* 4: Not Reachable */}
               <div className="col-4 col-sm-4 col-md-2">
-                <Link href={`${basePath}/follow-up?outcome=Not Reachable`} className="text-decoration-none text-dark d-block">
+                <Link href={`${basePath}/follow-up?outcome=Not%20Reachable%20%2F%20Busy`} className="text-decoration-none text-dark d-block">
                   <div
                     className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ui-box-size-54-fs-18-bg-2"
                   >
@@ -586,21 +594,21 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
 
               {/* 5: Lost Lead */}
               <div className="col-4 col-sm-4 col-md-2">
-                <Link href={`${basePath}/follow-up?outcome=Lost`} className="text-decoration-none text-dark d-block">
+                <Link href={`${basePath}/follow-up?outcome=Lost%20to%20Competitor%20%2F%20Lost%20of%20Lead`} className="text-decoration-none text-dark d-block">
                   <div
                     className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ui-box-size-54-fs-18-bg-3"
                   >
                     {isLoadingStats ? "..." : (pipeline.lost ?? 0)}
                   </div>
                   <span className="fw-bold small text-danger d-block text-truncate ui-text-fs-13" title="Lost to Competitor / Lost of Lead">
-                    Lost Lead
+                    Lost Inquiry
                   </span>
                 </Link>
               </div>
 
               {/* 6: Booking Done */}
               <div className="col-4 col-sm-4 col-md-2">
-                <Link href={`${basePath}/follow-up?outcome=Booking Done`} className="text-decoration-none text-dark d-block">
+                <Link href={`${basePath}/follow-up?outcome=Booking%20Done`} className="text-decoration-none text-dark d-block">
                   <div
                     className="d-flex align-items-center justify-content-center mx-auto mb-2 border fw-bold shadow-sm ui-box-size-54-fs-18-bg-4"
                   >
@@ -644,7 +652,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                 {recentFollowups.map((fu, idx) => (
                   <div
                     key={fu.id || idx}
-                    className="card border rounded-4 p-3 bg-white shadow-sm d-flex flex-row align-items-center justify-content-between"
+                    className="card border rounded-4 p-3 mb-0 bg-white shadow-sm d-flex flex-row align-items-center justify-content-between"
                   >
                     <div>
                       <h6 className="fw-bold text-dark mb-0 small">{fu.name}</h6>
@@ -685,7 +693,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                 >
                   <i className="bi bi-funnel fs-4 text-dark"></i>
                   <span className="fw-bold text-dark text-uppercase small sales-executive-dashboard-text">
-                    LEAD
+                    INQUIRY
                   </span>
                 </Link>
               </div>
@@ -761,7 +769,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                 {recentQuotations.map((q, idx) => (
                   <div
                     key={q.id || idx}
-                    className="card border rounded-4 p-3 bg-white shadow-sm d-flex flex-row align-items-center justify-content-between"
+                    className="card border rounded-4 p-3 mb-0 bg-white shadow-sm d-flex flex-row align-items-center justify-content-between"
                   >
                     <div className="d-flex align-items-center gap-3">
                       <div
@@ -820,7 +828,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                 {recentBookings.map((b, idx) => (
                   <div
                     key={b.id || idx}
-                    className="card border rounded-4 p-3 bg-white shadow-sm d-flex flex-row align-items-center justify-content-between position-relative overflow-hidden sales-executive-dashboard-box-5"
+                    className="card border rounded-4 p-3 mb-0 bg-white shadow-sm d-flex flex-row align-items-center justify-content-between position-relative overflow-hidden sales-executive-dashboard-box-5"
                   >
                     <div className="d-flex align-items-center gap-3">
                       <div
@@ -1084,7 +1092,7 @@ export default function SalesExecutiveDashboard({ onAddLead }) {
                   type="submit"
                   className="btn text-white px-4 fw-semibold ui-btn-bg"
                 >
-                  Save Lead
+                  Save Inquiry
                 </button>
               </div>
             </form>

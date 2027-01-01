@@ -9,6 +9,7 @@ import { dealApi, normalizeDeal } from "@/services/dealApi";
 import Pagination from "@/components/common/Pagination";
 import { logActivity } from "@/utils/activityLogger";
 import CustomLoader from "@/components/common/CustomLoader";
+import DateInput from "@/components/common/DateInput";
 
 export default function PaymentCollectionReportPage() {
   const { showToast } = useToast();
@@ -408,8 +409,8 @@ export default function PaymentCollectionReportPage() {
 
               {/* From Date */}
               <div className="col-6 col-lg-2 col-md-3">
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   title="Filter From Date"
                   value={startDate}
@@ -422,8 +423,8 @@ export default function PaymentCollectionReportPage() {
 
               {/* To Date */}
               <div className="col-6 col-lg-2 col-md-3">
-                <input
-                  type="date"
+                <DateInput
+                  
                   className="form-control form-control-sm"
                   title="Filter To Date"
                   value={endDate}

@@ -10,6 +10,8 @@ import { getAuthenticatedUser, getRoleDashboardPath } from "@/utils/auth";
 import { extractApiErrorMessage } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
 const BACKEND_BASE_URL = API_BASE_URL.replace(/\/api\/?$/, "");
@@ -500,11 +502,7 @@ export default function AdminBlogsPage() {
                             <i className="bi bi-calendar-event text-primary"></i>
                             <span>
                               {blog.publish_date
-                                ? new Date(blog.publish_date).toLocaleDateString("en-IN", {
-                                    day: "2-digit",
-                                    month: "short",
-                                    year: "numeric",
-                                  })
+                                ? formatDateDDMMYYYY(blog.publish_date)
                                 : "—"}
                             </span>
                           </div>
@@ -666,8 +664,8 @@ export default function AdminBlogsPage() {
                         <label className="form-label fw-semibold small">
                           Publish Date <span className="text-danger">*</span>
                         </label>
-                        <input
-                          type="date"
+                        <DateInput
+                          
                           className="form-control"
                           value={formData.publish_date}
                           onChange={(e) => setFormData((p) => ({ ...p, publish_date: e.target.value }))}

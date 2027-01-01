@@ -14,13 +14,16 @@ import Pagination from "@/components/common/Pagination";
 import discountApprovalApi from "@/services/discountApprovalApi";
 import callRecordingApi from "@/services/callRecordingApi";
 import {
-  FOLLOW_UP_STATUS_OPTIONS,
+  MANUAL_FOLLOW_UP_STATUS_OPTIONS,
+  isRecordingEligibleStatus,
   getCurrentTimeHHMM,
   toTimeInputValue,
   extractApiErrorMessage,
 } from "@/utils/followUpOptions";
 import CustomLoader from "@/components/common/CustomLoader";
 import useAsyncAction from "@/utils/useAsyncAction";
+import DateInput from "@/components/common/DateInput";
+import { formatDateDDMMYYYY } from "@/utils/dateFormat";
 
 // Helper to filter brands based on vehicle segment
 const isBrandMatchingSegment = (brand, segment) => {
@@ -50,8 +53,7 @@ export const STATIC_LEAD_STATUSES = [
   "Follow-up",
   "Quotation Sent",
   "Booking Done",
-  "Drop",
-  "Lost",
+  "Lost / Drop",
 ];
 
 export const renderLeadStatusBadge = (statusName) => {
@@ -97,23 +99,13 @@ export const renderLeadStatusBadge = (statusName) => {
       </span>
     );
   }
-  if (sLower.includes("drop")) {
-    return (
-      <span
-        className="badge border fw-semibold leads-text"
-      >
-        <i className="bi bi-slash-circle-fill me-1 ui-icon-fs-9"></i>
-        Drop
-      </span>
-    );
-  }
-  if (sLower.includes("lost")) {
+  if (sLower.includes("drop") || sLower.includes("lost")) {
     return (
       <span
         className="badge bg-danger-subtle text-danger border border-danger-subtle fw-semibold ui-text-fs-11-5"
       >
         <i className="bi bi-x-circle-fill me-1 ui-icon-fs-9"></i>
-        Lost
+        Lost / Drop
       </span>
     );
   }
@@ -162,10 +154,8 @@ export default function LeadsPage() {
             setStatusFilter("Quotation Sent");
           } else if (sLower.includes("deal") || sLower.includes("booking") || sLower.includes("won")) {
             setStatusFilter("Booking Done");
-          } else if (sLower.includes("drop")) {
-            setStatusFilter("Drop");
-          } else if (sLower.includes("lost")) {
-            setStatusFilter("Lost");
+          } else if (sLower.includes("drop") || sLower.includes("lost")) {
+            setStatusFilter("Lost / Drop");
           } else if (sLower.includes("new")) {
             setStatusFilter("New");
           } else {
@@ -173,6 +163,10 @@ export default function LeadsPage() {
           }
         }
       }
+      const urlStart = params.get("start_date") || params.get("from_date");
+      const urlEnd = params.get("end_date") || params.get("to_date");
+      if (urlStart) setStartDate(urlStart);
+      if (urlEnd) setEndDate(urlEnd);
     }
   }, [pathname]);
   const can = (permission) => hasPermission(permission, currentUser);
@@ -181,6 +175,9 @@ export default function LeadsPage() {
     (typeof pathname === "string" && pathname.startsWith("/sales-manager"));
   const roleNorm = normalizeRole(currentUser?.role);
   const isSuperAdmin = roleNorm === "super_admin" || roleNorm === "admin";
+  const isAccountantUser =
+    roleNorm === "accountant" ||
+    (typeof pathname === "string" && pathname.startsWith("/accountant"));
   const isSalesExecutive =
     roleNorm === "sales_executive" ||
     roleNorm === "sales" ||
@@ -334,7 +331,7 @@ export default function LeadsPage() {
     state: "",
     birth_date: "",
     anniversary_date: "",
-    vehicle_segment: "", // "2 Wheeler" or "4 Wheeler"
+    vehicle_segment: "4 Wheeler", // "2 Wheeler" or "4 Wheeler"
     brand_id: "",
     model_id: "",
     variant_id: "",
@@ -440,7 +437,7 @@ export default function LeadsPage() {
       const headers = token ? { Authorization: `Bearer ${token}` } : {};
       const res = await axios.post(`${API_URL}/leads/${id}/restore`, {}, { headers });
       if (res.data?.status) {
-        showToast("Lead, follow-ups and quotations restored successfully!", "success");
+        showToast("Inquiry, follow-ups and quotations restored successfully!", "success");
         fetchLeads(startDate, endDate, recordView);
       } else {
         showToast(res.data?.message || "Failed to restore lead.", "error");
@@ -459,7 +456,7 @@ export default function LeadsPage() {
       const headers = token ? { Authorization: `Bearer ${token}` } : {};
       const res = await axios.delete(`${API_URL}/leads/${permanentDeleteTarget.id}/force`, { headers });
       if (res.data?.status) {
-        showToast("Lead and all associated records permanently deleted forever.", "success");
+        showToast("Inquiry and all associated records permanently deleted forever.", "success");
         setPermanentDeleteTarget(null);
         fetchLeads(startDate, endDate, recordView);
       } else {
@@ -647,8 +644,8 @@ export default function LeadsPage() {
 
     const selectedUser = formData.assigned_user_name
       ? usersList.find(
-          (u) => `${u.name} (${u.role || "Executive"})` === formData.assigned_user_name || u.name === formData.assigned_user_name
-        )
+        (u) => `${u.name} (${u.role || "Executive"})` === formData.assigned_user_name || u.name === formData.assigned_user_name
+      )
       : null;
 
     setIsSubmitting(true);
@@ -691,7 +688,7 @@ export default function LeadsPage() {
         if (newLeadId && formData.posting) {
           saveLocalPosting(newLeadId, formData.posting);
         }
-        showToast(response.data.message || "Lead created successfully!", "success");
+        showToast(response.data.message || "Inquiry created successfully!", "success");
         setFormData({
           name: "",
           email: "",
@@ -701,7 +698,7 @@ export default function LeadsPage() {
           state: "",
           birth_date: "",
           anniversary_date: "",
-          vehicle_segment: "",
+          vehicle_segment: "4 Wheeler",
           brand_id: "",
           model_id: "",
           variant_id: "",
@@ -762,7 +759,7 @@ export default function LeadsPage() {
       return;
     }
     if (!formData.priority) {
-      showToast("Please select Lead Priority / Temperature.", "error");
+      showToast("Please select Inquiry Priority / Temperature.", "error");
       return;
     }
     if (!isSalesExecutive && !formData.assigned_user_name) {
@@ -811,6 +808,14 @@ export default function LeadsPage() {
       editModels.find((m) => String(m.id) === String(editLead.model_id))?.name || "General Inquiry"
     );
 
+    const selectedEditUser = editLead.assigned_user_name
+      ? usersList.find(
+        (u) =>
+          `${u.name} (${u.role || "Executive"})` === editLead.assigned_user_name ||
+          u.name === editLead.assigned_user_name
+      )
+      : null;
+
     setIsSubmitting(true);
     try {
       const response = await axios.put(`${API_URL}/leads/${editLead.id}`, {
@@ -834,14 +839,15 @@ export default function LeadsPage() {
         source_id: editLead.source_id || null,
         status_id: editLead.status_id || null,
         status_name: editLead.status_name || "New",
-        assigned_user_name: editLead.assigned_user_name,
+        assigned_to: selectedEditUser ? selectedEditUser.id : (editLead.assigned_to || null),
+        assigned_user_name: selectedEditUser ? selectedEditUser.name : editLead.assigned_user_name,
       });
 
       if (response.data && response.data.status) {
         if (editLead?.id && editLead.posting) {
           saveLocalPosting(editLead.id, editLead.posting);
         }
-        showToast(response.data.message || "Lead updated successfully!", "success");
+        showToast(response.data.message || "Inquiry updated successfully!", "success");
         setEditLead(null);
         fetchLeads(); // Refresh list
       } else {
@@ -855,14 +861,14 @@ export default function LeadsPage() {
     }
   };
 
-  // 5. Delete Lead
+  // 5. Delete Inquiry
   const handleDeleteSubmit = async () => {
     if (!deleteTarget) return;
 
     try {
       const response = await axios.delete(`${API_URL}/leads/${deleteTarget.id}`);
       if (response.data && response.data.status) {
-        showToast(response.data.message || "Lead deleted successfully!", "success");
+        showToast(response.data.message || "Inquiry deleted successfully!", "success");
         setDeleteTarget(null);
         fetchLeads(); // Refresh list
       } else {
@@ -972,8 +978,7 @@ export default function LeadsPage() {
         }
         if (filt.includes("quotation") || filt.includes("quote")) return cur.includes("quotation") || cur.includes("quote");
         if (filt.includes("deal") || filt.includes("booking") || filt.includes("won")) return cur.includes("deal") || cur.includes("booking") || cur.includes("won");
-        if (filt.includes("drop")) return cur.includes("drop");
-        if (filt.includes("lost")) return cur.includes("lost");
+        if (filt.includes("drop") || filt.includes("lost")) return cur.includes("drop") || cur.includes("lost");
         return cur === filt;
       })();
 
@@ -1146,7 +1151,7 @@ export default function LeadsPage() {
         priority: priority,
       });
       if (response.data && response.data.status) {
-        showToast(`Lead priority updated to ${priority}!`, "success");
+        showToast(`Inquiry priority updated to ${priority}!`, "success");
         fetchLeads();
         return;
       }
@@ -1169,7 +1174,7 @@ export default function LeadsPage() {
           status_id: lead.status_id || null,
           assigned_user_name: lead.assigned_user_name,
         });
-        showToast(`Lead priority updated to ${priority}!`, "success");
+        showToast(`Inquiry priority updated to ${priority}!`, "success");
         fetchLeads();
       } catch (e) {
         showToast("Failed to update priority.", "error");
@@ -1185,7 +1190,7 @@ export default function LeadsPage() {
         status_name: statusName || null,
       });
       if (response.data && response.data.status) {
-        showToast(`Lead status updated to ${statusName || "selected status"}!`, "success");
+        showToast(`Inquiry status updated to ${statusName || "selected status"}!`, "success");
         fetchLeads();
         return;
       }
@@ -1208,7 +1213,7 @@ export default function LeadsPage() {
           status_id: statusId || null,
           assigned_user_name: lead.assigned_user_name,
         });
-        showToast(`Lead status updated to ${statusName || "selected status"}!`, "success");
+        showToast(`Inquiry status updated to ${statusName || "selected status"}!`, "success");
         fetchLeads();
       } catch (e) {
         showToast("Failed to update status.", "error");
@@ -1254,6 +1259,41 @@ export default function LeadsPage() {
       showToast("Please select Status.", "error");
       return;
     }
+    if (!followUpForm.notes || !followUpForm.notes.trim()) {
+      showToast("Please enter Call Notes & Conversation Summary.", "error");
+      return;
+    }
+    const todayDate = getTodayDate();
+    const nowTime = getCurrentTimeHHMM();
+    const followUpDateVal = followUpForm.follow_up_date || todayDate;
+    const followUpTimeVal = toTimeInputValue(followUpForm.follow_up_time, nowTime);
+
+    if (followUpDateVal < todayDate) {
+      showToast("Follow Up Date cannot be in the past.", "error");
+      return;
+    }
+    if (followUpDateVal === todayDate && followUpTimeVal < nowTime) {
+      showToast("Follow Up Time cannot be in the past for today's date.", "error");
+      return;
+    }
+
+    const minNextFollowUpDate =
+      followUpDateVal > todayDate ? followUpDateVal : todayDate;
+    if (followUpForm.next_follow_up_date && followUpForm.next_follow_up_date < minNextFollowUpDate) {
+      showToast("Next Follow Up Date cannot be earlier than Follow Up Date or today.", "error");
+      return;
+    }
+    if (followUpForm.next_follow_up_date) {
+      const nextTimeVal = toTimeInputValue(followUpForm.next_follow_up_time, nowTime);
+      if (followUpForm.next_follow_up_date === todayDate && nextTimeVal < nowTime) {
+        showToast("Next Follow Up Time cannot be in the past for today's date.", "error");
+        return;
+      }
+      if (followUpForm.next_follow_up_date === followUpDateVal && nextTimeVal < followUpTimeVal) {
+        showToast("Next Follow Up Time cannot be earlier than Follow Up Time.", "error");
+        return;
+      }
+    }
     setIsSubmittingFollowUp(true);
 
     try {
@@ -1261,7 +1301,6 @@ export default function LeadsPage() {
         lead_id: followUpTarget.id,
         follow_up_date: followUpForm.follow_up_date || new Date().toISOString().split("T")[0],
         follow_up_time: followUpForm.follow_up_time || getCurrentTimeHHMM(),
-        type: followUpForm.type || "Phone Call",
         notes: followUpForm.notes || "",
         next_follow_up_date: followUpForm.next_follow_up_date || null,
         next_follow_up_time: followUpForm.next_follow_up_time || "10:00",
@@ -1277,7 +1316,8 @@ export default function LeadsPage() {
       }
 
       const savedFollowUpId = response?.data?.data?.id || null;
-      if (followUpRecordingFile) {
+      const canAttachRecording = followUpRecordingFile && isRecordingEligibleStatus(followUpForm.outcome);
+      if (canAttachRecording) {
         try {
           await callRecordingApi.uploadFollowUpRecording({
             file: followUpRecordingFile,
@@ -1295,7 +1335,7 @@ export default function LeadsPage() {
       }
 
       showToast(
-        followUpRecordingFile
+        canAttachRecording
           ? "Follow-up & call recording saved successfully!"
           : (response?.data?.message || "Follow-up recorded successfully!"),
         "success"
@@ -1553,24 +1593,24 @@ export default function LeadsPage() {
               <li className="breadcrumb-item">
                 <Link href="/admin/dashboard">Home</Link>
               </li>
-              <li className="breadcrumb-item active">Leads Pipeline</li>
+              <li className="breadcrumb-item active">Inquiries Pipeline</li>
             </ul>
-            <h1 className="page-title mt-1">Leads & Prospects Pipeline</h1>
+            <h1 className="page-title mt-1">Inquiries & Prospects Pipeline</h1>
           </div>
 
-          <div className="page-header-actions d-flex align-items-center gap-2 flex-wrap">
+          <div className="page-header-actions d-flex align-items-center gap-1 flex-wrap">
             {isSuperAdmin && (
               <button
-                className={`btn ${recordView === "trash" ? "btn-danger text-white shadow-sm" : "btn-outline-custom"}`}
+                className={`btn btn-sm ${recordView === "trash" ? "btn-danger text-white shadow-sm" : "btn-outline-custom"}`}
                 onClick={() => {
                   const next = recordView === "trash" ? "active" : "trash";
                   setRecordView(next);
                   setSelectedLeadIds([]);
                 }}
-                title={recordView === "trash" ? "Back to Active Leads" : "View Deleted Records Archive"}
+                title={recordView === "trash" ? "Back to Active Inquiries" : "View Deleted Records Archive"}
               >
                 <i className={`bi ${recordView === "trash" ? "bi-arrow-left" : "bi-trash text-danger"}`}></i>
-                <span>{recordView === "trash" ? "Active Leads" : "Trash"}</span>
+                <span>{recordView === "trash" ? "Active Inquiries" : "Trash"}</span>
               </button>
             )}
             {/* {can("lead.send_wishes") && <button
@@ -1586,18 +1626,18 @@ export default function LeadsPage() {
 
             {recordView !== "trash" && (
               <>
-                <Link href="/admin/follow-up" className="btn btn-outline-custom">
+                <Link href="/admin/follow-up" className="btn btn-sm btn-outline-custom">
                   <i className="bi bi-telephone-outbound-fill text-warning"></i>
                   <span>Follow-Ups Hub</span>
                 </Link>
 
-                {can("lead.send_quotation") && <Link href="/admin/quotation" className="btn btn-outline-custom">
+                {can("lead.send_quotation") && <Link href="/admin/quotation" className="btn btn-sm btn-outline-custom">
                   <i className="bi bi-file-earmark-spreadsheet-fill text-primary"></i>
                   <span>Send Quotation</span>
                 </Link>}
 
                 {isSuperAdmin && <button
-                  className="btn btn-outline-custom"
+                  className="btn btn-sm btn-outline-custom"
                   onClick={() => handleExportCSV(false)}
                   title="Download entire leads database as CSV"
                 >
@@ -1605,28 +1645,30 @@ export default function LeadsPage() {
                   <span>Export CSV</span>
                 </button>}
 
-                <Link
-                  href="/admin/lead-dates"
-                  className="btn btn-outline-custom d-flex align-items-center gap-1"
-                  title="Quickly edit Birth and Anniversary dates directly"
-                >
-                  <i className="bi bi-calendar-heart text-danger"></i>
-                  <span>Manage Dates</span>
-                </Link>
+                {!isAccountantUser && (
+                  <Link
+                    href="/admin/lead-dates"
+                    className="btn btn-sm btn-outline-custom d-flex align-items-center gap-1"
+                    title="Quickly edit Birth and Anniversary dates directly"
+                  >
+                    <i className="bi bi-calendar-heart text-danger"></i>
+                    <span>Manage Dates</span>
+                  </Link>
+                )}
 
                 {isSuperAdmin && (
                   <button
-                    className="btn btn-outline-custom d-flex align-items-center gap-1"
+                    className="btn btn-sm btn-outline-custom d-flex align-items-center gap-1"
                     onClick={() => setShowImportModal(true)}
                     title="Import leads from CSV/Excel file"
                   >
                     <i className="bi bi-file-earmark-arrow-up text-success"></i>
-                    <span>Import Leads</span>
+                    <span>Import Inquiries</span>
                   </button>
                 )}
 
                 {can("lead.create") && <button
-                  className="btn btn-primary"
+                  className="btn btn-sm btn-primary"
                   onClick={() => {
                     setDuplicateLeadInfo(null);
                     setConfirmedDuplicatePhone("");
@@ -1640,7 +1682,7 @@ export default function LeadsPage() {
                       state: "",
                       birth_date: "",
                       anniversary_date: "",
-                      vehicle_segment: "",
+                      vehicle_segment: "4 Wheeler",
                       brand_id: "",
                       model_id: "",
                       variant_id: "",
@@ -1658,7 +1700,7 @@ export default function LeadsPage() {
                   }}
                 >
                   <i className="bi bi-plus-circle"></i>
-                  <span>Add Customer Lead</span>
+                  <span>Add Customer Inquiry</span>
                 </button>}
               </>
             )}
@@ -1666,26 +1708,11 @@ export default function LeadsPage() {
         </div>
 
         {/* KPI Stat Cards */}
-        <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-5 g-3 mb-4">
+        <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-3 mb-4">
           <div className="col">
             <div className="card stat-card h-100">
               <div className="stat-card-header">
-                <span className="stat-card-title">Total Active Pipeline</span>
-                <div className="stat-icon-box primary">
-                  <i className="bi bi-funnel-fill"></i>
-                </div>
-              </div>
-              <div className="stat-card-value">
-                {activeLeads.length > 0 ? activeLeads.length : (pipelineStats.total_active_pipeline || 0)} Leads
-              </div>
-              <span className="text-primary small fw-semibold">Live Database Records</span>
-            </div>
-          </div>
-
-          <div className="col">
-            <div className="card stat-card h-100">
-              <div className="stat-card-header">
-                <span className="stat-card-title">Working Leads</span>
+                <span className="stat-card-title">Open Inquiries</span>
                 <div className="stat-icon-box info">
                   <i className="bi bi-layers"></i>
                 </div>
@@ -1693,18 +1720,18 @@ export default function LeadsPage() {
               <div className="stat-card-value">
                 {activeLeads.length > 0
                   ? activeLeads.filter((l) => {
-                      const s = String(l.status_name || l.status?.name || "New").toLowerCase();
-                      return (
-                        !s.includes("booking") &&
-                        !s.includes("deal") &&
-                        !s.includes("won") &&
-                        !s.includes("delivered") &&
-                        !s.includes("drop") &&
-                        !s.includes("lost")
-                      );
-                    }).length
+                    const s = String(l.status_name || l.status?.name || "New").toLowerCase();
+                    return (
+                      !s.includes("booking") &&
+                      !s.includes("deal") &&
+                      !s.includes("won") &&
+                      !s.includes("delivered") &&
+                      !s.includes("drop") &&
+                      !s.includes("lost")
+                    );
+                  }).length
                   : (pipelineStats.working_leads ?? 0)}{" "}
-                Leads
+                Inquiries
               </div>
               <span className="text-info small fw-semibold">New, Follow-Up &amp; Quoted</span>
             </div>
@@ -1741,7 +1768,7 @@ export default function LeadsPage() {
                     const seg = String(l.vehicle_segment || "").toLowerCase();
                     return seg === "4 wheeler" || seg === "4w" || seg.includes("4");
                   }).length
-                  : (pipelineStats.four_wheeler_inquiries ?? 0)} Leads
+                  : (pipelineStats.four_wheeler_inquiries ?? 0)} Inquiries
               </div>
               <span className="text-success small fw-semibold">Cars & SUVs Inquiries</span>
             </div>
@@ -1750,7 +1777,7 @@ export default function LeadsPage() {
           <div className="col">
             <div className="card stat-card h-100">
               <div className="stat-card-header">
-                <span className="stat-card-title">Selected Leads</span>
+                <span className="stat-card-title">Selected Inquiries</span>
                 <div className="stat-icon-box info">
                   <i className="bi bi-check-all"></i>
                 </div>
@@ -1775,7 +1802,7 @@ export default function LeadsPage() {
                   <span className="badge bg-warning text-dark px-2 py-1 me-1 fs-6">
                     {selectedLeadIds.length}
                   </span>
-                  {selectedLeadIds.length === 1 ? "Lead" : "Leads"} Selected
+                  {selectedLeadIds.length === 1 ? "Inquiry" : "Inquiries"} Selected
                 </span>
               </div>
               <span className="text-muted small d-none d-md-inline">|</span>
@@ -1792,7 +1819,7 @@ export default function LeadsPage() {
                   onClick={(e) => run("bulkRestore", () => handleBulkRestore(e))}
                 >
                   {isPending("bulkRestore") ? <CustomLoader variant="inline" className="me-1" /> : <i className="bi bi-arrow-counterclockwise me-1"></i>}
-                  <span>Restore ({selectedLeadIds.length}) Selected Leads</span>
+                  <span>Restore ({selectedLeadIds.length}) Selected Inquiries</span>
                 </button>
               ) : (
                 <>
@@ -1950,7 +1977,7 @@ export default function LeadsPage() {
             <div className="d-flex align-items-center gap-2 flex-wrap">
               <h5 className="card-title mb-0">Customer Prospects</h5>
               <span className="badge bg-primary-subtle text-white rounded-pill px-2">
-                {filteredLeads.length} Leads
+                {filteredLeads.length} Inquiries
               </span>
               {(startDate || endDate) && (
                 <span className="badge bg-info-subtle text-info border border-info rounded-pill px-2 small">
@@ -2028,8 +2055,8 @@ export default function LeadsPage() {
                   <i className="bi bi-calendar-event me-1 text-primary"></i>
                   <span className="ui-text-fs-11-fw-600">From</span>
                 </span>
-                <input
-                  type="date"
+                <DateInput
+
                   className="form-control form-control-sm"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
@@ -2043,8 +2070,8 @@ export default function LeadsPage() {
                   <i className="bi bi-calendar-check me-1 text-primary"></i>
                   <span className="ui-text-fs-11-fw-600">To</span>
                 </span>
-                <input
-                  type="date"
+                <DateInput
+
                   className="form-control form-control-sm"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
@@ -2107,7 +2134,7 @@ export default function LeadsPage() {
                 ) : filteredLeads.length === 0 ? (
                   <tr>
                     <td colSpan="8" className="text-center py-4 text-muted">
-                      No leads found. Click <strong>Add Customer Lead</strong> to register a new prospect.
+                      No inquiries found. Click <strong>Add Customer Inquiry</strong> to register a new prospect.
                     </td>
                   </tr>
                 ) : (
@@ -2136,7 +2163,7 @@ export default function LeadsPage() {
                                 disabled={isPending(`restoreLead-${lead.id}`)}
                                 type="button"
                                 className="btn btn-sm btn-outline-success fw-semibold d-inline-flex align-items-center gap-1 shadow-xs leads-btn"
-                                title="Restore Lead, Follow-Ups & Quotations"
+                                title="Restore Inquiry, Follow-Ups & Quotations"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   run(`restoreLead-${lead.id}`, () => handleRestoreLead(lead.id));
@@ -2163,7 +2190,7 @@ export default function LeadsPage() {
                               <button
                                 type="button"
                                 className="btn btn-sm btn-light border rounded-circle shadow-none p-0 d-inline-flex align-items-center justify-content-center ui-btn-size-32-clickable"
-                                title="Lead Actions"
+                                title="Inquiry Actions"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   setActiveActionMenuId(activeActionMenuId === lead.id ? null : lead.id);
@@ -2205,8 +2232,9 @@ export default function LeadsPage() {
                                     </Link>
                                   )}
 
-                                  {/* 3. Convert to Deal (Third) - Hide if already Deal & Booking (Task 4) */}
-                                  {!((lead.status_name || lead.status?.name || lead.status || "").toLowerCase().includes("deal") ||
+                                  {/* 3. Convert to Deal (Third) - Hide for Accountant or if already Deal & Booking */}
+                                  {!isAccountantUser &&
+                                    !((lead.status_name || lead.status?.name || lead.status || "").toLowerCase().includes("deal") ||
                                     (lead.status_name || lead.status?.name || lead.status || "").toLowerCase().includes("booking") ||
                                     convertedLeadIds.includes(lead.id)) && (
                                       <button
@@ -2224,7 +2252,7 @@ export default function LeadsPage() {
 
                                   <div className="dropdown-divider my-1"></div>
 
-                                  {/* 4. View Lead Details */}
+                                  {/* 4. View Inquiry Details */}
                                   {(can("lead.view_assigned") || can("lead.view_all")) && (
                                     <button
                                       type="button"
@@ -2235,7 +2263,7 @@ export default function LeadsPage() {
                                       }}
                                     >
                                       <i className="bi bi-eye text-secondary text-center leads-icon"></i>
-                                      <span>View Lead Details</span>
+                                      <span>View Inquiry Details</span>
                                     </button>
                                   )}
 
@@ -2246,6 +2274,18 @@ export default function LeadsPage() {
                                       className="dropdown-item d-flex align-items-center gap-2.5 py-2 px-3 rounded-2 text-dark ui-btn-fs-14"
                                       onClick={() => {
                                         setActiveActionMenuId(null);
+                                        const matchedUser =
+                                          (lead.assigned_to &&
+                                            usersList.find((u) => String(u.id) === String(lead.assigned_to))) ||
+                                          usersList.find(
+                                            (u) =>
+                                              `${u.name} (${u.role || "Executive"})` ===
+                                              (lead.assigned_to_display || lead.assigned_user_name) ||
+                                              u.name === (lead.assigned_user?.name || lead.assigned_user_name)
+                                          );
+                                        const resolvedAssignedOption = matchedUser
+                                          ? `${matchedUser.name} (${matchedUser.role || "Executive"})`
+                                          : (lead.assigned_to_display || lead.assigned_user_name || executiveOptions[0] || "");
                                         setEditLead({
                                           id: lead.id,
                                           name: lead.name,
@@ -2268,14 +2308,15 @@ export default function LeadsPage() {
                                           source_id: lead.source_id || "",
                                           status_id: lead.status_id || "",
                                           status_name: lead.status_name || lead.status?.name || "New",
-                                          assigned_user_name: lead.assigned_user_name || "David Miller (Sales Executive)",
+                                          assigned_to: lead.assigned_to || matchedUser?.id || "",
+                                          assigned_user_name: resolvedAssignedOption,
                                         });
                                         if (lead.brand_id) fetchEditModels(lead.brand_id);
                                         if (lead.model_id) fetchEditVariants(lead.model_id);
                                       }}
                                     >
                                       <i className="bi bi-pencil-square text-warning text-center leads-icon"></i>
-                                      <span>Edit Lead</span>
+                                      <span>Edit Inquiry</span>
                                     </button>
                                   )}
 
@@ -2329,7 +2370,7 @@ export default function LeadsPage() {
                             {lead.created_at && (
                               <div className="text-muted small mt-1 ui-text-fs-11">
                                 <i className="bi bi-calendar3 me-1 text-secondary"></i>
-                                Created: {new Date(lead.created_at).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}
+                                Created: {formatDateDDMMYYYY(lead.created_at)}
                               </div>
                             )}
                           </div>
@@ -2346,7 +2387,7 @@ export default function LeadsPage() {
                                 {lead.brand?.name || lead.brand_name || lead.vehicle_segment}
                               </span>
                               {/* Source Badge inside Vehicle Requirement */}
-                              <span className="badge bg-dark border text-light ui-text-fs-10" title="Lead Source">
+                              <span className="badge bg-dark border text-light ui-text-fs-10" title="Inquiry Source">
                                 <i className="bi bi-broadcast me-1 text-warning"></i>
                                 {lead.source?.title || lead.source_name || "Direct"}
                               </span>
@@ -2453,7 +2494,7 @@ export default function LeadsPage() {
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center flex-shrink-0">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
-                  <i className="bi bi-person-plus-fill text-info"></i> Add New Customer Lead
+                  <i className="bi bi-person-plus-fill text-info"></i> Add New Customer Inquiry
                 </h5>
                 <button
                   type="button"
@@ -2514,6 +2555,11 @@ export default function LeadsPage() {
                           setFormData({ ...formData, phone: onlyNums });
                         }}
                       />
+                      {formData.phone && !/^[6-9]/.test(formData.phone) && (
+                        <small className="text-danger d-block mt-1">
+                          Mobile number must start with 6, 7, 8, or 9.
+                        </small>
+                      )}
                     </div>
 
                     <div className="col-md-4">
@@ -2557,8 +2603,8 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-bold small">
                         <i className="bi bi-cake2-fill text-danger me-1"></i> Birth Date (Birthday)
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+
                         className="form-control"
                         max={new Date().toISOString().split("T")[0]}
                         value={formData.birth_date || ""}
@@ -2570,8 +2616,8 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-bold small">
                         <i className="bi bi-heart-fill text-primary me-1"></i> Anniversary Date
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+
                         className="form-control"
                         max={new Date().toISOString().split("T")[0]}
                         value={formData.anniversary_date || ""}
@@ -2580,9 +2626,9 @@ export default function LeadsPage() {
                     </div>
                   </div>
 
-                  {/* SECTION 2: Vehicle Requirement & Lead Priority */}
+                  {/* SECTION 2: Vehicle Requirement & Inquiry Priority */}
                   <h6 className="text-dark fw-bold mb-3 pb-1 border-bottom border-secondary mt-4">
-                    2. Vehicle Requirement & Lead Priority
+                    2. Vehicle Requirement & Inquiry Priority
                   </h6>
 
                   <div className="mb-3">
@@ -2754,7 +2800,7 @@ export default function LeadsPage() {
 
                     <div className="col-md-6">
                       <label className="form-label text-dark fw-bold small mb-1">
-                        Lead Priority / Temperature <span className="text-danger">*</span>
+                        Inquiry Priority / Temperature <span className="text-danger">*</span>
                       </label>
                       <div
                         className="p-2 rounded-2 d-flex align-items-center gap-3 dark-selection-box ui-box-bg-bordered dark-surface"
@@ -2863,12 +2909,12 @@ export default function LeadsPage() {
 
                   {/* SECTION 3: Lead Tracking & Assignment */}
                   <h6 className="text-dark fw-bold mb-3 pb-1 border-bottom border-secondary mt-4">
-                    3. Lead Tracking & Assignment
+                    3. Inquiry Tracking & Assignment
                   </h6>
 
                   <div className="row g-3">
                     <div className="col-md-4">
-                      <label className="form-label text-dark fw-bold small">Lead Source</label>
+                      <label className="form-label text-dark fw-bold small">Inquiry Source</label>
                       <select
                         className="form-select"
                         value={formData.source_id}
@@ -2884,7 +2930,7 @@ export default function LeadsPage() {
                     </div>
 
                     <div className="col-md-4">
-                      <label className="form-label text-dark fw-bold small">Lead Status</label>
+                      <label className="form-label text-dark fw-bold small">Inquiry Status</label>
                       <select
                         className="form-select"
                         value={formData.status_name || "New"}
@@ -2946,7 +2992,7 @@ export default function LeadsPage() {
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
-                    <span>{isSubmitting ? "Saving..." : "Save Lead"}</span>
+                    <span>{isSubmitting ? "Saving..." : "Save Inquiry"}</span>
                   </button>
                 </div>
               </form>
@@ -2965,7 +3011,7 @@ export default function LeadsPage() {
             >
               <div className="modal-header-custom d-flex justify-content-between align-items-center flex-shrink-0">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
-                  <i className="bi bi-pencil-square text-info"></i> Edit Customer Lead
+                  <i className="bi bi-pencil-square text-info"></i> Edit Customer Inquiry
                 </h5>
                 <button
                   type="button"
@@ -3067,8 +3113,8 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-bold small">
                         <i className="bi bi-cake2-fill text-danger me-1"></i> Birth Date
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+
                         className="form-control"
                         max={new Date().toISOString().split("T")[0]}
                         value={editLead.birth_date ? (editLead.birth_date.split('T')[0] || editLead.birth_date) : ""}
@@ -3080,8 +3126,8 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-bold small">
                         <i className="bi bi-heart-fill text-primary me-1"></i> Anniversary Date
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
+
                         className="form-control"
                         max={new Date().toISOString().split("T")[0]}
                         value={editLead.anniversary_date ? (editLead.anniversary_date.split('T')[0] || editLead.anniversary_date) : ""}
@@ -3256,7 +3302,7 @@ export default function LeadsPage() {
                     </div>
 
                     <div className="col-md-6">
-                      <label className="form-label text-dark fw-bold small">Lead Priority</label>
+                      <label className="form-label text-dark fw-bold small">Inquiry Priority</label>
                       <select
                         className="form-select"
                         value={editLead.priority}
@@ -3332,7 +3378,7 @@ export default function LeadsPage() {
 
                   <div className="row g-3">
                     <div className="col-md-4">
-                      <label className="form-label text-dark fw-bold small">Lead Source</label>
+                      <label className="form-label text-dark fw-bold small">Inquiry Source</label>
                       <select
                         className="form-select"
                         value={editLead.source_id}
@@ -3348,7 +3394,7 @@ export default function LeadsPage() {
                     </div>
 
                     <div className="col-md-4">
-                      <label className="form-label text-dark fw-bold small">Lead Status</label>
+                      <label className="form-label text-dark fw-bold small">Inquiry Status</label>
                       <select
                         className="form-select"
                         value={editLead.status_name || "New"}
@@ -3419,7 +3465,7 @@ export default function LeadsPage() {
             <div className="modal-dialog-custom leads-box-6" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom d-flex justify-content-between align-items-center">
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-5 fw-bold">
-                  <i className="bi bi-person-badge text-info"></i> Customer Lead Profile
+                  <i className="bi bi-person-badge text-info"></i> Customer Inquiry Profile
                 </h5>
                 <button
                   type="button"
@@ -3484,7 +3530,7 @@ export default function LeadsPage() {
                   <div className="col-6 mt-2">
                     <span className="text-muted small d-block">Birth Date</span>
                     <strong className="text-dark d-flex align-items-center gap-1">
-                      {viewLead.birth_date ? new Date(viewLead.birth_date).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "-"}
+                      {viewLead.birth_date ? formatDateDDMMYYYY(viewLead.birth_date) : "-"}
                       {viewLead.is_birthday_today && (
                         <span className="badge bg-danger-subtle text-danger small">🎂 Today!</span>
                       )}
@@ -3493,7 +3539,7 @@ export default function LeadsPage() {
                   <div className="col-6 mt-2">
                     <span className="text-muted small d-block">Anniversary Date</span>
                     <strong className="text-dark d-flex align-items-center gap-1">
-                      {viewLead.anniversary_date ? new Date(viewLead.anniversary_date).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "-"}
+                      {viewLead.anniversary_date ? formatDateDDMMYYYY(viewLead.anniversary_date) : "-"}
                       {viewLead.is_anniversary_today && (
                         <span className="badge bg-primary-subtle text-primary small">💐 Today!</span>
                       )}
@@ -3599,7 +3645,7 @@ export default function LeadsPage() {
                           <div className="d-flex align-items-center justify-content-between">
                             <span className="fw-bold small leads-text-2">
                               <i className="bi bi-telephone-forward text-success me-1"></i>
-                              {fu.type || "Phone Call"}: <span className="badge bg-info-subtle text-info border ms-1">{fu.status || "Follow-up"}</span>
+                              {fu.type || "-"}: <span className="badge bg-info-subtle text-info border ms-1">{fu.status || "Follow-up"}</span>
                             </span>
                             <span className="text-muted ui-text-fs-11">
                               {fu.follow_up_date} {fu.follow_up_time ? `• ${fu.follow_up_time}` : ""}
@@ -3672,7 +3718,7 @@ export default function LeadsPage() {
                           </div>
                           <div className="d-flex align-items-center justify-content-between mt-2 pt-1 border-top text-muted leads-box-12">
                             <span>Status: <strong className="text-capitalize leads-text-2">{q.status || "Draft"}</strong></span>
-                            <span>{q.quotation_date || (q.created_at ? new Date(q.created_at).toLocaleDateString("en-IN") : "-")}</span>
+                            <span>{q.quotation_date || (q.created_at ? formatDateDDMMYYYY(q.created_at) : "-")}</span>
                           </div>
                         </div>
                       ))}
@@ -3733,7 +3779,7 @@ export default function LeadsPage() {
             <div className="modal-dialog-custom ui-box-maxw-450" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger">
-                  <i className="bi bi-exclamation-triangle-fill text-danger me-1"></i> Delete Customer Lead
+                  <i className="bi bi-exclamation-triangle-fill text-danger me-1"></i> Delete Customer Inquiry
                 </h5>
                 <button
                   type="button"
@@ -3763,7 +3809,7 @@ export default function LeadsPage() {
                   onClick={(e) => run("deleteLead", () => handleDeleteSubmit(e))}
                 >
                   {isPending("deleteLead") && <CustomLoader variant="inline" className="me-1" />}
-                  Delete Lead
+                  Delete Inquiry
                 </button>
               </div>
             </div>
@@ -3842,7 +3888,7 @@ export default function LeadsPage() {
                   onClick={handleBulkAssignSubmit}
                 >
                   {isSubmitting ? <CustomLoader variant="inline" /> : <i className="bi bi-check2"></i>}
-                  <span>{isSubmitting ? "Assigning..." : `Assign ${selectedLeadIds.length} Leads`}</span>
+                  <span>{isSubmitting ? "Assigning..." : `Assign ${selectedLeadIds.length} Inquiries`}</span>
                 </button>
               </div>
             </div>
@@ -3860,7 +3906,7 @@ export default function LeadsPage() {
             >
               <div className="modal-header-custom">
                 <h5 className="modal-title-custom text-danger">
-                  <i className="bi bi-exclamation-triangle-fill text-danger me-1"></i> Delete Selected Leads
+                  <i className="bi bi-exclamation-triangle-fill text-danger me-1"></i> Delete Selected Inquiries
                 </h5>
                 <button
                   type="button"
@@ -3889,14 +3935,14 @@ export default function LeadsPage() {
                   disabled={isSubmitting}
                   onClick={handleBulkDeleteSubmit}
                 >
-                  {isSubmitting && <CustomLoader variant="inline" className="me-1" />}{isSubmitting ? "Deleting..." : `Delete ${selectedLeadIds.length} Leads`}
+                  {isSubmitting && <CustomLoader variant="inline" className="me-1" />}{isSubmitting ? "Deleting..." : `Delete ${selectedLeadIds.length} Inquiries`}
                 </button>
               </div>
             </div>
           </div>
         )}
 
-        {/* Convert Lead to Deal Modal */}
+        {/* Convert Inquiry to Deal Modal */}
         {convertDealTarget && (
           <ConvertDealModal
             isOpen={Boolean(convertDealTarget)}
@@ -3983,6 +4029,9 @@ export default function LeadsPage() {
                         onChange={(e) => {
                           const val = e.target.value;
                           const isNeg = val.toLowerCase().includes("negotiation");
+                          if (!isRecordingEligibleStatus(val)) {
+                            setFollowUpRecordingFile(null);
+                          }
                           setFollowUpForm({
                             ...followUpForm,
                             outcome: val,
@@ -3992,7 +4041,7 @@ export default function LeadsPage() {
                         required
                       >
                         <option value="">Select Status</option>
-                        {FOLLOW_UP_STATUS_OPTIONS.map((opt) => (
+                        {MANUAL_FOLLOW_UP_STATUS_OPTIONS.map((opt) => (
                           <option key={opt} value={opt}>{opt}</option>
                         ))}
                       </select>
@@ -4002,11 +4051,21 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-semibold small">
                         <i className="bi bi-calendar-event me-1 text-primary"></i> Follow Up Date <span className="text-danger">*</span>
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
                         className="form-control"
+                        min={getTodayDate()}
                         value={followUpForm.follow_up_date || ""}
-                        onChange={(e) => setFollowUpForm({ ...followUpForm, follow_up_date: e.target.value })}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          const today = getTodayDate();
+                          const nowTime = getCurrentTimeHHMM();
+                          const nextFollowDate = val && val < today ? today : val;
+                          let nextFollowTime = followUpForm.follow_up_time;
+                          if (nextFollowDate === today && nextFollowTime && toTimeInputValue(nextFollowTime, nowTime) < nowTime) {
+                            nextFollowTime = nowTime;
+                          }
+                          setFollowUpForm({ ...followUpForm, follow_up_date: nextFollowDate, follow_up_time: nextFollowTime });
+                        }}
                         required
                       />
                     </div>
@@ -4018,13 +4077,23 @@ export default function LeadsPage() {
                       <input
                         type="time"
                         className="form-control"
+                        min={followUpForm.follow_up_date === getTodayDate() ? getCurrentTimeHHMM() : undefined}
                         onClick={(e) => {
                           try {
                             e.target.showPicker?.();
                           } catch (err) { }
                         }}
                         value={toTimeInputValue(followUpForm.follow_up_time, getCurrentTimeHHMM())}
-                        onChange={(e) => setFollowUpForm({ ...followUpForm, follow_up_time: e.target.value })}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          const nowTime = getCurrentTimeHHMM();
+                          if (followUpForm.follow_up_date === getTodayDate() && val && val < nowTime) {
+                            showToast("Follow Up Time cannot be earlier than current time.", "warning");
+                            setFollowUpForm({ ...followUpForm, follow_up_time: nowTime });
+                            return;
+                          }
+                          setFollowUpForm({ ...followUpForm, follow_up_time: val });
+                        }}
                         required
                       />
                     </div>
@@ -4033,10 +4102,9 @@ export default function LeadsPage() {
                       <label className="form-label text-dark fw-semibold small">
                         <i className="bi bi-calendar-plus me-1 text-success"></i> Next Follow Up Date
                       </label>
-                      <input
-                        type="date"
+                      <DateInput
                         className="form-control"
-                        min={getTodayDate()}
+                        min={followUpForm.follow_up_date && followUpForm.follow_up_date > getTodayDate() ? followUpForm.follow_up_date : getTodayDate()}
                         onClick={(e) => {
                           try {
                             e.target.showPicker?.();
@@ -4046,11 +4114,19 @@ export default function LeadsPage() {
                         onChange={(e) => {
                           const val = e.target.value;
                           const today = getTodayDate();
-                          if (val && val < today) {
-                            setFollowUpForm({ ...followUpForm, next_follow_up_date: today });
-                            return;
+                          const nowTime = getCurrentTimeHHMM();
+                          const minDate = followUpForm.follow_up_date && followUpForm.follow_up_date > today ? followUpForm.follow_up_date : today;
+                          const resolvedDate = val && val < minDate ? minDate : val;
+                          let resolvedNextTime = followUpForm.next_follow_up_time;
+                          const currentNextTime = toTimeInputValue(resolvedNextTime, "10:00");
+                          if (resolvedDate === today && currentNextTime < nowTime) {
+                            resolvedNextTime = nowTime;
                           }
-                          setFollowUpForm({ ...followUpForm, next_follow_up_date: val });
+                          const followTimeVal = toTimeInputValue(followUpForm.follow_up_time, nowTime);
+                          if (resolvedDate && resolvedDate === followUpForm.follow_up_date && toTimeInputValue(resolvedNextTime, nowTime) < followTimeVal) {
+                            resolvedNextTime = followTimeVal;
+                          }
+                          setFollowUpForm({ ...followUpForm, next_follow_up_date: resolvedDate, next_follow_up_time: resolvedNextTime });
                         }}
                       />
                     </div>
@@ -4062,55 +4138,83 @@ export default function LeadsPage() {
                       <input
                         type="time"
                         className="form-control"
+                        min={(() => {
+                          const today = getTodayDate();
+                          const nowTime = getCurrentTimeHHMM();
+                          let minT = followUpForm.next_follow_up_date === today ? nowTime : "";
+                          if (followUpForm.next_follow_up_date && followUpForm.next_follow_up_date === followUpForm.follow_up_date) {
+                            const fTime = toTimeInputValue(followUpForm.follow_up_time, nowTime);
+                            if (!minT || fTime > minT) minT = fTime;
+                          }
+                          return minT || undefined;
+                        })()}
                         onClick={(e) => {
                           try {
                             e.target.showPicker?.();
                           } catch (err) { }
                         }}
-                        value={toTimeInputValue(followUpForm.next_follow_up_time, "10:00")}
-                        onChange={(e) => setFollowUpForm({ ...followUpForm, next_follow_up_time: e.target.value })}
+                        value={toTimeInputValue(followUpForm.next_follow_up_time, followUpForm.next_follow_up_date === getTodayDate() ? getCurrentTimeHHMM() : "10:00")}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          const today = getTodayDate();
+                          const nowTime = getCurrentTimeHHMM();
+                          let minT = followUpForm.next_follow_up_date === today ? nowTime : "";
+                          if (followUpForm.next_follow_up_date && followUpForm.next_follow_up_date === followUpForm.follow_up_date) {
+                            const fTime = toTimeInputValue(followUpForm.follow_up_time, nowTime);
+                            if (!minT || fTime > minT) minT = fTime;
+                          }
+                          if (minT && val && val < minT) {
+                            showToast("Next Follow Up Time cannot be earlier than current time.", "warning");
+                            setFollowUpForm({ ...followUpForm, next_follow_up_time: minT });
+                            return;
+                          }
+                          setFollowUpForm({ ...followUpForm, next_follow_up_time: val });
+                        }}
                       />
                     </div>
 
-                    <div className="col-12">
-                      <label className="form-label text-dark fw-semibold small">
-                        <i className="bi bi-mic-fill text-primary me-1"></i>
-                        Call Recording Audio (Optional)
-                      </label>
-                      <div className="d-flex align-items-center gap-2">
-                        <input
-                          type="file"
-                          className="form-control"
-                          accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.amr,.3gp,.3gpp,.webm,.mp4,.mpeg,.mpga,.flac,.wma"
-                          onChange={(e) => setFollowUpRecordingFile(e.target.files?.[0] || null)}
-                        />
+                    {isRecordingEligibleStatus(followUpForm.outcome) && (
+                      <div className="col-12">
+                        <label className="form-label text-dark fw-semibold small">
+                          <i className="bi bi-mic-fill text-primary me-1"></i>
+                          Call Recording Audio (Optional)
+                        </label>
+                        <div className="d-flex align-items-center gap-2">
+                          <input
+                            type="file"
+                            className="form-control"
+                            accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.amr,.3gp,.3gpp,.webm,.mp4,.mpeg,.mpga,.flac,.wma"
+                            onChange={(e) => setFollowUpRecordingFile(e.target.files?.[0] || null)}
+                          />
+                          {followUpRecordingFile && (
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-danger flex-shrink-0"
+                              onClick={() => setFollowUpRecordingFile(null)}
+                              title="Remove selected audio"
+                            >
+                              <i className="bi bi-x-lg"></i>
+                            </button>
+                          )}
+                        </div>
                         {followUpRecordingFile && (
-                          <button
-                            type="button"
-                            className="btn btn-sm btn-outline-danger flex-shrink-0"
-                            onClick={() => setFollowUpRecordingFile(null)}
-                            title="Remove selected audio"
-                          >
-                            <i className="bi bi-x-lg"></i>
-                          </button>
+                          <div className="form-text text-success small">
+                            <i className="bi bi-file-earmark-music me-1"></i>
+                            Selected: {followUpRecordingFile.name} ({(followUpRecordingFile.size / 1024 / 1024).toFixed(2)} MB)
+                          </div>
                         )}
                       </div>
-                      {followUpRecordingFile && (
-                        <div className="form-text text-success small">
-                          <i className="bi bi-file-earmark-music me-1"></i>
-                          Selected: {followUpRecordingFile.name} ({(followUpRecordingFile.size / 1024 / 1024).toFixed(2)} MB)
-                        </div>
-                      )}
-                    </div>
+                    )}
 
                     <div className="col-12">
-                      <label className="form-label text-dark fw-semibold small">Call Notes & Conversation Summary</label>
+                      <label className="form-label text-dark fw-semibold small">Call Notes & Conversation Summary <span className="text-danger">*</span></label>
                       <textarea
                         className="form-control"
                         rows="3"
                         placeholder="Detail customer reaction, accessories requested, or loan requirements..."
                         value={followUpForm.notes}
                         onChange={(e) => setFollowUpForm({ ...followUpForm, notes: e.target.value })}
+                        required
                       ></textarea>
                     </div>
                   </div>
@@ -4210,7 +4314,7 @@ export default function LeadsPage() {
               >
                 <h5 className="modal-title-custom d-flex align-items-center gap-2 text-white mb-0 fs-6 fw-bold">
                   <i className="bi bi-exclamation-triangle-fill fs-5 ui-text-color"></i>
-                  <span>{duplicateLeadInfo.in_trash ? "Lead Already Exists in Trash" : "Lead Already Exists"}</span>
+                  <span>{duplicateLeadInfo.in_trash ? "Inquiry Already Exists in Trash" : "Inquiry Already Exists"}</span>
                 </h5>
                 <button
                   type="button"
@@ -4230,7 +4334,7 @@ export default function LeadsPage() {
                     </>
                   ) : (
                     <>
-                      This mobile number (<strong className="text-dark">{duplicateLeadInfo.phone || formData.phone}</strong>) is already registered in Leads Pipeline:
+                      This mobile number (<strong className="text-dark">{duplicateLeadInfo.phone || formData.phone}</strong>) is already registered in Inquiries Pipeline:
                     </>
                   )}
                 </p>
